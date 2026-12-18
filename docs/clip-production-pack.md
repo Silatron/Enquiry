@@ -1,6 +1,6 @@
 # The Enquiry: Case 1 clip production pack
 
-This pack is everything needed to turn the Case 1 demo's 541 text clips into AI-face video clips once the demo has been tested and the image and avatar accounts are open. Nothing here has been generated or paid for yet.
+This pack is everything needed to turn the Case 1 demo's 575 text clips into AI-face video clips once the demo has been tested and the image and avatar accounts are open. Nothing here has been generated or paid for yet.
 
 ## How to use it
 
@@ -23,16 +23,21 @@ Clips marked (new) were added for the demo so every witness has one more "I can'
 
 ## Clip count
 
+Counted from the game files on 18 December, main clips and follow-up clips together. The per-person sections below were written as clips were added, so the latest additions are in the dated sections at the end.
+
 | Person | Clips |
 |---|---|
-| Tess Haddon | 59 |
-| Nadia Kerr | 49 |
-| Owen Lisle | 49 |
-| Jordy Mason | 47 |
-| Callum Haddon | 34 |
-| Hine Walker | 33 |
-| Priya Nair | 33 |
-| **Total** | **304** |
+| Tess Haddon | 108 |
+| Nadia Kerr | 82 |
+| Owen Lisle | 82 |
+| Jordy Mason | 113 |
+| Callum Haddon | 49 |
+| Hine Walker | 48 |
+| Priya Nair | 46 |
+| Leigh Morgan | 47 |
+| **Total** | **575** |
+
+Plus the 10 radio lines, which are audio only.
 
 ## Tess Haddon
 
@@ -761,3 +766,33 @@ Martin's partner, 52, her flat in the city. Main clips L_GREET, L_FRI, L_LAST, L
 | O_SHOES | plain | (lifts a foot) Yeah, go for it. Size ten work boots. These are the only ones I wear out there. | Asked to see or take his boots |
 | O_PRINT | plain | (looks at it) Nah, that's not mine. My boots are tens, way bigger than that. And I don't go in the ferment room. | Shown the boot print |
 | O_CARSEARCH | nervous | (goes quiet) My car? Um... what for? | Asked to search his car, layer 1 or 2 |
+
+## Added 18 December: more stock answers (23 new)
+
+More ways to say "I don't know", "I'm not sure", "I don't remember" and "I didn't notice", so the same line doesn't come round too often. The game won't play the same stock line again until the person's other lines of that kind have had a turn.
+
+| Clip | Mood | Line |
+|---|---|---|
+| T_DUNNO_4 | apologetic | I couldn't say, sorry. |
+| T_DUNNO_5 | uneasy | That's not something I know. |
+| T_NOTSURE_4 | uneasy | Hard to say. |
+| T_NOTSURE_5 | uneasy | I'm not really sure. |
+| T_DIDNT_2 | calm | Didn't really see that. |
+| N_NOTSURE_3 | plain | Couldn't tell you for sure. |
+| N_NOREM_4 | plain | Can't recall. |
+| O_DUNNO_4 | plain | Dunno, mate. |
+| O_DUNNO_5 | plain | Couldn't tell you. |
+| O_DIDNT_2 | plain | Wasn't looking at that. |
+| J_DUNNO_3 | scared | Couldn't tell you. |
+| J_DIDNT_2 | plain | Didn't notice that. |
+| C_DUNNO_3 | plain | Couldn't tell you. |
+| C_DIDNT_2 | plain | Didn't see that. |
+| H_DUNNO_3 | warm | No idea, love. |
+| H_NOTSURE_3 | warm | Hard to say, love. |
+| H_DIDNT_2 | warm | Didn't see that, dear. |
+| P_DUNNO_3 | plain | I don't have that information. |
+| P_NOTSURE_3 | careful | I couldn't say for sure. |
+| P_DIDNT_2 | plain | That wasn't something I noted. |
+| L_DUNNO_3 | plain | I really don't know. |
+| L_DIDNT_1 | plain | I didn't notice. |
+| L_DIDNT_2 | plain | I didn't see that. |

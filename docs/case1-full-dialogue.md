@@ -244,6 +244,26 @@ _When: Stock_
 I didn't really notice, to be honest.  
 _When: Stock_
 
+**T_DUNNO_4** (apologetic)  
+I couldn't say, sorry.  
+_When: Stock (added 18 Dec)_
+
+**T_DUNNO_5** (uneasy)  
+That's not something I know.  
+_When: Stock (added 18 Dec)_
+
+**T_NOTSURE_4** (uneasy)  
+Hard to say.  
+_When: Stock (added 18 Dec)_
+
+**T_NOTSURE_5** (uneasy)  
+I'm not really sure.  
+_When: Stock (added 18 Dec)_
+
+**T_DIDNT_2** (calm)  
+Didn't really see that.  
+_When: Stock (added 18 Dec)_
+
 **T_ALL_1** (calm)  
 That's really all I know.  
 _When: Stock, when asked for anything else and they have nothing more to add_
@@ -619,6 +639,14 @@ _When: Stock (added in the demo)_
 Didn't notice, sorry.  
 _When: Stock (added in the demo)_
 
+**N_NOTSURE_3** (plain)  
+Couldn't tell you for sure.  
+_When: Stock (added 18 Dec)_
+
+**N_NOREM_4** (plain)  
+Can't recall.  
+_When: Stock (added 18 Dec)_
+
 **N_ALL_1** (plain)  
 That's it. That's all I've got.  
 _When: Stock, when asked for anything else and they have nothing more to add_
@@ -976,6 +1004,18 @@ _When: Stock_
 Didn't notice, sorry.  
 _When: Stock_
 
+**O_DUNNO_4** (plain)  
+Dunno, mate.  
+_When: Stock (added 18 Dec)_
+
+**O_DUNNO_5** (plain)  
+Couldn't tell you.  
+_When: Stock (added 18 Dec)_
+
+**O_DIDNT_2** (plain)  
+Wasn't looking at that.  
+_When: Stock (added 18 Dec)_
+
 **O_TESS_WHEN** (plain)  
 Just before ten past ten. On the valley road, a minute or two from the gate.  
 _When: Asked when or where he passed Tess, after O_TESS_
@@ -1315,6 +1355,14 @@ _When: Stock_
 Didn't pay much attention to that, sorry.  
 _When: Stock_
 
+**J_DUNNO_3** (scared)  
+Couldn't tell you.  
+_When: Stock (added 18 Dec)_
+
+**J_DIDNT_2** (plain)  
+Didn't notice that.  
+_When: Stock (added 18 Dec)_
+
 **J_ALL_1** (plain)  
 Nah, that's about it, I reckon.  
 _When: Stock, when asked for anything else and they have nothing more to add_
@@ -1650,6 +1698,14 @@ _When: Stock (added in the demo)_
 I didn't notice, sorry.  
 _When: Stock (added in the demo)_
 
+**C_DUNNO_3** (plain)  
+Couldn't tell you.  
+_When: Stock (added 18 Dec)_
+
+**C_DIDNT_2** (plain)  
+Didn't see that.  
+_When: Stock (added 18 Dec)_
+
 **C_ALL_1** (plain)  
 That's about all, I'm afraid.  
 _When: Stock, when asked for anything else and they have nothing more to add_
@@ -1850,6 +1906,18 @@ _When: Stock (added in the demo)_
 I didn't notice that, sorry.  
 _When: Stock (added in the demo)_
 
+**H_DUNNO_3** (warm)  
+No idea, love.  
+_When: Stock (added 18 Dec)_
+
+**H_NOTSURE_3** (warm)  
+Hard to say, love.  
+_When: Stock (added 18 Dec)_
+
+**H_DIDNT_2** (warm)  
+Didn't see that, dear.  
+_When: Stock (added 18 Dec)_
+
 **H_ALL_1** (warm)  
 That's all, love.  
 _When: Stock, when asked for anything else and they have nothing more to add_
@@ -2035,6 +2103,18 @@ _When: Stock (added in the demo)_
 **P_DIDNT_1** (plain)  
 I didn't notice that, I'm afraid.  
 _When: Stock (added in the demo)_
+
+**P_DUNNO_3** (plain)  
+I don't have that information.  
+_When: Stock (added 18 Dec)_
+
+**P_NOTSURE_3** (careful)  
+I couldn't say for sure.  
+_When: Stock (added 18 Dec)_
+
+**P_DIDNT_2** (plain)  
+That wasn't something I noted.  
+_When: Stock (added 18 Dec)_
 
 **P_ALL_1** (plain)  
 That's everything I can tell you.  
@@ -2224,6 +2304,18 @@ _When: Stock_
 **L_TOLD_2** (plain)  
 Same as before.  
 _When: Stock_
+
+**L_DUNNO_3** (plain)  
+I really don't know.  
+_When: Stock (added 18 Dec)_
+
+**L_DIDNT_1** (plain)  
+I didn't notice.  
+_When: Stock (added 18 Dec)_
+
+**L_DIDNT_2** (plain)  
+I didn't see that.  
+_When: Stock (added 18 Dec)_
 
 **L_WHAT_1** (puzzled)  
 Sorry, what do you mean?  

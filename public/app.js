@@ -1824,9 +1824,10 @@ function maxOverlap(q, qs) { const a = words(q); let m = 0; for (const x of qs) 
 function pickStock(k, fam) {
   const P = S.P[k]; const ids = D.clips[k].map(l => l.id).filter(id => family(id) === fam);
   if (!ids.length) { if (fam !== "notsure") return pickStock(k, "notsure"); const any = D.clips[k].map(l => l.id).filter(id => /^(dunno|norem|told)$/.test(family(id))); return any[0] || D.clips[k][0].id; }
-  const fresh = ids.filter(i => !P.recentStock.includes(i)), pool = fresh.length ? fresh : ids;
-  const id = pool[Math.floor(Math.random() * pool.length)];
-  P.recentStock = [id, ...P.recentStock].slice(0, 4); return id;
+  const fresh = ids.filter(i => !P.recentStock.includes(i));
+  // All of this kind played lately: take the one heard longest ago, so the same line never comes straight back.
+  const id = fresh.length ? fresh[Math.floor(Math.random() * fresh.length)] : ids.reduce((a, b) => P.recentStock.indexOf(b) > P.recentStock.indexOf(a) ? b : a);
+  P.recentStock = [id, ...P.recentStock].slice(0, 6); return id;
 }
 function rotate(k, list, n) { return list[n % list.length]; }
 const taintWhy = t => t === "weak" ? "weak" : t === "no caution" ? "no caution given" : String(t || "");
@@ -2072,7 +2073,7 @@ function start(data) {
   setInterval(renderClock, 1000);
   connectClaude();
 }
-window.__enquiry = { get S() { return S; }, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, ask: q => ask(q), skip, set sample(s) { sample = s; } };
+window.__enquiry = { get S() { return S; }, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, ask: q => ask(q), skip, set sample(s) { sample = s; } };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) try { hot.snapshot(() => S); } catch (e) {}
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
