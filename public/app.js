@@ -1,0 +1,2079 @@
+/* The Enquiry, Case 1 demo. Game engine: clock, team hours, enquiries, board, interviews, case file, reviewer. */
+(() => {
+const D = window.CASE_DATA, C = window.CASE;
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const KEY = "enquiry-case1-v1";
+const DAYS = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
+const PEOPLE_ORDER = ["jordy", "tess", "nadia", "owen", "leigh", "callum", "hine", "priya"];
+const CLIP = {}; for (const k in D.clips) { CLIP[k] = {}; for (const c of D.clips[k]) CLIP[k][c.id] = c; }
+/* Interview topics: each statement a person makes has its own follow-up clips (followups.js). */
+const FOLLOW = window.FOLLOW || {}, PT = {};
+for (const k in FOLLOW) {
+  PT[k] = {}; const need = C.PEOPLE[k].need = C.PEOPLE[k].need || {};
+  for (const tp of FOLLOW[k]) for (const p of tp.pts) {
+    PT[k][p.id] = { topic: tp.id, tn: tp.n, t: p.t, from: p.from };
+    for (const [id, mood, what, line, nd] of p.q) {
+      const clip = { id, mood, line, when: "Follow-up on \u201c" + p.t + "\u201d: " + what, on: p.id, topic: tp.id };
+      D.clips[k].push(clip); CLIP[k][id] = clip; if (nd) need[id] = nd;
+    }
+  }
+}
+function saidSet(k) { return new Set(S.P[k].hist.filter(h => h.t === "a").map(h => h.k)); }
+function stated(k, pid, said) { const p = PT[k] && PT[k][pid]; if (!p) return false; said = said || saidSet(k); return p.from.some(id => said.has(id)); }
+/* Witness, person of interest or suspect: nobody is a suspect without a reason. */
+const POI = { tess: ["GATE", "TL2", "TL3", "TLIGHT", "OSAW", "CB_OWEN", "HINE", "CB_HINE", "SERVO", "MPHONE", "TPHONE", "MONEY", "PRIYA", "CB_PRIYA", "CALLUM", "PRINT", "TCAR"], owen: ["GATE", "MPHONE", "SHED", "OTHEFT", "OL2", "SERVO", "OCAR", "CS_5"], nadia: ["NCODES", "CB_NADIA", "PANEL", "NKILL"] };
+function statusOf(k) { // what the player has decided, plus Suspect once a caution is needed
+  const P = S.P[k]; if (P.status === "SUSPECT") return "Suspect";
+  if ((S.poiMarks || []).includes(k)) return "Person of interest";
+  return "Witness";
+}
+function poiEv(k) { const why = POI[k]; if (!why) return false; const cc = cleanCodes(); return why.some(c => cc.has(c)); } // hidden, never shown as a label
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- state ---------- */
+let S = null, coach = true, busy = false, cur = null; // cur = person key in interview
+function fresh() {
+  const P = {};
+  for (const k of PEOPLE_ORDER) {
+    const c = C.PEOPLE[k];
+    P[k] = { rap: c.start, pre: 0, lay: Object.fromEntries(Object.keys(c.lay).map(n => [n, 1])), shown: [], pending: [], hist: [], closedRun: 0, lastTag: "", mood: "calm", flags: [], adopted: [], cautionGiven: false, uncaut: 0, justCautioned: false, recentStock: [], usedExt: [], played: [], probed: [], set: [], inSession: false, sessions: 0, lawyer: false, dumpNC: false, unavail: 0, mode: "", pretextN: 0, freeUsed: false, mentioned: [], warn3: "", sulkyN: 0, over: false, paused: false, timeWeak: false, clock: false };
+  }
+  return { v: 1, poiMarks: [], phase: "intro", g0: 8 * 60, r0: Date.now(), skip: 0, extra: 0, orders: [], pinned: [], seenDocs: [], alerts: [], scene: { seen: [], walking: false, walks: 0 }, P, marked: [], logged: [], craft: 0, craftLog: [], file: { att: {}, finding: "", weak: "", summary: "" }, reviews: [], sendBacks: 0, wrongNames: 0, outcome: null, bonusDays: 0, wrapDone: false, tab: "board", notes: [], intel: [], intelDone: [], loe: [], jobs: {}, job: null, briefDone: [], clashes: [] };
+}
+function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+function save() { try { checkNewPeople(); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+/* People beyond the staff and Martin's partner only come to light through the enquiry. */
+const LATER = {
+  callum: { n: "Callum Haddon, Tess's husband", ok: () => (S.P.tess.played || []).some(id => CLIP.tess[id] && /Callum/.test(CLIP.tess[id].line)) || ["GATE", "TPHONE", "MPHONE", "TCAR", "THOME"].some(c => S.pinned.includes(c) || S.seenDocs.includes(c)) },
+  hine: { n: "Hine Walker, the neighbour", ok: () => S.seenDocs.includes("DOORKNOCK") || (S.intel || []).some(i => i.id === "CB_HINE") },
+  priya: { n: "Priya Nair, the accountant", ok: () => S.scene.seen.includes("office") || (S.intel || []).some(i => i.id === "CB_PRIYA") || (S.P.leigh && (S.P.leigh.played || []).includes("L_WORRY")) || (S.P.leigh && (S.P.leigh.played || []).some(id => /^L_F_MONEY/.test(id))) }
+};
+function checkNewPeople() {
+  if (!S || !S.P || !S.scene) return;
+  const first = !S.known; S.known = S.known || [];
+  for (const k in LATER) if (!S.known.includes(k) && LATER[k].ok()) { S.known.push(k); if (!first) setTimeout(() => toast("You can now interview " + LATER[k].n + "."), 0); }
+}
+
+/* ---------- time ---------- */
+const now = () => S.g0 + (Date.now() - S.r0) / 60000 + S.skip;
+function fmt(t, short) { t = Math.floor(t); const d = Math.floor(t / 1440), m = t % 1440; const hh = String(Math.floor(m / 60)).padStart(2, "0"), mm = String(m % 60).padStart(2, "0"); return (short ? "" : "Day " + (d + 1) + " ") + DAYS[d % 7] + " " + hh + ":" + mm; }
+function night(t) { const d = Math.floor(t / 1440), m = t - d * 1440; if (m >= 22 * 60) return (d + 1) * 1440 + 7 * 60; if (m < 7 * 60) return d * 1440 + 7 * 60; return t; }
+const nextMorning = t => { const d = Math.floor(t / 1440), m = t - d * 1440; return m < 7 * 60 ? d * 1440 + 420 : (d + 1) * 1440 + 420; };
+
+/* ---------- hours ---------- */
+const total = () => 42 + S.extra;
+function used() { let u = 0; for (const o of S.orders) if (o.status !== "refused") u += o.h; for (const n of S.notes) u += n.h || 0; return u; }
+const left = () => total() - used();
+function spend(h, why) { S.notes.push({ h, why, at: now() }); }
+
+/* ---------- board ---------- */
+const contam = () => !!(S.scene && S.scene.contam);
+const PHONE_PIN = "032011";
+const AUTH = { consent: "Consent from Martin's partner, Leigh Morgan", warrant: "Search warrant (duty boss)", power: "Look through it now, no warrant (risky)" };
+const phoneOrder = () => S.orders.find(o => o.id === "MPHONE" && o.status !== "refused");
+const docOf = c => {
+  if (c === "PRINT" && contam()) return S.pinned.includes("PRINTPHOTO") ? C.DOCS.PRINTC : C.DOCS.PRINTX;
+  if (c === "MPHONE") { const o = phoneOrder(), d = C.DOCS.MPHONE; if (!o || !o.auth) return d;
+    const how = (o.auth === "consent" ? "with signed consent from Leigh Morgan" : o.auth === "warrant" ? "under a search warrant" : "with no consent or warrant") + (o.reAuth ? ", re-examined" : "");
+    return { ...d, src: "Phone download, " + how, text: d.text + (o.auth === "power" ? "\n\nSearched with no consent or warrant. Seizing the phone at the scene was fine, but looking through it is a search of its own. Expect the defence to call it unlawful, and the judge to weigh whether to keep it out." : o.reAuth ? "\n\nFirst looked through with no consent or warrant, then re-examined " + (o.auth === "consent" ? "with Leigh Morgan's consent." : "under a search warrant.") : "") }; }
+  const jb = c === "SERVO" ? S.jobs && S.jobs.CCTV_SERVO : c === "BARS" ? S.jobs && S.jobs.CCTV_BARS : null;
+  if (jb && jb.got && !S.orders.some(o => o.id === c)) return { ...C.DOCS[c], src: "Your own review of the footage" };
+  return C.DOCS[c];
+};
+function cleanCodes() {
+  const s = new Set(S.pinned);
+  if (contam() && !S.pinned.includes("PRINTPHOTO")) s.delete("PRINT");
+  for (const l of S.logged) if (l.code && !l.taint) {
+    if (l.code === "HINE" && S.P.hine.timeWeak) continue;
+    s.add(l.code);
+  }
+  return s;
+}
+function boardItems() { // everything that can be put to a person or attached to the file
+  const out = [];
+  for (const c of S.pinned) { const d = docOf(c); out.push({ code: c, n: d.n, brief: d.brief, kind: "doc", taint: c === "PRINT" && contam() && !S.pinned.includes("PRINTPHOTO") ? "scene not secured, no photo" : undefined }); }
+  const seen = new Set();
+  for (const l of S.logged) if (l.code && !seen.has(l.code + (l.taint ? "x" : ""))) { seen.add(l.code + (l.taint ? "x" : "")); const st = C.STATE[l.code] || { n: l.text, brief: "" }; out.push({ code: l.code, n: st.n, brief: st.brief, kind: "stmt", taint: l.taint, text: l.text }); }
+  return out;
+}
+
+/* ---------- alerts ---------- */
+function alert_(text, opts = {}) { S.alerts.unshift({ at: opts.at != null ? opts.at : now(), text, doc: opts.doc || null, read: false, id: Math.random().toString(36).slice(2) }); toast(text); }
+function toast(t) { const h = $("toastHost"); h.replaceChildren(); const d = el("div", "toast", t.length > 140 ? t.slice(0, 137) + "..." : t); d.setAttribute("role", "status"); h.appendChild(d); clearTimeout(toast.tm); toast.tm = setTimeout(() => h.replaceChildren(), 4200); }
+
+/* ---------- event loop: lands results, approvals, reviews ---------- */
+function tick(silent) {
+  if (!S || S.phase === "intro") return;
+  const t = now(); let changed = false;
+  const ev = [];
+  for (const o of S.orders) {
+    if (o.status === "asking" && o.decideAt <= t) ev.push([o.decideAt, () => decide(o)]);
+    if (o.status === "running" && o.due <= t) ev.push([o.due, () => land(o)]);
+  }
+  for (const r of S.reviews) if (!r.done && r.at <= t) ev.push([r.at, () => deliverReview(r)]);
+  if (!S.wrapDone && t >= 21.5 * 60 && S.phase === "open") ev.push([21.5 * 60, wrap]);
+  S.intel = S.intel || []; S.intelDone = S.intelDone || [];
+  S.briefDone = S.briefDone || []; S.jobs = S.jobs || {}; S.poiMarks = S.poiMarks || [];
+  if (S.phase === "open") for (const b of C.BRIEFINGS) if (!S.briefDone.includes(b.id) && b.at <= t) ev.push([b.at, () => briefing(b)]);
+  if (S.phase === "open") for (const it of C.INTEL) if (!S.intelDone.includes(it.id) && it.at <= t) ev.push([it.at, () => intel(it)]);
+  if (S.phase === "open" && !S.lowHrs && !S.outcome && left() < 2 && !S.reviews.some(r => r.kind === "file")) { S.lowHrs = 1; ev.push([t, () => alert_("Duty boss: the team is almost out of hours. Put your file to the reviewer with what you've got. If it comes back, you'll get more time to close the gaps.", { at: t })]); }
+  if (S.bonusDays > 0 && S.bonusAt && S.bonusAt <= t) ev.push([S.bonusAt, () => { S.extra += 8; S.bonusDays--; S.bonusAt = S.bonusDays > 0 ? S.bonusAt + 1440 : 0; alert_("Duty boss: you have 8 more team hours today to work through the reviewer's list.", { at: S.bonusAt || t }); }]);
+  ev.sort((a, b) => a[0] - b[0]);
+  for (const [, f] of ev) { f(); changed = true; }
+  if (changed) { save(); if (!silent) renderAll(); }
+  renderClock();
+}
+/* ---------- information received: call-backs and Crime Stoppers ---------- */
+function heardCode(k, code) {
+  return (S.P[k].played || []).some(id => (C.POINTS[id] || []).some(p => p[2] === code)) || S.logged.some(l => l.code === code) || S.marked.some(m => m.code === code) || S.pinned.includes(code);
+}
+const seenBy = k => S.P[k].hist.some(h => h.t === "a");
+/* A call-back only comes when the person's key point never came out. */
+const CALLBACK = {
+  CB_HINE: () => !S.closedAcc && !S.orders.some(o => o.id === "DOORKNOCK" && o.status !== "refused") && !seenBy("hine"),
+  CB_NADIA: () => seenBy("nadia") && !heardCode("nadia", "NCODES"),
+  CB_OWEN: () => seenBy("owen") && !heardCode("owen", "OSAW"),
+  CB_PRIYA: () => !S.closedAcc && !heardCode("priya", "PRIYA"),
+  CB_JORDY: () => seenBy("jordy") && !heardCode("jordy", "PEG")
+};
+function intel(it) {
+  S.intelDone.push(it.id);
+  if (S.outcome) return;
+  if (it.kind === "call" && !(CALLBACK[it.id] && CALLBACK[it.id]())) return;
+  S.intel.push({ id: it.id, at: it.at, kind: it.kind, who: it.who || "" });
+  const d = C.DOCS[it.id];
+  alert_(it.kind === "tip" ? "Crime Stoppers has passed on a new tip." : d.n + ". " + d.brief, { doc: it.id, at: it.at });
+}
+/* ---------- morning briefings: a job of your own for the day ---------- */
+const jobDone = id => !!(S.jobs && S.jobs[id] && S.jobs[id].done);
+function jobFor(b) {
+  for (const id of b.order) {
+    if (jobDone(id)) continue;
+    const j = C.JOBS[id];
+    if (j.kind === "attend") { const o = S.orders.find(x => /^(TCAR|OCAR|NCAR)$/.test(x.id) && x.status === "running" && x.due > b.at + j.mins); if (o) return { id, order: o.id }; continue; }
+    if (j.code && (S.pinned.includes(j.code) || S.orders.some(o => o.id === j.code && o.status !== "refused"))) continue;
+    return { id };
+  }
+  return null;
+}
+function jobName(job) {
+  if (!job) return "";
+  if (job.order) { const o = S.orders.find(x => x.id === job.order); return "Attend the " + (o ? o.n.replace(/^Vehicle exam: /, "vehicle exam of ") : "vehicle exam"); }
+  return C.JOBS[job.id].n;
+}
+function briefing(b) {
+  S.briefDone.push(b.id);
+  if (S.outcome || S.closedAcc) return;
+  const landed = S.orders.filter(o => o.status === "landed" && o.landedAt > b.at - 14 * 60 && o.landedAt <= b.at).length;
+  const running = S.orders.filter(o => o.status === "running" && o.due > b.at).length;
+  const carry = S.job && !jobDone(S.job.id) ? S.job : null;
+  const job = carry || jobFor(b);
+  S.job = job ? { ...job, at: carry ? carry.at : b.at } : null;
+  const day = fmt(b.at).replace(/^Day \d+ /, "");
+  alert_("Morning briefing, " + day + ". " + (landed ? landed + " result" + (landed > 1 ? "s" : "") + " came in overnight. " : "") + (running ? running + " request" + (running > 1 ? "s are" : " is") + " still with the teams. " : "") + left() + " team hours left. " + (job ? (carry ? "Your job from yesterday is still open: " : "Your job today: ") + jobName(S.job).toLowerCase() + ". It's on the whiteboard." : "No job for you today. Carry on with your own lines of enquiry."), { at: b.at });
+}
+function startJob() {
+  const job = S.job; if (!job || jobDone(job.id)) return;
+  const j = C.JOBS[job.id];
+  if (j.kind === "cctv") return jobCCTV(job.id);
+  if (j.kind === "vehicle") return jobVehicle(job.id);
+  if (j.kind === "attend") return jobAttend(job);
+}
+function jobCCTV(id) {
+  const j = C.JOBS[id], picks = new Set();
+  sheet(b => {
+    b.append(el("h2", null, j.n)); b.append(el("p", null, j.ask)); b.append(el("p", "muted", j.note + " Tick each frame you want in your log."));
+    const box = el("div", "cctv");
+    j.frames.forEach((f, i) => {
+      const row = el("label", "cctv-frame"); const cb = el("input"); cb.type = "checkbox";
+      cb.onchange = () => { cb.checked ? picks.add(i) : picks.delete(i); };
+      const still = el("div", "cctv-still"); still.append(el("span", "cctv-ts", f[0]), el("span", null, f[1]));
+      row.append(cb, still); box.append(row);
+    });
+    b.append(box);
+    const r = el("div", "row"); const done = el("button", "btn", "Finish review"); done.onclick = () => finishCCTV(id, [...picks]);
+    const later = el("button", "btn2", "Later"); later.onclick = closeSheet; r.append(done, later); b.append(r);
+  });
+}
+function finishCCTV(id, picks) {
+  const j = C.JOBS[id], fl = picks.sort((a, b) => a - b).map(i => j.frames[i]);
+  const must = j.frames.filter(f => f[2] === "must"), noise = fl.filter(f => !f[2]).length;
+  const tooMany = noise > 4, got = must.every(f => fl.includes(f)) && !tooMany;
+  S.jobs[id] = { done: true, at: now(), flagged: fl.map(f => f[0] + ": " + f[1]), martin: fl.some(f => f[2] === "martin"), got, tooMany };
+  if (got && !S.pinned.includes(j.code)) { S.pinned.push(j.code); markSeen(j.code); }
+  closeSheet();
+  alert_("You've finished the " + (id === "CCTV_SERVO" ? "service station footage" : "bar footage") + " and logged " + fl.length + " frame" + (fl.length === 1 ? "" : "s") + "." + (tooMany ? " You flagged nearly everything, so the log doesn't single anything out." : got ? " It's pinned to the board." : " Your log is on the whiteboard."));
+  skip(j.mins);
+}
+function jobVehicle(id) {
+  const j = C.JOBS[id]; S.jobs[id] = S.jobs[id] || { checked: [], seized: [] }; const st = S.jobs[id];
+  const draw = b => {
+    b.replaceChildren();
+    b.append(el("h2", null, j.n)); b.append(el("p", null, j.ask));
+    for (const [sid, n, text, code] of j.spots) {
+      const c = el("div", "card"); c.append(el("h3", null, n));
+      if (!st.checked.includes(sid)) { const lk = el("button", "btn2", "Look"); lk.onclick = () => { st.checked.push(sid); save(); draw(b); }; c.append(lk); }
+      else {
+        c.append(el("p", null, text));
+        if (code) {
+          if (st.seized.includes(code)) { c.append(el("div", "doc", C.DOCS[code].text)); c.append(el("span", "tag ok", "Photographed, seized and on the board")); }
+          else { const sz = el("button", "btn3", "Photograph and seize"); sz.onclick = () => { st.seized.push(code); if (!S.pinned.includes(code)) S.pinned.push(code); markSeen(code); save(); draw(b); }; c.append(sz); }
+        }
+      }
+      b.append(c);
+    }
+    const r = el("div", "row"); const done = el("button", "btn", "Finish exam");
+    done.onclick = () => { st.done = true; st.at = now(); closeSheet(); alert_("Vehicle exam of Martin's ute done." + (st.seized.length ? " What you seized is on the board." : "")); skip(j.mins); };
+    const later = el("button", "btn2", "Later"); later.onclick = () => { save(); closeSheet(); renderAll(); }; r.append(done, later); b.append(r);
+  };
+  sheet(draw);
+}
+function jobAttend(job) {
+  const j = C.JOBS.VEH_ATTEND, o = S.orders.find(x => x.id === job.order);
+  sheet(b => {
+    b.append(el("h2", null, jobName(job)));
+    b.append(el("p", null, "You go out with the scene team for the exam. With you there, you get the findings as they come off the car instead of waiting for the write-up. It takes about two hours of your day."));
+    const r = el("div", "row"); const go = el("button", "btn", "Go now");
+    go.onclick = () => { if (o && o.status === "running") o.due = Math.min(o.due, now() + j.mins); S.jobs.VEH_ATTEND = { done: true, at: now(), order: job.order }; closeSheet(); skip(j.mins); };
+    const later = el("button", "btn2", "Later"); later.onclick = closeSheet; r.append(go, later); b.append(r);
+  });
+}
+function wrap() {
+  S.wrapDone = true;
+  const t = 21.5 * 60, tomorrow = S.orders.filter(o => o.status === "running" && o.due > t && o.due <= 31 * 60).map(o => o.n);
+  alert_("Evening wrap: " + (tomorrow.length ? "landing at 07:00 tomorrow: " + tomorrow.join(", ") + "." : "nothing is due overnight.") + " The team stands down until 07:00.", { at: t });
+}
+function land(o) {
+  o.status = "landed"; o.landedAt = o.due;
+  if (o.nil) { alert_(o.n + ": " + o.nilMsg, { at: o.due }); return; }
+  if (o.id === "MPHONE_RE") { const po = S.orders.find(x => x.id === "MPHONE" && x.auth === "power"); if (po) { po.auth = o.auth; po.reAuth = true; }
+    alert_("Martin's phone has been re-examined " + (o.auth === "consent" ? "with Leigh Morgan's consent" : "under a search warrant") + ". The download now rests on a lawful search.", { at: o.due }); o.status = "done"; return; }
+  if (o.id === "LICENCE") { alert_("Licence check back: " + C.DOCS.LICENCE.text.split("\n").slice(0, 2).join(" "), { doc: o.id, at: o.due }); return; }
+  alert_(o.n + " is back.", { doc: o.id, at: o.due });
+}
+function decide(o) {
+  const cited = new Set(o.cited.filter(c => cleanCodes().has(c)));
+  const g = C.GROUNDS[o.ap];
+  const list = o.nil ? [] : Array.isArray(g) ? g : g[o.who];
+  const n = list.filter(c => cited.has(c)).length;
+  const need = o.ap === "search" ? 2 : 1;
+  const nexusOk = o.ap !== "search" || ((C.NEXUS || {})[o.who] || []).some(c => cited.has(c));
+  const who = o.who && C.PEOPLE[o.who] ? C.PEOPLE[o.who].short : "them";
+  if (n >= need && nexusOk && left() + o.h >= o.h) {
+    o.status = "running"; o.due = night(o.decideAt + o.d * 60);
+    alert_("Duty boss: approved. " + (o.ap === "phone" ? "The production order was granted. " : o.ap === "search" ? "The search warrant was granted. " : o.ap === "warrant" ? "The warrant was granted. " : "") + o.n + ". Result due " + fmt(o.due) + ".", { at: o.decideAt });
+  } else {
+    o.status = "refused";
+    if (o.nil) { alert_("Duty boss: refused. " + o.n + ". I can't see why that would help, from what you've given me. No hours spent.", { at: o.decideAt }); return; }
+    const cs = o.cited || [], tipsOnly = cs.length && cs.every(c => /^CS_/.test(c));
+    const why = !cs.length ? "You haven't given me any grounds. Tick what you hold that points this way." : tipsOnly ? "An anonymous tip on its own isn't grounds. Nobody has checked it. Give me something you've confirmed." : o.ap === "search" && n >= need && !nexusOk ? "You've given me reasons to suspect " + who + ", but nothing that says what you're after is at the house. The court will ask that first." : o.ap === "warrant" ? "A warrant for his phone needs something that says this death is suspicious. Cite what you found at the scene." : o.ap === "search" ? "A search of someone's home needs at least two solid things that point at " + who + ". I'm not seeing that in what you cited." : "Show me something that links " + who + " to the estate on Friday night" + (o.ap === "phone" ? " or to the panel" : "") + ". What you cited doesn't do that yet." + (o.ap === "phone" ? " The court won't grant a production order without it." : "");
+    alert_("Duty boss: refused. " + o.n + ". " + why + " No hours spent.", { at: o.decideAt });
+  }
+}
+
+/* ---------- ordering ---------- */
+function canOrder(e) {
+  if (e.id === "PM") return false;
+  if (S.orders.some(o => o.id === e.id && o.status !== "refused")) return false;
+  return true;
+}
+function order(e, cited) {
+  const t = now();
+  if (e.h > left()) { toast("Not enough team hours left for that."); return; }
+  const o = { id: e.id, n: e.n, h: e.h, d: e.d, at: t, status: "running", due: 0, ask: e.ask || "", type: e.type || "", nil: !!e.nil, nilMsg: e.nilMsg || "", auth: e.auth, pinOk: e.pinOk, pinBad: e.pinBad };
+  if (e.ap) { o.status = "asking"; o.ap = e.ap; o.who = e.who; o.cited = cited || []; o.decideAt = night(t + 120); toast("Sent to the duty boss. Reply by about " + fmt(o.decideAt, 1) + "."); }
+  else if (e.d === 0) { o.due = t; }
+  else { o.due = night(t + e.d * 60); if (e.id === "MONEY" && S.P.priya.set.includes("delay")) o.due = night(t + 36 * 60);
+    if (e.id === "MPHONE") toast((e.auth === "consent" ? "Leigh Morgan signed the consent form. " : "") + (e.pinOk ? "The PIN opened the phone, so the download is back by " : e.pinBad ? "That PIN didn't open it, so the lab has to break in. Back by " : "With no PIN, the lab has to break in. Back by ") + fmt(o.due) + ".");
+    else toast((e.nil ? "Request sent" : e.n + " ordered") + ". Back by " + fmt(o.due) + "."); }
+  S.orders.push(o); tick(true); save(); renderAll();
+}
+
+/* ---------- phases ---------- */
+function openEnquiry() {
+  S.phase = "open"; S.r0 = Date.now(); S.g0 = 8 * 60; S.skip = 0;
+  S.orders.push({ id: "PM", n: "Post-mortem", h: 0, d: 18, at: 8 * 60, status: "running", due: night(8 * 60 + 18 * 60) });
+  const walked = S.scene.walks > 0; S.scene.walking = false; S.scene.contam = !S.scene.locked;
+  const lead = S.scene.locked ? "You've opened a homicide enquiry. The scene was shut down at " + fmt(S.scene.lockedAt, true) + ": a cordon is up, the scene log is running and the scene examiner is photographing everything before anything is moved." : "You've opened an enquiry. You didn't shut the scene down, so staff and crew kept walking through the ferment room until the forensic team arrived. Some evidence may be spoiled.";
+  alert_(lead + " Martin's body goes to the mortuary once the scene exam is done, and the post-mortem is booked for tomorrow morning." + (walked ? " What you photographed at the scene is on your board." : " Walk the scene first: it's free today."), { at: 8 * 60 });
+  S.tab = walked ? "board" : "scene"; save(); renderAll();
+}
+function closeAccident() {
+  S.phase = "open"; S.r0 = Date.now(); S.g0 = 8 * 60; S.skip = 0; S.closedAcc = true; S.scene.contam = true; S.scene.walking = false;
+  S.orders.push({ id: "PM", n: "Post-mortem", h: 0, d: 18, at: 8 * 60, status: "running", due: night(8 * 60 + 18 * 60) });
+  S.reviews.push({ at: night(8 * 60 + 18 * 60) + 5, kind: "reopen" });
+  alert_(S.scene.walks ? "Written off as a likely accident. Martin's body goes to the mortuary, and the coroner's post-mortem still goes ahead tomorrow morning." : "Written off as a likely accident without going to the scene. Martin's body goes to the mortuary, and the coroner's post-mortem still goes ahead tomorrow morning.", { at: 8 * 60 });
+  save(); renderAll();
+}
+
+/* ---------- reviewer ---------- */
+function partStatus(p, att) {
+  const ok = g => g.some(e => e.split("+").every(c => att.has(c)));
+  const got = p.src.filter(ok).length;
+  return { got, full: got === p.src.length, any: got > 0 };
+}
+function submitFile() {
+  const f = S.file, t = now();
+  if (!f.finding) { toast("Choose your finding first."); return; }
+  if (S.reviews.some(r => !r.done && r.kind === "file")) { toast("The reviewer already has your file."); return; }
+  S.reviews.push({ at: night(t + 60 + Math.round(Math.random() * 60)), kind: "file", snap: JSON.parse(JSON.stringify(f)), sentAt: t });
+  alert_("Case file sent to the reviewer. Expect an answer in an hour or two.");
+  save(); renderAll();
+}
+function grade(snap) {
+  const clean = cleanCodes();
+  const attOf = id => new Set((snap.att[id] || []).filter(c => clean.has(c)));
+  const st = {}; for (const p of C.PARTS) st[p.id] = partStatus(p, attOf(p.id));
+  const tainted = [];
+  for (const id in snap.att) for (const c of snap.att[id]) if (!clean.has(c)) tainted.push(c);
+  if (snap.finding !== "tess") return { kind: "wrong", st, tainted };
+  const nine = ["notacc", "time", "who", "owen", "nadia", "jordy", "present", "inside", "motive"];
+  if (nine.every(id => st[id].full) && st.intent.full) return { kind: "strong", st, tainted };
+  if (["notacc", "who", "present"].every(id => st[id].full) && ["owen", "nadia", "jordy", "motive"].every(id => st[id].any)) return { kind: "workable", st, tainted };
+  return { kind: "thin", st, tainted };
+}
+const POINTER = { accident: "Read the post-mortem and the panel log before you close a death.", owen: "Martin was logging tank 6 at 23:05. Where was Owen's car by then?", jordy: "Where was he at 23:50?", nadia: "You haven't checked where she actually was.", leigh: "She was at home in the city that night. What puts her at the estate?", callum: "What puts him in the ferment room?" };
+const HINTS = ["Who knew how dangerous that room is with the fan off?", "Whose car has only one headlight?", "Who loses most if the deposit book is opened on Monday?"];
+function deliverReview(r) {
+  r.done = true;
+  if (r.kind === "reopen") {
+    alert_("Duty boss: the post-mortem shows a blow to the head and grip bruises on his arms. This isn't an accident. Open an enquiry and get to work.", { at: r.at });
+    S.closedAcc = false; return;
+  }
+  const g = grade(r.snap); r.result = g.kind; r.st = g.st;
+  const lines = [];
+  if (g.kind === "wrong") {
+    S.wrongNames++;
+    lines.push(POINTER[r.snap.finding] || "That finding doesn't hold up.");
+    if (S.wrongNames >= 2) lines.push(HINTS[Math.min(HINTS.length - 1, S.wrongNames - 2)]);
+    if (!S.wrongTopUp && left() < 2) { S.wrongTopUp = 1; S.extra += 4; lines.push("The duty boss finds you 4 more team hours to look again."); }
+    r.lines = lines; r.verdict = "Sent back";
+    alert_("Reviewer: sent back. " + lines.join(" "), { at: r.at }); return;
+  }
+  if (g.kind === "thin") {
+    S.sendBacks++;
+    if (S.sendBacks >= 2) { S.outcome = { kind: "nocharge", at: r.at }; r.verdict = "No charge"; r.lines = ["The file still doesn't hold together. No charge is laid. The case stays open."]; alert_("Reviewer: no charge. The case stays open. Your debrief is ready on the File tab.", { at: r.at }); S.tab = "file"; return; }
+    const gaps = C.PARTS.filter(p => p.fail && !g.st[p.id].any && p.id !== "intent").slice(0, 3).map(p => p.fail);
+    const half = C.PARTS.filter(p => p.fail && g.st[p.id].any && !g.st[p.id].full && p.id !== "intent").slice(0, 3 - gaps.length).map(p => p.fail);
+    r.lines = [...gaps, ...half]; r.verdict = "Sent back";
+    S.bonusDays = 2; S.bonusAt = nextMorning(r.at);
+    alert_("Reviewer: sent back. " + r.lines.join(" ") + " You get 8 more team hours on each of the next two days.", { at: r.at }); return;
+  }
+  const notes = [];
+  if (g.tainted.length) notes.push("I've left out " + g.tainted.length + " item" + (g.tainted.length > 1 ? "s" : "") + " that came from a leading question, a threat or promise, or an answer with no caution.");
+  if (!r.snap.weak.trim()) notes.push("Every file has weak spots. Where are yours?");
+  if (Object.values(r.snap.att).some(a => a.some(c => /^CB_/.test(c)))) notes.push("Part of this rests on phone calls people made after their interviews. Get formal statements from them before it goes to court.");
+  if (g.kind === "workable") { const miss = fileParts("tess").filter(p => p.id !== "lies" && !g.st[p.id].full).map(p => partLabel(p.n, "tess")); notes.push("To lift this to murder you'd need two sources each for: " + miss.join(", ") + "."); }
+  r.lines = notes; r.defence = defenceNotes(); r.verdict = g.kind === "strong" ? "Accepted: murder" : "Accepted: manslaughter";
+  S.outcome = { kind: g.kind, at: r.at, first: S.sendBacks === 0 && S.wrongNames === 0 };
+  S.tab = "file";
+  alert_("Reviewer: " + r.verdict + ". " + (g.kind === "strong" ? "Tess Haddon is charged with murder." : "Tess Haddon is charged with manslaughter.") + " Your ratings and debrief are on the File tab.", { at: r.at });
+}
+
+/* ---------- views ---------- */
+const TABS = [["board", "Board"], ["scene", "Scene"], ["enq", "Requests"], ["people", "People"], ["time", "Timeline"], ["file", "File"]];
+function renderTabs() {
+  const n = $("tabs"); n.replaceChildren();
+  if (S.phase === "intro") { n.hidden = true; return; }
+  n.hidden = false;
+  for (const [id, lab] of TABS) {
+    const b = el("button", null, lab); b.type = "button";
+    if (S.tab === id) b.setAttribute("aria-current", "page");
+    if (id === "board" && S.orders.some(o => o.status === "landed" && !o.nil && !S.pinned.includes(o.id))) b.appendChild(el("span", "dot"));
+    b.onclick = () => { S.tab = id; save(); renderAll(); $("view").scrollTop = 0; };
+    n.appendChild(b);
+  }
+}
+function renderClock() {
+  if (!S) return;
+  $("clock").textContent = S.phase === "intro" ? "Day 1 Sat 08:00" : fmt(now());
+  $("hrs").textContent = left();
+  const un = S.alerts.filter(a => !a.read).length;
+  $("badge").hidden = !un; $("badge").textContent = un;
+  const dis = S.phase === "intro";
+  $("skip1").disabled = dis; $("skipNext").disabled = dis;
+}
+function renderAll() {
+  renderClock(); renderTabs();
+  const v = $("view"); v.replaceChildren();
+  if (S.phase === "intro") return viewIntro(v);
+  ({ board: viewBoard, scene: viewScene, enq: viewEnq, people: viewPeople, time: viewTime, file: viewFile })[S.tab](v);
+  if (cur) renderIV();
+}
+const LOOKS = [
+  { id: "a", n: "Look 1", skin: "#e8c4a0", hair: "#3b2a20", style: "long", jacket: "#2f3b4a", line: "Came up through patrol. Steady, notices people." },
+  { id: "b", n: "Look 2", skin: "#c68e62", hair: "#8d8d8d", style: "beard", jacket: "#3a3a3a", line: "Twenty years in. Has seen most things twice." },
+  { id: "c", n: "Look 3", skin: "#8a5a3c", hair: "#1e1410", style: "curly", jacket: "#4a3a2f", line: "Fresh to the squad. Quick, careful with paperwork." },
+  { id: "d", n: "Look 4", skin: "#f0d2b8", hair: "#a0632e", style: "short", jacket: "#2e4436", line: "Transferred in from the city. Calm under pressure." }
+];
+function lookSvg(L) {
+  const hair = { long: '<path d="M30 46c0-22 12-32 30-32s30 10 30 32v34h-12V50H42v30H30z" fill="' + L.hair + '"/>', beard: '<path d="M36 40c2-16 12-22 24-22s22 6 24 22c-6-6-14-8-24-8s-18 2-24 8z" fill="' + L.hair + '"/><path d="M40 58c4 16 12 20 20 20s16-4 20-20c-4 6-10 8-20 8s-16-2-20-8z" fill="' + L.hair + '"/>', curly: '<g fill="' + L.hair + '"><circle cx="40" cy="34" r="10"/><circle cx="52" cy="26" r="10"/><circle cx="66" cy="26" r="10"/><circle cx="78" cy="34" r="10"/><circle cx="36" cy="46" r="8"/><circle cx="84" cy="46" r="8"/></g>', short: '<path d="M36 44c0-18 10-26 24-26s24 8 24 26c-6-8-14-11-24-11s-18 3-24 11z" fill="' + L.hair + '"/>' }[L.style];
+  return '<svg viewBox="0 0 120 120" width="72" height="72" aria-hidden="true"><rect width="120" height="120" rx="16" fill="#cfd8d6" opacity=".35"/><path d="M18 120c4-24 20-34 42-34s38 10 42 34z" fill="' + L.jacket + '"/><path d="M52 86h16l-8 14z" fill="#e9eef0"/><rect x="52" y="70" width="16" height="18" fill="' + L.skin + '"/><ellipse cx="60" cy="50" rx="22" ry="26" fill="' + L.skin + '"/>' + hair + '<circle cx="52" cy="50" r="2.2" fill="#222"/><circle cx="68" cy="50" r="2.2" fill="#222"/><path d="M54 63q6 4 12 0" stroke="#7a4a3a" stroke-width="2" fill="none"/></svg>';
+}
+const meName = () => S.me ? "Detective " + S.me.last : "Detective";
+function viewSetup(v) {
+  v.append(el("h2", null, "Who are you?"));
+  v.append(el("p", "muted", "Pick your detective and give them a name. It doesn't change the case, only who's on it."));
+  const pick = { look: (S.meDraft && S.meDraft.look) || "" };
+  const grid = el("div"); grid.setAttribute("role", "radiogroup"); grid.setAttribute("aria-label", "Your detective");
+  const paint = () => { for (const b of grid.children) b.setAttribute("aria-checked", b.dataset.look === pick.look ? "true" : "false"); };
+  for (const L of LOOKS) {
+    const b = el("button", "card lookpick"); b.type = "button"; b.dataset.look = L.id; b.setAttribute("role", "radio");
+    const f = el("span"); f.innerHTML = lookSvg(L); b.append(f, el("span", null, L.line));
+    b.onclick = () => { pick.look = L.id; paint(); }; grid.append(b);
+  }
+  paint(); v.append(grid);
+  const mk = (id, lab, ph) => { const w = el("label", "field"); w.append(el("span", null, lab)); const i = el("input"); i.type = "text"; i.id = id; i.placeholder = ph; i.maxLength = 24; i.autocomplete = "off"; w.append(i); return [w, i]; };
+  const [w1, i1] = mk("meFirst", "First name", "e.g. Sam"); const [w2, i2] = mk("meLast", "Surname", "e.g. Rewiti");
+  v.append(w1, w2);
+  const go = el("button", "btn", "Start the case"); const r = el("div", "row"); r.append(go); v.append(r);
+  go.onclick = () => {
+    const first = i1.value.trim(), last = i2.value.trim();
+    if (!pick.look) return toast("Pick a detective first.");
+    if (!first || !last) return toast("Give your detective a first name and a surname.");
+    S.me = { first, last, look: pick.look }; save(); renderAll();
+  };
+}
+const RADIO_LINES = [
+  { t: "07:46", who: "Comms", g: "f", x: "HBI01, Comms." },
+  { who: "HBI01", g: "m", x: "HBI01, go ahead." },
+  { who: "Comms", g: "f", x: "HBI01, job for you. 1S at Kale Estate, 1184 Ashby Valley Road, Ashby Valley. Male, believed to be Martin Kale, has been located by a colleague. The colleague believes he has died by CO2 poisoning. Fire and ambulance also responding." },
+  { who: "HBI01", g: "m", x: "HBI01, copy. On our way." },
+  { t: "07:53", gap: 1, who: "HBI01", g: "m", x: "Comms, HBI01. We're 7." },
+  { who: "Comms", g: "f", x: "HBI01, copy. 7 at 07:53." },
+  { t: "07:58", gap: 1, who: "HBI01", g: "m", x: "Comms, HBI01. Sitrep." },
+  { who: "Comms", g: "f", x: "Go ahead, HBI01." },
+  { who: "HBI01", g: "m", x: "Fire have secured the scene and it's safe for entry. Male is deceased. Comms, can you please advise CIB and request their attendance." },
+  { who: "Comms", g: "f", x: "Copy, HBI01. Advising CIB now." }
+];
+const RADIO = { tok: 0, shown: 0, mode: "" };
+let actx = null;
+function squelch(len) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const n = Math.floor(actx.sampleRate * len), buf = actx.createBuffer(1, n, actx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const src = actx.createBufferSource(); src.buffer = buf;
+    const f = actx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1800; f.Q.value = 0.8;
+    const gn = actx.createGain(); gn.gain.value = 0.18;
+    src.connect(f); f.connect(gn); gn.connect(actx.destination); src.start();
+  } catch (e) {}
+}
+function radioSay(line) {
+  return new Promise(res => {
+    if (!("speechSynthesis" in window)) return setTimeout(res, 900 + line.x.length * 45);
+    const u = new SpeechSynthesisUtterance(line.x.replace(/\bHBI01\b/g, "H B I zero one").replace(/\b1S\b/g, "one S").replace(/We're 7/, "We're seven").replace(/7 at 07:53/, "seven at zero seven fifty-three"));
+    const pv = phoneVoiceFor(line.g); if (pv) { u.voice = pv; u.lang = pv.lang; } else u.lang = "en-NZ";
+    u.rate = 1.12; u.pitch = line.g === "f" ? 1.05 : 0.9;
+    let done = false; const fin = () => { if (!done) { done = true; res(); } };
+    u.onend = u.onerror = fin; setTimeout(fin, 2500 + line.x.length * 90);
+    speechSynthesis.speak(u);
+  });
+}
+function radioLine(line) {
+  const li = el("li", "radio-line");
+  if (line.t) li.append(el("span", "radio-t", line.t));
+  li.append(el("b", null, line.who + ": "), document.createTextNode(line.x));
+  return li;
+}
+async function playRadio(mode) {
+  const tok = ++RADIO.tok; RADIO.mode = mode; RADIO.shown = 0; renderAll();
+  for (let i = 0; i < RADIO_LINES.length; i++) {
+    const L = RADIO_LINES[i];
+    await sleep(L.gap ? (mode === "sound" ? 3500 : 2200) : (mode === "sound" ? 350 : 500));
+    if (tok !== RADIO.tok) return;
+    RADIO.shown = i + 1; const log = $("radioLog"); if (log) { log.append(radioLine(L)); log.lastChild.scrollIntoView && log.lastChild.scrollIntoView({ block: "nearest" }); }
+    if (mode === "sound") { squelch(0.12); await radioSay(L); squelch(0.28); }
+    else await sleep(700 + L.x.length * 28);
+    if (tok !== RADIO.tok) return;
+  }
+  RADIO.mode = "done"; renderAll();
+}
+function endRadio() { RADIO.tok++; try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {} S.radio = 1; save(); renderAll(); }
+function viewRadio(v) {
+  v.append(el("h2", null, "Saturday morning, on the radio"));
+  v.append(el("p", "muted", "You're on call. The police radio is on in the car. Listen to the job come in."));
+  const box = el("div", "card radio"); const log = el("ol", "radio-log"); log.id = "radioLog"; log.setAttribute("aria-live", "polite");
+  for (const L of RADIO_LINES.slice(0, RADIO.shown)) log.append(radioLine(L));
+  box.append(log); v.append(box);
+  const r = el("div", "row");
+  if (!RADIO.mode) {
+    const a = el("button", "btn", "Listen"); a.onclick = () => { unlockPhoneVoice(); squelch(0.05); playRadio("sound"); };
+    const b = el("button", "btn2", "Read it instead"); b.onclick = () => playRadio("text");
+    r.append(a, b);
+  }
+  if (RADIO.mode === "done") { const c = el("button", "btn", "Continue"); c.onclick = endRadio; r.append(c); }
+  else { const k = el("button", "btn3", "Skip the radio"); k.onclick = endRadio; r.append(k); }
+  v.append(r);
+  v.append(el("p", "muted", "Radio codes: 1S is a sudden death. 7 is short for 10/7, at the scene. A sitrep is a situation report."));
+}
+function viewIntro(v) {
+  if (!S.me && !S.scene.walks) return viewSetup(v);
+  if (!S.radio && !S.scene.walks) return viewRadio(v);
+  v.append(el("h2", null, "Alert, Day 1, Saturday 08:00"));
+  { const L = LOOKS.find(x => x.id === (S.me && S.me.look)); if (L) { const who = el("div", "row mehead"); const f = el("span"); f.innerHTML = lookSvg(L); who.append(f, el("strong", null, meName() + " (" + S.me.first + " " + S.me.last + ")")); v.append(who); } }
+  const c = el("div", "card"); c.append(el("p", null, "\u201c" + (S.me ? meName() + ", CIB" : "CIB") + " attendance requested at Kale Estate, 1184 Ashby Valley Road. Sudden death: the owner, Martin Kale, found in the ferment room by a staff member. Patrol unit HBI01 is at the scene and Fire have made it safe. Attending crew think it's a CO2 accident. Please attend and decide whether this needs an enquiry.\u201d")); v.append(c);
+  v.append(el("p", "muted", "You lead a small team with 42 team hours for the whole case. Every enquiry costs hours and its result arrives hours later, like a real investigation. Interviews are spoken: tap Talk and ask your questions out loud, or type. Notes from an interview count as evidence only once you tap a point and then follow it up with a question."));
+  v.append(el("p", "muted", "The clock runs in real time from 08:00 today. For testing, the Skip buttons at the top move time on so you don't wait real days."));
+  if (!S.scene.walks) {
+    v.append(el("p", null, "Look at the scene before you decide. You arrive outside, so start there and work your way in. It doesn't cost team hours."));
+    const g = el("button", "btn", "Go to the scene"); g.onclick = () => { S.scene.walking = true; S.scene.walks = 1; save(); renderAll(); openScene(); };
+    const r0 = el("div", "row"); r0.append(g); v.append(r0);
+  } else {
+    const seen = C.SCENE.filter(it => S.scene.seen.includes(it.id));
+    v.append(el("h3", null, "What you saw at the scene"));
+    if (!seen.length) v.append(el("p", "muted", "You didn't look closely at anything."));
+    const ul = el("ul", "list"); for (const it of seen) ul.append(el("li", null, it.n + ": " + it.x + (it.id === "body" && S.scene.head ? " " + it.head : "") + (photoOf(it.id) ? " (photographed)" : "") + ((S.scene.bagged || []).includes(it.id) ? (it.seize ? " (seized as an exhibit)" : " (bagged as an exhibit)") : ""))); v.append(ul);
+    const r0 = el("div", "row");
+    const back = el("button", "btn2", S.scene.walking ? "Back into the scene" : "Look again"); back.onclick = () => { S.scene.walking = true; save(); openScene(); }; r0.append(back);
+    if (S.scene.head) { const t = el("button", "btn2", "Think it through"); t.onclick = thinkItThrough; r0.append(t); }
+    if (S.scene.head && !S.scene.locked) { const l = el("button", "btn2", "Shut the scene down"); l.onclick = () => lockScene(); r0.append(l); }
+    v.append(r0);
+    if (S.scene.locked) v.append(el("p", "doc", "You noted the head injury as suspicious and shut the scene down at " + fmt(S.scene.lockedAt, true) + " for a homicide investigation. Nobody goes in or out without signing the scene log."));
+    v.append(el("p", null, S.scene.locked ? "Open the homicide enquiry when you're ready." : "Does this need an enquiry?"));
+  }
+  const r = el("div", "row");
+  if (S.scene.walks) { const a = el("button", "btn", S.scene.locked ? "Open the homicide enquiry" : "Open an enquiry"); a.onclick = openEnquiry; r.append(a); }
+  else v.append(el("p", "muted", "You decide whether to open an enquiry once you've been to the scene. Nothing is moved until you've finished there. If you're sure it's an accident, you can write it off now without going."));
+  if (!S.scene.locked) { const b = el("button", "btn2", "Write it off as an accident"); b.onclick = closeAccident; r.append(b); }
+  if (r.children.length) v.append(r);
+}
+function docCard(code, opts = {}) {
+  const d = docOf(code), c = el("div", "card");
+  const h = el("h3", null, d.n); if (opts.isNew) h.append(el("span", "tag new", "New")); c.append(h);
+  const o = S.orders.find(x => x.id === code);
+  c.append(el("div", "meta", d.src + (o && o.landedAt != null ? " · landed " + fmt(o.landedAt) : "")));
+  const body = el("div", /LOG|^KALE/.test(d.text) || code === "PANEL" || code === "GATE" ? "mono" : "doc", d.text);
+  if (!opts.open) { body.hidden = true; }
+  const r = el("div", "row");
+  const t = el("button", "btn2", opts.open ? "Hide" : "Read"); t.onclick = () => { body.hidden = !body.hidden; t.textContent = body.hidden ? "Read" : "Hide"; markSeen(code); };
+  r.append(t);
+  if (!S.pinned.includes(code)) { const p = el("button", "btn3", "Pin to board"); p.onclick = () => { pin(code); }; r.append(p); }
+  else r.append(el("span", "tag ok", "On the board"));
+  c.append(r, body);
+  if (/^CS_/.test(code)) {
+    S.triage = S.triage || {};
+    const tr = el("div", "chips"); tr.append(el("span", "muted", "Your call on this tip: "));
+    for (const [k, lab] of TRIAGE) { const b = el("button", "chip", lab); b.type = "button"; b.setAttribute("aria-pressed", String(S.triage[code] === k)); b.onclick = () => { S.triage[code] = S.triage[code] === k ? undefined : k; save(); for (const x of tr.querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b && S.triage[code] === k)); }; tr.append(b); }
+    c.append(tr);
+  }
+  return c;
+}
+const TRIAGE = [["follow", "Follow up"], ["check", "Needs checking"], ["noise", "Noise"]];
+function markSeen(code) { if (!S.seenDocs.includes(code)) { S.seenDocs.push(code); if (code === "DOORKNOCK") { toast("Hine Walker can now be interviewed."); } save(); renderTabs(); } }
+function pin(code) { if (!S.pinned.includes(code)) S.pinned.push(code); markSeen(code); for (const a of S.alerts) if (a.doc === code) a.read = true; save(); renderAll(); }
+function teamOf(o) {
+  if (o.id === "PM") return "scene";
+  const rt = RTYPES.find(r => r.id === o.type) || RTYPES.find(r => r.c.includes(o.id));
+  const tm = rt && C.TEAMS.find(t => t.types.includes(rt.id));
+  return tm ? tm.id : "intel";
+}
+const OPNAME = "Operation Tannin";
+function viewBoard(v) {
+  if (S.closedAcc) v.append(el("div", "sysline", "You've treated this as an accident. The post-mortem lands tomorrow at 07:00."));
+  const cc = cleanCodes();
+  const inbox = S.orders.filter(o => o.status === "landed" && !o.nil && !S.pinned.includes(o.id) && o.id !== "DOORKNOCK");
+  const dk = S.orders.find(o => o.id === "DOORKNOCK" && o.status === "landed");
+  const hd = el("div", "card wb-head"); hd.append(el("h2", null, OPNAME));
+  hd.append(el("div", "meta", "Death of Martin Kale, Kale Estate, Ashby Valley. Case officer: " + (S.me ? meName() : "you") + ". " + left() + " of " + total() + " team hours left."));
+  v.append(hd);
+  if (S.job && !jobDone(S.job.id)) {
+    const jc = el("div", "card wb-job"); jc.append(el("h3", null, "Your job: " + jobName(S.job)));
+    jc.append(el("div", "meta", "From the morning briefing, " + fmt(S.job.at).replace(/^Day \d+ /, "") + ". Takes your time, not team hours."));
+    jc.append(el("p", null, S.job.order ? "The scene team is examining the car. Go with them and you'll have the findings straight away." : C.JOBS[S.job.id].ask));
+    const go = el("button", "btn", "Start"); go.onclick = startJob; jc.append(el("div", "row")); jc.lastChild.append(go); v.append(jc);
+  }
+  if (inbox.length) { v.append(el("h3", null, "New results")); for (const o of inbox) v.append(docCard(o.id, { isNew: true })); }
+  if (dk && !S.seenDocs.includes("DOORKNOCK")) { const c = el("div", "card"); c.append(el("h3", null, "Door-knock is back")); c.append(el("div", "doc", C.DOCS.DOORKNOCK.text)); const b = el("button", "btn3", "Noted"); b.onclick = () => { markSeen("DOORKNOCK"); renderAll(); }; c.append(el("div", "row")); c.lastChild.append(b); v.append(c); }
+  const intelNew = (S.intel || []).filter(i => !S.pinned.includes(i.id) && !S.seenDocs.includes(i.id));
+  if (intelNew.length) { v.append(el("h3", null, "Information received")); for (const i of [...intelNew].reverse()) v.append(docCard(i.id, { isNew: true })); }
+
+  // Victim
+  const vc = el("div", "card wb-victim"); vc.append(el("h3", null, "Victim"));
+  const pmIn = cc.has("PM"), pmBack = S.orders.some(o => o.id === "PM" && o.status === "landed");
+  const vl = el("ul", "list");
+  vl.append(el("li", null, "Martin Kale, 58. Owner and winemaker, Kale Estate."));
+  vl.append(el("li", null, "Found Saturday morning by Jordy Mason, in the ferment room doorway."));
+  vl.append(el("li", null, "Next of kin: Leigh Morgan, his partner."));
+  { const vm = S.jobs && S.jobs.VEH_MARTIN, cs = S.jobs && S.jobs.CCTV_SERVO, bits = [];
+    if (vm && vm.checked.includes("diary")) bits.push("logbook shows his last trip was to town for parts on Friday");
+    if (cs && cs.done && cs.martin) bits.push("camera shows it heading home at 16:52 Friday and not again");
+    if (bits.length) vl.append(el("li", null, "His ute: " + bits.join("; ") + ".")); }
+  vl.append(el("li", null, "Last known alive: " + (cc.has("TABLET") ? "Fri 23:05, logging tank 6 on the tablet." : "not established yet.")));
+  vl.append(el("li", null, "Cause of death: " + (pmIn ? "carbon dioxide asphyxia, with a blow to the forehead." : pmBack ? "the post-mortem is back but not on the board." : "waiting on the post-mortem.")));
+  if (pmIn) vl.append(el("li", null, "Time of death: between Fri 23:30 and Sat 02:00."));
+  vc.append(vl); v.append(vc);
+
+  // People
+  const pc = el("div", "card wb-people"); pc.append(el("h3", null, "People"));
+  const groups = { "Suspect": [], "Person of interest": [], "Witness": [] };
+  for (const k of PEOPLE_ORDER) { if (personAvail(k).unknown) continue; groups[statusOf(k)].push(k); }
+  for (const g of ["Suspect", "Person of interest", "Witness"]) {
+    pc.append(el("div", "wb-sub", g === "Person of interest" ? "Persons of interest" : g === "Witness" ? "Witnesses" : "Suspects"));
+    if (!groups[g].length) { pc.append(el("p", "muted", "None.")); continue; }
+    const ul = el("ul", "list");
+    for (const k of groups[g]) { const c = C.PEOPLE[k], P = S.P[k]; ul.append(el("li", null, c.n + ": " + c.role.replace(/\.$/, "") + ". " + (P.sessions ? "Seen " + P.sessions + " time" + (P.sessions > 1 ? "s" : "") + "." : "Not seen yet."))); }
+    pc.append(ul);
+  }
+  v.append(pc);
+
+  // Lines of enquiry (the player's own)
+  S.loe = S.loe || [];
+  const lc = el("div", "card wb-loe"); lc.append(el("h3", null, "Lines of enquiry"));
+  lc.append(el("p", "muted", "Your own list. Add each thing you need to find out, and close it when it's answered or ruled out."));
+  const lu = el("ul", "list");
+  S.loe.forEach((l, i) => {
+    const li = el("li", "loe"); li.append(el("span", "loe-n", "LOE " + (i + 1) + ": "), el("span", l.state === "open" ? null : "loe-closed", l.text));
+    const sel = el("select"); for (const [val, lab] of [["open", "Open"], ["done", "Answered"], ["out", "Ruled out"]]) { const o = el("option", null, lab); o.value = val; sel.append(o); }
+    sel.value = l.state; sel.setAttribute("aria-label", "Status of line " + (i + 1)); sel.onchange = () => { l.state = sel.value; save(); renderAll(); };
+    li.append(sel); lu.append(li);
+  });
+  if (!S.loe.length) lc.append(el("p", "muted", "No lines of enquiry yet."));
+  lc.append(lu);
+  const add = el("div", "row"); const inp = el("input"); inp.type = "text"; inp.placeholder = "e.g. Martin's movements on Friday night"; inp.setAttribute("aria-label", "New line of enquiry"); inp.id = "loeIn";
+  const ab = el("button", "btn2", "Add"); ab.onclick = () => { const t = inp.value.trim(); if (!t) return; S.loe.push({ text: t.slice(0, 140), state: "open", at: now() }); save(); renderAll(); };
+  inp.onkeydown = e => { if (e.key === "Enter") ab.onclick(); };
+  add.append(inp, ab); lc.append(add); v.append(lc);
+
+  // Exhibits: what's physically held in the store
+  { const ex = [];
+    for (const id of (S.scene.bagged || [])) { const it = C.SCENE.find(x => x.id === id); if (it) ex.push(it.n + (id === "mphone" ? " (Faraday bag)" : "") + ", from the scene" + (contam() ? ", scene not secured when seized" : "")); }
+    for (const [jid, st] of Object.entries(S.jobs || {})) for (const code of (st.seized || [])) if (C.DOCS[code]) ex.push(C.DOCS[code].n + ", seized at " + (jid === "VEH_MARTIN" ? "the exam of Martin's ute" : "a vehicle exam"));
+    const ec = el("details", "card wb-ex"); { const sm = el("summary"); sm.append(el("h3", null, "Exhibits" + (ex.length ? " (" + ex.length + ")" : ""))); ec.append(sm); }
+    if (!ex.length) ec.append(el("p", "muted", "Nothing seized yet."));
+    else { const ul = el("ul", "list"); ex.forEach((t, i) => ul.append(el("li", null, "EX" + String(i + 1).padStart(2, "0") + ": " + t))); ec.append(ul); }
+    v.append(ec); }
+
+  // Things that don't add up (the player's own; never checked during play)
+  S.clashes = S.clashes || [];
+  const xc = el("div", "card wb-clash"); xc.append(el("h3", null, "Doesn't add up"));
+  xc.append(el("p", "muted", "Link two things on your board that can't both be true. Nobody checks these for you. Put both to the person in interview and see what they say."));
+  if (!S.clashes.length) xc.append(el("p", "muted", "Nothing linked yet."));
+  const xu = el("ul", "list");
+  S.clashes.forEach((x, i) => { const li = el("li", "loe"); li.append(el("span", null, itemName(x.a) + " vs " + itemName(x.b) + (x.why ? ": " + x.why : "")));
+    const rm = el("button", "btn3", "Remove"); rm.setAttribute("aria-label", "Remove link " + (i + 1)); rm.onclick = () => { S.clashes.splice(i, 1); save(); renderAll(); }; li.append(rm); xu.append(li); });
+  xc.append(xu);
+  { const r = el("div", "row"); const b = el("button", "btn2", "Link two items"); b.disabled = boardItems().length < 2; b.onclick = clashSheet; r.append(b); xc.append(r); }
+  v.append(xc);
+
+  // Teams
+  const tc = el("details", "card wb-teams"); { const sm = el("summary"); sm.append(el("h3", null, "Teams")); tc.append(sm); }
+  for (const tm of C.TEAMS) {
+    const os = S.orders.filter(o => teamOf(o) === tm.id && o.status !== "refused");
+    const row = el("div", "team"); row.append(el("div", "wb-sub", tm.n)); row.append(el("div", "meta", tm.does));
+    const ul = el("ul", "list");
+    for (const o of os) ul.append(el("li", null, o.n + ": " + (o.status === "running" ? "working, due " + fmt(o.due) : o.status === "asking" ? "with the duty boss" : o.nil ? "nothing useful" : "back " + fmt(o.landedAt))));
+    if (tm.id === "intel") { const n = (S.intel || []).length; if (n) ul.append(el("li", null, n + " call" + (n > 1 ? "s and tips" : " or tip") + " from the public logged.")); }
+    if (!ul.childNodes.length) row.append(el("p", "muted", "Standing by.")); else row.append(ul);
+    tc.append(row);
+  }
+  { const done = Object.keys(C.JOBS).filter(jobDone); const row = el("div", "team"); row.append(el("div", "wb-sub", "Your own jobs")); row.append(el("div", "meta", "Jobs the duty boss gave you at briefing"));
+    const ul2 = el("ul", "list");
+    for (const id of done) { const st = S.jobs[id]; ul2.append(el("li", null, (id === "VEH_ATTEND" ? "Attended the vehicle exam" : C.JOBS[id].n) + ": done " + fmt(st.at) + (st.flagged ? ", " + st.flagged.length + " frame" + (st.flagged.length === 1 ? "" : "s") + " logged" : "") + ".")); }
+    if (S.job && !jobDone(S.job.id)) ul2.append(el("li", null, jobName(S.job) + ": not started."));
+    row.append(ul2.childNodes.length ? ul2 : el("p", "muted", "Nothing yet. Jobs come at the morning briefing.")); tc.append(row); }
+  { const seen = PEOPLE_ORDER.filter(k => S.P[k].sessions); const row = el("div", "team"); row.append(el("div", "wb-sub", "Interview team")); row.append(el("div", "meta", "Interviews you run yourself"));
+    row.append(seen.length ? el("p", null, seen.map(k => C.PEOPLE[k].short + " (" + S.P[k].sessions + ")").join(", ")) : el("p", "muted", "Nobody interviewed yet.")); tc.append(row); }
+  v.append(tc);
+
+  // Evidence
+  v.append(el("h3", null, "Evidence on the board"));
+  if (!S.pinned.length) v.append(el("p", "muted", "Nothing pinned yet. Walk the scene and make requests, then pin what comes back."));
+  for (const c of S.pinned) v.append(docCard(c));
+  for (const id of ["CCTV_SERVO", "CCTV_BARS"]) { const st = S.jobs && S.jobs[id]; if (!st || !st.done) continue;
+    const c = el("div", "card"); c.append(el("h3", null, "Your footage log: " + (id === "CCTV_SERVO" ? "service station" : "town bars")));
+    c.append(el("div", "meta", "Your own review, " + fmt(st.at)));
+    const ul3 = el("ul", "list"); for (const f of st.flagged) ul3.append(el("li", null, f)); c.append(st.flagged.length ? ul3 : el("p", "muted", "You didn't flag anything.")); v.append(c); }
+  const intelOld = (S.intel || []).filter(i => !S.pinned.includes(i.id) && S.seenDocs.includes(i.id));
+  if (intelOld.length) { const dd = el("details", "wb-old"); dd.append(el("summary", null, "Calls and tips you've read (" + intelOld.length + ")")); for (const i of [...intelOld].reverse()) dd.append(docCard(i.id)); v.append(dd); }
+  v.append(el("h3", null, "Interview notes on the board"));
+  if (!S.logged.length) v.append(el("p", "muted", "In an interview, tap a point under an answer to note it, then ask a who, what, where or when question about it to put it here."));
+  const ul = el("ul", "list");
+  for (const l of S.logged) { const li = el("li", null, l.text + (l.time ? " (" + l.time + ")" : "")); if (l.taint) li.append(el("span", "tag bad", l.taint === "weak" ? "weak" : "won't count: " + taintWhy(l.taint))); else if (l.ex === "minor") li.append(el("span", "tag", "weighed")); ul.append(li); }
+  v.append(ul);
+  if (S.marked.length) { v.append(el("h3", null, "Noted, not followed up yet")); const u2 = el("ul", "list"); for (const m of S.marked) u2.append(el("li", null, m.text)); v.append(u2); }
+}
+function viewScene(v) {
+  v.append(el("h2", null, "Kale Estate scene"));
+  const day1 = now() < 1440 + 420 && S.scene.walks === 0;
+  if (S.scene.locked) v.append(el("p", null, "Scene shut down at " + fmt(S.scene.lockedAt, true) + " for a homicide investigation. Cordon and scene log in place."));
+  else if (S.scene.contam && S.phase !== "intro") v.append(el("p", null, "The scene wasn't shut down on Day 1, so people walked through it before the forensic team arrived."));
+  if (!S.scene.walking) {
+    v.append(el("p", "muted", S.scene.walks === 0 ? "Walk the scene once for free on Day 1. Look around and tap anything that might matter. Nothing is logged until you photograph it: select Camera, then take the photo. A second walk costs 2 team hours." : "You've walked the scene. What you examined is below. A second walk costs 2 team hours."));
+    const b = el("button", "btn", S.scene.walks === 0 ? (day1 ? "Walk the scene (free)" : "Walk the scene (2 h)") : "Walk it again (2 h)");
+    b.onclick = () => { const cost = S.scene.walks === 0 && day1 ? 0 : 2; if (cost > left()) return toast("Not enough team hours."); if (cost) spend(cost, "Second scene walk"); S.scene.walking = true; S.scene.walks++; save(); renderAll(); openScene(); };
+    v.append(el("div", "row")); v.lastChild.append(b);
+  } else {
+    v.append(el("p", "muted", "You're still at the scene."));
+    const r = el("div", "row"); const ob = el("button", "btn", "Back into the scene"); ob.onclick = () => openScene();
+    const lb = el("button", "btn2", "Leave the scene"); lb.onclick = () => { S.scene.walking = false; save(); renderAll(); }; r.append(ob, lb); v.append(r);
+  }
+  const seen = C.SCENE.filter(it => S.scene.seen.includes(it.id));
+  if ((S.scene.photos || []).length) v.append(el("p", "muted", S.scene.photos.length + " scene photo" + (S.scene.photos.length === 1 ? "" : "s") + " taken."));
+  if (seen.length) v.append(el("h3", null, "What you examined"));
+  for (const it of seen) {
+    const c = el("div", "card"); c.append(el("h3", null, it.n));
+    const body = el("div", "doc", it.x + (it.id === "body" && S.scene.head ? " " + it.head : "")); { const ph = photoOf(it.id); body.append(el("span", ph ? "tag ok" : "tag", ph ? "Photo " + ph.n + (it.pin ? ", on the board" : "") : "Not photographed")); } if ((S.scene.bagged || []).includes(it.id)) body.append(el("span", "tag ok", "Bagged as an exhibit"));
+    c.append(body); v.append(c);
+  }
+  const ex = (S.scene.photos || []).filter(ph => !ph.id);
+  if (ex.length) { v.append(el("h3", null, "Other photos")); const ul = el("ul", "list"); for (const ph of ex) ul.append(el("li", null, "Photo " + ph.n + ": " + ph.name)); v.append(ul); }
+}
+
+/* ---------- look-around scene ---------- */
+const SV = { place: null, x: 0, y: 0, zoom: 1, gyro: false, a0: 0, b0: 0, x0: 0, y0: 0, tx: 0, ty: 0, raf: 0, looked: new Set(), drag: null, onOri: null };
+function placeById(id) { return window.SCENEART.places.find(p => p.id === id); }
+function openScene(placeId) {
+  const A = window.SCENEART; if (!A) return toast("The scene didn't load.");
+  let host = $("sv"); if (host) host.remove();
+  host = el("section"); host.id = "sv"; host.setAttribute("aria-label", "Scene");
+  const head = el("header", "svhead");
+  const title = el("div", "svtitle"); const nm = el("strong"); const sub = el("span", "muted"); title.append(nm, sub);
+  const close = el("button", "btn2", "Leave the scene"); close.onclick = () => closeScene(true);
+  const back = el("button", "btn3", "Pause"); back.title = "Go back to the case and stay at the scene"; back.onclick = () => closeScene(false);
+  head.append(title, back, close);
+  const stage = el("div", "svstage"); const track = el("div", "svtrack"); stage.append(track);
+  const hint = el("div", "svhint", "Drag to look around, or use your phone to look. Tap anything worth a closer look. To log something, select Camera and take a photo."); stage.append(hint);
+  const bar = el("div", "svbar");
+  const zr = el("div", "row"); const zo = el("button", "btn3", "Zoom out"); const zi = el("button", "btn3", "Zoom in"); const gy = el("button", "btn3", "Look with phone");
+  const cam = el("button", "btn3 cambtn", "Camera"); cam.setAttribute("aria-pressed", "false"); cam.onclick = () => setCam(!SV.cam);
+  const finder = el("div", "svfinder"); finder.append(el("span", "svfinder-l", "CAMERA \u00b7 tap what you want to photograph")); stage.append(finder);
+  zo.onclick = () => setZoom(SV.zoom / 1.5); zi.onclick = () => setZoom(SV.zoom * 1.5); gy.onclick = () => toggleGyro(gy);
+  zr.append(cam, zo, zi, gy);
+  const pr = el("div", "row svplaces");
+  for (const p of A.places) { const b = el("button", "btn3", p.n); b.dataset.place = p.id; b.onclick = () => goPlace(p.id); pr.append(b); }
+  bar.append(zr, pr);
+  host.append(head, stage, bar); document.body.append(host);
+  SV.els = { host, stage, track, nm, sub, hint, pr, gy, cam };
+  setCam(false);
+  stage.addEventListener("pointerdown", svDown); stage.addEventListener("pointermove", svMove); stage.addEventListener("pointerup", svUp); stage.addEventListener("pointercancel", svUp);
+  host.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { SV.x -= 60; svPaint(); } if (e.key === "ArrowRight") { SV.x += 60; svPaint(); } if (e.key === "Escape") closeScene(false); });
+  window.addEventListener("resize", svLayout);
+  goPlace(placeId || (SV.place && SV.place.id) || A.open);
+  close.focus();
+}
+function closeScene(leave) {
+  stopGyro(); window.removeEventListener("resize", svLayout);
+  const h = $("sv"); if (h) h.remove();
+  if (leave) S.scene.walking = false;
+  save(); renderAll();
+}
+function goPlace(id) {
+  const p = placeById(id); if (!p) return;
+  SV.place = p; SV.zoom = 1; SV.y = 0; SV.x = id === "ferment" ? 0 : 200;
+  const E = SV.els; E.nm.textContent = p.n; E.sub.textContent = " · " + fmt(now(), true);
+  for (const b of E.pr.children) b.classList.toggle("on", b.dataset.place === id);
+  svBuild(); svLayout();
+  if (SV.gyro) { SV.x0 = SV.x; SV.a0 = null; }
+}
+function svPanel() {
+  const p = SV.place, A = window.SCENEART;
+  const d = el("div", "svpano");
+  if (p.img) { const im = el("img"); im.src = p.img; im.alt = p.n; im.draggable = false; d.append(im); }
+  else d.innerHTML = p.art;
+  p.spots.forEach((s, i) => {
+    const b = el("button", "svspot"); b.dataset.spot = i; b.tabIndex = -1;
+    const [x, y, w, h] = s.r; b.style.left = (x / A.W * 100) + "%"; b.style.top = (y / A.H * 100) + "%"; b.style.width = (w / A.W * 100) + "%"; b.style.height = (h / A.H * 100) + "%";
+    const key = p.id + ":" + i; if (SV.looked.has(key) || (s.id && S.scene.seen.includes(s.id))) b.classList.add("looked");
+    b.setAttribute("aria-label", s.go ? "Go to " + placeById(s.go).n : "Look closer");
+    d.append(b);
+  });
+  return d;
+}
+function svBuild() { const t = SV.els.track; t.replaceChildren(svPanel(), svPanel()); }
+function svLayout() {
+  if (!SV.els) return; const st = SV.els.stage, A = window.SCENEART;
+  SV.sh = st.clientHeight || 400; SV.sw = st.clientWidth || 360;
+  SV.ph = SV.sh * SV.zoom; SV.pw = SV.ph * A.W / A.H;
+  for (const d of SV.els.track.children) { d.style.width = SV.pw + "px"; d.style.height = SV.ph + "px"; }
+  svPaint();
+}
+function svPaint() {
+  if (!SV.els) return;
+  SV.x = ((SV.x % SV.pw) + SV.pw) % SV.pw;
+  SV.y = Math.max(0, Math.min(SV.ph - SV.sh, SV.y));
+  SV.els.track.style.transform = "translate3d(" + (-SV.x) + "px," + (-SV.y) + "px,0)";
+}
+function setZoom(z) {
+  z = Math.max(1, Math.min(3.4, z)); const cx = SV.x + SV.sw / 2, cy = SV.y + SV.sh / 2, k = z / SV.zoom;
+  SV.zoom = z; svLayout(); SV.x = cx * k - SV.sw / 2; SV.y = cy * k - SV.sh / 2; svPaint();
+}
+function svDown(e) { SV.drag = { x: e.clientX, y: e.clientY, sx: SV.x, sy: SV.y, moved: 0 }; try { SV.els.stage.setPointerCapture(e.pointerId); } catch (er) {} SV.els.hint.hidden = true; }
+function svMove(e) { const d = SV.drag; if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; d.moved = Math.max(d.moved, Math.abs(dx) + Math.abs(dy)); SV.x = d.sx - dx; SV.y = d.sy - dy; if (SV.gyro) { SV.x0 = SV.x; SV.y0 = SV.y; SV.a0 = null; } svPaint(); }
+function svUp(e) {
+  const d = SV.drag; SV.drag = null; if (!d || d.moved > 10 || e.type === "pointercancel") return;
+  let t = null; try { SV.els.stage.releasePointerCapture(e.pointerId); } catch (er) {}
+  const hit = document.elementFromPoint(e.clientX, e.clientY); if (hit) t = hit.closest(".svspot");
+  if (t) svTap(+t.dataset.spot, t);
+}
+function svTap(i, btn) {
+  const p = SV.place, s = p.spots[i]; if (!s) return;
+  if (s.go) return goPlace(s.go);
+  SV.looked.add(p.id + ":" + i);
+  for (const b of SV.els.track.querySelectorAll('.svspot[data-spot="' + i + '"]')) b.classList.add("looked");
+  if (SV.cam) return takePhoto(p, s, i);
+  if (s.dud) return toast(s.dud);
+  const it = C.SCENE.find(x => x.id === s.id); if (!it) return;
+  const first = !S.scene.seen.includes(it.id);
+  if (first) { S.scene.seen.push(it.id); save(); }
+  closeUp(p, s, it, first);
+}
+function photoOf(id) { return (S.scene.photos || []).find(ph => ph.key === id); }
+function setCam(on) {
+  SV.cam = !!on; const E = SV.els; if (!E) return;
+  E.stage.classList.toggle("cam", SV.cam); E.cam.setAttribute("aria-pressed", String(SV.cam)); E.cam.textContent = SV.cam ? "Put camera away" : "Camera";
+  if (SV.cam) E.hint.hidden = true;
+}
+function shutter() { const st = SV.els && SV.els.stage; const f = el("div", "svflash"); (st || document.body).append(f); setTimeout(() => f.remove(), 260); shutterClick(); }
+function shutterClick() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const n = Math.floor(actx.sampleRate * 0.04), buf = actx.createBuffer(1, n, actx.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); const src = actx.createBufferSource(); src.buffer = buf; const gn = actx.createGain(); gn.gain.value = 0.25; src.connect(gn); gn.connect(actx.destination); src.start(); } catch (e) {} }
+function takePhoto(p, s, i) {
+  S.scene.photos = S.scene.photos || [];
+  const it = s.id ? C.SCENE.find(x => x.id === s.id) : null;
+  const key = it ? it.id : p.id + ":" + i;
+  const had = S.scene.photos.find(ph => ph.key === key);
+  if (had) { toast("You've already photographed that (photo " + had.n + ")."); return had; }
+  const name = it ? it.n : (s.dud || "").split(/[.:]/)[0];
+  const ph = { key, id: it ? it.id : null, name, n: S.scene.photos.length + 1, at: now() };
+  S.scene.photos.push(ph); shutter();
+  let extra = "";
+  if (it) {
+    if (!S.scene.seen.includes(it.id)) { S.scene.seen.push(it.id); if (it.unlock && !(S.known || []).includes("priya")) extra = " You can now interview Priya Nair, the accountant."; }
+    if (it.pin && !S.pinned.includes(it.pin)) S.pinned.push(it.pin);
+  }
+  save();
+  toast("Photo " + ph.n + ": " + name + "." + (it && it.pin ? " Logged and pinned to the board." : " Logged in your scene photos.") + extra);
+  return ph;
+}
+function photoHead() {
+  S.scene.photos = S.scene.photos || [];
+  const had = photoOf("head"); if (had) { toast("You've already photographed that (photo " + had.n + ")."); return had; }
+  const ph = { key: "head", id: null, name: "Close-up of Martin's forehead injury", n: S.scene.photos.length + 1, at: now() };
+  S.scene.photos.push(ph); shutter(); save();
+  toast("Photo " + ph.n + ": close-up of the forehead injury. Logged in your scene photos.");
+  return ph;
+}
+function closeUp(p, s, it, first) {
+  const A = window.SCENEART;
+  sheet(box => {
+    const [x, y, w, h] = s.r; const cx = x + w / 2, cy = y + h / 2; let vw = Math.max(w * 2.2, 360), vh = vw * 0.66; if (vh < h * 1.8) { vh = h * 1.8; vw = vh / 0.66; }
+    const fr = el("div", "svclose");
+    if (p.img) { fr.style.backgroundImage = "url(" + p.img + ")"; fr.style.backgroundSize = (A.W / vw * 100) + "% auto"; fr.style.backgroundPosition = ((cx - vw / 2) / (A.W - vw) * 100) + "% " + ((cy - vh / 2) / (A.H - vh) * 100) + "%"; }
+    else { fr.innerHTML = p.art.replace(/viewBox="[^"]*"/, 'viewBox="' + (cx - vw / 2) + " " + (cy - vh / 2) + " " + vw + " " + vh + '"').replace('preserveAspectRatio="none"', 'preserveAspectRatio="xMidYMid slice"'); }
+    box.append(fr, el("h2", null, it.n), el("div", "doc", it.gone && S.phase !== "intro" ? it.gone : it.x));
+    const r = el("div", "row");
+    if (it.note && S.phase === "intro") r.append(el("span", "tag", it.note));
+    box.append(r);
+    const cr = el("div", "row camrow"); box.append(cr);
+    const paintCam = (raised) => {
+      cr.replaceChildren(); const ph = photoOf(it.id);
+      if (ph) { cr.append(el("span", "tag ok", "Photo " + ph.n + " taken" + (it.pin ? ", on the board" : ", in your scene photos"))); fr.classList.remove("finder"); return; }
+      if (!raised) { fr.classList.remove("finder"); cr.append(el("span", "muted", "Not photographed. Nothing is logged until you take a photo.")); const cb = el("button", "btn2", "Camera"); cb.onclick = () => paintCam(true); cr.append(cb); return; }
+      fr.classList.add("finder");
+      const tb = el("button", "btn", "Take photo"); tb.onclick = () => { takePhoto(p, s, p.spots.indexOf(s)); paintCam(false); };
+      const pb = el("button", "btn3", "Put camera away"); pb.onclick = () => paintCam(false); cr.append(tb, pb);
+    };
+    paintCam(false);
+    if (it.head) {
+      const hd = el("div"); box.append(hd);
+      const showHead = () => {
+        hd.replaceChildren();
+        const hf = el("div", "svclose");
+        if (p.img) { hf.style.backgroundImage = fr.style.backgroundImage; hf.style.backgroundSize = (A.W / 120 * 100) + "% auto"; hf.style.backgroundPosition = ((262 - 60) / (A.W - 120) * 100) + "% " + ((592 - 40) / (A.H - 80) * 100) + "%"; }
+        else hf.innerHTML = p.art.replace(/viewBox="[^"]*"/, 'viewBox="222 562 80 53"').replace('preserveAspectRatio="none"', 'preserveAspectRatio="xMidYMid slice"');
+        hd.append(hf, el("div", "doc", it.head));
+        const hc = el("div", "row camrow"); hd.append(hc);
+        const paintHC = () => { hc.replaceChildren(); const hp = photoOf("head"); if (hp) { hc.append(el("span", "tag ok", "Photo " + hp.n + " taken: close-up of the forehead injury, in your scene photos")); return; } if (S.phase !== "intro") return; const hb2 = el("button", "btn2", "Photograph the injury"); hb2.onclick = () => { photoHead(); paintHC(); }; hc.append(hb2); };
+        paintHC();
+        const tr = el("div", "row"); const tb = el("button", "btn2", "Think it through"); tb.onclick = () => thinkItThrough(); tr.append(tb); hd.append(tr);
+        const lr = el("div", "row"); hd.append(lr);
+        const paintLock = () => { lr.replaceChildren(); if (S.scene.locked) lr.append(el("span", "tag ok", "Noted as suspicious. Scene shut down for a homicide investigation.")); else if (S.phase === "intro") { const lb = el("button", "btn", "Note it as suspicious and shut the scene down"); lb.onclick = () => lockScene(paintLock); lr.append(lb); } };
+        paintLock();
+      };
+      if (S.scene.head) showHead();
+      else { const hb = el("button", "btn2", "Look closer at his head"); hb.onclick = () => { S.scene.head = 1; save(); showHead(); }; const hr = el("div", "row"); hr.append(hb); hd.append(hr); }
+    }
+    if (it.exhibit) {
+      S.scene.bagged = S.scene.bagged || [];
+      const er = el("div", "row"); box.append(er);
+      const paint = () => { er.replaceChildren(); if (S.scene.bagged.includes(it.id)) er.append(el("span", "tag ok", it.seize ? "Seized as an exhibit and sealed in a Faraday bag, so nobody can wipe or lock it remotely. Decide how to examine it when you ask for a phone download on the Requests tab." : "Bagged as an exhibit. Ask for a lab test on the Requests tab if you want it tested.")); else { const eb = el("button", "btn2", it.seize ? "Seize it as an exhibit" : "Bag it as an exhibit"); eb.onclick = () => { S.scene.bagged.push(it.id); save(); toast(it.seize ? "Seized, labelled and sealed in a Faraday bag so it can't be wiped remotely. It goes to the exhibits store, still switched on, until you decide how to examine it." : "Bagged and labelled. It goes to the exhibits store until you ask for a test."); paint(); }; er.append(eb); } };
+      paint();
+    }
+    if (first && it.unlock && !(S.known || []).includes("priya")) toast("You can now interview Priya Nair, the accountant.");
+    const b = el("button", "btn", "Back to the scene"); b.onclick = closeSheet; const rr = el("div", "row"); rr.append(b); box.append(rr);
+  });
+}
+function lockScene(after) {
+  if (S.scene.locked || S.phase !== "intro") return;
+  S.scene.locked = 1; S.scene.lockedAt = now(); save();
+  toast("Scene shut down. Cordon up, scene log started, everyone out, scene examiner called. Staff are kept apart as witnesses.");
+  if (after) after(); else renderAll();
+}
+const REASON = [
+  { q: "Does that injury fit a man who collapsed from the gas?", o: [
+    ["Yes, people hit their heads when they collapse", 0, "Someone who collapses drops to the floor. He's in a doorway with nothing to hit, and the mark has a straight edge. Something with an edge did this."],
+    ["No. Something with an edge did that, and there's nothing here he could have hit", 1, "That's the right instinct. A straight-edged mark means a hard edge, so find the edge and you find where it happened."],
+    ["I can't say until the post-mortem", 0, "The pathologist will confirm it, but you can already see it doesn't fit. Waiting a day costs you a day."]] },
+  { q: "Is he lying where he died?", o: [
+    ["Yes, he's where the crew found him", 0, "Where he was found isn't always where he died. His face looks darker than his hands. Blood settles to the lowest point after death, so he may have died face down."],
+    ["Maybe not. His face is darker, so he may have died face down and been moved", 1, "Good. Lividity is the pathologist's call, but it's already a reason to ask who touched him, and when."],
+    ["It doesn't matter", 0, "It matters a lot. If he was moved, someone moved him, and that person knows more than the crew does."]] },
+  { q: "Which inquiries would tell you more? Pick any.", multi: 1, o: [
+    ["Ask the pathologist to look hard at the head injury and lividity", 1, "The post-mortem gets booked when you open an enquiry. Make sure it answers those two questions."],
+    ["Find the edge he hit, with a forensic exam of the room", 1, "Yes. Blood or hair on an edge tells you where he was hurt."],
+    ["Find out who found him, and whether they moved him", 1, "Yes. Whoever found him may have moved him, and may not have told the crew."],
+    ["Have the wine tested in case it was poisoned", 1, "Fair to rule out. Bag the glass now, because a lab test needs the exhibit. Nothing else here points to poison, so weigh the hours."],
+    ["Find out who could switch the fan off", 1, "Yes. A fan that was off in vintage is the other thing here that doesn't fit an accident."],
+    ["Shut the scene down as a possible homicide", 1, "Yes. Once the body is moved and people walk through, what's on the floor and the edges can be lost. You can stand it down later if the post-mortem says accident."],
+    ["Close it as an accident and wait for the post-mortem", 0, "With an injury like this, closing it now risks losing the scene and the first accounts, and anyone walking through can spoil what's on the floor."]] }
+];
+function thinkItThrough() {
+  S.think = S.think || {};
+  sheet(box => {
+    box.append(el("h2", null, "Think it through"), el("p", "muted", "Nothing here orders anything. It's to help you decide what's worth your team's hours."));
+    REASON.forEach((t, qi) => {
+      const c = el("div", "card"); c.append(el("h3", null, t.q)); const fb = el("div"); const picks = new Set();
+      const show = () => { fb.replaceChildren(); for (const i of [...picks].sort()) { const o = t.o[i]; fb.append(el("p", o[1] ? "sysline" : "sysline bad", o[2])); } };
+      t.o.forEach((o, i) => {
+        const b = el("button", "chip", o[0]); b.type = "button";
+        b.onclick = () => { if (t.multi) { picks.has(i) ? picks.delete(i) : picks.add(i); } else { picks.clear(); picks.add(i); for (const x of c.querySelectorAll(".chip")) x.setAttribute("aria-pressed", "false"); } b.setAttribute("aria-pressed", picks.has(i)); S.think[qi] = [...picks]; save(); show(); };
+        c.append(b);
+      });
+      c.append(fb); box.append(c);
+    });
+    const r = el("div", "row"); const b = el("button", "btn", "Back"); b.onclick = closeSheet; r.append(b); box.append(r);
+  });
+}
+function toggleGyro(btn) { if (SV.gyro) { stopGyro(); btn.textContent = "Look with phone"; return; } startGyro(btn); }
+function startGyro(btn) {
+  const go = () => {
+    let got = false; SV.a0 = null;
+    SV.onOri = e => { if (e.alpha == null) return; got = true; if (SV.a0 == null) { SV.a0 = e.alpha; SV.b0 = e.beta || 80; SV.x0 = SV.x; SV.y0 = SV.y; } let da = e.alpha - SV.a0; if (da > 180) da -= 360; if (da < -180) da += 360; SV.tx = SV.x0 - da / 360 * SV.pw; SV.ty = SV.y0 + ((SV.b0 - (e.beta || 0)) * SV.ph / 120); };
+    window.addEventListener("deviceorientation", SV.onOri);
+    SV.gyro = true; btn.textContent = "Stop phone look"; SV.els.hint.hidden = true;
+    const step = () => { if (!SV.gyro) return; if (SV.a0 != null && !SV.drag) { let dx = SV.tx - SV.x; if (dx > SV.pw / 2) dx -= SV.pw; if (dx < -SV.pw / 2) dx += SV.pw; SV.x += dx * 0.25; SV.y += (SV.ty - SV.y) * 0.25; svPaint(); } SV.raf = requestAnimationFrame(step); };
+    SV.raf = requestAnimationFrame(step);
+    setTimeout(() => { if (SV.gyro && !got) { stopGyro(); btn.textContent = "Look with phone"; toast("Your phone isn't sharing its movement here, so drag to look around instead."); } }, 1800);
+  };
+  const DOE = window.DeviceOrientationEvent;
+  if (!DOE) return toast("This device can't use phone movement here, so drag to look around.");
+  if (typeof DOE.requestPermission === "function") {
+    DOE.requestPermission().then(r => r === "granted" ? go() : toast("Motion access wasn't allowed, so drag to look around.")).catch(() => toast("Motion access isn't available here, so drag to look around."));
+  } else go();
+}
+function stopGyro() { SV.gyro = false; cancelAnimationFrame(SV.raf); if (SV.onOri) window.removeEventListener("deviceorientation", SV.onOri); SV.onOri = null; }
+
+/* ---------- requests: the player decides what to ask for ---------- */
+const RTYPES = [
+  { id: "cam", n: "Camera footage", h: 3, d: 20, ph: "Which cameras, where, and what times?", c: ["SERVO", "BARS"] },
+  { id: "logs", n: "System or device logs", h: 1, d: 6, ph: "Which system or device, and what period?", c: ["GATE", "PANEL", "PCODES"] },
+  { id: "phonerec", n: "Phone records", h: 3, d: 24, ap: "phone", ph: "Whose phone, and why? The duty boss applies to the court for a production order.", c: ["TPHONE", "OPHONE", "NPHONE"] },
+  { id: "download", n: "Phone download", h: 4, d: 30, ph: "Whose phone, and what are you looking for?", c: ["MPHONE", "JPHONE"] },
+  { id: "lab", n: "Lab test on an exhibit", h: 2, d: 30, ph: "Which exhibit, and what should the lab test it for?", c: ["GLASS"] },
+  { id: "forensic", n: "Forensic examination", h: 6, d: 24, ph: "What should the scene examiner look at?", c: ["PRINT"] },
+  { id: "vehicle", n: "Vehicle examination", h: 2, d: 10, ap: "car", ph: "Which vehicle, and why?", c: ["TCAR", "OCAR", "NCAR"] },
+  { id: "search", n: "Search warrant", h: 4, d: 10, ap: "search", ph: "Whose address, and what are you looking for?", c: ["THOME", "OHOME", "NHOME"] },
+  { id: "finance", n: "Financial records", h: 3, d: 12, ph: "Whose records, and what are you looking for?", c: ["MONEY"] },
+  { id: "knock", n: "Area enquiries (door-knock)", h: 4, d: 8, ph: "Where, and what should the team ask?", c: ["DOORKNOCK"] },
+  { id: "check", n: "Records check", h: 0, d: 0, ph: "Who or what should be checked?", c: ["LICENCE"] }
+];
+const RDESC = { SERVO: "the camera at the valley service station, on the road between the estate and Ashby town", BARS: "cameras at the bars in Ashby town, including The Oak Room and The Settler's Arms", GATE: "the estate gate keypad entry log", PANEL: "the gas panel log for the ferment room (fan and alarm)", PCODES: "the gas panel installer's records of which codes exist on the ferment room panel and who holds them", TPHONE: "Tess Haddon's phone records", OPHONE: "Owen Lisle's phone records", NPHONE: "Nadia Kerr's phone records", MPHONE: "Martin Kale's own phone", JPHONE: "Jordy Mason's own phone, by his consent", PRINT: "a forensic examination of the ferment room scene", GLASS: "a lab test of the wine glass from the bench (poison, drugs, prints)", TCAR: "Tess Haddon's red hatchback", OCAR: "Owen Lisle's silver sedan", NCAR: "Nadia Kerr's white ute", THOME: "a search of Tess Haddon's home", OHOME: "a search of Owen Lisle's home", NHOME: "a search of Nadia Kerr's home", MONEY: "the estate's financial records and bank accounts", DOORKNOCK: "door-knocking houses along the valley road near the estate gate", LICENCE: "driver licence checks on the people involved" };
+const WHO = { tess: /\btess|haddon/i, owen: /\bowen|lisle/i, nadia: /\bnadia|\bkerr\b/i, martin: /\bmartin|victim|deceased|\bkale\b/i, jordy: /\bjordy|\bmason\b/i, callum: /\bcallum/i, hine: /\bhine\b|walker/i, priya: /\bpriya|\bnair\b|accountant/i };
+function localMatch(type, txt) {
+  const who = Object.keys(WHO).filter(k => WHO[k].test(txt)), has = r => r.test(txt);
+  const one = (map, vague, nilMsg) => { const ids = who.map(k => map[k]).filter(x => x !== undefined); const good = ids.filter(Boolean); if (good.length) return { ids: [...new Set(good)] }; if (ids.length || who.length) return { nil: nilMsg }; return { vague }; };
+  switch (type) {
+    case "cam": {
+      const ids = [];
+      if (has(/service station|servo|petrol|fuel|gas station|garage|valley road|the road|route|on the way|between/i)) ids.push("SERVO");
+      if (has(/\bbars?\b|\bpubs?\b|oak room|settler|hotel|town|ashby|main street|council/i)) ids.push("BARS");
+      if (ids.length) return { ids };
+      if (has(/estate|winery|vineyard|gate|house|cellar|ferment|home|street|shop|office|road/i) || who.length) return { nil: "The team checked. No cameras cover that." };
+      return { vague: "The team needs a place to start. Which cameras, and where?" };
+    }
+    case "logs": {
+      const ids = [];
+      const codeAsk = has(/installer|technician|service (company|records?)|code (list|holders?|records?)|who (holds|has|had)|user codes?|manager codes?|panel codes?|codes? (on|for) the (gas )?panel|which codes/i) && has(/panel|gas|\bfan\b|alarm|manager|installer|technician/i);
+      if (has(/gate|keypad|entry|entries|access/i) || (has(/code/i) && !codeAsk)) ids.push("GATE");
+      if (codeAsk) ids.push("PCODES");
+      if (has(/panel|gas|\bfan\b|alarm|co2|vent|extract/i) && (!codeAsk || has(/\blogs?\b|event|history|download/i))) ids.push("PANEL");
+      if (ids.length) return { ids };
+      if (has(/tablet|plunge|roster/i)) return { redirect: "That's at the scene. Have a look at it when you walk the winery." };
+      if (has(/phone|call|text/i)) return { redirect: "For phones, ask for phone records or a phone download." };
+      return { vague: "Which system or device? Name it, so the team knows where to go." };
+    }
+    case "phonerec":
+      if (who.length === 1 && who[0] === "martin") return { redirect: "Martin's phone is at the scene. Seize it and ask for a phone download instead." };
+      return one({ tess: "TPHONE", owen: "OPHONE", nadia: "NPHONE", martin: null, jordy: null, callum: null, hine: null, priya: null }, "Whose phone records do you want?", "");
+    case "download":
+      { const mp = () => (S.scene.bagged || []).includes("mphone") ? { ids: ["MPHONE"] } : { redirect: "Martin's phone is still on the charger in his office. Seize it as an exhibit at the scene first." };
+        const jp = () => S.P.jordy.hist.some(h => h.t === "a" && h.k === "J_PHONE_YES") ? { ids: ["JPHONE"] } : { redirect: "Jordy's phone is his own. While he's a witness, you can ask him in an interview whether he'll let you download it." };
+        if (has(/martin'?s (own )?phone|victim'?s phone/i)) return mp();
+        if (has(/jordy'?s (own )?phone/i) || (who.includes("jordy") && !who.some(x => x !== "jordy" && x !== "martin"))) return who.includes("jordy") ? jp() : mp();
+        if (who.includes("martin") || has(/his phone/i)) return mp(); }
+      if (who.length) return { redirect: "You don't hold their phone. To see who they called, ask the duty boss for phone records." };
+      return { vague: "Whose phone do you want downloaded?" };
+    case "lab":
+      if (has(/glass|wine|drink|cup/i)) return (S.scene.bagged || []).includes("glass") ? { ids: ["GLASS"] } : { redirect: "There's no exhibit of that. Someone has to bag it at the scene before the lab can test it." };
+      if (has(/body|blood alcohol|toxicolog|stomach/i) || (who.includes("martin") && !has(/glass|wine/i))) return { redirect: "The pathologist does toxicology on the body as part of the post-mortem." };
+      if (has(/blood|boot|print|foot|hair|fibre|fiber|dna|platform|tool|peg/i)) return { redirect: "For marks and traces at the scene, ask for a forensic examination." };
+      if (who.length || has(/knife|weapon|bottle|clothes|clothing|phone|book|ledger|cloth/i)) return { redirect: "There's no exhibit like that in the store. Bag it at the scene first." };
+      return { vague: "Which exhibit do you want tested, and for what?" };
+    case "forensic":
+      if (has(/\bcar\b|vehicle|hatchback|sedan|\bute\b/i)) return { redirect: "For a car, ask for a vehicle examination." };
+      if (has(/\bhome\b|\bhouse\b|address/i) && who.length && !who.includes("martin")) return { redirect: "To go into someone's home you need a search warrant." };
+      if (has(/scene|room|ferment|winery|door|peg|platform|tank|floor|boot|print|foot|blood|tool|body|corridor|panel|office|drawer|lees|dna|finger/i)) return { ids: ["PRINT"] };
+      return { vague: "Where should the scene examiner focus?" };
+    case "vehicle": {
+      const ids = []; if (has(/hatchback|red car/i)) ids.push("TCAR"); if (has(/sedan|silver/i)) ids.push("OCAR"); if (has(/\bute\b|white/i)) ids.push("NCAR");
+      if (ids.length) return { ids: [...new Set(ids)] };
+      return one({ tess: "TCAR", owen: "OCAR", nadia: "NCAR", martin: null, jordy: null, callum: null, hine: null, priya: null }, "Which vehicle? Say whose it is.", "");
+    }
+    case "search": return one({ tess: "THOME", callum: "THOME", owen: "OHOME", nadia: "NHOME", jordy: null, hine: null, priya: null, martin: null }, "Whose address do you want to search?", "");
+    case "finance":
+      if (has(/estate|events|deposit|account|bank|books|money|financ|transaction|booking|ashby events/i) || who.includes("tess") || who.includes("martin")) return { ids: ["MONEY"] };
+      if (who.length) return { nil: "Nothing in their records stands out." };
+      return { vague: "Whose financial records, and what are you looking for?" };
+    case "knock":
+      if (has(/town|ashby/i) && !has(/valley|road|gate|neighbou?r|opposite|across|near/i)) return { nil: "The team knocked on doors in town. Nobody saw anything useful." };
+      return { ids: ["DOORKNOCK"] };
+    case "check":
+      if (has(/licen|driv|disqual|nzta|rego|regist|vehicle/i) || who.some(k => ["tess", "owen", "nadia", "jordy"].includes(k))) return { ids: ["LICENCE"] };
+      if (who.length) return { nil: "Nothing of note on record." };
+      return { vague: "Who or what do you want checked?" };
+  }
+  return null;
+}
+async function matchRequest(type, txt) {
+  const r = localMatch(type.id, txt);
+  if (r && !r.vague && !(r.nil !== undefined && !r.nil && type.ap)) return r;
+  if (!sample) return r || { nil: "" };
+  try {
+    const opts = type.c.map(id => id + ": " + RDESC[id]).join("\n");
+    const out = await sample.json(`A detective in an investigation game typed a request. Decide what it asks for. Reply with JSON only.
+
+REQUEST TYPE: ${type.n}
+REQUEST: ${txt}
+
+WHAT THE TEAM COULD GET FOR THIS TYPE
+${opts}
+
+Rules: pick an id only if the request clearly asks for it or plainly covers it (a request for cameras "on the road to town" covers the service station). "vague" is true if it doesn't say who, what or where clearly enough to act on. If it is clear but asks for something none of these cover, return no ids and vague false.
+Return only: {"ids":[ids],"vague":true|false}`, { modelTier: "default", cache: false });
+    const ids = (Array.isArray(out && out.ids) ? out.ids : []).filter(id => type.c.includes(id));
+    if (ids.length) return { ids };
+    if (out && out.vague) return r && r.vague ? r : { vague: "The team needs more to go on. Who, what or where?" };
+    return r && r.nil !== undefined ? r : { nil: "" };
+  } catch (e) { return r || { nil: "" }; }
+}
+function viewEnq(v) {
+  v.append(el("h2", null, "Requests"));
+  v.append(el("p", "muted", left() + " of " + total() + " team hours left. Ask for anything you think will help, in your own words. A request that turns up nothing still costs the hours. Phone records, vehicle exams and searches need the duty boss, who wants grounds."));
+  const b = el("button", "btn", "Make a request"); b.onclick = () => newRequest(); v.append(el("div", "row")); v.lastChild.append(b);
+  const mine = S.orders.filter(o => o.id !== "PM");
+  v.append(el("h3", null, "Your requests"));
+  const pm = S.orders.find(o => o.id === "PM");
+  if (pm) { const c = el("div", "card"); c.append(el("h3", null, "Post-mortem")); c.append(el("div", "meta", "Booked when you opened the enquiry.")); const r = el("div", "row"); r.append(el("span", pm.status === "landed" ? "tag ok" : "tag", pm.status === "landed" ? "Back " + fmt(pm.landedAt) : "Due " + fmt(pm.due))); c.append(r); v.append(c); }
+  if (!mine.length) v.append(el("p", "muted", "Nothing asked for yet."));
+  for (const o of [...mine].reverse()) {
+    const c = el("div", "card"); const h = el("h3", null, o.n); if (o.ap) h.append(el("span", "tag", "duty boss")); c.append(h);
+    if (o.ask) c.append(el("div", "meta", "You asked: \u201c" + (o.ask.length > 120 ? o.ask.slice(0, 117) + "..." : o.ask) + "\u201d"));
+    c.append(el("div", "meta", (o.h ? o.h + " team hour" + (o.h > 1 ? "s" : "") : "No hours") + (o.status === "refused" ? " (not spent)" : "")));
+    const r = el("div", "row");
+    if (o.status === "running") r.append(el("span", "tag", "Due " + fmt(o.due)));
+    else if (o.status === "asking") r.append(el("span", "tag", "With the duty boss"));
+    else if (o.status === "landed") r.append(el("span", o.nil ? "tag" : "tag ok", (o.nil ? "Nothing useful, " : "Back ") + fmt(o.landedAt)));
+    else if (o.status === "refused") r.append(el("span", "tag bad", "Refused"));
+    c.append(r); v.append(c);
+  }
+  const sp = S.notes.filter(n => n.h); if (sp.length) { v.append(el("h3", null, "Other hours spent")); const ul = el("ul", "list"); for (const n of sp) ul.append(el("li", null, n.why + ": " + n.h + " h")); v.append(ul); }
+}
+function newRequest() {
+  let type = null;
+  sheet(box => {
+    box.append(el("h2", null, "Make a request"));
+    box.append(el("p", "muted", "What kind of request?"));
+    const chips = el("div", "chips"); box.append(chips);
+    const form = el("div"); box.append(form);
+    for (const t of RTYPES) {
+      const ch = el("button", "chip", t.n); ch.type = "button";
+      ch.onclick = () => { type = t; for (const x of chips.children) x.setAttribute("aria-pressed", x === ch); fill(); };
+      chips.append(ch);
+    }
+    function fill() {
+      form.replaceChildren();
+      form.append(el("p", "muted", type.ap ? "This needs the duty boss. If approved, it costs about " + type.h + " team hours." : type.h ? "Usually about " + type.h + " team hours. A request that finds nothing still costs them." : "Free and quick."));
+      const ta = el("textarea"); ta.rows = 3; ta.placeholder = type.ph; ta.setAttribute("aria-label", "Your request"); ta.style.width = "100%"; form.append(ta);
+      const pick = new Set();
+      const ph = { auth: "", pin: "" };
+      if (type.id === "download") {
+        form.append(el("p", "muted", "For a witness's own phone, ask them in an interview whether they'll consent first."));
+        form.append(el("p", null, "For Martin's phone: how will you examine it?"));
+        { const po = phoneOrder(); if (po && po.auth === "power") form.append(el("p", "muted", "You've already looked through it with no consent or warrant. Choose consent or a warrant and the team will re-examine it lawfully (about 2 team hours).")); }
+        const ac = el("div", "chips"); const ad = el("p", "muted"); const gr = el("div"); form.append(ac, ad, gr);
+        const DESC = { consent: "Someone from your team drives to the city and asks Leigh to sign a consent form. About 1 extra team hour.", warrant: "Put your grounds to the duty boss, who wants something that says this death is suspicious. About 1 extra team hour if approved.", power: "You hold the phone from the scene, but looking through it is a separate search. With no consent or warrant it's quick and free, but the defence will call it unlawful and the judge decides whether to keep it out. You can still get consent or a warrant later and re-examine it." };
+        for (const k of Object.keys(AUTH)) { const b = el("button", "chip", AUTH[k]); b.type = "button"; b.dataset.auth = k; b.onclick = () => { ph.auth = k; for (const x of ac.children) x.setAttribute("aria-pressed", String(x === b)); ad.textContent = DESC[k]; paintGr(); }; ac.append(b); }
+        const paintGr = () => { gr.replaceChildren(); pick.clear(); if (ph.auth !== "warrant") return; const items = boardItems().filter(i => !i.taint); gr.append(el("p", "muted", "Your grounds: tick what you hold that justifies this.")); if (!items.length) gr.append(el("p", null, "Your board is empty, so there's nothing to cite yet.")); for (const it of items) { const l = el("label", "chk"); const i = el("input"); i.type = "checkbox"; i.onchange = () => i.checked ? pick.add(it.code) : pick.delete(it.code); l.append(i, document.createTextNode(it.n)); gr.append(l); } };
+        const pl = el("label", "field"); pl.append(el("span", null, "PIN, if you know it"));
+        const pi = el("input"); pi.type = "text"; pi.inputMode = "numeric"; pi.maxLength = 8; pi.placeholder = "6 digits"; pi.id = "pinIn"; pi.autocomplete = "off"; pi.oninput = () => { ph.pin = pi.value; }; pl.append(pi); form.append(pl);
+        form.append(el("p", "muted", "Without the right PIN the lab has to break into the phone, which takes days."));
+      }
+      if (type.ap) {
+        const items = boardItems().filter(i => !i.taint);
+        form.append(el("p", "muted", "Your grounds: tick what you hold that justifies this."));
+        if (!items.length) form.append(el("p", null, "Your board is empty, so there's nothing to cite yet."));
+        for (const it of items) { const l = el("label", "chk"); const i = el("input"); i.type = "checkbox"; i.onchange = () => i.checked ? pick.add(it.code) : pick.delete(it.code); l.append(i, document.createTextNode(it.n)); form.append(l); }
+      }
+      const note = el("p", "sysline"); note.hidden = true; form.append(note);
+      const r = el("div", "row"); const go = el("button", "btn", type.ap ? "Send to the duty boss" : "Send request"); const no = el("button", "btn2", "Cancel"); no.onclick = closeSheet; r.append(go, no); form.append(r);
+      go.onclick = async () => {
+        const txt = ta.value.trim(); if (txt.length < 4) { note.hidden = false; note.textContent = "Say what you want and why."; return; }
+        go.disabled = true; go.textContent = "Checking...";
+        const m = await matchRequest(type, txt);
+        go.disabled = false; go.textContent = type.ap ? "Send to the duty boss" : "Send request";
+        if (m.vague || m.redirect) { note.hidden = false; note.textContent = "Your team: " + (m.vague || m.redirect); return; }
+        if ((m.ids || []).includes("JPHONE") && !S.P.jordy.hist.some(h => h.t === "a" && h.k === "J_PHONE_YES")) { note.hidden = false; note.textContent = "Your team: Jordy's phone is his own. While he's a witness, you can ask him in an interview whether he'll let you download it."; return; }
+        if ((m.ids || []).includes("MPHONE") && !ph.auth) { note.hidden = false; note.textContent = "Choose how you'll examine the phone."; return; }
+        closeSheet(); submitRequest(type, txt, m, [...pick], ph);
+      };
+      ta.focus();
+    }
+  });
+}
+function submitRequest(type, txt, m, cited, ph) {
+  const ids = m.ids || [], fresh = [];
+  for (const id of ids) {
+    { const po = phoneOrder();
+      if (id === "MPHONE" && po && po.auth === "power" && ph && ph.auth && ph.auth !== "power") {
+        if (S.orders.some(o => o.id === "MPHONE_RE" && o.status !== "refused")) { toast("Your team is already putting the phone right."); continue; }
+        fresh.push({ id: "MPHONE_RE", n: "Re-examination of Martin's phone", h: 2, d: 4, ask: txt, type: type.id, auth: ph.auth, ap: ph.auth === "warrant" ? "warrant" : undefined });
+        continue;
+      } }
+    if (S.pinned.includes(id) && !S.orders.some(o => o.id === id)) { toast("That's already on the board from your own work."); continue; }
+    if (S.orders.some(o => o.id === id && o.status !== "refused")) { toast("Your team already has " + C.ENQ.find(e => e.id === id).n.toLowerCase() + " in hand."); continue; }
+    const e = { ...C.ENQ.find(e => e.id === id), ask: txt, type: type.id };
+    if (id === "MPHONE" && ph && ph.auth) {
+      e.auth = ph.auth; if (ph.auth !== "power") e.h += 1; if (ph.auth === "warrant") e.ap = "warrant";
+      const pin = String(ph.pin || "").replace(/\D/g, "");
+      if (pin === PHONE_PIN) { e.pinOk = 1; e.d = e.dPin; } else if (pin) e.pinBad = 1;
+    }
+    fresh.push(e);
+  }
+  if (!ids.length) fresh.push({ id: "NIL" + Date.now().toString(36), n: type.n, h: type.h, d: type.d, ap: type.ap, ask: txt, type: type.id, nil: true, nilMsg: m.nil || "The team looked into it. Nothing useful came back." });
+  const need = fresh.filter(e => !e.ap).reduce((a, e) => a + e.h, 0);
+  if (need > left()) { toast("Not enough team hours left for that."); return; }
+  for (const e of fresh) order(e, cited);
+}
+function itemName(code) { const it = boardItems().find(i => i.code === code); return it ? it.n : (C.STATE[code] || C.DOCS[code] || { n: code }).n; }
+function clashSheet() {
+  sheet(box => {
+    box.append(el("h2", null, "Doesn't add up"));
+    box.append(el("p", "muted", "Pick two things on your board that can't both be true."));
+    const items = boardItems(), sel = [];
+    for (const lab of ["First item", "Second item"]) { const l = el("label", "field"); l.append(el("span", null, lab)); const s = el("select"); s.append(Object.assign(el("option", null, "Choose"), { value: "" })); for (const it of items) { const o = el("option", null, it.n); o.value = it.code; s.append(o); } l.append(s); box.append(l); sel.push(s); }
+    const ta = el("textarea"); ta.rows = 2; ta.placeholder = "Why they clash"; ta.setAttribute("aria-label", "Why they clash"); ta.style.width = "100%"; box.append(ta);
+    const note = el("p", "sysline"); note.hidden = true; box.append(note);
+    const r = el("div", "row"); const go = el("button", "btn", "Save link"); const no = el("button", "btn2", "Cancel"); no.onclick = closeSheet; r.append(go, no); box.append(r);
+    go.onclick = () => { const x = sel[0].value, y = sel[1].value;
+      if (!x || !y || x === y) { note.hidden = false; note.textContent = "Pick two different items."; return; }
+      if (S.clashes.some(c => (c.a === x && c.b === y) || (c.a === y && c.b === x))) { note.hidden = false; note.textContent = "You've already linked those two."; return; }
+      S.clashes.push({ a: x, b: y, why: ta.value.trim().slice(0, 200), at: now() }); save(); closeSheet(); renderAll(); };
+  });
+}
+function realClash(x, y) { return (C.CLASHES || []).find(c => (c.a.includes(x) && c.b.includes(y)) || (c.a.includes(y) && c.b.includes(x))); }
+function defenceNotes() {
+  const out = [];
+  for (const k of PEOPLE_ORDER) {
+    const c = C.PEOPLE[k], P = S.P[k], pre = (c.ids && c.ids.pretext) || [];
+    const tn = P.hist.filter(h => h.t === "a" && h.taint && !pre.includes(h.k));
+    if (tn.length) { const kinds = [...new Set(tn.map(h => h.taint))]; out.push(c.short + ": " + tn.length + " answer" + (tn.length > 1 ? "s" : "") + " the defence will challenge (" + kinds.join("; ") + ")."); }
+    if (P.hist.some(h => h.t === "a" && pre.includes(h.k))) out.push(c.short + ": questioned about Martin while arrested only for driving, with no caution for his death. Expect those answers to be kept out.");
+  }
+  const po = phoneOrder();
+  if (po && po.status !== "asking" && po.status !== "refused") { if (po.auth === "power") out.push("Martin's phone was searched with no consent or warrant. Expect a challenge to everything from the download."); else if (po.reAuth) out.push("Martin's phone was first looked through with no consent or warrant. It was re-examined lawfully, but the first look still has to be disclosed."); }
+  if (contam()) out.push("The scene wasn't shut down straight away. Expect questions about who walked through it.");
+  out.push("Everything you gathered goes to the defence, including the Crime Stoppers tips, the call-backs and anything that pointed at someone else.");
+  return out;
+}
+function sheet(fill) { const h = $("sheetHost"); h.replaceChildren(); const s = el("div", "sheet"); const b = el("div"); b.setAttribute("role", "dialog"); b.setAttribute("aria-modal", "true"); s.append(b); s.onclick = e => { if (e.target === s) closeSheet(); }; fill(b); h.append(s); }
+function closeSheet() { $("sheetHost").replaceChildren(); }
+function personAvail(k) {
+  const P = S.P[k], c = C.PEOPLE[k];
+  if (LATER[k] && !LATER[k].ok()) return { ok: false, unknown: true, why: "Not known yet." };
+  if (P.unavail > now()) return { ok: false, why: "Not available until " + fmt(P.unavail) + "." };
+  if (S.closedAcc && k !== "jordy") return { ok: false, why: "You've treated this as an accident, so there's no reason to see " + c.short + " yet." };
+  return { ok: true };
+}
+function freeChat(k) { return C.PEOPLE[k].free && !S.P[k].freeUsed && now() < 1440 + 420; }
+function viewPeople(v) {
+  v.append(el("h2", null, "People"));
+  v.append(el("p", "muted", "A formal interview costs 1 team hour. A short first account from Jordy, Tess, Nadia or Owen is free until 07:00 on Day 2."));
+  let hidden = 0;
+  for (const k of PEOPLE_ORDER) {
+    const c = C.PEOPLE[k], P = S.P[k], a = personAvail(k);
+    if (a.unknown) { hidden++; continue; }
+    const card = el("div", "card"); const h = el("h3", null, c.n); h.append(el("span", "tag", statusOf(k))); card.append(h);
+    card.append(el("div", "meta", c.role + (P.sessions ? " · seen " + P.sessions + " time" + (P.sessions > 1 ? "s" : "") : "")));
+    const r = el("div", "row");
+    if (!a.ok) r.append(el("span", "muted", a.why));
+    else {
+      const free = freeChat(k);
+      const b = el("button", "btn", free ? "Talk now (free)" : "Interview (1 h)"); b.disabled = !free && left() < 1; b.onclick = () => startIV(k, ""); r.append(b);
+      if (c.driving && S.pinned.includes("LICENCE")) {
+        const d1 = el("button", "btn2", "Arrest for driving while disqualified (1 h)"); d1.disabled = left() < 1; d1.onclick = () => startIV(k, "pretext"); r.append(d1);
+        const d2 = el("button", "btn2", "Arrest and fully inform (1 h)"); d2.disabled = left() < 1; d2.onclick = () => startIV(k, "arrest"); r.append(d2);
+      }
+    }
+    card.append(r);
+    if (statusOf(k) !== "Suspect") { const mr = el("div", "row"); S.poiMarks = S.poiMarks || []; const marked = S.poiMarks.includes(k); const mb = el("button", "btn3", marked ? "Back to witness" : "Mark as person of interest"); mb.onclick = () => { const i = S.poiMarks.indexOf(k); i < 0 ? S.poiMarks.push(k) : S.poiMarks.splice(i, 1); save(); renderAll(); }; mr.append(mb); card.append(mr); }
+    if (c.driving && S.pinned.includes("LICENCE")) card.append(el("p", "muted", c.short + " is " + c.driving + ". Driving-only means you can't question about Martin without a caution for his death. Fully informing means a caution for both from the start."));
+    v.append(card);
+  }
+  if (hidden) v.append(el("p", "muted", "Other people may come to light as your enquiry goes on."));
+}
+const DAYIDX = { Thu: -2, Fri: -1, Sat: 0, Sun: 1, Mon: 2 };
+function tlKey(t) { const m = /^(\w{3}) (\d\d):(\d\d)/.exec(t); return m ? (DAYIDX[m[1]] || 0) * 1440 + (+m[2]) * 60 + (+m[3]) : 0; }
+function viewTime(v) {
+  v.append(el("h2", null, "Timeline"));
+  v.append(el("p", "muted", "Built from what's on your board and the interview points you followed up."));
+  const rows = [];
+  for (const c of S.pinned) for (const e of ((C.DOCS[c] && C.DOCS[c].tl) || [])) rows.push([e.t, e.x, C.DOCS[c].n]);
+  for (const l of S.logged) if (l.time) rows.push([l.code === "HINE" && S.P.hine.clock ? "Fri 23:41" : l.time, l.text, l.taint ? "statement, won't count" : "statement"]);
+  if (S.P.hine.clock && !S.logged.some(l => l.code === "HINE" && l.time)) rows.push(["Fri 23:41", "Hine's one-headlight car, corrected for her fast oven clock", "Hine"]);
+  rows.sort((a, b) => tlKey(a[0]) - tlKey(b[0]));
+  if (!rows.length) v.append(el("p", null, "Nothing yet."));
+  const ul = el("ul", "list tl");
+  for (const [t, x, s] of rows) { const li = el("li"); li.append(el("span", "t", t)); const d = el("span"); d.append(document.createTextNode(x)); d.append(el("div", "src", s)); li.append(d); ul.append(li); }
+  v.append(ul);
+}
+/* The case file is the same for whoever you charge: the reviewer's questions only name the person you choose. */
+const ACCUSABLE = ["jordy", "nadia", "owen", "tess", "leigh", "callum"];
+function fileParts(f) {
+  return C.PARTS.filter(p => {
+    if (p.rule) return !!f && f !== p.rule;
+    if (p.acc) return !!f && f !== "accident";
+    return true;
+  });
+}
+function partLabel(txt, f) { const who = f && C.PEOPLE[f] ? C.PEOPLE[f].short : "them"; return txt.replace(/\{who\}/g, who); }
+function viewFile(v) {
+  if (S.outcome) return viewDebrief(v);
+  v.append(el("h2", null, "Case file"));
+  const pend = S.reviews.find(r => !r.done && r.kind === "file");
+  const last = [...S.reviews].reverse().find(r => r.done && r.kind === "file");
+  if (last) { const c = el("div", "card"); c.append(el("h3", null, "Reviewer: " + last.verdict)); for (const l of last.lines) c.append(el("p", null, "\u201c" + l + "\u201d")); v.append(c); }
+  if (pend) { v.append(el("div", "sysline", "The reviewer has your file. Answer due by about " + fmt(pend.at) + ".")); }
+  const fc0 = el("div", "card"); fc0.append(el("h3", null, "Your finding"));
+  fc0.append(el("p", "muted", "Who are you putting forward for Martin's death? The file then shows what the reviewer will want about them, and who else you need to rule out."));
+  const sel = el("select", "full");
+  const opts = [["", "Choose"]];
+  for (const k of ACCUSABLE) if (!personAvail(k).unknown) opts.push([k, C.PEOPLE[k].n + " caused his death"]);
+  opts.push(["accident", "It was an accident"]);
+  for (const [val, lab] of opts) { const o = el("option", null, lab); o.value = val; sel.append(o); }
+  sel.value = S.file.finding; sel.onchange = () => { S.file.finding = sel.value; save(); renderAll(); }; sel.disabled = !!pend; sel.setAttribute("aria-label", "Your finding");
+  fc0.append(sel); v.append(fc0);
+  const f = S.file.finding;
+  S.file.rule = S.file.rule || [];
+  if (!f) { v.append(el("p", "muted", "Work the case first. Once you choose a finding, the file shows the points any homicide file has to prove. It won't tell you where to look.")); }
+  else if (f === "accident") v.append(el("p", "muted", "The reviewer will test an accident finding against everything you've found. Say why in your summary."));
+  else v.append(el("p", "muted", "For each point, tap the evidence that proves it. The reviewer only credits what you attach, and wants two independent sources for each point."));
+  const items = boardItems();
+  const card = p => {
+    const c = el("div", "card"); c.append(el("h3", null, partLabel(p.n, f))); c.append(el("div", "meta", partLabel(p.q, f) + (p.opt ? " " + p.opt : "")));
+    const ch = el("div", "chips"); const att = S.file.att[p.id] || (S.file.att[p.id] = []);
+    if (!items.length) ch.append(el("span", "muted", "Nothing on your board yet."));
+    for (const it of items) { const b = chipFor(it); b.setAttribute("aria-pressed", att.includes(it.code)); b.disabled = !!pend; b.onclick = () => { const i = att.indexOf(it.code); i < 0 ? att.push(it.code) : att.splice(i, 1); save(); b.setAttribute("aria-pressed", att.includes(it.code)); }; ch.append(b); }
+    c.append(ch); return c;
+  };
+  const parts = f && f !== "accident" ? fileParts(f) : [];
+  for (const p of parts.filter(p => !p.rule)) v.append(card(p));
+  const rules = parts.filter(p => p.rule && !personAvail(p.rule).unknown);
+  if (rules.length) {
+    const rc = el("div", "card"); rc.append(el("h3", null, "Anyone else you've ruled out"));
+    rc.append(el("div", "meta", "Who else could have done it? Add each person you've ruled out, then attach why."));
+    const ch = el("div", "chips");
+    for (const p of rules) { const b = el("button", "chip", C.PEOPLE[p.rule].n); b.type = "button"; b.disabled = !!pend; b.setAttribute("aria-pressed", S.file.rule.includes(p.rule));
+      b.onclick = () => { const i = S.file.rule.indexOf(p.rule); if (i < 0) S.file.rule.push(p.rule); else { S.file.rule.splice(i, 1); delete S.file.att[p.id]; } save(); renderAll(); }; ch.append(b); }
+    rc.append(ch); v.append(rc);
+    for (const p of rules) if (S.file.rule.includes(p.rule)) v.append(card(p));
+  }
+  const fc = el("div", "card"); fc.append(el("h3", null, "Weak points and summary"));
+  fc.append(el("p", "muted", "Weak points: what the file can't prove and why it still holds."));
+  const wk = el("textarea"); wk.value = S.file.weak; wk.oninput = () => { S.file.weak = wk.value; save(); }; wk.disabled = !!pend; wk.setAttribute("aria-label", "Weak points"); fc.append(wk);
+  fc.append(el("p", "muted", "What happened, in your words (optional in the demo)."));
+  const sm = el("textarea"); sm.value = S.file.summary; sm.oninput = () => { S.file.summary = sm.value; save(); }; sm.disabled = !!pend; sm.setAttribute("aria-label", "Summary"); fc.append(sm);
+  const r = el("div", "row"); const go = el("button", "btn", "Submit to the reviewer"); go.disabled = !!pend || !f; go.onclick = submitFile; r.append(go); fc.append(r);
+  v.append(fc);
+}
+function viewDebrief(v) {
+  const o = S.outcome;
+  v.append(el("h2", null, S.me ? "Result for " + meName() : "Result"));
+  const c = el("div", "card");
+  c.append(el("div", "grade", o.kind === "strong" ? "Murder: strong file" : o.kind === "workable" ? "Manslaughter: workable file" : "No charge"));
+  const eff = used();
+  const craft = S.craft;
+  const f = el("ul", "list");
+  f.append(el("li", null, "Proof: " + (o.kind === "strong" ? "top" : o.kind === "workable" ? "middle" : "low") + (o.first ? ", accepted first time" : "")));
+  f.append(el("li", null, "Efficiency: " + eff + " of " + total() + " team hours" + (o.kind === "strong" && eff <= 36 ? " (top band)" : "")));
+  f.append(el("li", null, "Interview craft: " + (craft > 0 ? "+" : "") + craft + (craft >= 25 ? " (excellent)" : craft >= 10 ? " (good)" : craft >= 0 ? " (fair)" : " (needs work)")));
+  { let sd = 0, pr = 0; for (const k of PEOPLE_ORDER) { const said = saidSet(k), probed = new Set(S.P[k].probed || []); for (const pid in (PT[k] || {})) if (stated(k, pid, said)) { sd++; if (probed.has(pid)) pr++; } }
+    if (sd) f.append(el("li", null, "Statements you followed up: " + pr + " of " + sd + (pr / sd >= .7 ? ". You tested what people told you." : ". Asking how someone knows a time, or who else was there, is where accounts firm up or fall apart."))); }
+  { const th = S.think || {}, asked = [0, 1].filter(i => (th[i] || []).length); if (asked.length) { const right = asked.filter(i => REASON[i].o[th[i][0]] && REASON[i].o[th[i][0]][1]).length; f.append(el("li", null, right === asked.length ? "When you thought it through at the scene, you read " + (asked.length === 2 ? "both the injury and where he lay" : asked[0] === 0 ? "the injury" : "where he lay") + " the right way." : right ? "When you thought it through at the scene, you got one of the two calls right. The other is worth another look next time." : "When you thought it through at the scene, your first calls on the injury and where he lay didn't fit what the body showed.")); } }
+  f.append(el("li", null, S.scene.head ? "You looked closely at his head at the scene" + (photoOf("head") ? " and photographed the injury" : "") + ", where the forehead injury was the first sign this wasn't an accident." : "You didn't look closely at his head at the scene. The forehead injury was the first sign this wasn't an accident."));
+  f.append(el("li", null, S.scene.locked ? "You shut the scene down as soon as the injury looked wrong, so the boot print in the lees survived for the forensic team." : S.pinned.includes("PRINTPHOTO") ? "The scene wasn't shut down, so the boot print was trampled. Your own photo of it was all the forensic team had to match." : "The scene wasn't shut down, so the boot print in the lees was trampled before anyone could match it."));
+  if (S.pinned.includes("GLASS")) f.append(el("li", null, "You had the wine tested and ruled out poison."));
+  { const cc2 = cleanCodes(); if (cc2.has("PCODES")) f.append(el("li", null, "You checked with the panel installer who holds a manager code, rather than relying on a staff member's word.")); else if (cc2.has("NCODES") || cc2.has("CB_NADIA")) f.append(el("li", null, "You relied on Nadia's word for who holds the manager code. The panel installer's records would have confirmed it, and closed off the old technician code.")); }
+  { const xs = S.clashes || [], real = xs.filter(x => realClash(x.a, x.b)), seen = new Set(real.map(x => realClash(x.a, x.b)));
+    const have = new Set(boardItems().map(i => i.code)), missed = (C.CLASHES || []).filter(c => !seen.has(c) && c.a.some(x => have.has(x)) && c.b.some(x => have.has(x)));
+    if (real.length) f.append(el("li", null, "Contradictions you spotted: " + [...seen].map(c => c.n).join(" ")));
+    if (xs.length > real.length) { const nr = xs.length - real.length; f.append(el("li", null, nr + " of your links " + (nr === 1 ? "wasn't a real contradiction" : "weren't real contradictions") + ": the two items fit together.")); }
+    if (missed.length) f.append(el("li", null, "On your board but not linked: " + missed.map(c => c.n).join(" "))); }
+  { const phs = S.scene.photos || [], unshot = C.SCENE.filter(it => it.pin && S.scene.seen.includes(it.id) && !photoOf(it.id));
+    f.append(el("li", null, "You took " + phs.length + " photo" + (phs.length === 1 ? "" : "s") + " at the scene." + (unshot.length ? " You looked at " + unshot.map(it => it.n.toLowerCase()).join(", ") + " but didn't photograph " + (unshot.length === 1 ? "it" : "them") + ", so " + (unshot.length === 1 ? "it" : "they") + " never reached your board." : ""))); }
+  { const po = phoneOrder();
+    if (po && po.status !== "asking") f.append(el("li", null, "You examined Martin's phone " + (po.reAuth ? "first with no consent or warrant, then put it right and re-examined it " + (po.auth === "consent" ? "with Leigh Morgan's consent" : "under a search warrant") + ". The defence can still raise the first look, but the evidence now rests on a lawful search" : po.auth === "consent" ? "with Leigh Morgan's consent" : po.auth === "warrant" ? "under a search warrant" : "with no consent or warrant, which the defence will call an unlawful search of his texts") + ". " + (po.pinOk ? "You worked out the PIN from his office, so the download came back in hours." : "Without the PIN, the lab had to break in, which took days. The answer was in his office: his diary and the first vintage photo.")));
+    else if (!(S.scene.bagged || []).includes("mphone")) f.append(el("li", null, "You didn't seize Martin's phone, so his texts from Friday night never reached your file.")); }
+  { const DB = { CB_HINE: "Nobody door-knocked the valley, so Hine Walker rang in herself on Sunday. Area enquiries would have found her sooner.", CB_NADIA: "Nadia only told you who holds the manager code when she rang back on Sunday. Asking who could switch off the fan would have got it in interview.", CB_OWEN: "Owen only told you about passing a car on the road when he rang on Sunday. You hadn't asked what he saw.", CB_PRIYA: "Priya only reached you when she rang on Monday. Talking to the estate's accountant early would have shown the money sooner.", CB_JORDY: "Jordy only mentioned the pegged door when he rang on Monday. Asking how he got into the room would have got it in interview." };
+    for (const i of (S.intel || []).filter(i => i.kind === "call")) if (DB[i.id]) f.append(el("li", null, DB[i.id]));
+    const tips = (S.intel || []).filter(i => i.kind === "tip");
+    if (tips.length) f.append(el("li", null, "Crime Stoppers passed on " + tips.length + " tip" + (tips.length > 1 ? "s" : "") + "." + (tips.some(i => i.id === "CS_4") ? " The one about a red car with one headlight pulling out of the drive around midnight was the useful one. The rest were noise." : "")));
+    { const tg = S.triage || {}, t4 = tg.CS_4, chased = tips.filter(i => i.id !== "CS_4" && tg[i.id] === "follow").length;
+      if (tips.some(i => i.id === "CS_4") && t4) f.append(el("li", null, t4 === "noise" ? "You marked the red car tip as noise. It was the one real lead, and it fitted the service station camera." : "You marked the red car tip " + (t4 === "follow" ? "for follow-up" : "as needing checking") + ". Good call: it was the one real lead."));
+      if (chased) f.append(el("li", null, "You marked " + chased + " of the other tips for follow-up. " + (chased === 1 ? "It was" : "They were") + " noise.")); } }
+  { const cs = S.jobs && S.jobs.CCTV_SERVO, bs = S.jobs && S.jobs.CCTV_BARS, vm = S.jobs && S.jobs.VEH_MARTIN;
+    if (cs && cs.done) f.append(el("li", null, cs.got ? "On your service station review you caught the one-headlight red hatchback going back toward the estate at 23:34 and out again at 00:15." : cs.tooMany ? "You flagged nearly every frame of the service station footage, so your log didn't single out the red hatchback going back toward the estate at 23:34." : "On your service station review you missed the one-headlight red hatchback going back toward the estate at 23:34 and out again at 00:15."));
+    if (bs && bs.done) f.append(el("li", null, bs.got ? "Your bar footage review put Jordy and Nadia in town." : "Your bar footage review didn't pin down when Jordy and Nadia got to the bars."));
+    if (bs && bs.done) f.append(el("li", null, bs.flagged.some(x => /^Fri 23:20/.test(x)) ? "You also caught Nadia going out of camera view from 23:20 to 00:12, so the bar footage alone couldn't clear her." : "Nadia was out of camera view in the courtyard from 23:20 to 00:12, which your review didn't log."));
+    if (vm && vm.done) f.append(el("li", null, vm.seized.includes("MCAR") ? "In Martin's ute you found his printout of the 14 deposits to Ashby Events Ltd." : vm.checked.includes("glovebox") ? "You looked in the glovebox of Martin's ute but didn't seize the bank printout of the 14 deposits." : "You examined Martin's ute but didn't open the glovebox, where his printout of the missing deposits was."));
+    if (S.jobs && S.jobs.VEH_ATTEND && S.jobs.VEH_ATTEND.done) f.append(el("li", null, "You went to the vehicle exam yourself and had the findings the same morning.")); }
+  if (S.orders.some(o => o.id === "JPHONE" && o.status !== "refused")) f.append(el("li", null, "You built enough rapport for Jordy to consent to a download of his phone while he was still a witness. It backed up his pub alibi and showed Martin's last text to him."));
+  else if (S.P.jordy.hist.some(h => h.t === "a" && h.k === "J_PHONE_NO")) f.append(el("li", null, "Jordy declined when you asked for his phone. Witnesses tend to agree once you've built some rapport first."));
+  c.append(f); v.append(c);
+  const last = [...S.reviews].reverse().find(r => r.done && r.kind === "file");
+  if (last && last.lines && last.lines.length) { const n = el("div", "card"); n.append(el("h3", null, "Reviewer's notes")); for (const l of last.lines) n.append(el("p", null, "\u201c" + l + "\u201d")); v.append(n); }
+  if (last && last.defence && last.defence.length) { const n = el("div", "card"); n.append(el("h3", null, "Defence and disclosure")); n.append(el("p", "muted", "What the defence will see, and what they're likely to challenge.")); const ul = el("ul", "list"); for (const l of last.defence) ul.append(el("li", null, l)); n.append(ul); v.append(n); }
+  v.append(el("h3", null, "What really happened"));
+  const have = cleanCodes(); for (const l of S.logged) if (l.code) have.add(l.code);
+  const ul = el("ul", "list tl");
+  for (const [t, x, codes] of C.TRUTH) { const li = el("li"); li.append(el("span", "t", t)); const d = el("span", null, x); const got = codes.some(c => have.has(c)); d.append(el("span", "tag " + (got ? "ok" : "bad"), got ? "found" : "missed")); li.append(d); ul.append(li); }
+  v.append(ul);
+  const r = el("div", "row"); const b = el("button", "btn2", "Play again from the start"); b.onclick = restart; r.append(b); v.append(r);
+}
+
+/* ---------- menu ---------- */
+function openMenu() {
+  sheet(box => {
+    box.append(el("h2", null, "More"));
+    box.append(el("p", "muted", "Team hours used: " + used() + " of " + total() + ". Interview craft so far: " + S.craft + "."));
+    const al = el("button", "btn2", "Alerts"); al.onclick = () => { closeSheet(); openAlerts(); };
+    const rs = el("button", "btn2", "Start the case again"); rs.onclick = () => { if (rs.dataset.sure) { closeSheet(); restart(); } else { rs.dataset.sure = 1; rs.textContent = "Tap again to wipe this case and start over"; } };
+    const cl = el("button", "btn", "Close"); cl.onclick = closeSheet;
+    const r = el("div", "row"); r.append(al, rs, cl); box.append(r);
+    box.append(el("p", "muted", "Demo notes: real phone alerts aren't possible from a web page, so alerts show here while the page is open. Faces are placeholders until the AI-face clips are made; the words are the recorded-clip scripts."));
+  });
+}
+function openAlerts() {
+  sheet(box => {
+    box.append(el("h2", null, "Alerts"));
+    if (!S.alerts.length) box.append(el("p", "muted", "No alerts yet."));
+    const ul = el("ul", "list");
+    for (const a of S.alerts) { const li = el("li"); li.append(el("div", "meta", fmt(a.at))); li.append(el("div", null, a.text)); if (a.doc) { const b = el("button", "btn2", "Open"); b.onclick = () => { closeSheet(); S.tab = "board"; save(); renderAll(); }; li.append(b); } ul.append(li); a.read = true; }
+    box.append(ul); const cl = el("button", "btn", "Close"); cl.onclick = () => { closeSheet(); renderClock(); }; box.append(el("div", "row")); box.lastChild.append(cl);
+    save();
+  });
+}
+function restart() { stopVoice(); cur = null; $("iv").hidden = true; S = fresh(); save(); renderAll(); }
+function skip(mins) { S.skip += mins; tick(true); save(); renderAll(); }
+function skipNext() {
+  const t = now(); const cands = [];
+  for (const o of S.orders) { if (o.status === "running" && o.due > t) cands.push(o.due); if (o.status === "asking" && o.decideAt > t) cands.push(o.decideAt); }
+  for (const r of S.reviews) if (!r.done && r.at > t) cands.push(r.at);
+  if (S.bonusAt && S.bonusAt > t) cands.push(S.bonusAt);
+  if (!cands.length) return toast("Nothing is waiting to land.");
+  skip(Math.min(...cands) - t + 0.1);
+}
+
+/* ================= INTERVIEWS ================= */
+const BROWS = { scared: ["M72 82 Q80 76 90 72", "M128 82 Q120 76 110 72"], guarded: ["M72 79 Q81 79 90 82", "M128 79 Q119 79 110 82"], upset: ["M72 84 Q81 76 90 70", "M128 84 Q119 76 110 70"], relieved: ["M72 80 Q81 75 90 77", "M128 80 Q119 75 110 77"], calm: ["M72 81 Q81 77 90 78", "M128 81 Q119 77 110 78"], thinking: ["M72 80 Q81 77 90 79", "M128 78 Q119 73 110 74"] };
+const MOUTH = { scared: "M88 132 Q100 128 112 132", guarded: "M89 131 Q100 131 111 131", upset: "M88 134 Q100 126 112 134", relieved: "M88 129 Q100 136 112 129", calm: "M88 130 Q100 133 112 130", thinking: "M90 131 Q100 129 110 132" };
+const LOOK = { scared: [0, 0], guarded: [-2.5, 1], upset: [-1.5, 2.5], relieved: [0, 0], calm: [0, 0], thinking: [2, -2] };
+function moodOf(w) {
+  w = (w || "").toLowerCase();
+  if (/scared|frighten|panic|alarm|nervous|shak|uneasy|fluster/.test(w)) return "scared";
+  if (/tear|cry|broken|crumpl|griev|upset|defeat|ashamed|guilty|low|very quiet|hurt|resigned/.test(w)) return "upset";
+  if (/warm|fond|cheerful|chatty|reliev|open|settled|confid|casual|rueful|polite/.test(w)) return "relieved";
+  if (/puzzl|confus|unsure|doubt|taken aback|frown|thrown|careful|thinking/.test(w)) return "thinking";
+  if (/guard|evasive|defensive|cold|hard|sharp|tight|dismiss|stiff|annoy|angry|sulky|blunt|indignant|impatient|fed up|wary|shifty|closed|protective|frustrat|tense|loud|firm/.test(w)) return "guarded";
+  return "calm";
+}
+function shade(hex, f) { const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255; r = Math.round(r * f); g = Math.round(g * f); b = Math.round(b * f); const c = v => Math.max(0, Math.min(255, v)).toString(16).padStart(2, "0"); return "#" + c(r) + c(g) + c(b); }
+function faceSVG(k) {
+  const p = C.PEOPLE[k], f = p.face, hair = f.hair, sk = f.skin, dark = shade(hair, .8), ear = shade(sk, .95);
+  const back = { long: `<path d="M50 80 C46 140 52 186 62 200 L138 200 C148 186 154 140 150 80 Z" fill="${hair}"/>`, bob: `<path d="M52 82 C48 120 52 140 60 148 L140 148 C148 140 152 120 148 82 Z" fill="${hair}"/>`, pulled: `<circle cx="100" cy="40" r="0" fill="${hair}"/>` }[f.style] || "";
+  const top = {
+    spiky: `<path d="M55 86 C52 50 74 34 100 34 C130 32 150 50 146 86 C140 70 132 62 122 60 C118 66 106 66 100 60 C94 68 80 68 74 62 C66 66 60 74 55 86 Z" fill="${hair}"/><path d="M74 44 L66 36 M96 36 L94 26 M118 38 L126 28" stroke="${hair}" stroke-width="6" stroke-linecap="round"/>`,
+    long: `<path d="M54 92 C50 52 74 36 100 36 C128 36 150 52 146 92 C138 70 120 58 100 58 C86 62 70 70 54 92 Z" fill="${hair}"/>`,
+    bob: `<path d="M54 90 C50 52 74 36 100 36 C128 36 150 52 146 90 C144 72 126 60 100 60 C80 60 62 70 54 90 Z" fill="${hair}"/>`,
+    messy: `<path d="M55 84 C50 48 76 32 102 34 C130 34 152 52 145 84 C138 66 126 58 112 60 C104 54 92 56 84 62 C72 60 62 70 55 84 Z" fill="${hair}"/><path d="M70 42 L62 40 M90 34 L86 26 M112 34 L116 25 M132 44 L140 40" stroke="${hair}" stroke-width="5" stroke-linecap="round"/>`,
+    neat: `<path d="M55 84 C52 50 74 36 100 36 C128 36 150 50 146 84 C140 64 120 56 92 58 C80 60 64 66 55 84 Z" fill="${hair}"/><path d="M92 40 C88 48 86 54 88 58" stroke="${dark}" stroke-width="2" fill="none"/>`,
+    bun: `<circle cx="100" cy="30" r="15" fill="${hair}"/><path d="M55 84 C52 50 74 38 100 38 C128 38 150 50 146 84 C138 64 122 56 100 56 C80 56 62 66 55 84 Z" fill="${hair}"/>`,
+    pulled: `<path d="M56 82 C52 50 74 38 100 38 C128 38 150 50 144 82 C136 64 120 54 100 54 C80 54 64 64 56 82 Z" fill="${hair}"/><circle cx="146" cy="58" r="11" fill="${hair}"/>`
+  }[f.style];
+  const extra = (f.glasses ? `<g fill="none" stroke="#2a1d1d" stroke-width="2.5"><circle cx="82" cy="94" r="12"/><circle cx="118" cy="94" r="12"/><path d="M94 94 L106 94"/></g>` : "") +
+    (f.stubble ? `<path d="M64 116 C70 142 86 150 100 150 C114 150 130 142 136 116 C128 132 116 138 100 138 C84 138 72 132 64 116 Z" fill="${dark}" opacity=".35"/>` : "") +
+    (f.freckles ? `<g fill="${shade(sk, .8)}" opacity=".7"><circle cx="76" cy="110" r="1.4"/><circle cx="82" cy="113" r="1.2"/><circle cx="72" cy="115" r="1.1"/><circle cx="124" cy="110" r="1.4"/><circle cx="118" cy="113" r="1.2"/><circle cx="128" cy="115" r="1.1"/></g>` : "") +
+    (f.earrings ? `<circle cx="55" cy="112" r="3" fill="#d4af37"/><circle cx="145" cy="112" r="3" fill="#d4af37"/>` : "");
+  return `<svg class="face" id="face" viewBox="0 0 200 220" role="img" aria-label="${p.n}, placeholder face">
+<defs><linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2a3a"/><stop offset="1" stop-color="#2a1119"/></linearGradient></defs>
+<rect width="200" height="220" fill="url(#bgG)"/>${back}
+<path d="M20 220 C24 182 52 170 78 166 L122 166 C148 170 176 182 180 220 Z" fill="${f.shirt}"/>
+<path d="M78 166 L100 190 L122 166 L114 162 L100 176 L86 162 Z" fill="${shade(f.shirt, .8)}"/>
+<rect x="86" y="140" width="28" height="30" rx="8" fill="${shade(sk, .92)}"/>
+<ellipse cx="55" cy="98" rx="8" ry="12" fill="${ear}"/><ellipse cx="145" cy="98" rx="8" ry="12" fill="${ear}"/>
+<ellipse cx="100" cy="94" rx="45" ry="54" fill="${sk}"/>${top}
+<g id="eyes"><ellipse cx="82" cy="94" rx="8.5" ry="5.8" fill="#fff"/><ellipse cx="118" cy="94" rx="8.5" ry="5.8" fill="#fff"/><g id="pupils"><circle cx="82" cy="94" r="3.4" fill="#3a2a1d"/><circle cx="118" cy="94" r="3.4" fill="#3a2a1d"/></g></g>
+<g id="brows" stroke="${dark}" stroke-width="4" fill="none" stroke-linecap="round"><path id="browL" d="M72 82 Q81 77 90 76"/><path id="browR" d="M128 82 Q119 77 110 76"/></g>
+<path d="M100 98 Q96 112 94 116 Q100 120 106 116" stroke="${shade(sk, .75)}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+${extra}
+<path id="mouthLine" d="M88 131 Q100 128 112 131" stroke="#8a3b38" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<ellipse id="mouthOpen" cx="100" cy="131" rx="10" ry="6" fill="#5a1e22"/>
+<path id="sweat" d="M140 70 Q144 78 140 82 Q136 78 140 70 Z" fill="#bfe3f2" opacity="0"/></svg>`;
+}
+function face(m) {
+  if (!$("browL")) return;
+  if (!BROWS[m]) m = "calm";
+  $("browL").setAttribute("d", BROWS[m][0]); $("browR").setAttribute("d", BROWS[m][1]);
+  $("mouthLine").setAttribute("d", MOUTH[m]);
+  $("pupils").setAttribute("transform", "translate(" + LOOK[m][0] + " " + LOOK[m][1] + ")");
+  $("sweat").setAttribute("opacity", (cur && S.P[cur].pre >= 1) || m === "upset" || m === "scared" ? ".9" : "0");
+}
+let isTalking = false, sawTalk = false;
+function talking(on) { isTalking = !!on; if (on) sawTalk = true; const f = $("face"); if (f) f.classList.toggle("talking", !!on); }
+
+/* ---------- Claude, voice, listening ---------- */
+let sample = null, tts = null, dict = null;
+const VKEY = "enquiry-voice";
+let voicePick = (() => { try { return localStorage.getItem(VKEY) || ""; } catch (e) { return ""; } })();
+let synthUnlocked = false;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let srBroken = false, rec = null, listening = false, heard = "", partial = "";
+function phoneVoiceFor(g) {
+  if (!("speechSynthesis" in window)) return null;
+  const vs = speechSynthesis.getVoices(); if (!vs.length) return null;
+  const male = ["Lee", "Gordon", "Aaron", "Arthur", "Daniel", "Oliver", "Fred", "Ralph", "Tom", "Rishi", "Male"];
+  const fem = ["Karen", "Catherine", "Samantha", "Moira", "Tessa", "Serena", "Kate", "Fiona", "Martha", "Nicky", "Female", "Isha"];
+  const want = g === "m" ? male : fem;
+  for (const lang of ["en-NZ", "en-AU", "en-GB", "en-IE", "en-US", "en"]) {
+    const set = vs.filter(v => v.lang && v.lang.replace("_", "-").startsWith(lang));
+    const m = set.find(v => want.some(n => v.name.includes(n))); if (m) return m;
+  }
+  return vs.find(v => v.lang && v.lang.startsWith("en")) || vs[0];
+}
+if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
+function fillVoices() {
+  const sel = $("voice"); sel.replaceChildren();
+  const opts = [];
+  if (tts) opts.push(["claude", "Voice: Claude"]);
+  if ("speechSynthesis" in window) opts.push(["phone", "Voice: phone"]);
+  opts.push(["off", "Voice off"]);
+  for (const [v, l] of opts) { const o = el("option", null, l); o.value = v; sel.append(o); }
+  sel.value = opts.some(o => o[0] === voicePick) ? voicePick : opts[0][0];
+}
+$("voice").addEventListener("change", e => { voicePick = e.target.value; try { localStorage.setItem(VKEY, voicePick); } catch (x) {} stopVoice(); });
+function unlockPhoneVoice() { if (synthUnlocked || !("speechSynthesis" in window)) return; try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); synthUnlocked = true; } catch (e) {} }
+function stopVoice() { try { if (tts) tts.stop(); } catch (e) {} try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {} talking(false); }
+const spokenPart = t => t.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+async function speak(text) {
+  const v = $("voice").value, p = C.PEOPLE[cur] || {};
+  const words = spokenPart(text); if (!words || v === "off") return;
+  if (v === "claude" && tts) {
+    try { await tts.speak(words.slice(0, 2000), { voice: p.voice || "rounded", language: "en" }); }
+    catch (e) { if (e && e.code === "not_granted") { tts = null; fillVoices(); sys("Claude's voice was turned off for this page, so your phone's voice will be used."); speak(text); } }
+    return;
+  }
+  if ("speechSynthesis" in window) {
+    const u = new SpeechSynthesisUtterance(words); const pv = phoneVoiceFor(p.g);
+    if (pv) { u.voice = pv; u.lang = pv.lang; } else u.lang = "en-NZ";
+    u.rate = p.rate || 1; u.pitch = p.pitch || 1;
+    u.onstart = () => talking(true); u.onend = u.onerror = () => talking(false);
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }
+}
+async function connectClaude() {
+  for (let i = 0; i < 20 && !window.claude; i++) await sleep(250);
+  fillVoices();
+  if (!window.claude) return;
+  claude.use("sample").then(s => { sample = s; }).catch(() => {});
+  claude.use("tts").then(t => { tts = t; if (t) t.onState(({ state }) => talking(state === "speaking")); fillVoices(); }).catch(() => {});
+  claude.use("dictation").then(d => {
+    dict = d; if (d) {
+      d.onPartial(({ text }) => { partial = text; $("q").value = (heard + " " + partial).trim(); });
+      d.onFinal(({ text }) => { heard = (heard + " " + text).trim(); partial = ""; $("q").value = heard; });
+      d.onState(({ state }) => { if (state === "idle" && listening) { listening = false; micUI(); finishTalk(); } });
+    } micUI();
+  }).catch(() => {});
+}
+function micUI() {
+  const m = $("mic"), P = cur && S.P[cur], blocked = busy || !P || P.over || P.paused;
+  m.classList.toggle("on", listening); m.setAttribute("aria-pressed", listening);
+  m.textContent = listening ? "Done" : "Talk"; m.disabled = blocked;
+  const who = cur ? C.PEOPLE[cur].short : "them";
+  $("hint").textContent = listening ? "Listening. Speak to " + who + ", then tap Done." : (dict || (SR && !srBroken)) ? "Tap Talk and speak to " + who + ", or type. Tap evidence to put it first." : "Tap Talk, then the microphone on your keyboard and speak. Tap Ask when you've finished.";
+}
+function finishTalk() { const q = $("q").value.trim(); const P = cur && S.P[cur]; if (q && !busy && P && !P.over && !P.paused) { $("q").value = ""; heard = ""; partial = ""; ask(q); } }
+$("mic").addEventListener("click", () => {
+  const P = cur && S.P[cur]; if (busy || !P || P.over || P.paused) return; cancelSilence(true);
+  if (listening) { listening = false; micUI(); if (dict) { dict.stop().then(finishTalk).catch(finishTalk); return; } if (rec) { try { rec.stop(); } catch (e) { finishTalk(); } } return; }
+  heard = ""; partial = ""; $("q").value = "";
+  if (dict) { stopVoice(); dict.start().catch(e => { listening = false; micUI(); if (e && e.code === "not_granted") { dict = null; micUI(); sys("The microphone wasn't allowed. You can still type, or use your keyboard's microphone."); } }); listening = true; micUI(); return; }
+  if (SR && !srBroken) {
+    stopVoice(); unlockPhoneVoice();
+    try {
+      rec = new SR(); rec.lang = "en-NZ"; rec.interimResults = true; rec.continuous = false;
+      rec.onresult = e => { let f = "", p = ""; for (const r of e.results) { if (r.isFinal) f += r[0].transcript; else p += r[0].transcript; } heard = f.trim(); $("q").value = (f + " " + p).trim(); };
+      rec.onerror = e => { if (["not-allowed", "service-not-allowed", "audio-capture"].includes(e.error)) { srBroken = true; listening = false; micUI(); $("q").focus(); } };
+      rec.onend = () => { if (listening) { listening = false; micUI(); } if (!srBroken) finishTalk(); };
+      rec.start(); listening = true; micUI(); return;
+    } catch (e) { srBroken = true; }
+  }
+  unlockPhoneVoice(); micUI(); $("q").focus();
+});
+
+/* ---------- interview screen ---------- */
+function sys(t) { const d = el("div", "sysline", t); $("sysbox").replaceChildren(d); }
+function startIV(k, mode) {
+  const P = S.P[k], c = C.PEOPLE[k];
+  const free = !mode && freeChat(k);
+  if (!free) { if (left() < 1) return toast("No team hours left for an interview."); spend(1, (mode === "pretext" ? "Driving arrest: " : mode === "arrest" ? "Arrest and interview: " : "Interview: ") + c.short); }
+  else P.freeUsed = true;
+  cur = k; P.inSession = true; P.sessions++; P.pre = 0; P.closedRun = 0; P.over = false; P.paused = false; P.dumpNC = false; P.pending = []; P.sulkyN = 0; P.pretextN = 0; P.limbs = []; P.toppedUp = false;
+  P.mode = mode || ""; if (mode !== "arrest") P.cautionGiven = false;
+  if (P.unavail && P.unavail <= now()) P.unavail = 0;
+  P.hist.push({ t: "s", x: "Session " + P.sessions + ", " + fmt(now()) + (mode === "pretext" ? ". Arrested for driving while disqualified only." : mode === "arrest" ? ". Arrested and told why: driving while disqualified, and questions about Martin Kale's death. Cautioned for both." : "") });
+  let first = null;
+  if (mode === "arrest") { P.cautionGiven = true; P.status = "SUSPECT"; S.craft += 2; S.craftLog.push([c.short, "Caution given on arrest", 2]); first = CLIP[k][c.ids.caut[0]]; }
+  else first = CLIP[k][P.lawyer && c.ids.greetLaw ? c.ids.greetLaw : c.ids.greet];
+  if (first) { P.hist.push({ t: "a", x: first.line, k: first.id }); P.mood = moodOf(first.mood); addPoints(k, first.id, 0, false); }
+  $("iv").hidden = false; $("faceBox").innerHTML = faceSVG(k);
+  save(); renderIV(); if (first) speak(first.line);
+}
+function endIV() {
+  if (busy) return; cancelSilence(false); stopVoice();
+  if (listening) { listening = false; try { dict ? dict.stop() : rec && rec.abort(); } catch (e) {} }
+  const P = S.P[cur]; if (P) { P.inSession = false; P.paused = false; }
+  cur = null; $("iv").hidden = true; save(); renderAll();
+}
+$("ivEnd").onclick = endIV;
+$("replayBtn").onclick = () => {
+  const P = cur && S.P[cur]; if (!P || busy) return;
+  const a = [...P.hist].reverse().find(h => h.t === "a"); if (!a) return;
+  if ($("voice").value === "off") { toast("Voice is off. Their last line is in the caption."); return; }
+  stopVoice(); speak(a.x);
+};
+$("coachBtn").onclick = () => { coach = !coach; $("coachBtn").textContent = coach ? "Coach on" : "Coach off"; $("coachBtn").setAttribute("aria-pressed", coach); renderIV(); };
+function logLine(cls, text, who) { const d = el("div", cls); if (who) d.append(el("div", "who2", who)); d.append(el("div", null, text)); $("log").append(d); }
+function split(t) { const acts = (t.match(/\([^)]*\)/g) || []).map(a => a.slice(1, -1)).join(". "); return { act: acts, say: spokenPart(t) }; }
+function markRow(k, id, main, qn) {
+  const pts = C.POINTS[id]; if (!pts) return;
+  const left = pts.filter(([pid]) => !S.logged.some(m => m.id === pid) && !S.marked.some(m => m.id === pid));
+  const onBoard = pts.every(([pid]) => S.logged.some(m => m.id === pid));
+  const d = el("div", "markrow");
+  const b = el("button", "mk", onBoard ? "\u2713 On the board" : left.length ? "Note this answer" : "\u2022 Noted"); b.type = "button"; b.disabled = !left.length;
+  b.onclick = () => { for (const [pid, text] of pts) { if (S.marked.some(m => m.id === pid) || S.logged.some(m => m.id === pid)) continue; const men = S.P[k].mentioned.find(m => m.id === pid) || {}; S.marked.push({ id: pid, text, k, code: men.code, time: men.time, taint: men.taint || "" }); } if (!S.noteTip) { S.noteTip = 1; toast("Noted. To put a point on the board, ask a who, what, where or when question about it."); } save(); renderIV(); };
+  d.append(b);
+  (main ? $("marks") : $("log")).append(d);
+}
+const TAGNAME = { OPEN_TEDS: "Open (TED)", PROBING_WH: "Probing WH", CLOSED_YN: "Closed yes/no", MULTIPLE: "Multiple", LEADING: "Leading", CHALLENGE_NO_EVIDENCE: "Challenge, no evidence", EVIDENCE_PUT: "Evidence put", OTHER: "No question" };
+function renderIV() {
+  if (!cur) return;
+  const k = cur, P = S.P[k], c = C.PEOPLE[k];
+  $("ivName").firstChild.textContent = c.n + " "; $("ivRole").textContent = c.role; { const sv = statusOf(k); $("ivName").dataset.st = sv === "Suspect" ? "s" : sv === "Person of interest" ? "p" : "w"; }
+  $("capWho").textContent = c.short;
+  $("log").replaceChildren();
+  logLine("ev", c.intro);
+  let lastQ = null, lastA = null;
+  for (const h of P.hist) {
+    if (h.t === "q") { logLine("msg me", h.x, h.g ? "You \u00b7 " + TAGNAME[h.g] : "You"); lastQ = h; }
+    else if (h.t === "e") logLine("ev", "You put to " + c.short + ": " + h.x);
+    else if (h.t === "a") { logLine("msg him", h.x, c.short + " \u00b7 clip " + h.k + (h.taint ? " \u00b7 " + h.taint : "")); markRow(k, h.k, false); if (coach && (h.c || h.p)) logLine("coach", (h.p || "") + (h.c ? (h.p ? " " : "") + h.c : "")); lastA = h; }
+    else if (h.t === "s") { if (!h.coach || coach) logLine("sys", h.x); }
+  }
+  $("replayBtn").hidden = !lastA;
+  if (lastA) { const p = split(lastA.x); $("act").textContent = p.act; $("say").textContent = p.say || "(says nothing)"; $("coachline").textContent = coach ? ((lastA.p || "") + (lastA.c ? (lastA.p ? " " : "") + lastA.c : "")) : ""; $("kind").textContent = "Clip " + lastA.k; }
+  else { $("act").textContent = ""; $("say").textContent = ""; $("coachline").textContent = ""; $("kind").textContent = ""; }
+  $("you").replaceChildren(); if (lastQ) { $("you").append("You: " + lastQ.x); if (lastQ.g) $("you").append(el("span", "qtag", TAGNAME[lastQ.g])); }
+  $("marks").replaceChildren(); if (lastA) markRow(k, lastA.k, true);
+  renderTopics(k);
+  $("extraBtns").replaceChildren();
+  if (k === "hine" && !P.clock && !P.over) { const b = el("button", "btn2", "Ask her to read the oven clock against your phone"); b.onclick = hineClock; b.disabled = busy; $("extraBtns").append(b); }
+  if (P.over) sys(P.overMsg || "Interview over.");
+  else if (P.paused) sys(P.pauseMsg || "Interview paused.");
+  face(busy ? "thinking" : P.mood);
+  $("ivRap").textContent = P.rap; $("ivPre").textContent = P.pre; $("ivPlim").textContent = c.plim; $("ivCraft").textContent = (S.craft > 0 ? "+" : "") + S.craft;
+  $("ivStatus").textContent = statusOf(k) + (P.cautionGiven ? ", cautioned" : "") + (P.lawyer ? ", lawyer present" : "");
+  const st = [["Story layers", Object.entries(P.lay).map(([n, v]) => n + " " + v + "/" + c.lay[n]).join(", ") || "None"], ["Mood", P.mood], ["Closed questions in a row", String(P.closedRun)], ["Caution needed", needCaution(k) ? (P.cautionGiven ? "Given" : "Yes, not given") : "No"], ["Points said", P.mentioned.map(m => m.text).join("; ") || "None"], ["Details taken from your questions", P.adopted.join("; ") || "None"], ["Evidence shown", P.shown.join(", ") || "None"], ["Flags", P.flags.join(", ") || "None"]];
+  $("state").replaceChildren(); for (const [a, b] of st) { const d = el("div", null, a); d.append(el("b", null, b)); $("state").append(d); }
+  const chips = $("ivChips"); chips.replaceChildren();
+  const items = boardItems().filter(it => it.brief), shownLast = [...items.filter(it => !P.shown.includes(it.code)), ...items.filter(it => P.shown.includes(it.code))];
+  for (const it of shownLast) {
+    const b = chipFor(it);
+    const done = P.shown.includes(it.code); b.setAttribute("aria-pressed", done || P.pending.includes(it.code));
+    b.disabled = done || P.pending.includes(it.code) || P.over || P.paused || busy;
+    b.onclick = () => putEvidence(it);
+    chips.append(b);
+  }
+  for (const x of (S.clashes || [])) { // the player's own "doesn't add up" links, put as a pair
+    const A = items.find(i => i.code === x.a), B = items.find(i => i.code === x.b); if (!A || !B) continue;
+    const both = P.shown.includes(A.code) && P.shown.includes(B.code);
+    const b = el("button", "chip pair", "Your link: " + A.n + " vs " + B.n); b.type = "button";
+    b.disabled = both || P.pending.length > 0 || P.over || P.paused || busy;
+    b.onclick = () => putPair(A, B); chips.append(b);
+  }
+  if (!chips.childElementCount) chips.append(el("span", "muted", "Pin evidence to your board to put it here."));
+  $("send").textContent = P.over ? "Close" : P.paused ? "Resume" : "Ask";
+  $("q").disabled = P.over || P.paused || busy; $("send").disabled = busy;
+  micUI();
+  const lg = $("log"); lg.scrollTop = lg.scrollHeight;
+}
+function renderTopics(k) {
+  const box = $("topicList"); if (!box) return; box.replaceChildren();
+  const notes = [...S.marked.filter(m => m.k === k).map(m => [m.text, false]), ...S.logged.filter(m => m.k === k).map(m => [m.text, true])];
+  for (const [t, on] of notes) box.append(el("div", "tpt" + (on ? " done" : ""), (on ? "\u2713 " : "\u2022 ") + t + (on ? " (on the board)" : "")));
+  if (!notes.length) box.append(el("p", "muted", "Answers you note appear here. Ask about one in more detail and it goes on the case board."));
+}
+function putEvidence(it) {
+  const P = S.P[cur]; unlockPhoneVoice(); cancelSilence(true);
+  if (P.pending.length === 2 && P.warn3 !== it.code) { P.warn3 = it.code; sys("That would be three things at once. People tend to clam up when it all lands together. Tap it again to put it anyway."); return; }
+  P.warn3 = ""; P.pending.push(it.code); P.hist.push({ t: "e", x: it.n + ". " + it.brief }); save(); renderIV();
+  $("you").textContent = "You put the " + it.n.toLowerCase() + " in front of " + C.PEOPLE[cur].short + ".";
+}
+function putPair(A, B) {
+  const P = S.P[cur]; if (P.pending.length) return; unlockPhoneVoice(); cancelSilence(true);
+  for (const it of [A, B]) { P.pending.push(it.code); P.hist.push({ t: "e", x: it.n + ". " + it.brief }); }
+  save(); renderIV();
+  $("you").textContent = "You put the " + A.n.toLowerCase() + " and the " + B.n.toLowerCase() + " side by side in front of " + C.PEOPLE[cur].short + ".";
+}
+function hineClock() {
+  const P = S.P.hine; if (busy || P.clock) return;
+  const l = CLIP.hine.H_CLOCK; P.clock = true; P.hist.push({ t: "q", x: "Could you read me the time on your oven clock? I'll check it against my phone." });
+  P.hist.push({ t: "a", x: l.line, k: l.id, c: "Her oven clock is about 3 minutes fast, so her 23:44 is really about 23:41: it matches the gate log." });
+  for (const m of S.logged) if (m.code === "HINE") { m.text = "Hine: one-headlight car turned in about 23:41 (oven clock checked)"; if (m.time) m.time = "Fri 23:41"; }
+  save(); renderIV(); speak(l.line);
+}
+function needCaution(k) { const c = C.PEOPLE[k], P = S.P[k]; if (P.mode === "arrest" || P.mode === "pretext") return true; if (!c.cautionAt) return false; return Object.entries(c.cautionAt).some(([n, v]) => P.lay[n] >= v); }
+
+/* ---------- prompts ---------- */
+const TAGS = ["OPEN_TEDS", "PROBING_WH", "CLOSED_YN", "MULTIPLE", "LEADING", "CHALLENGE_NO_EVIDENCE", "EVIDENCE_PUT", "OTHER"];
+const TAGRULE = {
+  OPEN_TEDS: "OPEN_TEDS: pick the fullest clip that fits their current layers and what they know.",
+  PROBING_WH: "PROBING_WH: pick the clip that answers only the specific detail asked.",
+  CLOSED_YN: "CLOSED_YN: pick a short clip that confirms or denies; the bare yes or no clips only when bare_yes_no_allowed is true.",
+  MULTIPLE: "MULTIPLE: pick the clip for the single safest or easiest question asked.",
+  LEADING: "LEADING: if a clip exists for agreeing with or correcting a suggestion, use it; otherwise pick a guarded or stock clip. Never pick a clip that reveals more because of a suggestion.",
+  CHALLENGE_NO_EVIDENCE: "CHALLENGE_NO_EVIDENCE: pressure has gone up. Pick the pressure clip for the new pressure, or a defensive stock clip. Nothing new.",
+  EVIDENCE_PUT: "EVIDENCE_PUT: react to what the items actually show. If an item is the trigger for a clip at the next layer, pick that clip.",
+  OTHER: "OTHER: no question was asked. Pick a short natural clip, or a stock one."
+};
+function recent(k, n) { const nm = C.PEOPLE[k].short.toUpperCase(); return S.P[k].hist.slice(-n).map(h => h.t === "q" ? "DETECTIVE: " + h.x : h.t === "a" ? nm + ": " + h.x : h.t === "e" ? "[Detective shows evidence] " + h.x : "").filter(Boolean).join("\n"); }
+function tagPrompt(k, q, putNow) {
+  const marked = S.marked.filter(m => m.k === k);
+  return `You tag one detective question in an investigative interview game, based on the PEACE interview model. Reply with JSON only.
+
+TAGS
+OPEN_TEDS: tell, explain, describe, show me, or an open "how" or "what happened". "Walk me through your evening."
+PROBING_WH: who, what, where, when or which, about something already raised, with no answer suggested. "What time did you leave?"
+CLOSED_YN: can be answered yes or no, or is either/or. "Did you go back?"
+MULTIPLE: two or more questions in one turn.
+LEADING: supplies a detail, colour, vehicle, time or conclusion the person hasn't given in the transcript. "Was it a ute?" "So you went back to confront him?"
+CHALLENGE_NO_EVIDENCE: an accusation, supposition or pressure with no evidence put this turn. "Stop lying to me."
+EVIDENCE_PUT: the detective put evidence this turn (listed below) and asks about it with a neutral prompt.
+OTHER: no question at all: a greeting, introduction, reassurance or explaining why the detective is there.
+
+CLOSE CALLS
+- A question that supplies a detail the person hasn't given is LEADING, even when it is yes or no.
+- Two questions joined in one turn are MULTIPLE, even if each is open.
+- An accusation made while evidence is put this turn is EVIDENCE_PUT.
+- "Tell me, did you..." is CLOSED_YN.
+- A request to see, photograph or take something ("Can I see your shoes?", "Could you show me your phone?", "Would you mind if I...") is OPEN_TEDS, not CLOSED_YN.
+- "Anything else you want to tell me?", "Is there anything else?" and "Anything more?" are open invitations: OPEN_TEDS, not CLOSED_YN.
+- Reassurance followed by one question takes the question's tag.
+- A short recap of what they just said followed by one question ("So you left at ten. What did you do then?") takes the question's tag, not MULTIPLE.
+- A question that checks or digs into something they said ("So someone would have had to enter the code?", "Why is the door not usually pegged?") is PROBING_WH or CLOSED_YN, not CHALLENGE_NO_EVIDENCE. Use CHALLENGE_NO_EVIDENCE only for an accusation, open disbelief or pressure.
+- The text may come from speech recognition: read past small slips and missing punctuation.
+
+PERSON: ${C.PEOPLE[k].n}, ${C.PEOPLE[k].role}
+EVIDENCE PUT THIS TURN: ${putNow.length ? putNow.join(", ") : "none"}
+
+RECENT TRANSCRIPT
+${recent(k, 8) || "(nothing yet)"}
+
+QUESTION TO TAG
+${q}
+
+"sure": false when the wording is garbled, could be read two ways, or you were torn between two tags; otherwise true.
+"caution": did the detective caution the person in this turn, in any words? Three parts: 1, they don't have to say anything; 2, what they say is recorded and may be used in evidence; 3, they can talk to a lawyer without delay, in private and free. "full" for all three, "partial" for one or two, "none" otherwise. "caution_missing" lists missing part numbers. If the detective gives only a part they left out earlier, to complete an earlier caution, that is "partial" with the parts not said in this turn listed as missing.
+"explains_purpose": true if, in this turn or earlier in the transcript, the detective explained they are looking into Martin Kale's death.
+"threat_or_promise": true if the detective threatened the person or offered a deal, favour or promise for talking.
+
+POINTS THE DETECTIVE HAS NOTED BUT NOT FOLLOWED UP
+${marked.map(m => m.id + ": " + m.text).join("\n") || "none"}
+"follows_point": the id of the one noted point this question asks for more detail about (who, what, where, when, or "tell me more about"), or null.
+
+Return only: {"tag":one of ${TAGS.join(", ")},"sure":true|false,"reason":"under 15 words","caution":"full"|"partial"|"none","caution_missing":[numbers],"explains_purpose":true|false,"threat_or_promise":true|false,"follows_point":string|null}`;
+}
+/* Requests ("Can I see your boots?") and "anything else" invitations are not closed questions. */
+const REQ = /^\s*(can|could|may|might) i\b|^\s*(can|could|would|will) you (show|give|hand|let|walk|take|tell)\b|^\s*(please )?show me\b|would you mind|\banything (else|more)\b|\bis there (anything|something)\b/i;
+const NEVERPICK = /SIL_|PRETEXT|CAUT_REACT|GREET|^H_CLOCK$|^J_PRESS_PL$/;
+function pickerPrompt(k, q, tag, putNow, bareOK, ban) {
+  const c = C.PEOPLE[k], P = S.P[k];
+  const ev = P.shown.map(code => { const it = boardItems().find(i => i.code === code); return it ? code + ": " + it.brief : code; }).join("\n") || "None";
+  const said = saidSet(k);
+  const bn = ban || [];
+  const clips = D.clips[k].filter(l => !NEVERPICK.test(l.id) && !bn.includes(l.id) && needMet(k, l.id) && (!l.on || stated(k, l.on, said))).map(l => l.id + (P.played.includes(l.id) && !family(l.id) ? " (already played)" : "") + " [" + l.when + "]: " + l.line).join("\n");
+  const nm = c.short.toUpperCase();
+  const tr = P.hist.slice(-40).map(h => h.t === "q" ? "DETECTIVE: " + h.x : h.t === "a" ? nm + ": " + h.x : h.t === "e" ? "[Detective shows evidence] " + h.x : h.t === "s" ? "[" + h.x + "]" : "").filter(Boolean).join("\n");
+  return `You choose which pre-recorded clip ${c.n} plays next in a detective game. Every answer is a recorded clip: you never write new words. Follow these rules exactly.
+
+${D.rules}
+
+${C.FACTS}
+
+${D.briefs[k]}
+
+CLIPS (id [when it plays]: line)
+${clips}
+
+HOW TO CHOOSE
+- Only pick a clip whose "when" fits the current layers, rapport and what has been shown. Higher-layer clips need their trigger.
+- FOLLOW-UP clips ("Follow-up on ...") answer a question that digs into something ${c.short} has already said: how they know a time, who else was there, where exactly, what happened next. When the question digs into something they said, pick the matching follow-up clip, not a stock clip. If several fit, pick the one that answers exactly what was asked.
+- Stock clips (don't know, not sure, don't remember, didn't) are a last resort: use one only when no other clip answers the question, or the question is outside what ${c.short} knows. Never use one to dodge something their brief says they answer.
+- Never pick a clip marked (already played) again unless the detective asks them to go over it again. People don't repeat a whole story to answer one small question.
+- A question about one part of something already said (where they moved him, the door, a code, a time) gets the clip that answers that part, usually a follow-up, never the whole story again.
+- "Tell me more", "anything else about that" or "can you tell me anything else": an unplayed follow-up on what they just said if one fits, otherwise an ALL clip (that's all they know). Never a don't-know clip for this.
+- TOLD clips only when the detective asks the same question again, in nearly the same words. A different question on the same subject is a new question: answer it.
+- A plain question about something their brief says they will tell you (when they last spoke, whether he seemed off, how the alarm is muted) gets the clip that answers it, not a bare yes or no and not a clip about something else.
+- A request to see, photograph or take something (shoes, boots, phone, car) gets the clip that answers that request if there is one, never a don't-know or WHAT clip.
+- WHAT clips only when the question is garbled or could mean two things. A clear question that no clip answers gets a not-sure or don't-know clip, never WHAT.
+- The bare YES and NO clips only when bare_yes_no_allowed is true; otherwise a clip that names the fact, or a WHAT clip if the question was unclear.
+
+LIVE STATE
+turn_classification: ${tag}
+Rule for this tag: ${TAGRULE[tag]}
+consecutive_closed_count: ${P.closedRun}
+bare_yes_no_allowed: ${bareOK ? "true" : "false"}
+rapport: ${P.rap} (0 to 3)
+pressure: ${P.pre} of ${c.plim}
+story_layers: ${Object.entries(P.lay).map(([n, v]) => n + " layer " + v + " of " + c.lay[n]).join(", ") || "no lie layers"}
+status: ${statusOf(k).toLowerCase()}${P.cautionGiven ? ", cautioned" : ""}${P.lawyer ? ", lawyer present" : ""}
+${P.justCautioned ? "They were cautioned last turn. If the detective checks they understand or asks to go on, choose the CAUT_PROC clip; if they're asked whether they want a lawyer and the brief says they would, choose CAUT_LAW." : ""}
+adopted_leads: ${P.adopted.join("; ") || "none"}
+evidence_put_this_turn: ${putNow.length} (${putNow.join(", ") || "none"})
+evidence_shown_so_far:
+${ev}
+
+TRANSCRIPT SO FAR
+${tr || "(nothing yet)"}
+
+NEW QUESTION FROM THE DETECTIVE
+${q}
+
+YOUR JOB
+1. rapport_delta: +1 if the detective explains why they are there, listens, or shows real care; -1 for threats, sarcasm or accusations without evidence; else 0.
+2. Pick the clip that fits the tag's rule, the state and the brief. Return its id as set_id.
+3. adopted: if the clip takes up a small detail the detective supplied in a leading question, give that detail in a few words, else null.
+4. flags: "LED" if adopted is not null; "IMPROPER" if the detective threatened or promised something.
+5. coach: one line for the player explaining which technique (or mistake) produced this reaction, under 25 words, without revealing hidden facts. Talk only about the questioning technique. Never suggest what to ask next, and never name a topic, person, place, time, fact or piece of evidence to ask about.
+Return only JSON: {"rapport_delta":-1|0|1,"set_id":string,"adopted":string|null,"flags":[],"coach":string}`;
+}
+
+/* ---------- clip rules ---------- */
+const has = (P, ...cs) => cs.some(x => P.shown.includes(x));
+const TRIG = {
+  T_L2: P => has(P, "GATE"),
+  T_L3: (P, q) => has(P, "MPHONE", "TPHONE") || /own code|code 11|code eleven|his code|jordy'?s code/i.test(q),
+  T_L4: (P, q) => has(P, "TCAR") || (has(P, "PRINT") && has(P, "THOME")) || (has(P, "GATE") && /23[:.]?41|11[:.]?41|00[:.]?08|12[:.]?08|eleven[- ]?forty|twenty (to|till) twelve|twelve (oh|o) ?eight|eight (minutes )?past (twelve|midnight)|eight past|after midnight|just before midnight|around midnight/i.test(q)),
+  N_L2: P => has(P, "BARS") || P.rap >= 3,
+  O_L2: P => has(P, "GATE", "MPHONE"),
+  O_L3: P => has(P, "MPHONE", "OCAR") || (has(P, "SHED") && has(P, "GATE")) || (P.rap >= 2 && has(P, "GATE")),
+  PLUNGE_2: P => has(P, "TABLET", "ROSTER", "MPHONE", "JPHONE") || P.rap >= 2,
+  DISC_2: P => P.rap >= 2 || has(P, "PANEL", "SCREEN", "PM"),
+  DISC_3: P => P.rap >= 2, J_MORN_FULL: P => P.rap >= 2, PEG_YES: () => true
+};
+function needMet(k, id) {
+  const n = (C.PEOPLE[k].need || {})[id], P = S.P[k]; if (!n) return true;
+  for (const [key, v] of Object.entries(n)) {
+    if (key === "rap" && P.rap < v) return false;
+    if (key === "rapMax" && P.rap > v) return false;
+    if (key === "flag" && !P.set.includes(v)) return false;
+    if (key === "flagNot" && P.set.includes(v)) return false;
+    if (key === "shown" && !P.shown.includes(v)) return false;
+    if (key === "shownAny" && !v.some(c => P.shown.includes(c))) return false;
+    if (key === "notShown" && P.shown.includes(v)) return false;
+    if (key === "played" && !P.played.includes(v)) return false;
+    if (Array.isArray(v) && P.lay[key] != null && (P.lay[key] < v[0] || P.lay[key] > v[1])) return false;
+  }
+  return true;
+}
+function curClip(k) { const c = C.PEOPLE[k], P = S.P[k]; for (const n of Object.keys(c.cur)) { const id = c.cur[n][P.lay[n]]; if (id && CLIP[k][id] && needMet(k, id)) return id; } return null; }
+function family(id) { if (/_F_/.test(id)) return null; if (/DUNNO/.test(id)) return "dunno"; if (/NOTSURE/.test(id)) return "notsure"; if (/NOREM|DIDNT/.test(id)) return "norem"; if (/TOLD/.test(id)) return "told"; if (/WHAT/.test(id)) return "what"; if (/_ALL_/.test(id)) return "all"; return null; }
+const REPEAT_ASK = /again|go over|repeat|from the (start|top)|once more|one more time/i;
+const JPLUNGE = /^(J_FRI|PLUNGE_1|ROSTER|PLUNGE_YN|J_F_PL_.*)$/;
+const JCLAIM = /^(J_FRI|PLUNGE_1|ROSTER|PLUNGE_YN|J_PRESS_PL)$/;
+function words(t) { return new Set(String(t).toLowerCase().replace(/[^a-z0-9' ]/g, " ").split(/\s+/).filter(w => w.length > 2)); }
+function maxOverlap(q, qs) { const a = words(q); let m = 0; for (const x of qs) { const b = words(x); const inter = [...a].filter(w => b.has(w)).length, uni = new Set([...a, ...b]).size; if (uni) m = Math.max(m, inter / uni); } return m; }
+function pickStock(k, fam) {
+  const P = S.P[k]; const ids = D.clips[k].map(l => l.id).filter(id => family(id) === fam);
+  if (!ids.length) { if (fam !== "notsure") return pickStock(k, "notsure"); const any = D.clips[k].map(l => l.id).filter(id => /^(dunno|norem|told)$/.test(family(id))); return any[0] || D.clips[k][0].id; }
+  const fresh = ids.filter(i => !P.recentStock.includes(i)), pool = fresh.length ? fresh : ids;
+  const id = pool[Math.floor(Math.random() * pool.length)];
+  P.recentStock = [id, ...P.recentStock].slice(0, 4); return id;
+}
+function rotate(k, list, n) { return list[n % list.length]; }
+const taintWhy = t => t === "weak" ? "weak" : t === "no caution" ? "no caution given" : String(t || "");
+function chipFor(it) { const b = el("button", "chip" + (it.taint ? " tainted" : ""), it.n); b.type = "button"; if (it.taint) { const w = el("span", "why", taintWhy(it.taint)); b.append(" ", w); b.title = "Won't count: " + taintWhy(it.taint); } return b; }
+function addPoints(k, id, qn, taint) {
+  const P = S.P[k];
+  for (const [pid, text, code, time] of (C.POINTS[id] || [])) {
+    const ex = P.mentioned.find(m => m.id === pid);
+    if (ex) { if (ex.taint && !taint) ex.taint = ""; continue; }
+    P.mentioned.push({ id: pid, text, code: code || null, time: time || null, q: qn, taint: taint || "" });
+  }
+}
+let silTimer = null, silFor = null;
+function cancelSilence(filled) {
+  if (!silFor) return;
+  clearTimeout(silTimer); silTimer = null;
+  if (filled && cur) { S.P[cur].hist.push({ t: "s", x: "You spoke before the silence ran out. There was more to come.", coach: 1 }); save(); }
+  silFor = null; $("silence").hidden = true;
+}
+function startSilence(id, text) {
+  const ext = D.ext[id], P = S.P[cur]; if (!ext || !CLIP[cur][ext] || P.usedExt.includes(ext) || P.over || P.paused) return;
+  silFor = ext;
+  const show = () => { $("silence").hidden = false; silTimer = setTimeout(() => playExt(ext), 4000); };
+  if ($("voice").value === "off") { silTimer = setTimeout(show, 1500); return; }
+  // wait for the voice to start and finish, not a guess from the word count
+  const t0 = Date.now(), est = Math.min(15000, spokenPart(text).split(" ").length * 400 + 400); sawTalk = isTalking;
+  const wait = () => { const el = Date.now() - t0;
+    const done = !isTalking && (sawTalk || el > Math.max(2500, est));
+    if (done || el > 30000) silTimer = setTimeout(show, 1200); else silTimer = setTimeout(wait, 250); };
+  silTimer = setTimeout(wait, 400);
+}
+function playExt(ext) {
+  silTimer = null; silFor = null; $("silence").hidden = true;
+  const k = cur; if (!k || busy) return; const l = CLIP[k][ext], P = S.P[k];
+  const qn = P.hist.filter(h => h.t === "q").length;
+  P.usedExt.push(ext); P.mood = moodOf(l.mood); S.craft += 1; S.craftLog.push([C.PEOPLE[k].short, "Silence held", 1]); addPoints(k, ext, qn, "");
+  P.hist.push({ t: "a", x: l.line, k: ext, p: "Silence held: +1 craft.", c: "You let the silence run, so they added something on their own." });
+  save(); renderIV(); speak(l.line);
+}
+function craftPoints(tag, ctx) {
+  switch (tag) {
+    case "OPEN_TEDS": return 2;
+    case "PROBING_WH": return ctx.prevTag === "OPEN_TEDS" ? 1 : 0;
+    case "CLOSED_YN": return ctx.closedRun > 2 ? -1 : 0;
+    case "MULTIPLE": return -1;
+    case "LEADING": return ctx.rapBefore <= 1 || ctx.k === "hine" ? -3 : -2;
+    case "CHALLENGE_NO_EVIDENCE": return -2;
+    case "EVIDENCE_PUT": return ctx.putN >= 3 ? -2 : ctx.moved ? 2 : 0;
+    default: return 0;
+  }
+}
+const THINK = ["(glances away)", "(looks down)", "(thinks)", "(shifts in the chair)"];
+function endSession(k, msg, opts = {}) {
+  const P = S.P[k]; P.over = true; P.overMsg = msg;
+  if (opts.lawyer) P.lawyer = true;
+  if (opts.day) { P.unavail = nextMorning(now()); P.rap = 0; }
+  if (opts.rap0) P.rap = 0;
+}
+
+/* ---------- one question ---------- */
+async function ask(q) {
+  const k = cur, P = S.P[k], c = C.PEOPLE[k];
+  if (!sample) { sys("This page can't reach Claude in this view, so " + c.short + " can't answer here."); return; }
+  cancelSilence(true); $("sysbox").replaceChildren(); stopVoice();
+  const putNow = P.pending.slice(), snap = JSON.stringify(S), t0 = Date.now(), minWait = 500 + Math.random() * 500;
+  busy = true; P.hist.push({ t: "q", x: q }); save(); renderIV();
+  $("act").textContent = THINK[Math.floor(Math.random() * THINK.length)]; $("say").textContent = ""; $("coachline").textContent = "";
+  let said = null, setId = "";
+  try {
+    const t = await sample.json(tagPrompt(k, q, putNow), { modelTier: "default", cache: false });
+    let tag = TAGS.includes(t && t.tag) ? t.tag : "OTHER";
+    if (tag === "EVIDENCE_PUT" && !putNow.length) tag = "PROBING_WH";
+    if (putNow.length && tag === "CHALLENGE_NO_EVIDENCE") tag = "EVIDENCE_PUT";
+    const qh = P.hist[P.hist.length - 1]; qh.g = tag;
+    const qn = P.hist.filter(h => h.t === "q").length;
+    const prevTag = P.lastTag, rapBefore = P.rap, layB = { ...P.lay }, wasReq = needCaution(k);
+    for (const e of putNow) if (!P.shown.includes(e)) P.shown.push(e);
+    P.pending = [];
+    P.closedRun = tag === "CLOSED_YN" && !REQ.test(q) ? P.closedRun + 1 : 0;
+    if (tag === "CHALLENGE_NO_EVIDENCE") P.pre++;
+    const sure = !(t && t.sure === false), bareOK = tag === "CLOSED_YN" && sure;
+    if (t && t.explains_purpose && !P.set.includes("explained")) { P.set.push("explained"); }
+    const fp = t && typeof t.follows_point === "string" ? S.marked.find(m => m.id === t.follows_point && m.k === k) : null;
+    const fl = new Set(); if (t && t.threat_or_promise) fl.add("IMPROPER");
+    let notes = "", pts = 0, chosen = null, layerMove = true;
+    const out = (id, why) => { chosen = id; if (why) notes += why; };
+
+    // a partial caution can be completed by giving the missing part next
+    if (t && t.caution === "partial" && !P.cautionGiven) {
+      const miss = (Array.isArray(t.caution_missing) ? t.caution_missing : []).map(Number).filter(n => n >= 1 && n <= 3);
+      if (miss.length && miss.length < 3) { P.limbs = [...new Set([...(P.limbs || []), ...[1, 2, 3].filter(n => !miss.includes(n))])]; if (P.limbs.length === 3) { t.caution = "full"; P.toppedUp = true; } }
+    }
+    // caution, given in full
+    if (t && t.caution === "full" && !P.cautionGiven) {
+      P.cautionGiven = true; P.justCautioned = true;
+      const suspect = needCaution(k) || statusOf(k) !== "Witness" || poiEv(k);
+      if (needCaution(k)) P.status = "SUSPECT";
+      if (!suspect || !wasReq) P.rap = Math.max(0, P.rap - 1);
+      let id = c.ids.caut[0];
+      if (k === "jordy") { const told = P.hist.some(h => h.t === "q" && /(not|n't) in (any )?trouble/i.test(h.x)); id = told ? "J_CAUT_REACT" : "J_CAUT_REACT_2"; }
+      const cp = wasReq ? 2 : 0; S.craft += cp; if (cp) S.craftLog.push([c.short, "Caution when needed", cp]);
+      const l = CLIP[k][id]; P.mood = moodOf(l.mood); said = l.line; setId = id; P.lastTag = tag;
+      P.hist.push({ t: "a", x: l.line, k: id, p: "Caution given" + (P.toppedUp ? ", completed with the part you'd left out" : "") + (cp ? ": +2 craft." : "."), c: wasReq ? "Right call: their answers from here can be used." : suspect ? "Cautioning early is safe, but it can make them guarded." : "They're a witness with no reason to suspect them, so the caution only cost rapport." });
+      if (P.mode === "pretext") P.mode = "arrest";
+      const w = minWait - (Date.now() - t0); if (w > 0) await sleep(w);
+      busy = false; save(); renderIV(); speak(said); return;
+    }
+    if (t && t.caution === "partial") { const miss = (Array.isArray(t.caution_missing) ? t.caution_missing : []).map(n => ({ 1: "the right to say nothing", 2: "that it's recorded and may be used in evidence", 3: "a lawyer without delay, in private and free" })[n]).filter(Boolean); const left3 = [1, 2, 3].filter(n => !(P.limbs || []).includes(n)).map(n => ({ 1: "the right to say nothing", 2: "that it's recorded and may be used in evidence", 3: "a lawyer without delay, in private and free" })[n]); notes += " That caution was incomplete" + (left3.length && left3.length < 3 ? ": so far it leaves out " + left3.join(" and ") : miss.length ? ": it left out " + miss.join(" and ") : "") + ". Give the missing part before you go on, or it doesn't count."; }
+
+    // fixed situations that need no clip choice
+    if (P.mode === "pretext" && !P.cautionGiven && tag !== "OTHER") {
+      P.pretextN++; const id = c.ids.pretext[Math.min(1, P.pretextN - 1)]; out(id, " You arrested for driving only, then asked about Martin without a caution for his death. Anything said now is likely to be left out.");
+      fl.add("IMPROPER_NO_CAUTION"); layerMove = false;
+      if (P.pretextN >= 2) endSession(k, c.short + " has stopped answering and wants a lawyer. Interview over.", { lawyer: true });
+    } else if (putNow.length >= 3) {
+      pts = -2; layerMove = false;
+      if (k === "tess") { P.dumpNC = true; out(rotate(k, c.ids.nc, qn), " Three things at once: she's gone no comment for the rest of this interview."); }
+      else out(pickStock(k, "notsure"), " Three things at once: it was too much to take in, so nothing moved.");
+    } else if (((P.lawyer && !putNow.length) || P.dumpNC) && c.ids.nc) {
+      out(rotate(k, c.ids.nc, qn), P.dumpNC ? (putNow.length ? " She has gone no comment for the rest of this interview, so the evidence you put didn't move her. Try it again in a fresh interview." : "") : " With a lawyer present, there's no answer unless you put evidence.");
+      layerMove = false;
+    } else if (k === "owen" && P.pre === 2 && tag !== "CHALLENGE_NO_EVIDENCE") {
+      out(c.ids.sulky[P.sulkyN++ % 3], " He's sulking after the pressure. Nothing new will come this interview."); layerMove = false;
+    }
+
+    let r = null;
+    if (!chosen) {
+      r = await sample.json(pickerPrompt(k, q, tag, putNow, bareOK), { modelTier: "default", cache: false });
+      P.rap = Math.max(0, Math.min(3, P.rap + (Number(r.rapport_delta) || 0)));
+      for (const f of (Array.isArray(r.flags) ? r.flags : [])) if (["LED", "IMPROPER"].includes(f)) fl.add(f);
+      if (r.adopted && typeof r.adopted === "string") { P.adopted.push(r.adopted.slice(0, 60) + " (Q" + qn + ")"); fl.add("LED"); }
+      let id = CLIP[k][r.set_id] && !NEVERPICK.test(r.set_id) ? r.set_id : null;
+      // no snapping at a new question, no replaying a long answer
+      const ban = [];
+      if (id && family(id) === "told" && maxOverlap(q, P.hist.filter(h => h.t === "q").slice(0, -1).map(h => h.x)) < 0.6) ban.push(...D.clips[k].filter(l => family(l.id) === "told").map(l => l.id));
+      if (id && !family(id) && P.played.includes(id) && CLIP[k][id].line.length > 140 && !REPEAT_ASK.test(q)) ban.push(id);
+      // Jordy says "I did the plunge" once; after that the same claim is not made again in other words
+      if (k === "jordy" && id && JCLAIM.test(id) && P.played.some(x => JCLAIM.test(x)) && !REPEAT_ASK.test(q)) ban.push(...D.clips.jordy.filter(l => JCLAIM.test(l.id)).map(l => l.id));
+      if (ban.length && tag !== "CHALLENGE_NO_EVIDENCE") {
+        let r2 = null; try { r2 = await sample.json(pickerPrompt(k, q, tag, putNow, bareOK, ban), { modelTier: "default", cache: false }); } catch (e) { r2 = null; }
+        const id2 = r2 && CLIP[k][r2.set_id] && !NEVERPICK.test(r2.set_id) && !ban.includes(r2.set_id) ? r2.set_id : null;
+        id = id2 || (k === "jordy" && ban.some(x => JCLAIM.test(x)) ? pickStock(k, "told") : pickStock(k, "notsure"));
+        if (id2 && r2.coach) r.coach = r2.coach;
+      }
+      // pressure, curt and improper first
+      if (tag === "CHALLENGE_NO_EVIDENCE" && P.pre >= 1) {
+        const pl = c.ids.press; id = pl[Math.min(pl.length - 1, P.pre - 1)];
+        if (k === "owen" && P.pre === 2) id = c.ids.sulky[P.sulkyN++ % 3];
+        if (k === "jordy" && P.pre === 1 && P.lay.plunge === 1 && !P.set.includes("pressPl") && /plunge|half nine|9[:.]?30|21[:.]?30|roster/i.test(q)) { id = "J_PRESS_PL"; P.set.push("pressPl"); }
+        layerMove = false;
+      } else if (fl.has("IMPROPER") && c.ids.improper.length && !(id && c.ids.improper.includes(id))) { id = c.ids.improper[0]; layerMove = false; }
+      else if (tag === "CLOSED_YN" && P.closedRun === 3 && (!id || family(id) || c.ids.yes.includes(id) || c.ids.no.includes(id))) { id = c.ids.curt; layerMove = false; }
+      // layer moves only through their clips
+      if (id && c.up && c.up[id]) {
+        const [n, v] = Object.entries(c.up[id])[0], curL = P.lay[n];
+        const trig = TRIG[id] ? TRIG[id](P, q) : true;
+        const walk = id === "J_MORN_FULL" && P.rap >= 2;
+        if (curL >= v) { }
+        else if ((v - curL === 1 || walk) && trig) { P.lay[n] = v; if (k === "jordy" && n === "disc" && v === 3) P.lay[n] = 3; }
+        else { const dn = c.down && c.down[id]; id = dn && needMet(k, dn) ? dn : curClip(k); notes += ""; }
+      }
+      if (id && CLIP[k][id].on && !stated(k, CLIP[k][id].on)) id = null;
+      if (id && !needMet(k, id)) { const dn = c.down && c.down[id]; id = dn && needMet(k, dn) ? dn : null; }
+      if (id && (c.ids.yes.includes(id) || c.ids.no.includes(id)) && !bareOK) id = sure ? curClip(k) : pickStock(k, "what");
+      // "Huh?" only for a question that was garbled or could mean two things
+      const allClip = D.clips[k].find(l => /_ALL_/.test(l.id));
+      if (id && family(id) === "what" && sure) id = /anything (else|more)/i.test(q) && allClip ? allClip.id : pickStock(k, "notsure");
+      if (!id && /anything (else|more)/i.test(q) && allClip) id = allClip.id;
+      if (!id) { id = pickStock(k, "notsure"); notes += " No clip fitted, so they deflected."; }
+      else if (family(id)) id = pickStock(k, family(id));
+      if (k === "callum" && id === "C_NIGHT") P.set.push("gave045");
+      if (k === "callum" && id === "C_PROTECT") P.set.push("protective");
+      out(id);
+    }
+    if (!layerMove) P.lay = { ...layB };
+    // pressure endings
+    if (P.pre >= c.plim && !P.over) {
+      const pl = c.ids.press; chosen = pl[pl.length - 1]; P.lay = { ...layB };
+      if (c.ends === "lawyer") endSession(k, c.short + " has ended the interview and will only talk with a lawyer present from now on.", { lawyer: true });
+      else if (c.ends === "day") endSession(k, c.short + " has shut down. You can see them again from 07:00, starting from scratch.", { day: true });
+      else if (c.ends === "walk") endSession(k, "Owen has walked out. Next time he'll start cold.", { rap0: true });
+      else { endSession(k, c.short + " has had enough and ended the interview."); if (k === "hine") { P.timeWeak = true; notes += " Pressured like that, her time won't stand up as evidence now."; } }
+    }
+    if (k === "priya" && P.pre >= 1 && !P.set.includes("delay")) { P.set.push("delay"); const o = S.orders.find(x => x.id === "MONEY" && x.status === "running"); if (o) o.due = night(o.at + 36 * 60); notes += " Under pressure she's gone cautious: the financial records will take 36 hours, not 12."; }
+    const l = CLIP[k][chosen]; said = l.line; setId = chosen; P.mood = moodOf(l.mood); P.played.push(chosen);
+    if (l.on) { P.probed = P.probed || []; P.probed.push(l.on); }
+    if (chosen === c.ids.lawyer || chosen === "J_CAUT_LAW") { P.paused = true; P.pauseMsg = c.short + " wants to speak to a lawyer first. Tap Resume when that's done."; if (k !== "jordy") P.lawyer = true; }
+    P.justCautioned = false;
+    // caution needed but not given
+    let ex = "";
+    if (wasReq && !P.cautionGiven && P.mode !== "pretext") { P.uncaut++; ex = P.uncaut > 2 ? "serious" : "minor"; if (P.uncaut === 1) { S.craft -= 2; S.craftLog.push([c.short, "No caution when needed", -2]); } fl.add("IMPROPER_NO_CAUTION"); }
+    if (!wasReq && needCaution(k) && P.status !== "SUSPECT") { P.status = "SUSPECT"; if (!P.cautionGiven) notes += " What they've just admitted gives you a reason to suspect them. Caution them before you go on."; }
+    const taint = fl.has("LED") ? "came from a leading question" : fl.has("IMPROPER") ? "after a threat or promise" : ex === "serious" || P.mode === "pretext" ? "no caution" : "";
+    if (k === "jordy" && P.lay.disc === 3 && layB.disc < 3 && !S.pegSet) { S.pegSet = taint ? "tainted" : "clean"; notes += taint ? " The peg came out in a way the reviewer won't use. The case is still winnable." : " Peg told cleanly: it counts toward a strong file."; }
+    addPoints(k, chosen, qn, taint);
+    if (taint) for (const m of P.mentioned) if (C.POINTS[chosen] && C.POINTS[chosen].some(x => x[0] === m.id) && m.q === qn) m.taint = taint;
+    // follow-up logs a noted point
+    if (fp && (tag === "PROBING_WH" || tag === "OPEN_TEDS")) {
+      S.marked = S.marked.filter(m => m.id !== fp.id);
+      const tn = fp.taint || (ex === "serious" ? "no caution" : "");
+      S.logged.push({ id: fp.id, text: fp.text, code: fp.code, time: fp.time && fp.code === "HINE" && P.clock ? "Fri 23:41" : fp.time, k, q: qn, taint: tn, ex });
+      notes += " Followed up, so \u201c" + fp.text + "\u201d is now on the case board" + (tn ? ", but the reviewer won't count it" : "") + ".";
+    }
+    const moved = Object.keys(P.lay).some(n => P.lay[n] > layB[n]);
+    if (!pts) pts = craftPoints(tag, { prevTag, rapBefore, putN: putNow.length, moved, closedRun: P.closedRun, k });
+    if (fl.has("IMPROPER")) pts -= 3;
+    S.craft += pts; if (pts) S.craftLog.push([c.short, TAGNAME[tag], pts]); P.lastTag = tag;
+    for (const f of fl) P.flags.push(f + " (Q" + qn + ")");
+    const p = TAGNAME[tag] + ": " + (pts > 0 ? "+" : "") + pts + " craft" + (t && t.reason ? " (" + String(t.reason).slice(0, 90) + ")" : "") + ".";
+    P.hist.push({ t: "a", x: said, k: chosen, p, c: String((r && r.coach) || "").slice(0, 220) + notes + (ex === "minor" ? " Asked with no caution after they became a suspect. A short slip like this is usually weighed, not thrown out." : ex === "serious" ? " Still no caution, several questions in. The reviewer is likely to leave this out." : ""), taint });
+    const w = minWait - (Date.now() - t0); if (w > 0) await sleep(w);
+  } catch (e) {
+    S = JSON.parse(snap); said = null;
+    sys(e && e.code === "not_granted" ? "Claude wasn't allowed on this page, so they can't answer. Allow it when asked and try again." : e && e.code === "rate_limited" ? "Too many questions too fast. Wait a minute and ask again." : "No answer that time. Try asking again.");
+  }
+  busy = false; save(); renderIV();
+  if (said) { speak(said); startSilence(setId, said); }
+}
+$("form").addEventListener("submit", ev => {
+  ev.preventDefault(); if (busy || !cur) return; unlockPhoneVoice();
+  const P = S.P[cur];
+  if (P.over) { endIV(); return; }
+  if (P.paused) { P.paused = false; P.hist.push({ t: "s", x: C.PEOPLE[cur].short + " is ready to go on" + (P.lawyer ? ", with a lawyer present." : ".") }); save(); renderIV(); $("sysbox").replaceChildren(); return; }
+  if (listening) { listening = false; try { dict ? dict.stop() : rec && rec.abort(); } catch (e) {} }
+  const q = $("q").value.trim(); if (!q) return; $("q").value = ""; heard = ""; ask(q);
+});
+$("q").addEventListener("input", () => cancelSilence(true));
+$("q").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); } });
+
+/* ---------- boot ---------- */
+function fix(d) {
+  const f = fresh(); if (!d || d.v !== 1) return f;
+  for (const k in f) if (d[k] === undefined) d[k] = f[k];
+  for (const k of PEOPLE_ORDER) { if (!d.P[k]) d.P[k] = f.P[k]; for (const x in f.P[k]) if (d.P[k][x] === undefined) d.P[k][x] = f.P[k][x]; d.P[k].inSession = false; }
+  return d;
+}
+function start(data) {
+  S = fix(data || load());
+  $("bellBtn").onclick = openAlerts; $("menuBtn").onclick = openMenu;
+  $("skip1").onclick = () => skip(60); $("skipNext").onclick = skipNext;
+  tick(true); renderAll();
+  setInterval(() => tick(false), 5000);
+  setInterval(renderClock, 1000);
+  connectClaude();
+}
+window.__enquiry = { get S() { return S; }, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, ask: q => ask(q), skip, set sample(s) { sample = s; } };
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) try { hot.snapshot(() => S); } catch (e) {}
+if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
+})();

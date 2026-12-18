@@ -1,0 +1,14 @@
+const {JSDOM}=require("jsdom");const fs=require("fs");const path=(require("path").join(__dirname,"..","public")+"/");
+const html=fs.readFileSync(path+"index.html","utf8").replace(/<script src="(\w+\.js)"><\/script>/g,(m,f)=>"<script>"+fs.readFileSync(path+f,"utf8")+"</script>").replace(/<link[^>]+>/g,"");
+const errs=[];const dom=new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://example.test/",beforeParse(w){w.onerror=(m)=>errs.push(String(m));}});
+const E=dom.window.__enquiry;let ok=0,bad=0;const check=(n,c)=>{if(c){ok++;console.log(" ok  ",n)}else{bad++;console.log(" FAIL",n)}};
+E.sample={json:async()=>({})};E.openEnquiry();const S=E.S;
+E.startIV("tess","");
+let p=E.pickerPrompt("tess","How was he when you left?","OPEN_TEDS",[],true,[]);
+check("layer 1: locked layer 4 lines not offered",!/T_L4_AGAIN \[/.test(p)&&!/\bT_PM \[/.test(p));
+check("layer 1: the layer-move clip T_L4 still offered (code checks its trigger)",/\bT_L4 \[/.test(p));
+S.P.tess.lay.main=4;p=E.pickerPrompt("tess","How was he when you left?","OPEN_TEDS",[],true,[]);
+check("layer 4: T_L4_AGAIN and T_PM offered",/T_L4_AGAIN \[/.test(p)&&/\bT_PM \[/.test(p));
+E.startIV("jordy","");p=E.pickerPrompt("jordy","Tell me about the door","OPEN_TEDS",[],true,[]);
+check("Jordy low rapport: peg reveal hidden, low version offered",!/PEG_YES \[/.test(p)&&/PEG_LOW \[/.test(p));
+console.log("errors",errs);console.log("ok",ok,"bad",bad);process.exit(0);

@@ -1,0 +1,21 @@
+{
+  "name": "the-enquiry",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Enquiry: an original AI detective game. Case 1 demo as a small web app.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/run.js",
+    "photos": "node tools/build-photo-manifest.js",
+    "import-demo": "node tools/import-demo.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}

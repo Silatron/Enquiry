@@ -1,0 +1,22 @@
+// Gemini dialogue review
+const {JSDOM}=require("jsdom");const fs=require("fs");const path=(require("path").join(__dirname,"..","public")+"/");
+const html=fs.readFileSync(path+"index.html","utf8").replace(/<script src="(\w+\.js)"><\/script>/g,(m,f)=>"<script>"+fs.readFileSync(path+f,"utf8")+"</script>").replace(/<link[^>]+>/g,"");
+const errs=[];let ok=0,bad=0;const check=(n,c)=>{if(c){ok++;console.log(" ok  ",n)}else{bad++;console.log(" FAIL",n)}};
+const dom=new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://example.test/",beforeParse(w){w.onerror=(m)=>errs.push(String(m));}});
+const w=dom.window,E=w.__enquiry;E.sample={json:async()=>({})};E.openEnquiry();const S=E.S;const P=S.P.tess;
+P.shown=["MPHONE"];check("T_MONEY_2 not on MPHONE alone",!E.needMet("tess","T_MONEY_2"));
+P.shown=["MONEY"];check("T_MONEY_2 not on MONEY alone",!E.needMet("tess","T_MONEY_2"));
+P.shown=["MCAR","MPHONE"];check("T_MONEY_2 on MCAR + MPHONE",E.needMet("tess","T_MONEY_2"));
+P.shown=["MONEY","MPHONE"];check("T_MONEY_2 on MONEY + MPHONE",E.needMet("tess","T_MONEY_2"));
+check("deposit book lie before TCAR",E.needMet("tess","T_F_MONEY_BOOK"));
+P.shown.push("TCAR");check("no deposit book lie after TCAR",!E.needMet("tess","T_F_MONEY_BOOK"));
+P.lay.main=3;check("light: long ok at layer 3",E.needMet("tess","T_F_LIGHT_LONG")&&E.needMet("tess","T_F_LIGHT_WHERE")&&!E.needMet("tess","T_F_LIGHT_WHERE4"));
+P.lay.main=4;check("light: layer 4 version",E.needMet("tess","T_F_LIGHT_WHERE4")&&!E.needMet("tess","T_F_LIGHT_WHERE"));
+P.lay.main=1;check("light follow-ups locked at layer 1",!E.needMet("tess","T_F_LIGHT_LONG"));
+P.hist=[{t:"a",x:"(her face crumples) I was going to pay it back.",k:"T_MONEY_2"}];P.lay.main=1;P.shown=["MONEY","MPHONE"];
+const pr=E.pickerPrompt("tess","How did you take the money?","PROBING_WH",[],true,[]);check("money follow-ups offered after T_MONEY_2",/T_F_MONEY_HOW/.test(pr));
+const D=w.DATA||Object.values(w).find(v=>v&&v.clips&&v.clips.hine);
+check("Hine third agree clip",D.clips.hine.some(l=>l.id==="H_AGREE_3"&&!/\u2014/.test(l.line)));
+check("Priya Companies Office line",D.clips.priya.some(l=>l.id==="P_DIRECTOR"&&/Companies Office/.test(l.line)));
+check("J_MORN_FULL keeps alarm and fan detail",D.clips.jordy.some(l=>l.id==="J_MORN_FULL"&&/alarm was muted/.test(l.line)));
+console.log("errors",errs);console.log("ok",ok,"bad",bad);process.exit(0);
