@@ -13,7 +13,7 @@ html = html.replace(/<script src="([\w\/.-]+\.js)"><\/script>/g, (m, f) => {
     const m = require("./build-photo-manifest.js").list();
     for (const kind in m) for (const k in m[kind]) {
       const file = path.join(pub, decodeURIComponent(m[kind][k]));
-      const type = /\.png$/i.test(file) ? "image/png" : /\.webp$/i.test(file) ? "image/webp" : /\.avif$/i.test(file) ? "image/avif" : "image/jpeg";
+      const type = /\.mp4$/i.test(file) ? "video/mp4" : /\.webm$/i.test(file) ? "video/webm" : /\.png$/i.test(file) ? "image/png" : /\.webp$/i.test(file) ? "image/webp" : /\.avif$/i.test(file) ? "image/avif" : "image/jpeg";
       m[kind][k] = "data:" + type + ";base64," + fs.readFileSync(file).toString("base64");
     }
     return "<script>window.PHOTO_FILES = " + JSON.stringify(m) + ";</script>";

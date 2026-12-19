@@ -60,6 +60,10 @@ _When: Layer 3 breaks: GATE in and out times, TCAR lees, or PRINT with THOME_
 He was fine when I left. He was swearing at me.  
 _When: Asked again about how Martin was when she left, layer 4_
 
+**T_CAMS** (guarded)  
+(shrugs) There's one on the yard. The back one's been playing up, I think.  
+_When: Asked about the winery cameras, the camera recorder or the rear loading door_
+
 **T_PANEL** (defensive)  
 I don't know anything about the fan. Nadia has the code too.  
 _When: PANEL, any layer_

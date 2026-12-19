@@ -72,11 +72,14 @@ const contam = () => !!(S.scene && S.scene.contam);
 const PHONE_PIN = "032011";
 const AUTH = { consent: "Consent from Martin's partner, Leigh Morgan", warrant: "Search warrant (duty boss)", power: "Look through it now, no warrant (risky)" };
 const phoneOrder = () => S.orders.find(o => o.id === "MPHONE" && o.status !== "refused");
+/* The winery recorder keeps about 48 hours: Friday night is gone from Sunday afternoon (Day 2, 16:00). */
+const WCAM_GONE = 1440 + 16 * 60;
 const docOf = c => {
   if (c === "PRINT" && contam()) return S.pinned.includes("PRINTPHOTO") ? C.DOCS.PRINTC : C.DOCS.PRINTX;
   if (c === "MPHONE") { const o = phoneOrder(), d = C.DOCS.MPHONE; if (!o || !o.auth) return d;
     const how = (o.auth === "consent" ? "with signed consent from Leigh Morgan" : o.auth === "warrant" ? "under a search warrant" : "with no consent or warrant") + (o.reAuth ? ", re-examined" : "");
     return { ...d, src: "Phone download, " + how, text: d.text + (o.auth === "power" ? "\n\nSearched with no consent or warrant. Seizing the phone at the scene was fine, but looking through it is a search of its own. Expect the defence to call it unlawful, and the judge to weigh whether to keep it out." : o.reAuth ? "\n\nFirst looked through with no consent or warrant, then re-examined " + (o.auth === "consent" ? "with Leigh Morgan's consent." : "under a search warrant.") : "") }; }
+  if (c === "WCAM") { const o = S.orders.find(x => x.id === "WCAM" && x.status !== "refused"); if (o && o.at > WCAM_GONE) return C.DOCS.WCAMX; }
   const jb = c === "SERVO" ? S.jobs && S.jobs.CCTV_SERVO : c === "BARS" ? S.jobs && S.jobs.CCTV_BARS : null;
   if (jb && jb.got && !S.orders.some(o => o.id === c)) return { ...C.DOCS[c], src: "Your own review of the footage" };
   return C.DOCS[c];
@@ -84,6 +87,7 @@ const docOf = c => {
 function cleanCodes() {
   const s = new Set(S.pinned);
   if (contam() && !S.pinned.includes("PRINTPHOTO")) s.delete("PRINT");
+  if (docOf("WCAM") === C.DOCS.WCAMX) s.delete("WCAM");
   for (const l of S.logged) if (l.code && !l.taint) {
     if (l.code === "HINE" && S.P.hine.timeWeak) continue;
     s.add(l.code);
@@ -547,6 +551,8 @@ function docCard(code, opts = {}) {
   const o = S.orders.find(x => x.id === code);
   c.append(el("div", "meta", d.src + (o && o.landedAt != null ? " · landed " + fmt(o.landedAt) : "")));
   const body = el("div", /LOG|^KALE/.test(d.text) || code === "PANEL" || code === "GATE" ? "mono" : "doc", d.text);
+  { const ev = ((window.PHOTO_FILES || {}).evidence || {}), vid = ev[code.toLowerCase() + "-video"], pic = ev[code.toLowerCase()];
+    if (d !== C.DOCS.WCAMX && (vid || pic)) { const m = vid ? el("video") : el("img"); m.src = vid || pic; m.className = "evmedia"; m.style.cssText = "width:100%;border-radius:8px;margin:6px 0;background:#000"; if (vid) { m.controls = true; m.playsInline = true; m.preload = "metadata"; if (pic) m.poster = pic; } else m.alt = d.n + ", still"; body.prepend(m); } }
   if (!opts.open) { body.hidden = true; }
   const r = el("div", "row");
   const t = el("button", "btn2", opts.open ? "Hide" : "Read"); t.onclick = () => { body.hidden = !body.hidden; t.textContent = body.hidden ? "Read" : "Hide"; markSeen(code); };
@@ -964,7 +970,7 @@ function stopGyro() { SV.gyro = false; cancelAnimationFrame(SV.raf); if (SV.onOr
 
 /* ---------- requests: the player decides what to ask for ---------- */
 const RTYPES = [
-  { id: "cam", n: "Camera footage", h: 3, d: 20, ph: "Which cameras, where, and what times?", c: ["SERVO", "BARS", "LCAM"] },
+  { id: "cam", n: "Camera footage", h: 3, d: 20, ph: "Which cameras, where, and what times?", c: ["SERVO", "BARS", "LCAM", "WCAM"] },
   { id: "logs", n: "System or device logs", h: 1, d: 6, ph: "Which system or device, and what period?", c: ["GATE", "PANEL", "PCODES"] },
   { id: "phonerec", n: "Phone records", h: 3, d: 24, ap: "phone", ph: "Whose phone, and why? The duty boss applies to the court for a production order.", c: ["TPHONE", "OPHONE", "NPHONE", "LPHONE", "GPHONE"] },
   { id: "download", n: "Phone download", h: 4, d: 30, ph: "Whose phone, and what are you looking for?", c: ["MPHONE", "JPHONE"] },
@@ -976,7 +982,7 @@ const RTYPES = [
   { id: "knock", n: "Area enquiries (door-knock)", h: 4, d: 8, ph: "Where, and what should the team ask?", c: ["DOORKNOCK"] },
   { id: "check", n: "Records check", h: 0, d: 0, ph: "Who or what should be checked?", c: ["LICENCE", "GTRAVEL", "HUNT"] }
 ];
-const RDESC = { SERVO: "the camera at the valley service station, on the road between the estate and Ashby town", BARS: "cameras at the bars in Ashby town, including The Oak Room and The Settler's Arms", GATE: "the estate gate keypad entry log", PANEL: "the gas panel log for the ferment room (fan and alarm)", PCODES: "the gas panel installer's records of which codes exist on the ferment room panel and who holds them", TPHONE: "Tess Haddon's phone records", OPHONE: "Owen Lisle's phone records", NPHONE: "Nadia Kerr's phone records", MPHONE: "Martin Kale's own phone", JPHONE: "Jordy Mason's own phone, by his consent", PRINT: "a forensic examination of the ferment room scene", GLASS: "a lab test of the wine glass from the bench (poison, drugs, prints)", TCAR: "Tess Haddon's red hatchback", OCAR: "Owen Lisle's silver sedan", NCAR: "Nadia Kerr's white ute", THOME: "a search of Tess Haddon's home", OHOME: "a search of Owen Lisle's home", NHOME: "a search of Nadia Kerr's home", MONEY: "the estate's financial records and bank accounts", DOORKNOCK: "door-knocking houses along the valley road near the estate gate", LICENCE: "driver licence checks on the people involved", LCAM: "the cameras at Leigh Morgan's apartment building in the city", LPHONE: "Leigh Morgan's phone records", GPHONE: "Grant Whitfield's phone records (the buyer from Te Awa Wine Group)", GTRAVEL: "airline and hotel records for Grant Whitfield", HUNT: "council permit records for night shooting or spotlighting near the estate" };
+const RDESC = { WCAM: "the estate's own cameras at the winery (front yard and rear loading door), on the recorder in Martin's office", SERVO: "the camera at the valley service station, on the road between the estate and Ashby town", BARS: "cameras at the bars in Ashby town, including The Oak Room and The Settler's Arms", GATE: "the estate gate keypad entry log", PANEL: "the gas panel log for the ferment room (fan and alarm)", PCODES: "the gas panel installer's records of which codes exist on the ferment room panel and who holds them", TPHONE: "Tess Haddon's phone records", OPHONE: "Owen Lisle's phone records", NPHONE: "Nadia Kerr's phone records", MPHONE: "Martin Kale's own phone", JPHONE: "Jordy Mason's own phone, by his consent", PRINT: "a forensic examination of the ferment room scene", GLASS: "a lab test of the wine glass from the bench (poison, drugs, prints)", TCAR: "Tess Haddon's red hatchback", OCAR: "Owen Lisle's silver sedan", NCAR: "Nadia Kerr's white ute", THOME: "a search of Tess Haddon's home", OHOME: "a search of Owen Lisle's home", NHOME: "a search of Nadia Kerr's home", MONEY: "the estate's financial records and bank accounts", DOORKNOCK: "door-knocking houses along the valley road near the estate gate", LICENCE: "driver licence checks on the people involved", LCAM: "the cameras at Leigh Morgan's apartment building in the city", LPHONE: "Leigh Morgan's phone records", GPHONE: "Grant Whitfield's phone records (the buyer from Te Awa Wine Group)", GTRAVEL: "airline and hotel records for Grant Whitfield", HUNT: "council permit records for night shooting or spotlighting near the estate" };
 const WHO = { tess: /\btess|haddon/i, owen: /\bowen|lisle/i, nadia: /\bnadia|\bkerr\b/i, martin: /\bmartin|victim|deceased|\bkale\b/i, jordy: /\bjordy|\bmason\b/i, callum: /\bcallum/i, hine: /\bhine\b|walker/i, priya: /\bpriya|\bnair\b|accountant/i, leigh: /\bleigh|\bmorgan\b|partner|girlfriend/i, grant: /\bgrant\b|whitfield|te awa|\bbuyer/i };
 function localMatch(type, txt) {
   const who = Object.keys(WHO).filter(k => WHO[k].test(txt)), has = r => r.test(txt);
@@ -987,8 +993,9 @@ function localMatch(type, txt) {
       if (has(/service station|servo|petrol|fuel|gas station|garage|valley road|the road|route|on the way|between/i)) ids.push("SERVO");
       if (has(/\bbars?\b|\bpubs?\b|oak room|settler|hotel|town|ashby|main street|council/i) && !has(/leigh|apartment|harbour/i)) ids.push("BARS");
       if (who.includes("leigh") || has(/apartment|harbour street|her (flat|building)|city/i)) ids.push("LCAM");
+      if (has(/winery|estate|yard|roller door|cellar|ferment|shed|loading|recorder|dvr|cam-?0?[12]/i) && !has(/gate camera|at the gate/i)) ids.push("WCAM");
       if (ids.length) return { ids };
-      if (has(/estate|winery|vineyard|gate|house|cellar|ferment|home|street|shop|office|road/i) || who.length) return { nil: "The team checked. No cameras cover that." };
+      if (has(/vineyard|gate|house|home|street|shop|office|road/i) || who.length) return { nil: "The team checked. No cameras cover that." };
       return { vague: "The team needs a place to start. Which cameras, and where?" };
     }
     case "logs": {

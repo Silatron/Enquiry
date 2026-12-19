@@ -9,7 +9,7 @@ const DOCS = {
   ROSTER: { n: "Plunge roster", src: "Scene", text: "Roster on the ferment room wall: \"Fri 21:30 plunge: Jordy\".", brief: "The roster on the ferment room wall: \"Fri 21:30 plunge: Jordy\".", tl: [T("Fri 21:30", "Jordy rostered to plunge tank 6")] },
   TABLET: { n: "Tank tablet", src: "Scene", text: "Last entry on the ferment room tablet: \"MK 23:05 T6 Brix 14.2, 28C, plunged\". There is no entry at 21:30.", brief: "Tank tablet log: last entry \"MK 23:05 T6 Brix 14.2, 28C, plunged\". No entry at 21:30.", tl: [T("Fri 23:05", "Martin logs tank 6 on the tablet (alive)"), T("Fri 21:30", "No plunge logged at 21:30")] },
   SHED: { n: "Bond shed gap", src: "Scene", text: "A gap of six cases in the stacked 2019 Reserve Syrah pallets in the bond shed.", brief: "Photo of the bond shed: six cases of 2019 Reserve Syrah missing from the stack.", tl: [] },
-  OFFICE: { n: "Martin's office", src: "Scene", text: "Martin's phone on its charger, desk lamp on. A sticky note: \"Deposit book, Mon 8am, Priya\". The top right drawer, labelled \"Events deposits\", is empty.", brief: "Martin's office: a sticky note \"Deposit book, Mon 8am, Priya\" and the empty drawer labelled \"Events deposits\".", tl: [] },
+  OFFICE: { n: "Martin's office", src: "Scene", text: "Martin's phone on its charger, desk lamp on. A sticky note: \"Deposit book, Mon 8am, Priya\". The top right drawer, labelled \"Events deposits\", is empty. A camera recorder on the shelf: CAM-01 shows the front yard, CAM-02 is black.", brief: "Martin's office: a camera recorder on the shelf (CAM-01 front yard, CAM-02 black); a sticky note \"Deposit book, Mon 8am, Priya\" and the empty drawer labelled \"Events deposits\".", tl: [] },
   DOOR: { n: "Ferment room door", src: "Scene", text: "Heavy steel door. A hasp on the outside with a steel peg on a chain. It can't be latched from inside and has no lock.", brief: "Photo of the ferment room door: a hasp and peg on the outside only.", tl: [] },
   PRINTPHOTO: { n: "Boot print photo", src: "Scene", text: "Partial boot print in the purple lees by tank 6: small, ribbed tread, worn left heel.", brief: "Photo of a partial boot print in the lees by tank 6: small, ribbed tread, worn left heel.", tl: [] },
   BLOOD: { n: "Platform blood", src: "Scene", text: "A small smear of blood on the steel lip of the tank 6 access platform, 1.2 m off the floor.", brief: "Photo of a smear of blood on the lip of the tank 6 platform.", tl: [] },
@@ -115,6 +115,17 @@ No texts or calls with Tess, Nadia or Owen on Friday or Saturday.`, brief: "Jord
   CS_4: { n: "Crime Stoppers tip", src: "Crime Stoppers, anonymous, Mon 08:10", text: "An anonymous caller who drives Ashby Valley Road to a late shift says that on Friday night, around midnight, a small red car with only one headlight pulled out of the Kale Estate drive in front of them and headed toward town. They didn't see the driver or the plate.", brief: "Anonymous tip: a small red car with one headlight pulled out of the estate drive around midnight on Friday.", tl: [] },
   CS_5: { n: "Crime Stoppers tip", src: "Crime Stoppers, anonymous, Mon 12:30", text: "An anonymous caller says Owen Lisle has been selling cases of Kale Estate wine cheap at the Ashby rugby club.", brief: "Anonymous tip: Owen has been selling estate wine cheap.", tl: [] },
   CS_6: { n: "Crime Stoppers tip", src: "Crime Stoppers, anonymous, Mon 16:00", text: "An anonymous caller says Martin Kale was in a row with a neighbour over water rights and the neighbour \"threatened him\". The caller won't say which neighbour.", brief: "Anonymous tip: a neighbour threatened Martin over water rights.", tl: [] },
+  WCAM: { n: "Winery camera footage", src: "Estate camera recorder, downloaded by the installer", text: `CAM-01, front yard and main roller door. Records on movement only. It doesn't cover the side track that runs off the drive to the bond shed and the rear loading door.
+Fri 16:59  Martin's white ute pulls up at the roller door. He carries a box inside, then drives up to the house at 17:06.
+Fri 17:12 to 21:58  Barbecue guests and staff in the yard (38 clips). Leaving: a white ute 21:39, a motorbike 21:54, a red hatchback 22:04.
+Fri 23:01  Martin walks down from the house with a torch and a glass of red, unlocks the front door and goes in alone.
+No more movement until Sat 07:32: a motorbike pulls up.
+CAM-02, rear loading door by the ferment room corridor: VIDEO LOSS since Sat 14 Mar 09:12.
+Recorder notes field: "Rear cam out - TH to ring installer".`, brief: "Winery camera: CAM-01 (front yard) shows Martin walking in alone at 23:01 with a torch and a glass of red, and no more movement until a motorbike at 07:32; it doesn't cover the side track to the bond shed and the rear loading door. CAM-02 (rear loading door) has had no picture since 14 March; recorder note \"Rear cam out - TH to ring installer\".", tl: [T("Fri 16:59", "Martin's ute back at the winery (winery camera)"), T("Fri 22:04", "Red hatchback leaves the yard (winery camera)"), T("Fri 23:01", "Martin walks into the winery alone (winery camera)"), T("Sat 07:32", "Motorbike pulls up in the yard (winery camera)")] },
+  WCAMX: { n: "Winery camera footage", src: "Estate camera recorder, downloaded by the installer", text: `The recorder keeps about 48 hours and records over itself. By the time the installer downloaded it, Friday night was gone. The earliest clip left is Sunday 17:20.
+CAM-01 covers the front yard and main roller door, on movement only, but not the side track to the bond shed and the rear loading door.
+CAM-02, rear loading door by the ferment room corridor: VIDEO LOSS since Sat 14 Mar 09:12.
+Recorder notes field: "Rear cam out - TH to ring installer".`, brief: "Winery camera: Friday night was recorded over before it was downloaded. CAM-02 (rear loading door) has had no picture since 14 March; recorder note \"Rear cam out - TH to ring installer\".", tl: [] },
   LPHONE: { n: "Leigh's phone records", src: "Phone company", text: "Leigh Morgan's phone: on the city centre tower from 17:50 Friday to 08:45 Saturday, about an hour's drive from the estate. Never on a valley tower. Calls: Martin to her at 20:04, 5 minutes. Texts with her sister until 22:56. First use on Saturday at 07:10.", brief: "Leigh's phone records: on the city centre tower from 17:50 Friday to 08:45 Saturday, never in the valley; Martin rang her at 20:04 for 5 minutes; texts with her sister until 22:56.", tl: [T("Fri 22:56", "Leigh's last text of the night, from the city (her phone records)")] },
   LCAM: { n: "Leigh's apartment cameras", src: "Harbour Street Apartments, building manager", text: "Garage camera: Leigh Morgan's grey Corolla comes in at 18:31 Friday and doesn't move until 09:02 Saturday. The garage has one way in and out, and it's on camera. Lobby camera: she takes a food delivery at the front door at 21:14. Her door fob isn't used again until 08:58 Saturday.", brief: "Leigh's apartment cameras: her car in the garage from 18:31 Friday to 09:02 Saturday; she takes a food delivery at 21:14; her fob isn't used again until 08:58.", tl: [T("Fri 21:14", "Leigh takes a food delivery at her city apartment (camera)")] },
   GPHONE: { n: "Grant Whitfield's phone records", src: "Phone company", text: "Grant Whitfield's phone: on central Auckland towers from 17:30 Friday to 09:45 Saturday, more than 400 km from the estate. He texted Martin at 21:37, then rang his manager at 21:41 for 18 minutes. No other contact with Martin.", brief: "Grant Whitfield's phone records: on central Auckland towers from 17:30 Friday to 09:45 Saturday; texted Martin at 21:37, then rang his manager for 18 minutes.", tl: [T("Fri 21:41", "Grant Whitfield rings his manager from Auckland (phone records)")] },
@@ -154,7 +165,7 @@ const SCENE = [
   { id: "tablet", n: "Tank tablet", x: "Last entry \"MK 23:05 T6 Brix 14.2, 28C, plunged\". Nothing at 21:30.", pin: "TABLET" },
   { id: "roster", n: "Roster on the wall", x: "\"Fri 21:30 plunge: Jordy\".", pin: "ROSTER" },
   { id: "glass", n: "Wine glass", x: "A glass of red wine on the bench, about half full. Nobody has touched it since the crew arrived.", exhibit: 1 },
-  { id: "office", n: "Martin's desk", x: "Desk lamp on. Sticky note on the monitor: \"Deposit book, Mon 8am, Priya\". The top right drawer, labelled \"Events deposits\", is empty.", pin: "OFFICE", unlock: "priya" },
+  { id: "office", n: "Martin's desk", x: "Desk lamp on. Sticky note on the monitor: \"Deposit book, Mon 8am, Priya\". The top right drawer, labelled \"Events deposits\", is empty. On the shelf behind the desk, a small camera recorder shows two tiles: CAM-01, the front yard, and CAM-02, black.", pin: "OFFICE", unlock: "priya" },
   { id: "mphone", n: "Martin's phone", x: "Martin's phone, on its charger at the end of the desk. The lock screen shows one missed call at 23:38 and asks for a 6-digit PIN.", exhibit: 1, seize: 1 },
   { id: "diary", n: "Desk diary", x: "Martin's desk diary for this year. Inside the front cover, in his handwriting: \"New phone PIN: month and year of our first vintage.\"" },
   { id: "vphoto", n: "Framed photo", x: "A framed photo of Martin and a small crew around the first bins of grapes. The brass plate reads \"Our first vintage\". No date on it." },
@@ -187,6 +198,7 @@ const ENQ = [
   { id: "THOME", n: "Search of Tess's home", h: 4, d: 10, ap: "search", who: "tess" },
   { id: "OHOME", n: "Search of Owen's home", h: 4, d: 10, ap: "search", who: "owen" },
   { id: "NHOME", n: "Search of Nadia's home", h: 4, d: 10, ap: "search", who: "nadia" },
+  { id: "WCAM", n: "Winery camera footage", h: 2, d: 6 },
   { id: "LPHONE", n: "Phone records: Leigh", h: 3, d: 24, ap: "phone", who: "leigh" },
   { id: "LCAM", n: "Leigh's apartment cameras", h: 2, d: 20 },
   { id: "GPHONE", n: "Phone records: Grant Whitfield", h: 3, d: 24, ap: "phone", who: "grant" },
@@ -234,6 +246,7 @@ const TRUTH = [
   ["Fri 22:05", "Tess leaves; home by 22:31.", ["GATE", "SERVO"]],
   ["Fri 22:10", "Owen comes in on his code and takes six cases of Reserve. Out at 22:31.", ["GATE", "SHED", "OTHEFT", "OCAR"]],
   ["Fri 22:40", "Martin texts Owen: bring it back or I call the police.", ["MPHONE"]],
+  ["Fri 23:01", "Martin walks into the winery alone for his rounds.", ["WCAM"]],
   ["Fri 23:05", "Martin logs tank 6. Last phone unlock 23:07.", ["TABLET", "MPHONE"]],
   ["Fri 23:15", "Tess drives back without telling Callum.", ["TPHONE", "SERVO"]],
   ["Fri 23:38", "Tess rings Martin from the road. No answer.", ["MPHONE", "TPHONE"]],
@@ -330,7 +343,7 @@ const TEAMS = [
    src: list of sources; each source is a list of codes any one of which satisfies it. */
 const PARTS = [
   { id: "notacc", n: "How he died", q: "What shows how Martin died, and that it wasn't an accident?", src: [["PM"], ["PANEL"]], fail: "Nothing here proves this wasn't an accident." },
-  { id: "time", n: "When it happened", q: "What narrows down when it happened?", src: [["PANEL"], ["TABLET", "MPHONE", "JPHONE"]], fail: "Your time window is only the post-mortem's. Narrow it." },
+  { id: "time", n: "When it happened", q: "What narrows down when it happened?", src: [["PANEL"], ["TABLET", "MPHONE", "JPHONE", "WCAM"]], fail: "Your time window is only the post-mortem's. Narrow it." },
   { id: "who", n: "How it was done", q: "How was it done, and who had the means to do it that way?", src: [["PANEL"], ["NCODES", "CB_NADIA", "PCODES"]], fail: "You haven't shown how it was done, or who could have done it that way." },
   { id: "present", acc: 1, n: "{who} had the opportunity", q: "What puts {who} there at the time?", src: [["GATE"], ["MPHONE", "TPHONE", "SERVO", "HINE", "CB_HINE", "TCAR", "OSAW", "CB_OWEN", "CLIGHT", "TLIGHT"]], fail: "Nothing independent puts your suspect there at the time." },
   { id: "inside", acc: 1, n: "{who} linked to the act", q: "What links {who} to the act itself, not just the place?", src: [["PRINT", "TCAR+TADMIT"], ["THOME", "TCAR", "TADMIT"]], fail: "Being on the property isn't the same as doing it." },
@@ -338,7 +351,7 @@ const PARTS = [
   { id: "intent", acc: 1, opt: "Optional, needed for murder.", n: "Intent", q: "What shows {who} meant Martin to die, or knew he would?", src: [["PEG", "CB_JORDY", "THOME+PANEL"]], fail: "" },
   { id: "lies", acc: 1, opt: "Optional.", n: "{who}'s accounts", q: "Each version {who} gave, and which you accept", src: [["TL1", "TL2", "TL3", "TADMIT"]], fail: "Which of their accounts do you accept, and why?" },
   { id: "tess", rule: "tess", n: "Tess ruled out", q: "Why it wasn't Tess", src: [["NONE"]], fail: "" },
-  { id: "owen", rule: "owen", n: "Owen ruled out", q: "Why it wasn't Owen", src: [["GATE", "SERVO", "OPHONE"], ["TABLET", "MPHONE", "JPHONE"]], fail: "Owen was there, lied and had a reason. You haven't dealt with him." },
+  { id: "owen", rule: "owen", n: "Owen ruled out", q: "Why it wasn't Owen", src: [["GATE", "SERVO", "OPHONE"], ["TABLET", "MPHONE", "JPHONE", "WCAM"]], fail: "Owen was there, lied and had a reason. You haven't dealt with him." },
   { id: "nadia", rule: "nadia", n: "Nadia ruled out", q: "Why it wasn't Nadia", src: [["BARS", "NBAR"], ["NPHONE", "SERVO"]], fail: "Nadia lied about her night. Where was she?" },
   { id: "jordy", rule: "jordy", n: "Jordy ruled out", q: "Why it wasn't Jordy", src: [["BARS", "GATE"], ["JACCT", "PANEL+PM"]], fail: "Jordy found him and has questions to answer. You haven't dealt with him." },
   { id: "leigh", rule: "leigh", n: "Leigh ruled out", q: "Why it wasn't Leigh", src: [["LPHONE"], ["LCAM"]], fail: "Leigh gains NZ$450,000 from his death. Where was she?" },

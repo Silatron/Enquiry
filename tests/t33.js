@@ -1,0 +1,23 @@
+// Winery camera: Martin walks in alone at 23:01; the rear door camera is down; Friday is recorded over if asked for too late.
+const {JSDOM}=require("jsdom");const fs=require("fs");const path=(require("path").join(__dirname,"..","public")+"/");
+const html=fs.readFileSync(path+"index.html","utf8").replace(/<script src="(\w+\.js)"><\/script>/g,(m,f)=>"<script>"+fs.readFileSync(path+f,"utf8")+"</script>").replace(/<link[^>]+>/g,"").replace('<script src="photos/manifest.js"></script>','<script>window.PHOTO_FILES={scene:{},people:{},detective:{},evidence:{wcam:"photos/evidence/wcam.jpg"}};</script>');
+const errs=[];const dom=new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://example.test/",beforeParse(w){w.onerror=(m)=>errs.push(String(m));}});
+const E=dom.window.__enquiry,C=E.CASE;let ok=0,bad=0;const check=(n,c)=>{if(c){ok++;console.log(" ok  ",n)}else{bad++;console.log(" FAIL",n)}};
+E.openEnquiry();const S=E.S;const ids=(t,x)=>((E.localMatch(t,x)||{}).ids||[]).join(",");
+check("winery cameras can be asked for",ids("cam","the estate's own cameras at the winery, front yard and rear door")==="WCAM");
+check("bar cameras unchanged",ids("cam","the bars in Ashby")==="BARS");
+check("the desk shows a camera recorder",/CAM-01/.test(C.SCENE.find(i=>i.id==="office").x));
+check("footage shows Martin going in alone at 23:01",/23:01 +Martin walks down from the house/.test(C.DOCS.WCAM.text));
+check("it doesn't show Tess arriving",!/23:4|00:0/.test(C.DOCS.WCAM.text));
+check("rear door camera is down",/VIDEO LOSS/.test(C.DOCS.WCAM.text));
+check("counts toward when it happened",C.PARTS.find(p=>p.id==="time").src[1].includes("WCAM"));
+S.orders.push({id:"WCAM",n:"Winery camera footage",h:2,d:6,at:600,status:"landed",landedAt:960});S.pinned.push("WCAM");
+check("asked for on Day 1: Friday night is there",E.docCard("WCAM",{open:true}).textContent.includes("23:01"));
+check("the still shows on the card",!!E.docCard("WCAM",{open:true}).querySelector("img.evmedia"));
+check("clean evidence when asked early",E.cleanCodes().has("WCAM"));
+S.orders.find(o=>o.id==="WCAM").at=1440+17*60;
+const late=E.docCard("WCAM",{open:true}).textContent;
+check("asked for on Sunday evening: recorded over",/recorded over|records over/.test(late)&&!/23:01/.test(late));
+check("recorded-over footage proves nothing",!E.cleanCodes().has("WCAM"));
+check("no page errors",!errs.length);if(errs.length)console.log(errs);
+console.log("ok",ok,"bad",bad);process.exit(0);
