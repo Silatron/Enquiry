@@ -1549,7 +1549,17 @@ function fillVoices() {
   sel.value = opts.some(o => o[0] === voicePick) ? voicePick : opts[0][0];
 }
 $("voice").addEventListener("change", e => { voicePick = e.target.value; try { localStorage.setItem(VKEY, voicePick); } catch (x) {} stopVoice(); });
-function unlockPhoneVoice() { if (synthUnlocked || !("speechSynthesis" in window)) return; try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); synthUnlocked = true; } catch (e) {} }
+/* iPhones only let a page play sound that a tap started. Interview answers arrive later, so the first tap
+   primes one audio player that every recorded voice line then reuses. */
+let clipAudio = null, clipAudioPrimed = false;
+const SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+function primeClipAudio() {
+  if (clipAudioPrimed || typeof Audio === "undefined") return;
+  try { clipAudio = clipAudio || new Audio(); clipAudio.src = SILENT_WAV; const pr = clipAudio.play(); clipAudioPrimed = true; if (pr && pr.catch) pr.catch(() => { clipAudioPrimed = false; }); } catch (e) {}
+}
+document.addEventListener("pointerdown", primeClipAudio, { capture: true });
+document.addEventListener("touchend", primeClipAudio, { capture: true });
+function unlockPhoneVoice() { primeClipAudio(); if (synthUnlocked || !("speechSynthesis" in window)) return; try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); synthUnlocked = true; } catch (e) {} }
 function stopVoice() { stopClip(); try { if (tts) tts.stop(); } catch (e) {} try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {} talking(false); }
 /* Recorded clips. Drop public/clips/<person>/<CLIP_ID>.mp4 (talking face) or .mp3 (voice only) and the
    line plays that file; a line with no file falls back to Claude's or the phone's voice. */
@@ -1570,7 +1580,7 @@ function playClip(file, fallback) {
     m.style.cssText = "object-fit:cover;aspect-ratio:4/5;background:#222;display:block";
     if (face) { m.style.width = (face.offsetWidth || 200) + "px"; face.style.display = "none"; }
     box.insertBefore(m, face || null);
-  } else if (file.a) m = new Audio(file.a);
+  } else if (file.a) { m = clipAudio || (clipAudio = new Audio()); m.src = file.a; }
   else return fallback();
   clipEl = m;
   m.onplay = () => { if (clipEl === m) talking(true); };
@@ -1653,7 +1663,10 @@ function startIV(k, mode) {
   else first = CLIP[k][P.lawyer && c.ids.greetLaw ? c.ids.greetLaw : c.ids.greet];
   if (first) { P.hist.push({ t: "a", x: first.line, k: first.id }); P.mood = moodOf(first.mood); addPoints(k, first.id, 0, false); }
   $("iv").hidden = false; $("faceBox").innerHTML = faceSVG(k);
-  save(); renderIV(); if (first) speak(first.line, first.id);
+  save(); renderIV();
+  { const n = Object.keys((((window.PHOTO_FILES || {}).clips || {})[k]) || {}).length;
+    if (n) sys(c.short + " has a recorded voice for " + n + " lines in this test, with the Replay button to hear a line again. Other lines use the phone's voice." + ($("voice").value === "off" ? " Voice is off: turn it on at the top to hear it." : "")); }
+  if (first) speak(first.line, first.id);
 }
 function endIV() {
   if (busy) return; cancelSilence(false); stopVoice();
