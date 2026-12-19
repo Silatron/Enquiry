@@ -138,7 +138,7 @@ const STATE = {
 
 /* Scene walkthrough. pin: the board item it gives. unlock: people unlocked. */
 const SCENE = [
-  { id: "body", n: "Body", x: "Martin Kale lies face up in the ferment room doorway, arms out to his sides. There is nothing in the doorway he could have hit.", note: "Zoom in on his head before you decide anything.", gone: "Martin's body went to the mortuary after the Day 1 scene exam. The scene examiner's photos show him face up in the doorway, arms out to his sides, with nothing in the doorway he could have hit.", head: "A swollen, split bruise runs across his forehead, with one straight edge to it, as if he hit a hard edge. His face and the front of his neck look darker and blotchy, while the backs of his hands are pale." },
+  { id: "body", n: "Body", x: "Martin Kale lies face up in the ferment room doorway, arms out to his sides.", gone: "Martin's body went to the mortuary after the Day 1 scene exam. The scene examiner's photos show him face up in the doorway, arms out to his sides.", head: "A swollen, split bruise runs across his forehead. One edge of it is straight. His face and the front of his neck look darker and blotchy, while the backs of his hands are pale." },
   { id: "platform", n: "Tank 6 platform", x: "A small smear of blood on the steel lip of the access platform, 1.2 m off the floor.", pin: "BLOOD" },
   { id: "lees", n: "Lees by tank 6", x: "A partial boot print in the purple grape sediment: small, ribbed tread, worn left heel.", pin: "PRINTPHOTO" },
   { id: "tool", n: "Plunging tool", x: "Lying on the floor 2 m from tank 6. He was working when something stopped him." },

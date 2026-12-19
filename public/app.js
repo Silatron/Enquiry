@@ -528,9 +528,9 @@ function viewIntro(v) {
     const r0 = el("div", "row");
     const back = el("button", "btn2", S.scene.walking ? "Back into the scene" : "Look again"); back.onclick = () => { S.scene.walking = true; save(); openScene(); }; r0.append(back);
     if (S.scene.head) { const t = el("button", "btn2", "Think it through"); t.onclick = thinkItThrough; r0.append(t); }
-    if (S.scene.head && !S.scene.locked) { const l = el("button", "btn2", "Shut the scene down"); l.onclick = () => lockScene(); r0.append(l); }
+    if (!S.scene.locked) { const l = el("button", "btn2", "Shut the scene down"); l.onclick = () => lockScene(); r0.append(l); }
     v.append(r0);
-    if (S.scene.locked) v.append(el("p", "doc", "You noted the head injury as suspicious and shut the scene down at " + fmt(S.scene.lockedAt, true) + " for a homicide investigation. Nobody goes in or out without signing the scene log."));
+    if (S.scene.locked) v.append(el("p", "doc", "You shut the scene down at " + fmt(S.scene.lockedAt, true) + " as a possible homicide. Nobody goes in or out without signing the scene log."));
     v.append(el("p", null, S.scene.locked ? "Open the homicide enquiry when you're ready." : "Does this need an enquiry?"));
   }
   const r = el("div", "row");
@@ -714,7 +714,7 @@ function viewScene(v) {
   if (seen.length) v.append(el("h3", null, "What you examined"));
   for (const it of seen) {
     const c = el("div", "card"); c.append(el("h3", null, it.n));
-    const body = el("div", "doc", it.x + (it.id === "body" && S.scene.head ? " " + it.head : "")); { const ph = photoOf(it.id); body.append(el("span", ph ? "tag ok" : "tag", ph ? "Photo " + ph.n + (it.pin ? ", on the board" : "") : "Not photographed")); } if ((S.scene.bagged || []).includes(it.id)) body.append(el("span", "tag ok", "Bagged as an exhibit"));
+    const body = el("div", "doc", it.x + (it.id === "body" && S.scene.head ? " " + it.head : "")); { const ph = photoOf(it.id); body.append(el("span", ph ? "tag ok" : "tag", ph ? "Photo " + ph.n + (it.pin ? ", on the board" : "") : it.head ? "Body not photographed" : "Not photographed")); const hp = it.head && photoOf("head"); if (hp) body.append(el("span", "tag ok", "Injury close-up: photo " + hp.n)); } if ((S.scene.bagged || []).includes(it.id)) body.append(el("span", "tag ok", "Bagged as an exhibit"));
     c.append(body); v.append(c);
   }
   const ex = (S.scene.photos || []).filter(ph => !ph.id);
@@ -868,7 +868,7 @@ function closeUp(p, s, it, first) {
     const paintCam = (raised) => {
       cr.replaceChildren(); const ph = photoOf(it.id);
       if (ph) { cr.append(el("span", "tag ok", "Photo " + ph.n + " taken" + (it.pin ? ", on the board" : ", in your scene photos"))); fr.classList.remove("finder"); return; }
-      if (!raised) { fr.classList.remove("finder"); cr.append(el("span", "muted", "Not photographed. Nothing is logged until you take a photo.")); const cb = el("button", "btn2", "Camera"); cb.onclick = () => paintCam(true); cr.append(cb); return; }
+      if (!raised) { fr.classList.remove("finder"); cr.append(el("span", "muted", (it.head ? "No photo of the body yet." : "Not photographed.") + " Nothing is logged until you take a photo.")); const cb = el("button", "btn2", "Camera"); cb.onclick = () => paintCam(true); cr.append(cb); return; }
       fr.classList.add("finder");
       const tb = el("button", "btn", "Take photo"); tb.onclick = () => { takePhoto(p, s, p.spots.indexOf(s)); paintCam(false); };
       const pb = el("button", "btn3", "Put camera away"); pb.onclick = () => paintCam(false); cr.append(tb, pb);
@@ -883,12 +883,9 @@ function closeUp(p, s, it, first) {
         else hf.innerHTML = p.art.replace(/viewBox="[^"]*"/, 'viewBox="222 562 80 53"').replace('preserveAspectRatio="none"', 'preserveAspectRatio="xMidYMid slice"');
         hd.append(hf, el("div", "doc", it.head));
         const hc = el("div", "row camrow"); hd.append(hc);
-        const paintHC = () => { hc.replaceChildren(); const hp = photoOf("head"); if (hp) { hc.append(el("span", "tag ok", "Photo " + hp.n + " taken: close-up of the forehead injury, in your scene photos")); return; } if (S.phase !== "intro") return; const hb2 = el("button", "btn2", "Photograph the injury"); hb2.onclick = () => { photoHead(); paintHC(); }; hc.append(hb2); };
+        const paintHC = () => { hc.replaceChildren(); const hp = photoOf("head"); if (hp) { hc.append(el("span", "tag ok", "Photo " + hp.n + " taken: close-up of the forehead injury only, in your scene photos")); return; } if (S.phase !== "intro") return; const hb2 = el("button", "btn2", "Photograph the injury"); hb2.onclick = () => { photoHead(); paintHC(); }; hc.append(hb2); };
         paintHC();
         const tr = el("div", "row"); const tb = el("button", "btn2", "Think it through"); tb.onclick = () => thinkItThrough(); tr.append(tb); hd.append(tr);
-        const lr = el("div", "row"); hd.append(lr);
-        const paintLock = () => { lr.replaceChildren(); if (S.scene.locked) lr.append(el("span", "tag ok", "Noted as suspicious. Scene shut down for a homicide investigation.")); else if (S.phase === "intro") { const lb = el("button", "btn", "Note it as suspicious and shut the scene down"); lb.onclick = () => lockScene(paintLock); lr.append(lb); } };
-        paintLock();
       };
       if (S.scene.head) showHead();
       else { const hb = el("button", "btn2", "Look closer at his head"); hb.onclick = () => { S.scene.head = 1; save(); showHead(); }; const hr = el("div", "row"); hr.append(hb); hd.append(hr); }
@@ -1320,7 +1317,7 @@ function viewDebrief(v) {
     if (sd) f.append(el("li", null, "Statements you followed up: " + pr + " of " + sd + (pr / sd >= .7 ? ". You tested what people told you." : ". Asking how someone knows a time, or who else was there, is where accounts firm up or fall apart."))); }
   { const th = S.think || {}, asked = [0, 1].filter(i => (th[i] || []).length); if (asked.length) { const right = asked.filter(i => REASON[i].o[th[i][0]] && REASON[i].o[th[i][0]][1]).length; f.append(el("li", null, right === asked.length ? "When you thought it through at the scene, you read " + (asked.length === 2 ? "both the injury and where he lay" : asked[0] === 0 ? "the injury" : "where he lay") + " the right way." : right ? "When you thought it through at the scene, you got one of the two calls right. The other is worth another look next time." : "When you thought it through at the scene, your first calls on the injury and where he lay didn't fit what the body showed.")); } }
   f.append(el("li", null, S.scene.head ? "You looked closely at his head at the scene" + (photoOf("head") ? " and photographed the injury" : "") + ", where the forehead injury was the first sign this wasn't an accident." : "You didn't look closely at his head at the scene. The forehead injury was the first sign this wasn't an accident."));
-  f.append(el("li", null, S.scene.locked ? "You shut the scene down as soon as the injury looked wrong, so the boot print in the lees survived for the forensic team." : S.pinned.includes("PRINTPHOTO") ? "The scene wasn't shut down, so the boot print was trampled. Your own photo of it was all the forensic team had to match." : "The scene wasn't shut down, so the boot print in the lees was trampled before anyone could match it."));
+  f.append(el("li", null, S.scene.locked ? "You shut the scene down before anyone else walked through, so the boot print in the lees survived for the forensic team." : S.pinned.includes("PRINTPHOTO") ? "The scene wasn't shut down, so the boot print was trampled. Your own photo of it was all the forensic team had to match." : "The scene wasn't shut down, so the boot print in the lees was trampled before anyone could match it."));
   if (S.pinned.includes("GLASS")) f.append(el("li", null, "You had the wine tested and ruled out poison."));
   { const cc2 = cleanCodes(); if (cc2.has("PCODES")) f.append(el("li", null, "You checked with the panel installer who holds a manager code, rather than relying on a staff member's word.")); else if (cc2.has("NCODES") || cc2.has("CB_NADIA")) f.append(el("li", null, "You relied on Nadia's word for who holds the manager code. The panel installer's records would have confirmed it, and closed off the old technician code.")); }
   { const xs = S.clashes || [], real = xs.filter(x => realClash(x.a, x.b)), seen = new Set(real.map(x => realClash(x.a, x.b)));
@@ -2073,7 +2070,7 @@ function start(data) {
   setInterval(renderClock, 1000);
   connectClaude();
 }
-window.__enquiry = { get S() { return S; }, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, ask: q => ask(q), skip, set sample(s) { sample = s; } };
+window.__enquiry = { get S() { return S; }, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, ask: q => ask(q), skip, set sample(s) { sample = s; } };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) try { hot.snapshot(() => S); } catch (e) {}
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
