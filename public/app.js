@@ -39,7 +39,7 @@ function fresh() {
     const c = C.PEOPLE[k];
     P[k] = { rap: c.start, pre: 0, lay: Object.fromEntries(Object.keys(c.lay).map(n => [n, 1])), shown: [], pending: [], hist: [], closedRun: 0, lastTag: "", mood: "calm", flags: [], adopted: [], cautionGiven: false, uncaut: 0, justCautioned: false, recentStock: [], usedExt: [], played: [], probed: [], set: [], inSession: false, sessions: 0, lawyer: false, dumpNC: false, unavail: 0, mode: "", pretextN: 0, freeUsed: false, mentioned: [], warn3: "", sulkyN: 0, over: false, paused: false, timeWeak: false, clock: false };
   }
-  return { v: 1, poiMarks: [], phase: "intro", g0: 8 * 60, r0: Date.now(), skip: 0, extra: 0, orders: [], pinned: [], seenDocs: [], alerts: [], scene: { seen: [], walking: false, walks: 0 }, P, marked: [], logged: [], craft: 0, craftLog: [], file: { att: {}, finding: "", weak: "", summary: "" }, reviews: [], sendBacks: 0, wrongNames: 0, outcome: null, bonusDays: 0, wrapDone: false, tab: "board", notes: [], intel: [], intelDone: [], loe: [], jobs: {}, job: null, briefDone: [], clashes: [] };
+  return { v: 1, pace: "real", poiMarks: [], phase: "intro", g0: 8 * 60, r0: Date.now(), skip: 0, extra: 0, orders: [], pinned: [], seenDocs: [], alerts: [], scene: { seen: [], walking: false, walks: 0 }, P, marked: [], logged: [], craft: 0, craftLog: [], file: { att: {}, finding: "", weak: "", summary: "" }, reviews: [], sendBacks: 0, wrongNames: 0, outcome: null, bonusDays: 0, wrapDone: false, tab: "board", notes: [], intel: [], intelDone: [], loe: [], jobs: {}, job: null, briefDone: [], clashes: [] };
 }
 function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
 function save() { try { checkNewPeople(); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -399,7 +399,7 @@ function renderClock() {
   const un = S.alerts.filter(a => !a.read).length;
   $("badge").hidden = !un; $("badge").textContent = un;
   const dis = S.phase === "intro";
-  $("skip1").disabled = dis; $("skipNext").disabled = dis;
+  $("skip1").disabled = dis; $("skipNext").disabled = dis; $("skip1").hidden = $("skipNext").hidden = S.pace === "real";
 }
 function renderAll() {
   renderClock(); renderTabs();
@@ -436,12 +436,22 @@ function viewSetup(v) {
   const mk = (id, lab, ph) => { const w = el("label", "field"); w.append(el("span", null, lab)); const i = el("input"); i.type = "text"; i.id = id; i.placeholder = ph; i.maxLength = 24; i.autocomplete = "off"; w.append(i); return [w, i]; };
   const [w1, i1] = mk("meFirst", "First name", "e.g. Sam"); const [w2, i2] = mk("meLast", "Surname", "e.g. Rewiti");
   v.append(w1, w2);
+  const pc = el("div", "card"); pc.append(el("h3", null, "How do you want to play?"));
+  const pace = { v: (S.meDraft && S.meDraft.pace) || "real" };
+  const pr = el("div", "chips"); pr.setAttribute("role", "radiogroup"); pr.setAttribute("aria-label", "Pace");
+  for (const [id, lab, line] of [["real", "Real time", "The clock runs with yours. Results take real hours to come back, so the case runs over a few days. Come back when your phone says something's landed."], ["quick", "Quick play", "You can skip ahead to the next result. Good for testing."]]) {
+    const b = el("button", "chip", lab); b.type = "button"; b.setAttribute("role", "radio"); b.dataset.pace = id; b.title = line;
+    b.onclick = () => { pace.v = id; for (const x of pr.children) x.setAttribute("aria-checked", x.dataset.pace === id ? "true" : "false"); note.textContent = line; };
+    pr.append(b);
+  }
+  const note = el("p", "muted"); pc.append(pr, note); v.append(pc);
+  pr.children[pace.v === "quick" ? 1 : 0].click();
   const go = el("button", "btn", "Start the case"); const r = el("div", "row"); r.append(go); v.append(r);
   go.onclick = () => {
     const first = i1.value.trim(), last = i2.value.trim();
     if (!pick.look) return toast("Pick a detective first.");
     if (!first || !last) return toast("Give your detective a first name and a surname.");
-    S.me = { first, last, look: pick.look }; save(); renderAll();
+    S.me = { first, last, look: pick.look }; S.pace = pace.v; save(); renderAll();
   };
 }
 const RADIO_LINES = [
@@ -1087,7 +1097,7 @@ Return only: {"ids":[ids],"vague":true|false}`, { modelTier: "default", cache: f
 }
 function viewEnq(v) {
   v.append(el("h2", null, "Requests"));
-  v.append(el("p", "muted", left() + " of " + total() + " team hours left. Ask for anything you think will help, in your own words. A request that turns up nothing still costs the hours. Phone records, vehicle exams and searches need the duty boss, who wants grounds."));
+  v.append(el("p", "muted", left() + " of " + total() + " team hours left. Ask for anything you think will help, in your own words. A request that turns up nothing still costs the hours. Phone records, vehicle exams and searches need the duty boss, who wants grounds." + (S.pace === "real" ? " Results come back in real time, so plan around the wait." : "")));
   const b = el("button", "btn", "Make a request"); b.onclick = () => newRequest(); v.append(el("div", "row")); v.lastChild.append(b);
   const mine = S.orders.filter(o => o.id !== "PM");
   v.append(el("h3", null, "Your requests"));
@@ -1411,6 +1421,7 @@ function openMenu() {
     box.append(el("h2", null, "More"));
     box.append(el("p", "muted", "Team hours used: " + used() + " of " + total() + ". Interview craft so far: " + S.craft + "."));
     const al = el("button", "btn2", "Alerts"); al.onclick = () => { closeSheet(); openAlerts(); };
+    if (S.pace === "real" && S.phase !== "intro") { const qp = el("button", "btn3", "Switch to quick play"); qp.onclick = () => { S.pace = "quick"; save(); closeSheet(); renderAll(); toast("Quick play: you can now skip ahead to the next result. This can't be switched back."); }; box.append(el("div", "row")); box.lastChild.append(qp); }
     const rs = el("button", "btn2", "Start the case again"); rs.onclick = () => { if (rs.dataset.sure) { closeSheet(); restart(); } else { rs.dataset.sure = 1; rs.textContent = "Tap again to wipe this case and start over"; } };
     const cl = el("button", "btn", "Close"); cl.onclick = closeSheet;
     const r = el("div", "row"); r.append(al, rs, cl); box.append(r);
@@ -2114,7 +2125,7 @@ function fix(d) {
 function start(data) {
   S = fix(data || load());
   $("bellBtn").onclick = openAlerts; $("menuBtn").onclick = openMenu;
-  $("skip1").onclick = () => skip(60); $("skipNext").onclick = skipNext;
+  $("skip1").onclick = () => { if (S.pace === "real") return; skip(60); }; $("skipNext").onclick = () => { if (S.pace === "real") return; skipNext(); };
   tick(true); renderAll();
   setInterval(() => tick(false), 5000);
   setInterval(renderClock, 1000);
