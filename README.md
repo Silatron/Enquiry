@@ -57,7 +57,7 @@ Set these in `.env` locally, or in Vercel's Environment Variables.
 
 Drop image files (`.jpg`, `.png`, `.webp`) into these folders, named exactly as below. The game uses a photo when it finds one and keeps the drawing when it doesn't. Refresh the page to see a new photo locally. On Vercel, push the photo and the link updates.
 
-**Faces** go in `public/photos/people/`, cropped square-ish (about 200 by 220):
+**Faces** go in `public/photos/people/`, cropped to about 10 by 11 (the game's are 500 by 550):
 
 | File name | Person |
 |---|---|
@@ -69,6 +69,10 @@ Drop image files (`.jpg`, `.png`, `.webp`) into these folders, named exactly as 
 | `hine.jpg` | Hine Walker |
 | `priya.jpg` | Priya Nair |
 | `leigh.jpg` | Leigh Morgan |
+
+**Detective faces** for the character pick go in `public/photos/detective/`, square (about 200 by 200): `a.jpg` to `d.jpg`, in the order the four detectives are listed.
+
+All eight people and all four detectives have photos as of 19 December.
 
 **Scene panoramas** go in `public/photos/scene/`, as wide images of about 3.4 to 1 (for example 2400 by 700):
 

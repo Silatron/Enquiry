@@ -408,6 +408,8 @@ const LOOKS = [
   { id: "d", n: "Look 4", skin: "#f0d2b8", hair: "#a0632e", style: "short", jacket: "#2e4436", line: "Transferred in from the city. Calm under pressure." }
 ];
 function lookSvg(L) {
+  const ph = ((window.PHOTO_FILES || {}).detective || {})[L.id];
+  if (ph) return '<img class="lookphoto" src="' + ph + '" width="72" height="72" alt="" aria-hidden="true" style="border-radius:16px;object-fit:cover">';
   const hair = { long: '<path d="M30 46c0-22 12-32 30-32s30 10 30 32v34h-12V50H42v30H30z" fill="' + L.hair + '"/>', beard: '<path d="M36 40c2-16 12-22 24-22s22 6 24 22c-6-6-14-8-24-8s-18 2-24 8z" fill="' + L.hair + '"/><path d="M40 58c4 16 12 20 20 20s16-4 20-20c-4 6-10 8-20 8s-16-2-20-8z" fill="' + L.hair + '"/>', curly: '<g fill="' + L.hair + '"><circle cx="40" cy="34" r="10"/><circle cx="52" cy="26" r="10"/><circle cx="66" cy="26" r="10"/><circle cx="78" cy="34" r="10"/><circle cx="36" cy="46" r="8"/><circle cx="84" cy="46" r="8"/></g>', short: '<path d="M36 44c0-18 10-26 24-26s24 8 24 26c-6-8-14-11-24-11s-18 3-24 11z" fill="' + L.hair + '"/>' }[L.style];
   return '<svg viewBox="0 0 120 120" width="72" height="72" aria-hidden="true"><rect width="120" height="120" rx="16" fill="#cfd8d6" opacity=".35"/><path d="M18 120c4-24 20-34 42-34s38 10 42 34z" fill="' + L.jacket + '"/><path d="M52 86h16l-8 14z" fill="#e9eef0"/><rect x="52" y="70" width="16" height="18" fill="' + L.skin + '"/><ellipse cx="60" cy="50" rx="22" ry="26" fill="' + L.skin + '"/>' + hair + '<circle cx="52" cy="50" r="2.2" fill="#222"/><circle cx="68" cy="50" r="2.2" fill="#222"/><path d="M54 63q6 4 12 0" stroke="#7a4a3a" stroke-width="2" fill="none"/></svg>';
 }

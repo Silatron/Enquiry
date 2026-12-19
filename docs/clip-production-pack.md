@@ -4,11 +4,12 @@ This pack is everything needed to turn the Case 1 demo's 575 text clips into AI-
 
 ## How to use it
 
-1. **Make one face per person.** Run each face prompt in the image tool. Keep the same seed and the same plain warm grey wall for all seven, so they look like one interview room. Every face is fictional; reject any result that looks like a real, known person.
-2. **Set up one voice per person.** Use the voice brief with the avatar tool's voice design, or pick the closest stock New Zealand voice. Record clip 1 first and check it sounds right before doing the rest.
-3. **Record in the order shown.** Clips are grouped by mood so the face and voice settings only change when the mood changes. Greetings come first.
-4. **Words in brackets are acting, not speech.** "(glances at her lawyer)" is a direction for the face. Only the words outside the brackets are spoken.
-5. **Name each file by its clip id**, for example T_GREET.mp4, so the game can find it.
+1. **Start from the photos.** Each person now has a photo in public/photos/people (added 19 December). Use it as the face reference in the avatar tool; the face prompts below are only for a new or replacement face.
+2. **Make one face per person.** Run each face prompt in the image tool. Keep the same seed and the same plain warm grey wall for all seven, so they look like one interview room. Every face is fictional; reject any result that looks like a real, known person.
+3. **Set up one voice per person.** Use the voice brief with the avatar tool's voice design, or pick the closest stock New Zealand voice. Record clip 1 first and check it sounds right before doing the rest.
+4. **Record in the order shown.** Clips are grouped by mood so the face and voice settings only change when the mood changes. Greetings come first.
+5. **Words in brackets are acting, not speech.** "(glances at her lawyer)" is a direction for the face. Only the words outside the brackets are spoken.
+6. **Name each file by its clip id**, for example T_GREET.mp4, so the game can find it.
 
 ## Clip settings
 
