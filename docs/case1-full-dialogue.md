@@ -2376,7 +2376,7 @@ _Pest controller with the night shooting permit on the farm behind the estate, 4
 _When: First line_
 
 **W_NIGHT** (plain)  
-Started about quarter to eleven on Tuck's back block. Rabbits mostly, a couple of possums. Me and the dog along the fence line till near two.  
+Started just before eleven on Tuck's back block. Rabbits mostly, a couple of possums. Me and the dog along the fence line till near two.  
 _When: Open question about Friday night or what he was doing_
 
 **W_PERMIT** (plain)  

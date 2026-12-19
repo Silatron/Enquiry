@@ -736,7 +736,7 @@ function viewScene(v) {
   if (seen.length) v.append(el("h3", null, "What you examined"));
   for (const it of seen) {
     const c = el("div", "card"); c.append(el("h3", null, it.n));
-    const body = el("div", "doc", it.x + (it.id === "body" && S.scene.head ? " " + it.head : "")); { const ph = photoOf(it.id); body.append(el("span", ph ? "tag ok" : "tag", ph ? "Photo " + ph.n + (it.pin ? ", on the board" : "") : it.head ? "Body not photographed" : "Not photographed")); const hp = it.head && photoOf("head"); if (hp) body.append(el("span", "tag ok", "Injury close-up: photo " + hp.n)); } if ((S.scene.bagged || []).includes(it.id)) body.append(el("span", "tag ok", "Bagged as an exhibit"));
+    const body = el("div", "doc", it.x + (it.id === "body" && S.scene.head ? " " + it.head : "")); { const ph = photoOf(it.id); const hp = it.head && photoOf("head"); body.append(el("span", ph ? "tag ok" : "tag", it.head ? "Body: " + (ph ? "photo " + ph.n : "not photographed") + " \u00b7 Injury close-up: " + (hp ? "photo " + hp.n : "not photographed") : ph ? "Photo " + ph.n + (it.pin ? ", on the board" : "") : "Not photographed")); } if ((S.scene.bagged || []).includes(it.id)) body.append(el("span", "tag ok", "Bagged as an exhibit"));
     c.append(body); v.append(c);
   }
   const ex = (S.scene.photos || []).filter(ph => !ph.id);

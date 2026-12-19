@@ -13,7 +13,7 @@ check("Day 1: shut down offered without looking at the head",[...v.querySelector
 check("Day 1: writing it off offered too",[...v.querySelectorAll("button")].some(b=>/accident/.test(b.textContent)));
 S.scene.head=1;E.photoHead();
 v=doc.createElement("div");E.viewScene(v);
-check("scene card: body still shows not photographed after the injury close-up",/Body not photographed/.test(v.textContent));
+check("scene card: body still shows not photographed after the injury close-up",/Body: not photographed/.test(v.textContent));
 check("scene card: the injury close-up shows as its own photo",/Injury close-up: photo 1/.test(v.textContent));
 check("no page errors",!errs.length);if(errs.length)console.log(errs);
 console.log("ok",ok,"bad",bad);process.exit(0);
