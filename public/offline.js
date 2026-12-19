@@ -31,6 +31,18 @@
     const n = [a, b, c].filter(Boolean).length;
     return { caution: n === 3 ? "full" : n ? "partial" : "none", caution_missing: [a, b, c].map((x, i) => x ? 0 : i + 1).filter(Boolean) };
   }
+  // A question that digs into a noted point: who, what, where, when, or "tell me more about".
+  function followsPoint(p, q) {
+    if (!/^\s*(who|what|where|when|which|how|why|tell me more|tell me about|and then|so (who|what|where|when))\b|\?\s*$/i.test(q)) return null;
+    const qt = new Set(toks(q)); if (/^\s*when\b|what time/i.test(q)) qt.add("time");
+    let best = null, bs = 0;
+    for (const line of section(p, "POINTS THE DETECTIVE HAS NOTED BUT NOT FOLLOWED UP", "\"follows_point\"").split("\n")) {
+      const m = line.match(/^(\S+): (.*)$/); if (!m) continue;
+      const pt = toks(m[2]); let n = 0; for (const w of qt) if (pt.includes(w) && w !== "martin") n++;
+      if (n > bs) { bs = n; best = m[1]; }
+    }
+    return bs >= 1 ? best : null;
+  }
   function tagJSON(p) {
     const q = section(p, "QUESTION TO TAG", "\"sure\"");
     const put = section(p, "EVIDENCE PUT THIS TURN:", "\n");
@@ -39,7 +51,7 @@
       tag: tag(q, put && put !== "none"), sure: true, reason: "offline word match",
       explains_purpose: /martin|death|died|investigat|looking into|what happened to/.test(all),
       threat_or_promise: /\b(or else|if you don'?t|you'?ll regret|go easier|easier on you|i promise|do you a favour|make a deal|cut you a deal|won'?t charge|let you go if)\b/.test(l),
-      follows_point: null
+      follows_point: followsPoint(p, q)
     }, caution(l));
   }
   function pickJSON(p) {

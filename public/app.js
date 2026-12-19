@@ -1785,13 +1785,15 @@ Return only JSON: {"rapport_delta":-1|0|1,"set_id":string,"adopted":string|null,
 
 /* ---------- clip rules ---------- */
 const has = (P, ...cs) => cs.some(x => P.shown.includes(x));
+/* Owen's 21 minutes on the gate log (in 22:10, out 22:31), put to him in any words. */
+const OGAP = /\b(21|twenty[- ]?one) ?min|22[:.]?(10|31)\b|\b10[:.]?(10|31)\b|ten (past|after) ten|ten[- ]thirty[- ]?one|half (past )?ten|twenty (minutes|odd)|in and out|went in .*came out|drove (in|back) .*(left|out)/i;
 const TRIG = {
   T_L2: P => has(P, "GATE"),
-  T_L3: (P, q) => has(P, "MPHONE", "TPHONE") || /own code|code 11|code eleven|his code|jordy'?s code/i.test(q),
-  T_L4: (P, q) => has(P, "TCAR") || (has(P, "PRINT") && has(P, "THOME")) || (has(P, "GATE") && /23[:.]?41|11[:.]?41|00[:.]?08|12[:.]?08|eleven[- ]?forty|twenty (to|till) twelve|twelve (oh|o) ?eight|eight (minutes )?past (twelve|midnight)|eight past|after midnight|just before midnight|around midnight/i.test(q)),
+  T_L3: (P, q) => has(P, "MPHONE", "TPHONE") || /own code|code 11|code eleven|jordy'?s (own )?code/i.test(q),
+  T_L4: (P, q) => has(P, "TCAR") || (has(P, "PRINT") && has(P, "THOME")) || (has(P, "GATE") && /23[:.]?41|11[:.]?41|00[:.]?08|12[:.]?08|eleven[- ]?forty|twenty (to|till) twelve|twelve (oh|o) ?eight|eight (minutes )?past (twelve|midnight)|eight past/i.test(q)),
   N_L2: P => has(P, "BARS") || P.rap >= 3,
   O_L2: P => has(P, "GATE", "MPHONE"),
-  O_L3: P => has(P, "MPHONE", "OCAR") || (has(P, "SHED") && has(P, "GATE")) || (P.rap >= 2 && has(P, "GATE")),
+  O_L3: (P, q) => has(P, "MPHONE", "OCAR") || (has(P, "SHED") && has(P, "GATE")) || (P.rap >= 2 && has(P, "GATE") && OGAP.test(q)),
   PLUNGE_2: P => has(P, "TABLET", "ROSTER", "MPHONE", "JPHONE") || P.rap >= 2,
   DISC_2: P => P.rap >= 2 || has(P, "PANEL", "SCREEN", "PM"),
   DISC_3: P => P.rap >= 2, J_MORN_FULL: P => P.rap >= 2, PEG_YES: () => true
