@@ -8,7 +8,7 @@
     "settlers": { "label": "SETTLERS ARMS  CAM 1", "size": [800, 450], "fps": 10, "style": "bar" }
   },
   "reels": {
-    "wcam":  { "shots": ["W01", "W02", "W03", "W04", "W05", "W06", "W07", "W08", "W09"] },
+    "wcam":  { "shots": ["W01", "W02", "W03", "W05", "W06", "W07", "W08", "W09"] },
     "servo": { "shots": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19"] },
     "bars":  { "shots": ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08"] }
   },
@@ -16,7 +16,6 @@
     { "id": "W01", "cam": "cam01", "at": "2026-03-27 16:59:05", "secs": 10, "light": "day", "must": "Martin's white Kale Estate ute pulls up at the roller door; Martin gets out and carries a cardboard box inside.", "match": ["martin", "ute-martin"] },
     { "id": "W02", "cam": "cam01", "at": "2026-03-27 17:06:20", "secs": 5, "light": "day", "must": "Martin drives the ute out of frame up the drive toward the house.", "match": ["ute-martin"] },
     { "id": "W03", "cam": "cam01", "at": "2026-03-27 19:42:10", "secs": 5, "light": "dusk", "optional": true, "must": "Barbecue: a dozen people with drinks in the yard, far from camera, nobody recognisable.", "match": [] },
-    { "id": "W04", "cam": "cam01", "at": "2026-03-27 21:39:12", "secs": 5, "light": "night", "must": "A plain white single-cab ute drives out of the yard and away down the drive.", "match": ["ute-nadia"] },
     { "id": "W05", "cam": "cam01", "at": "2026-03-27 21:54:40", "secs": 4, "light": "night", "must": "A motorbike with one headlight rides out of the yard and down the drive.", "match": ["motorbike-jordy"] },
     { "id": "W06", "cam": "cam01", "at": "2026-03-27 22:04:30", "secs": 5, "light": "night", "must": "A small red hatchback reverses from beside the shed and drives out; its own left headlight is dark, only one front lamp lit.", "match": ["hatch-tess"] },
     { "id": "W07", "cam": "cam01", "at": "2026-03-27 23:01:00", "secs": 10, "light": "night", "key": true, "must": "Martin walks down the drive alone carrying a torch and a glass of red wine, unlocks the side door of the shed and goes in. The door closes. Nobody else.", "match": ["martin"] },

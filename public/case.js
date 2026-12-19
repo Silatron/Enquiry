@@ -161,7 +161,7 @@ No texts or calls with Tess, Nadia or Owen on Friday or Saturday.`, brief: "Jord
   CS_6: { n: "Crime Stoppers tip", src: "Crime Stoppers, anonymous, Mon 16:00", text: "An anonymous caller says Martin Kale was in a row with a neighbour over water rights and the neighbour \"threatened him\". The caller won't say which neighbour.", brief: "Anonymous tip: a neighbour threatened Martin over water rights.", tl: [] },
   WCAM: { n: "Winery camera footage", src: "Estate camera recorder, downloaded by the installer", text: `CAM-01, front yard and main roller door. Records on movement only. It doesn't cover the side track that runs off the drive to the bond shed and the rear loading door.
 Fri 16:59  Martin's white ute pulls up at the roller door. He carries a box inside, then drives up to the house at 17:06.
-Fri 17:12 to 21:58  Barbecue guests and staff in the yard (38 clips). Leaving: a white ute 21:39, a motorbike 21:54, a red hatchback 22:04.
+Fri 17:12 to 21:58  Barbecue guests and staff in the yard (38 clips). Staff park wherever there's room, so not every car comes into view. Leaving on camera: a motorbike 21:54, a red hatchback 22:04.
 Fri 23:01  Martin walks down from the house with a torch and a glass of red, unlocks the front door and goes in alone.
 No more movement until Sat 07:32: a motorbike pulls up.
 CAM-02, rear loading door by the ferment room corridor: VIDEO LOSS since Sat 14 Mar 09:12.

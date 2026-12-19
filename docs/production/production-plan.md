@@ -138,7 +138,7 @@ Night shots on CAM-01 are black and white infrared, like the still already in th
 | W01 | Fri 16:59:05 | 10 s | Martin's white Kale Estate ute pulls up at the roller door; he gets out and carries a cardboard box inside. Daylight, colour. | Martin, his ute |
 | W02 | Fri 17:06:20 | 5 s | He drives the ute out of frame up the drive toward the house. | his ute |
 | W03 (optional) | Fri 19:42:10 | 5 s | Barbecue: a dozen people with drinks in the yard at dusk, far away, nobody recognisable. | none |
-| W04 | Fri 21:39:12 | 5 s | A plain white single-cab ute drives out down the drive. | Nadia's ute |
+| ~~W04~~ | ~~Fri 21:39:12~~ | | Dropped 20 Dec: staff park in different spots, so Nadia's ute isn't on the yard camera. Her leaving is on the service station camera at 21:47. | Nadia's ute |
 | W05 | Fri 21:54:40 | 4 s | A motorbike, one headlight, rides out down the drive. | Jordy's bike |
 | W06 | Fri 22:04:30 | 5 s | A small hatchback reverses from beside the shed and drives out; only one front lamp lit. | Tess's car |
 | **W07** | **Fri 23:01:00** | **10 s** | **Martin walks down the drive alone with a torch and a glass of red, unlocks the shed's side door, goes in. Door shuts. Nobody else.** | **Martin** |
