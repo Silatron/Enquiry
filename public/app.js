@@ -329,7 +329,7 @@ function grade(snap) {
   for (const id in snap.att) for (const c of snap.att[id]) if (!clean.has(c)) tainted.push(c);
   if (snap.finding !== "tess") return { kind: "wrong", st, tainted };
   const nine = ["notacc", "time", "who", "owen", "nadia", "jordy", "present", "inside", "motive"];
-  if (nine.every(id => st[id].full) && st.intent.full) return { kind: "strong", st, tainted };
+  if (nine.every(id => st[id].full) && st.intent.full && !openHerrings(st).length) return { kind: "strong", st, tainted };
   if (["notacc", "who", "present"].every(id => st[id].full) && ["owen", "nadia", "jordy", "motive"].every(id => st[id].any)) return { kind: "workable", st, tainted };
   return { kind: "thin", st, tainted };
 }
@@ -364,7 +364,7 @@ function deliverReview(r) {
   if (g.tainted.length) notes.push("I've left out " + g.tainted.length + " item" + (g.tainted.length > 1 ? "s" : "") + " that came from a leading question, a threat or promise, or an answer with no caution.");
   if (!r.snap.weak.trim()) notes.push("Every file has weak spots. Where are yours?");
   if (Object.values(r.snap.att).some(a => a.some(c => /^CB_/.test(c)))) notes.push("Part of this rests on phone calls people made after their interviews. Get formal statements from them before it goes to court.");
-  if (g.kind === "workable") { const miss = fileParts("tess").filter(p => p.id !== "lies" && !g.st[p.id].full).map(p => partLabel(p.n, "tess")); notes.push("To lift this to murder you'd need two sources each for: " + miss.join(", ") + "."); }
+  if (g.kind === "workable") { const need = new Set(["notacc", "time", "who", "owen", "nadia", "jordy", "present", "inside", "motive", "intent", ...openHerrings(g.st)]); const miss = fileParts("tess").filter(p => need.has(p.id) && !g.st[p.id].full).map(p => partLabel(p.n, "tess")); notes.push("To lift this to murder you'd need two sources each for: " + miss.join(", ") + "."); }
   r.lines = notes; r.defence = defenceNotes(); r.verdict = g.kind === "strong" ? "Accepted: murder" : "Accepted: manslaughter";
   S.outcome = { kind: g.kind, at: r.at, first: S.sendBacks === 0 && S.wrongNames === 0 };
   S.tab = "file";
@@ -587,7 +587,7 @@ function viewBoard(v) {
     const go = el("button", "btn", "Start"); go.onclick = startJob; jc.append(el("div", "row")); jc.lastChild.append(go); v.append(jc);
   }
   if (inbox.length) { v.append(el("h3", null, "New results")); for (const o of inbox) v.append(docCard(o.id, { isNew: true })); }
-  if (dk && !S.seenDocs.includes("DOORKNOCK")) { const c = el("div", "card"); c.append(el("h3", null, "Door-knock is back")); c.append(el("div", "doc", C.DOCS.DOORKNOCK.text)); const b = el("button", "btn3", "Noted"); b.onclick = () => { markSeen("DOORKNOCK"); renderAll(); }; c.append(el("div", "row")); c.lastChild.append(b); v.append(c); }
+  if (dk && !S.seenDocs.includes("DOORKNOCK")) { const c = el("div", "card"); c.append(el("h3", null, "Door-knock is back")); c.append(el("div", "doc", C.DOCS.DOORKNOCK.text)); const b = el("button", "btn3", "Noted"); b.onclick = () => { markSeen("DOORKNOCK"); if (!S.pinned.includes("DOORKNOCK")) S.pinned.push("DOORKNOCK"); save(); renderAll(); }; c.append(el("div", "row")); c.lastChild.append(b); v.append(c); }
   const intelNew = (S.intel || []).filter(i => !S.pinned.includes(i.id) && !S.seenDocs.includes(i.id));
   if (intelNew.length) { v.append(el("h3", null, "Information received")); for (const i of [...intelNew].reverse()) v.append(docCard(i.id, { isNew: true })); }
 
@@ -964,9 +964,9 @@ function stopGyro() { SV.gyro = false; cancelAnimationFrame(SV.raf); if (SV.onOr
 
 /* ---------- requests: the player decides what to ask for ---------- */
 const RTYPES = [
-  { id: "cam", n: "Camera footage", h: 3, d: 20, ph: "Which cameras, where, and what times?", c: ["SERVO", "BARS"] },
+  { id: "cam", n: "Camera footage", h: 3, d: 20, ph: "Which cameras, where, and what times?", c: ["SERVO", "BARS", "LCAM"] },
   { id: "logs", n: "System or device logs", h: 1, d: 6, ph: "Which system or device, and what period?", c: ["GATE", "PANEL", "PCODES"] },
-  { id: "phonerec", n: "Phone records", h: 3, d: 24, ap: "phone", ph: "Whose phone, and why? The duty boss applies to the court for a production order.", c: ["TPHONE", "OPHONE", "NPHONE"] },
+  { id: "phonerec", n: "Phone records", h: 3, d: 24, ap: "phone", ph: "Whose phone, and why? The duty boss applies to the court for a production order.", c: ["TPHONE", "OPHONE", "NPHONE", "LPHONE", "GPHONE"] },
   { id: "download", n: "Phone download", h: 4, d: 30, ph: "Whose phone, and what are you looking for?", c: ["MPHONE", "JPHONE"] },
   { id: "lab", n: "Lab test on an exhibit", h: 2, d: 30, ph: "Which exhibit, and what should the lab test it for?", c: ["GLASS"] },
   { id: "forensic", n: "Forensic examination", h: 6, d: 24, ph: "What should the scene examiner look at?", c: ["PRINT"] },
@@ -974,10 +974,10 @@ const RTYPES = [
   { id: "search", n: "Search warrant", h: 4, d: 10, ap: "search", ph: "Whose address, and what are you looking for?", c: ["THOME", "OHOME", "NHOME"] },
   { id: "finance", n: "Financial records", h: 3, d: 12, ph: "Whose records, and what are you looking for?", c: ["MONEY"] },
   { id: "knock", n: "Area enquiries (door-knock)", h: 4, d: 8, ph: "Where, and what should the team ask?", c: ["DOORKNOCK"] },
-  { id: "check", n: "Records check", h: 0, d: 0, ph: "Who or what should be checked?", c: ["LICENCE"] }
+  { id: "check", n: "Records check", h: 0, d: 0, ph: "Who or what should be checked?", c: ["LICENCE", "GTRAVEL", "HUNT"] }
 ];
-const RDESC = { SERVO: "the camera at the valley service station, on the road between the estate and Ashby town", BARS: "cameras at the bars in Ashby town, including The Oak Room and The Settler's Arms", GATE: "the estate gate keypad entry log", PANEL: "the gas panel log for the ferment room (fan and alarm)", PCODES: "the gas panel installer's records of which codes exist on the ferment room panel and who holds them", TPHONE: "Tess Haddon's phone records", OPHONE: "Owen Lisle's phone records", NPHONE: "Nadia Kerr's phone records", MPHONE: "Martin Kale's own phone", JPHONE: "Jordy Mason's own phone, by his consent", PRINT: "a forensic examination of the ferment room scene", GLASS: "a lab test of the wine glass from the bench (poison, drugs, prints)", TCAR: "Tess Haddon's red hatchback", OCAR: "Owen Lisle's silver sedan", NCAR: "Nadia Kerr's white ute", THOME: "a search of Tess Haddon's home", OHOME: "a search of Owen Lisle's home", NHOME: "a search of Nadia Kerr's home", MONEY: "the estate's financial records and bank accounts", DOORKNOCK: "door-knocking houses along the valley road near the estate gate", LICENCE: "driver licence checks on the people involved" };
-const WHO = { tess: /\btess|haddon/i, owen: /\bowen|lisle/i, nadia: /\bnadia|\bkerr\b/i, martin: /\bmartin|victim|deceased|\bkale\b/i, jordy: /\bjordy|\bmason\b/i, callum: /\bcallum/i, hine: /\bhine\b|walker/i, priya: /\bpriya|\bnair\b|accountant/i };
+const RDESC = { SERVO: "the camera at the valley service station, on the road between the estate and Ashby town", BARS: "cameras at the bars in Ashby town, including The Oak Room and The Settler's Arms", GATE: "the estate gate keypad entry log", PANEL: "the gas panel log for the ferment room (fan and alarm)", PCODES: "the gas panel installer's records of which codes exist on the ferment room panel and who holds them", TPHONE: "Tess Haddon's phone records", OPHONE: "Owen Lisle's phone records", NPHONE: "Nadia Kerr's phone records", MPHONE: "Martin Kale's own phone", JPHONE: "Jordy Mason's own phone, by his consent", PRINT: "a forensic examination of the ferment room scene", GLASS: "a lab test of the wine glass from the bench (poison, drugs, prints)", TCAR: "Tess Haddon's red hatchback", OCAR: "Owen Lisle's silver sedan", NCAR: "Nadia Kerr's white ute", THOME: "a search of Tess Haddon's home", OHOME: "a search of Owen Lisle's home", NHOME: "a search of Nadia Kerr's home", MONEY: "the estate's financial records and bank accounts", DOORKNOCK: "door-knocking houses along the valley road near the estate gate", LICENCE: "driver licence checks on the people involved", LCAM: "the cameras at Leigh Morgan's apartment building in the city", LPHONE: "Leigh Morgan's phone records", GPHONE: "Grant Whitfield's phone records (the buyer from Te Awa Wine Group)", GTRAVEL: "airline and hotel records for Grant Whitfield", HUNT: "council permit records for night shooting or spotlighting near the estate" };
+const WHO = { tess: /\btess|haddon/i, owen: /\bowen|lisle/i, nadia: /\bnadia|\bkerr\b/i, martin: /\bmartin|victim|deceased|\bkale\b/i, jordy: /\bjordy|\bmason\b/i, callum: /\bcallum/i, hine: /\bhine\b|walker/i, priya: /\bpriya|\bnair\b|accountant/i, leigh: /\bleigh|\bmorgan\b|partner|girlfriend/i, grant: /\bgrant\b|whitfield|te awa|\bbuyer/i };
 function localMatch(type, txt) {
   const who = Object.keys(WHO).filter(k => WHO[k].test(txt)), has = r => r.test(txt);
   const one = (map, vague, nilMsg) => { const ids = who.map(k => map[k]).filter(x => x !== undefined); const good = ids.filter(Boolean); if (good.length) return { ids: [...new Set(good)] }; if (ids.length || who.length) return { nil: nilMsg }; return { vague }; };
@@ -985,7 +985,8 @@ function localMatch(type, txt) {
     case "cam": {
       const ids = [];
       if (has(/service station|servo|petrol|fuel|gas station|garage|valley road|the road|route|on the way|between/i)) ids.push("SERVO");
-      if (has(/\bbars?\b|\bpubs?\b|oak room|settler|hotel|town|ashby|main street|council/i)) ids.push("BARS");
+      if (has(/\bbars?\b|\bpubs?\b|oak room|settler|hotel|town|ashby|main street|council/i) && !has(/leigh|apartment|harbour/i)) ids.push("BARS");
+      if (who.includes("leigh") || has(/apartment|harbour street|her (flat|building)|city/i)) ids.push("LCAM");
       if (ids.length) return { ids };
       if (has(/estate|winery|vineyard|gate|house|cellar|ferment|home|street|shop|office|road/i) || who.length) return { nil: "The team checked. No cameras cover that." };
       return { vague: "The team needs a place to start. Which cameras, and where?" };
@@ -1003,7 +1004,7 @@ function localMatch(type, txt) {
     }
     case "phonerec":
       if (who.length === 1 && who[0] === "martin") return { redirect: "Martin's phone is at the scene. Seize it and ask for a phone download instead." };
-      return one({ tess: "TPHONE", owen: "OPHONE", nadia: "NPHONE", martin: null, jordy: null, callum: null, hine: null, priya: null }, "Whose phone records do you want?", "");
+      return one({ tess: "TPHONE", owen: "OPHONE", nadia: "NPHONE", leigh: "LPHONE", grant: "GPHONE", martin: null, jordy: null, callum: null, hine: null, priya: null }, "Whose phone records do you want?", "");
     case "download":
       { const mp = () => (S.scene.bagged || []).includes("mphone") ? { ids: ["MPHONE"] } : { redirect: "Martin's phone is still on the charger in his office. Seize it as an exhibit at the scene first." };
         const jp = () => S.P.jordy.hist.some(h => h.t === "a" && h.k === "J_PHONE_YES") ? { ids: ["JPHONE"] } : { redirect: "Jordy's phone is his own. While he's a witness, you can ask him in an interview whether he'll let you download it." };
@@ -1036,7 +1037,12 @@ function localMatch(type, txt) {
     case "knock":
       if (has(/town|ashby/i) && !has(/valley|road|gate|neighbou?r|opposite|across|near/i)) return { nil: "The team knocked on doors in town. Nobody saw anything useful." };
       return { ids: ["DOORKNOCK"] };
-    case "check":
+    case "check": {
+      const ids = [];
+      if (who.includes("grant") || has(/flight|airline|airport|hotel|travel/i)) ids.push("GTRAVEL");
+      if (has(/spotlight|hunt|shoot|shooting|pest|possum|rabbit|permit|dog ?box|light ?bar|4wd|four[- ]wheel|hilux|boundary/i)) ids.push("HUNT");
+      if (ids.length) return { ids };
+    }
       if (has(/licen|driv|disqual|nzta|rego|regist|vehicle/i) || who.some(k => ["tess", "owen", "nadia", "jordy"].includes(k))) return { ids: ["LICENCE"] };
       if (who.length) return { nil: "Nothing of note on record." };
       return { vague: "Who or what do you want checked?" };
@@ -1191,6 +1197,8 @@ function defenceNotes() {
   const po = phoneOrder();
   if (po && po.status !== "asking" && po.status !== "refused") { if (po.auth === "power") out.push("Martin's phone was searched with no consent or warrant. Expect a challenge to everything from the download."); else if (po.reAuth) out.push("Martin's phone was first looked through with no consent or warrant. It was re-examined lawfully, but the first look still has to be disclosed."); }
   if (contam()) out.push("The scene wasn't shut down straight away. Expect questions about who walked through it.");
+  { const st = {}, att = S.file.att || {}, clean = cleanCodes(); for (const p of C.PARTS) st[p.id] = partStatus(p, new Set((att[p.id] || []).filter(c => clean.has(c))));
+    for (const id of openHerrings(st)) { const p = C.PARTS.find(x => x.id === id); out.push("They'll point at " + (p.rn ? p.rn.replace(/^The /, "the ") : C.PEOPLE[id].short) + ": " + p.fail.replace(/ (Where was (she|he)|Who, and could they have got in)\?$/, "") + " Nothing in your file rules that out."); } }
   out.push("Everything you gathered goes to the defence, including the Crime Stoppers tips, the call-backs and anything that pointed at someone else.");
   return out;
 }
@@ -1254,6 +1262,9 @@ function fileParts(f) {
     return true;
   });
 }
+/* A red herring counts once something the player has read raises it. */
+function herringRaised(id) { const h = (C.HERRINGS || {})[id]; return !!h && h.raise.some(c => S.seenDocs.includes(c) || S.pinned.includes(c)); }
+function openHerrings(st) { return Object.keys(C.HERRINGS || {}).filter(id => herringRaised(id) && !st[id].full); }
 function partLabel(txt, f) { const who = f && C.PEOPLE[f] ? C.PEOPLE[f].short : "them"; return txt.replace(/\{who\}/g, who); }
 function viewFile(v) {
   if (S.outcome) return viewDebrief(v);
@@ -1286,12 +1297,12 @@ function viewFile(v) {
   };
   const parts = f && f !== "accident" ? fileParts(f) : [];
   for (const p of parts.filter(p => !p.rule)) v.append(card(p));
-  const rules = parts.filter(p => p.rule && !personAvail(p.rule).unknown);
+  const rules = parts.filter(p => p.rule && (p.rn ? herringRaised(p.rule) : !personAvail(p.rule).unknown));
   if (rules.length) {
     const rc = el("div", "card"); rc.append(el("h3", null, "Anyone else you've ruled out"));
     rc.append(el("div", "meta", "Who else could have done it? Add each person you've ruled out, then attach why."));
     const ch = el("div", "chips");
-    for (const p of rules) { const b = el("button", "chip", C.PEOPLE[p.rule].n); b.type = "button"; b.disabled = !!pend; b.setAttribute("aria-pressed", S.file.rule.includes(p.rule));
+    for (const p of rules) { const b = el("button", "chip", p.rn || C.PEOPLE[p.rule].n); b.type = "button"; b.disabled = !!pend; b.setAttribute("aria-pressed", S.file.rule.includes(p.rule));
       b.onclick = () => { const i = S.file.rule.indexOf(p.rule); if (i < 0) S.file.rule.push(p.rule); else { S.file.rule.splice(i, 1); delete S.file.att[p.id]; } save(); renderAll(); }; ch.append(b); }
     rc.append(ch); v.append(rc);
     for (const p of rules) if (S.file.rule.includes(p.rule)) v.append(card(p));
@@ -2074,7 +2085,7 @@ function start(data) {
   setInterval(renderClock, 1000);
   connectClaude();
 }
-window.__enquiry = { get S() { return S; }, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, ask: q => ask(q), skip, set sample(s) { sample = s; } };
+window.__enquiry = { get S() { return S; }, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), skip, set sample(s) { sample = s; } };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) try { hot.snapshot(() => S); } catch (e) {}
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);

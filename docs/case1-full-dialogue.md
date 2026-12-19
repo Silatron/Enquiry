@@ -2241,6 +2241,10 @@ _When: Asked about gate codes or alarm codes_
 (long pause) No. I can't think of anyone. He could be blunt, but people respected him.  
 _When: Asked whether anyone would want to hurt him or had fallen out with him_
 
+**L_POLICY** (guarded)  
+(stiffens) He changed it in October, after his brother died with nothing sorted. He told me he'd done it. I didn't ask him to, and I didn't want to talk about it.  
+_When: Asked about his life policy, insurance, his will or what she gets from his death_
+
 **L_P1** (hurt)  
 I've just lost him. I don't know what you want me to say.  
 _When: Pressure 1, or any suggestion she's hiding something_
