@@ -1,6 +1,6 @@
 # The Enquiry: Case 1 clip production pack
 
-This pack is everything needed to turn the Case 1 demo's 575 text clips into AI-face video clips once the demo has been tested and the image and avatar accounts are open. Nothing here has been generated or paid for yet.
+This pack is everything needed to turn the Case 1 demo's 657 text clips into AI-face video clips once the demo has been tested and the image and avatar accounts are open. Nothing here has been generated or paid for yet.
 
 ## How to use it
 
@@ -24,19 +24,22 @@ Clips marked (new) were added for the demo so every witness has one more "I can'
 
 ## Clip count
 
-Counted from the game files on 18 December, main clips and follow-up clips together. The per-person sections below were written as clips were added, so the latest additions are in the dated sections at the end.
+Counted from the game files on 19 December, main clips and follow-up clips together. The per-person sections below were written as clips were added, so the latest additions are in the dated sections at the end.
 
 | Person | Clips |
 |---|---|
-| Tess Haddon | 108 |
+| Tess Haddon | 109 |
 | Nadia Kerr | 82 |
 | Owen Lisle | 82 |
 | Jordy Mason | 113 |
 | Callum Haddon | 49 |
 | Hine Walker | 48 |
 | Priya Nair | 46 |
-| Leigh Morgan | 47 |
-| **Total** | **575** |
+| Leigh Morgan | 48 |
+| Wade Corrigan | 30 |
+| Grant Whitfield | 25 |
+| Ben Arlo | 25 |
+| **Total** | **657** |
 
 Plus the 10 radio lines, which are audio only.
 
@@ -797,3 +800,123 @@ More ways to say "I don't know", "I'm not sure", "I don't remember" and "I didn'
 | L_DUNNO_3 | plain | I really don't know. |
 | L_DIDNT_1 | plain | I didn't notice. |
 | L_DIDNT_2 | plain | I didn't see that. |
+
+## Added 19 December: Tess and Leigh (2 new)
+
+| Clip | Mood | Line | Plays when |
+|---|---|---|---|
+| T_CAMS | guarded | (shrugs) There's one on the yard. The back one's been playing up, I think. | Asked about the winery cameras, the camera recorder or the rear loading door |
+| L_POLICY | guarded | (stiffens) He changed it in October, after his brother died with nothing sorted. He told me he'd done it. I didn't ask him to, and I didn't want to talk about it. | Asked about his life policy, insurance, his will or what she gets from his death |
+
+## Added 19 December: Wade Corrigan (30 new)
+
+Pest controller with the council night shooting permit on the farm behind the estate, 47. Opens up from the permit check.
+
+**Face prompt:** Photoreal head-and-shoulders portrait of a fictional New Zealand man, 47, outdoorsy pest controller, weathered face, short messy brown hair, stubble, olive work jacket, standing by a farm gate at dusk, plain background. Wary but honest.
+
+**Voice brief:** New Zealand accent, late-40s man. Plain, practical, a bit gruff, short sentences.
+
+| Clip | Mood | Line | Plays when |
+|---|---|---|---|
+| W_GREET | wary | (arms folded) Council rang me. I've got a permit for that block, all above board. | First line |
+| W_NIGHT | plain | Started about quarter to eleven on Tuck's back block. Rabbits mostly, a couple of possums. Me and the dog along the fence line till near two. | Open question about Friday night or what he was doing |
+| W_PERMIT | plain | It's a council permit. I ring their line when I start and when I finish. They'll have the times. | Asked about his permit, or whether anyone can confirm his times |
+| W_SPOT | plain | Yeah, the spotlight's me. That's how you shoot rabbits at night. | Asked about the spotlight or the vehicle by the boundary |
+| W_FENCE | plain | Deer fence the whole way along. I don't go over it, never have. There's no gate from Tuck's into the estate. | Asked whether he went onto the estate, over the fence, or near the winery |
+| W_DOG | plain | Just me and the dog. Nobody else. | Asked who was with him |
+| W_CAR_0 | wary | Didn't see much. Cars about, it was a party night out there. | Asked what he saw or heard, or about cars, rapport 0 |
+| W_CAR | plain | About quarter to twelve a little car came up the side track behind the winery. One headlight. It went round the back of the big shed and the lights went off. I figured it was staff. | Asked what he saw or heard, or about cars or the winery, rapport 1 or more |
+| W_CAR_OUT | plain | Then just after midnight it went back out the same way. Same one headlight. | Asked whether the car left, or what happened next, after W_CAR |
+| W_F_CAR_KIND | thinking | Small. A hatchback, I reckon. Couldn't tell you the colour, not in the dark. | Follow-up on the car: what kind of car |
+| W_F_CAR_WHERE | plain | Round the back, by the loading door. Not the front yard, that's all lit up. | Follow-up on the car: where exactly it went |
+| W_F_CAR_TIME | plain | I'd just looked at my phone to text the farmer a possum count. Quarter to twelve, near enough. | Follow-up on the car: how he knows the time |
+| W_F_CAR_WHO | plain | Didn't see anyone get out. Too far, and the lights were off. | Follow-up on the car: who was in it |
+| W_DUNNO_1 | plain | No idea, mate. | Stock |
+| W_DUNNO_2 | plain | Couldn't tell you. | Stock |
+| W_NOTSURE_1 | plain | Not sure. | Stock |
+| W_NOREM_1 | plain | Can't remember that. | Stock |
+| W_DIDNT_1 | plain | Didn't see that. | Stock |
+| W_TOLD_1 | plain | Like I said. | Stock |
+| W_TOLD_2 | plain | Same as before, mate. | Stock |
+| W_ALL_1 | plain | That's all I saw. | Stock, when asked for anything else and he has nothing more to add |
+| W_WHAT_1 | plain | What do you mean? | Stock: the question is unclear |
+| W_YES | plain | Yep. | Closed, true answer yes |
+| W_YES_2 | plain | Yeah, that's right. | Same |
+| W_NO | plain | Nope. | Closed, true answer no |
+| W_NO_2 | plain | No, mate. | Same |
+| W_CURT | wary | Just ask me what you want to know. | Third or later closed question in a row |
+| W_P1 | wary | I was shooting rabbits. Ring the council line. | Pressure 1, or any suggestion he's hiding something |
+| W_P2 | guarded | I'm done. Talk to the council. | Pressure 2, ends the interview |
+| W_IMPROPER | guarded | (sits back) Don't try that on with me. | Threat or promise, raises IMPROPER |
+
+## Added 19 December: Grant Whitfield (25 new)
+
+The buyer, acquisitions manager at Te Awa Wine Group, 49. On a video call from Auckland. Opens up from Martin's phone.
+
+**Face prompt:** Photoreal head-and-shoulders portrait of a fictional New Zealand man, 49, corporate, neat dark hair greying at the sides, navy suit jacket, loosened tie, office with a harbour view blurred behind. Composed, a little embarrassed.
+
+**Voice brief:** New Zealand accent, late-40s man. Smooth and professional, measured, polite even when defensive.
+
+| Clip | Mood | Line | Plays when |
+|---|---|---|---|
+| G_GREET | polite | (on a video call, tie loosened) Grant Whitfield. I heard this morning. I'm genuinely sorry. | First line |
+| G_TEXT | rueful | (winces) That text reads badly, I know. I meant he'd regret walking away from the price. We'd been at it for months. It was a stupid thing to send. | Asked about his text to Martin on Friday night |
+| G_NIGHT | plain | I was in Auckland. Flew up Friday afternoon for meetings, at the hotel by six. After Martin's text I rang my boss and told him the deal was dead. | Asked where he was on Friday night, or what he did after the text |
+| G_DEAL | plain | Twelve point four million for the estate and the brand. On Thursday Martin had more or less said yes. Then Friday night, no. | Asked about the sale or the offer |
+| G_THU | thinking | On Thursday he said he wanted to sort out a staff matter before he signed anything. Something on the events side. He didn't say who. | Asked what Martin said on Thursday, or whether anything was holding up the sale, rapport 1 or more |
+| G_THU_0 | guarded | I'd rather not get into his business. He was a private man. | Asked what Martin said on Thursday, or whether anything was holding up the sale, rapport 0 |
+| G_STAFF | plain | I dealt with Martin. I met the winemaker once, Nadia. She made it pretty clear what she thought of us. | Asked about the staff or who he dealt with |
+| G_ESTATE | plain | I've been out there twice, both in the daytime. I couldn't tell you the codes or the way round past the cellar door. | Asked whether he's been to the estate, or knows the codes or the winery |
+| G_DUNNO_1 | plain | I don't know, I'm afraid. | Stock |
+| G_DUNNO_2 | plain | That's not something I'd know. | Stock |
+| G_NOTSURE_1 | plain | I'm not sure. | Stock |
+| G_NOREM_1 | plain | I don't recall. | Stock |
+| G_DIDNT_1 | plain | I didn't notice. | Stock |
+| G_TOLD_1 | plain | As I said. | Stock |
+| G_TOLD_2 | plain | I've answered that. | Stock |
+| G_ALL_1 | plain | That's everything I can tell you. | Stock, when asked for anything else and he has nothing more to add |
+| G_WHAT_1 | plain | Sorry, what do you mean? | Stock: the question is unclear |
+| G_YES | plain | Yes. | Closed, true answer yes |
+| G_YES_2 | plain | Yes, that's right. | Same |
+| G_NO | plain | No. | Closed, true answer no |
+| G_NO_2 | plain | No, it wasn't. | Same |
+| G_CURT | polite | I'm happy to just tell you, if you'd rather. | Third or later closed question in a row |
+| G_P1 | guarded | I was four hundred kilometres away. Check whatever you like. | Pressure 1, or any suggestion he's hiding something |
+| G_P2 | guarded | I think any more of this goes through our lawyers. | Pressure 2, ends the interview |
+| G_IMPROPER | guarded | (sits back) I don't think that's appropriate. | Threat or promise, raises IMPROPER |
+
+## Added 19 December: Ben Arlo (25 new)
+
+Owner and winemaker, Arlo Wines, 51. Nadia's companion at The Oak Room. Opens up from the bar cameras or Nadia's second account.
+
+**Face prompt:** Photoreal head-and-shoulders portrait of a fictional New Zealand man, 51, winemaker, grey short hair, stubble, rust-coloured work shirt, wine barrels stacked behind. Relaxed and straightforward.
+
+**Voice brief:** New Zealand accent, early-50s man. Relaxed, warm, unhurried.
+
+| Clip | Mood | Line | Plays when |
+|---|---|---|---|
+| B_GREET | polite | (drying his hands on a cloth) Ben Arlo. Nadia said you might call. | First line |
+| B_NIGHT | plain | Nadia met me at The Oak Room about twenty past ten. We talked till about half past twelve, then I walked her out to her ute. | Open question about Friday night, or asked about Nadia |
+| B_COURT | plain | We went out to the smoking courtyard for a while, from about twenty past eleven. I was smoking, she was talking. She was with me the whole time. | Asked about the courtyard, or whether she was ever out of his sight |
+| B_F_COURT_HOW | plain | There's no way out of that courtyard except back through the bar. High walls all round. You'd have seen us come back in. | Follow-up on the courtyard: could she have left it |
+| B_JOB | plain | I offered her a job. Head winemaker. She was torn up about it, with Martin and the sale. | Asked what they talked about, or why they met |
+| B_SECRET | rueful | She didn't want anyone at Kale to know. Her contract says she can't work for a competitor for a year. I told her we'd sort that out. | Asked why Nadia kept it quiet |
+| B_DRIVE | plain | Two glasses over two hours. She drove home and I walked to my place. | Asked about drinking or how she got home |
+| B_MARTIN | plain | Knew him to say hello to. Good winemaker. Hard man to work for, by all accounts. | Asked about Martin |
+| B_DUNNO_1 | plain | Couldn't tell you. | Stock |
+| B_DUNNO_2 | plain | No idea, sorry. | Stock |
+| B_NOTSURE_1 | plain | I'm not sure. | Stock |
+| B_NOREM_1 | plain | I don't remember that. | Stock |
+| B_DIDNT_1 | plain | I didn't notice. | Stock |
+| B_TOLD_1 | plain | Like I said. | Stock |
+| B_TOLD_2 | plain | Same as I told you. | Stock |
+| B_ALL_1 | plain | That's about all of it. | Stock, when asked for anything else and he has nothing more to add |
+| B_WHAT_1 | plain | Sorry, what do you mean? | Stock: the question is unclear |
+| B_YES | plain | Yes. | Closed, true answer yes |
+| B_YES_2 | plain | Yeah, that's right. | Same |
+| B_NO | plain | No. | Closed, true answer no |
+| B_NO_2 | plain | No, she didn't. | Same |
+| B_CURT | plain | Can I just tell you how the night went? | Third or later closed question in a row |
+| B_P1 | guarded | I've told you what happened. Check the bar's cameras. | Pressure 1, or any suggestion he's hiding something |
+| B_P2 | guarded | I think we're done here. | Pressure 2, ends the interview |
+| B_IMPROPER | guarded | (puts the cloth down) Don't do that. | Threat or promise, raises IMPROPER |
