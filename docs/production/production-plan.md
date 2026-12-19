@@ -127,7 +127,7 @@ Paste each line as it is, tags included. Words in square brackets are acting dir
 
 ## CCTV shot list
 
-Clock times are what the camera overlay shows. All dates are Friday 27 and Saturday 28 March 2026. Directions on the service station camera: toward town is right to left across the frame, toward the estate is left to right.
+Clock times are what the camera overlay shows. All dates are Friday 27 and Saturday 28 March 2026. Directions on the service station camera (the clean modern NZ forecourt still, camera looking across the road): New Zealand drives on the left, so toward town is left to right in the FAR lane (beside the fence), and toward the estate is right to left in the NEAR lane (beside the forecourt). Every car is a right-hand-drive NZ car and must stay in its own lane for the whole clip. On the red hatchback the dead lamp is its own left (passenger side) headlight: going toward town that side faces away from the camera, so the camera sees the lit right-hand lamp.
 
 ### Winery CAM-01 (front yard and roller door) and CAM-02
 
@@ -226,7 +226,7 @@ Check before keeping: only one front lamp lit for the whole clip, the car keeps 
 
 ### The other shots
 
-Same pattern. Night vehicle passes: start frame = plate with the vehicle just entering on the correct side (right for toward town, left for toward the estate), end frame = the empty plate, Element = that vehicle, prompt *Fixed security camera, completely static. [time of day]. A [vehicle] drives from [right to left / left to right] across the frame and leaves the frame. Real-time speed. No other vehicles.* Arrivals on CAM-01 (W01, W08) run the other way: start = empty plate, end = the vehicle parked.
+Same pattern. Night vehicle passes: start frame = plate with the vehicle already in its lane on the correct side (left third, far lane, facing right for toward town; right third, near lane, facing left for toward the estate), made as an image edit of the plate so the station never changes, end frame = the empty plate, Element = that vehicle, prompt *Fixed security camera, completely static. [time of day]. A [vehicle] drives from [right to left / left to right] across the frame and leaves the frame. Real-time speed. No other vehicles.* Arrivals on CAM-01 (W01, W08) run the other way: start = empty plate, end = the vehicle parked.
 
 ## What the tools do
 
