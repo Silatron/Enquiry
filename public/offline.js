@@ -1,0 +1,95 @@
+/* The Enquiry: offline stand-in for the AI.
+   Plays the game with no server and no API key. It answers the same three prompts the AI gets
+   (tag a question, pick a clip, match a request) with simple word matching, so every answer is
+   still one of the pre-written clips and the game's own rules still decide what is unlocked.
+   It is much less clever than the AI: use it to test the case, not the interview feel. */
+(function () {
+  if (window.claude) return;
+  const STOP = new Set("a an the and or but so to of in on at for with from by about into than then that this these those is are was were be been being am do does did done have has had having i you he she it we they me him her us them my your his its our their mine yours what who whom whose which why how can could would should will shall may might must just really very any some anything something there not no yes yeah okay ok please tell me know think say said get got go going one also like well asked ask uncle detective else want more when where i'm im sorry loss".split(" "));
+  const SYN = { left: "leave", leaving: "leave", went: "leave", go: "leave", gone: "leave", drove: "drive", driving: "drive", driven: "drive", car: "vehicle", ute: "vehicle", vehicle: "vehicle", texted: "text", texts: "text", texting: "text", message: "text", messaged: "text", rang: "call", ring: "call", called: "call", phoned: "call", phone: "phone", mobile: "phone", cell: "phone", argued: "argument", argue: "argument", row: "argument", fight: "argument", yelled: "argument", shouted: "argument", time: "time", oclock: "time", clock: "time", night: "night", evening: "night", friday: "friday", saturday: "saturday", morning: "morning", found: "find", finding: "find", plunged: "plunge", plunging: "plunge", money: "money", cash: "money", deposit: "money", deposits: "money", paid: "money", pay: "money", debt: "money", owe: "money", owed: "money", boots: "shoe", boot: "shoe", shoes: "shoe", footprint: "print", killed: "kill", killing: "kill", died: "dead", death: "dead", dead: "dead", martin: "martin", kale: "martin", relationship: "relationship", partner: "relationship", girlfriend: "relationship", wife: "relationship", seen: "see", saw: "see", see: "see", noticed: "see", notice: "see", gate: "gate", camera: "camera", cctv: "camera", footage: "camera", alarm: "alarm", fan: "fan", code: "code", codes: "code", pin: "code", panel: "code", keypad: "code", door: "door", peg: "door", pegged: "door", tank: "tank", tanks: "tank", barbecue: "bbq", bbq: "bbq", party: "bbq", sale: "sell", sell: "sell", selling: "sell", sold: "sell", offer: "sell", job: "work", work: "work", worked: "work", working: "work", shift: "work", roster: "roster", home: "home", house: "home", flat: "home", bed: "home", sleep: "home" };
+  const stem = w => { if (SYN[w]) return SYN[w]; let s = w.replace(/'s$/, ""); if (SYN[s]) return SYN[s]; s = s.replace(/ied$/, "y").replace(/(ing|ed|es|[^s]s)$/, m => m.length > 1 && !/^(ing|ed|es)$/.test(m) ? m[0] : ""); return SYN[s] || s; };
+  const toks = t => String(t || "").toLowerCase().replace(/\([^)]*\)/g, " ").replace(/[^a-z0-9' ]/g, " ").split(/\s+/).filter(w => w.length > 1 && !STOP.has(w)).map(stem).filter(w => w.length > 1 && !STOP.has(w));
+  const section = (p, start, end) => { const i = p.indexOf(start); if (i < 0) return ""; const j = end ? p.indexOf(end, i + start.length) : -1; return p.slice(i + start.length, j < 0 ? undefined : j).trim(); };
+
+  function tag(q, putN) {
+    const s = q.trim(), l = s.toLowerCase(), qs = (s.match(/\?/g) || []).length;
+    if (putN && /\?|what|how|explain|tell/.test(l)) return "EVIDENCE_PUT";
+    if (/\b(liar|lying|bullshit|you did it|you killed|i know you|stop lying|don't lie|we know you|come off it)\b/.test(l)) return "CHALLENGE_NO_EVIDENCE";
+    if (qs >= 2) return "MULTIPLE";
+    if (/^(hi|hello|kia ora|morning|good (morning|afternoon|evening))\b|^(i'?m|my name is) (detective|det)\b|^thanks?\b|^thank you\b/.test(l) && qs === 0) return "OTHER";
+    if (/^\s*(tell|describe|explain|walk me|talk me|take me|show me|run me)\b|^\s*how\b|what happened|anything (else|more)|is there (anything|something)|^\s*(can|could|may) i\b|would you mind/.test(l)) return "OPEN_TEDS";
+    if (/^\s*(so )?(was it|were they|it was|did (he|she|they) (drive|have|wear) (a|an|the) )/.test(l)) return "LEADING";
+    if (/^\s*(who|what|where|when|which|why|whose)\b/.test(l)) return "PROBING_WH";
+    if (/^\s*(did|do|does|was|were|is|are|have|has|had|can|could|would|will|wasn't|didn't|isn't|haven't)\b/.test(l)) return "CLOSED_YN";
+    if (!qs && !/\b(what|who|where|when|why|how)\b/.test(l)) return "OTHER";
+    return "PROBING_WH";
+  }
+  function caution(l) {
+    const a = /(don'?t|do not|not) (have|need) to (say|answer|talk)|right to (remain silent|say nothing|silence)|(say|answer) nothing/.test(l);
+    const b = /(record|written down|used in evidence|used as evidence|may be used|can be used|given in evidence)/.test(l);
+    const c = /(lawyer|solicitor|legal advice)/.test(l);
+    const n = [a, b, c].filter(Boolean).length;
+    return { caution: n === 3 ? "full" : n ? "partial" : "none", caution_missing: [a, b, c].map((x, i) => x ? 0 : i + 1).filter(Boolean) };
+  }
+  function tagJSON(p) {
+    const q = section(p, "QUESTION TO TAG", "\"sure\"");
+    const put = section(p, "EVIDENCE PUT THIS TURN:", "\n");
+    const all = (section(p, "RECENT TRANSCRIPT", "QUESTION TO TAG") + "\n" + q).toLowerCase(), l = q.toLowerCase();
+    return Object.assign({
+      tag: tag(q, put && put !== "none"), sure: true, reason: "offline word match",
+      explains_purpose: /martin|death|died|investigat|looking into|what happened to/.test(all),
+      threat_or_promise: /\b(or else|if you don'?t|you'?ll regret|go easier|easier on you|i promise|do you a favour|make a deal|cut you a deal|won'?t charge|let you go if)\b/.test(l),
+      follows_point: null
+    }, caution(l));
+  }
+  function pickJSON(p) {
+    const q = section(p, "NEW QUESTION FROM THE DETECTIVE", "YOUR JOB"), l = q.toLowerCase();
+    const tagv = (section(p, "turn_classification:", "\n") || "").trim();
+    const put = section(p, "evidence_put_this_turn:", "\n");
+    const lastA = (section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^[A-Z]+: /.test(x) && !/^DETECTIVE: /.test(x)).pop() || "");
+    const clips = section(p, "CLIPS (id [when it plays]: line)", "HOW TO CHOOSE").split("\n").map(x => x.match(/^(\S+)( \(already played\))? \[(.*?)\]: (.*)$/)).filter(Boolean).map(m => ({ id: m[1], played: !!m[2], when: m[3], line: m[4] }));
+    const qt = toks(q); if (put && !/^0/.test(put)) qt.push(...toks(put));
+    if (/^\s*when\b|what time/.test(l)) qt.push("time"); if (/^\s*where\b/.test(l)) qt.push("place");
+    const qset = new Set(qt), again = /again|go over|repeat|from the (start|top)|once more/.test(l);
+    const stockRe = /_(DUNNO|NOTSURE|NOREM|DIDNT|TOLD|WHAT)(_\d+)?$|^(DUNNO|NOTSURE|NOREMEMBER|TOLD|WHATMEAN)$/;
+    let best = null, bs = 0;
+    for (const c of clips) {
+      if (stockRe.test(c.id) || /_ALL_|^(YES|NO|[A-Z]_YES|[A-Z]_NO)$|_CURT$|CURT/.test(c.id)) continue;
+      const wt = toks(c.when), lt = toks(c.line);
+      if (/\bwhere\b/i.test(c.when)) wt.push("place"); if (/\bwhen\b|what time/i.test(c.when)) wt.push("time");
+      if (/CAUT|_NC_|_NC$|_P\d|PRESS|IMPROPER|SULKY|PRETEXT/.test(c.id)) continue;
+      let s = 0; for (const w of qset) { const f = w === "martin" ? 0.5 : 1, nw = wt.filter(x => x === w).length; s += f * (2 * Math.min(nw, w === "martin" ? 1 : 2) + (lt.includes(w) ? 0.4 : 0)); }
+      s = 3 * s / (2 * Math.max(qset.size, 1)) - 0.02 * wt.length;
+      if (/^Follow-up on/.test(c.when) && s > 0) s += 0.6;
+      if (/\b(tell me about|describe|explain|walk me|talk me|take me)\b/.test(l) && /Open question/.test(c.when) && s > 0) s += 1;
+      if (/Open question|Asked about|Asked when|Asked if|Asked to|Asked how|Asked what|Asked who|Asked where|Asked for/.test(c.when) && s > 0) s += 0.3;
+      if (put && !/^0/.test(put) && /Shown|shown|put|evidence/.test(c.when) && s > 0) s += 0.8;
+      if (c.played && !again) s -= 2;
+      if (s > bs) { bs = s; best = c; }
+    }
+    let id = best && bs >= 0.9 ? best.id : null;
+    if (/They were cautioned last turn/.test(p) && /understand|go on|carry on|continue|ok to|happy to/.test(l)) id = (clips.find(c => /CAUT_PROC/.test(c.id)) || {}).id || id;
+    if (/anything (else|more)|is there (anything|something)/.test(l) && !(best && /^Follow-up on/.test(best.when) && bs >= 2)) id = (clips.find(c => /_ALL_/.test(c.id) && !c.played) || clips.find(c => /_ALL_/.test(c.id)) || {}).id || id;
+    if (!id && /\b(martin|him|he)\b/.test(l)) id = (clips.find(c => /about Martin/i.test(c.when) && !c.played) || {}).id;
+    if (!id) {
+      if (tagv === "CLOSED_YN" && /bare_yes_no_allowed: true/.test(p)) id = (clips.find(c => /(^|_)NOTSURE/.test(c.id)) || {}).id;
+      id = id || (clips.find(c => /(^|_)DUNNO/.test(c.id)) || clips.find(c => /(^|_)NOTSURE/.test(c.id)) || clips[0] || {}).id;
+    }
+    const kind = /\b(sorry for your loss|must be hard|take your time|i understand|thank you|thanks|appreciate|i'?m here because|looking into)\b/.test(l) ? 1 : /\b(liar|lying|bullshit|stupid|idiot|or else)\b/.test(l) ? -1 : 0;
+    return { rapport_delta: kind, set_id: id, adopted: null, flags: [], coach: "Offline test mode: answers are picked by simple word matching, not the AI." };
+  }
+  function requestJSON(p) {
+    const req = section(p, "REQUEST:", "\n"), qt = new Set(toks(req));
+    const opts = section(p, "WHAT THE TEAM COULD GET FOR THIS TYPE", "Rules:").split("\n").map(x => x.match(/^(\S+): (.*)$/)).filter(Boolean);
+    const ids = []; for (const [, id, d] of opts) { const dt = toks(d); let s = 0; for (const w of qt) if (dt.includes(w)) s++; if (s >= 2 || (s >= 1 && dt.length <= 6)) ids.push(id); }
+    return { ids, vague: qt.size < 2 };
+  }
+  const sample = { json: async p => {
+    p = String(p);
+    if (p.indexOf("You tag one detective question") === 0) return tagJSON(p);
+    if (p.indexOf("You choose which pre-recorded clip") === 0) return pickJSON(p);
+    if (p.indexOf("A detective in an investigation game typed a request") === 0) return requestJSON(p);
+    throw new Error("offline mode can't answer this prompt");
+  } };
+  window.claude = { offline: true, _pick: pickJSON, use: async name => name === "sample" ? sample : null };
+})();

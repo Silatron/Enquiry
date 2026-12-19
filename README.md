@@ -81,6 +81,12 @@ Drop image files (`.jpg`, `.png`, `.webp`) into these folders, named exactly as 
 
 The tap spots in each scene are boxes on the 2400 by 700 drawing. With a real photo, the evidence has to sit in the same places, or the boxes in `public/scene.js` (the `r: [x, y, width, height]` values) need moving to match.
 
+## One-file copy with no AI
+
+`npm run single` writes `dist/the-enquiry-case1-offline.html`: the whole game in one HTML file that plays with no server and no API key. It's for handing to other testers (or other AIs) who can't run the server.
+
+In that copy, `public/offline.js` stands in for Claude. It tags questions and picks clips by simple word matching, so every answer is still one of the written clips and the game's own rules still decide what's unlocked. It's much less clever than the real thing: test the case, the rules and the clip lines with it, not how natural the interviews feel. Photos are left out, so the drawn art shows.
+
 ## Tests
 
 ```bash
