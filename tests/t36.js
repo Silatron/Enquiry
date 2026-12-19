@@ -1,0 +1,20 @@
+// The player builds the timeline: nothing is laid out, entries are theirs, and the debrief says how many key moments they placed.
+const {JSDOM}=require("jsdom");const fs=require("fs");const path=(require("path").join(__dirname,"..","public")+"/");
+const html=fs.readFileSync(path+"index.html","utf8").replace(/<script src="(\w+\.js)"><\/script>/g,(m,f)=>"<script>"+fs.readFileSync(path+f,"utf8")+"</script>").replace(/<link[^>]+>/g,"");
+const errs=[];const dom=new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://example.test/",beforeParse(w){w.onerror=(m)=>errs.push(String(m));}});
+const E=dom.window.__enquiry,doc=dom.window.document;let ok=0,bad=0;const check=(n,c)=>{if(c){ok++;console.log(" ok  ",n)}else{bad++;console.log(" FAIL",n)}};
+E.openEnquiry();const S=E.S;S.pinned.push("GATE","PANEL","SERVO");S.tab="time";
+let v=doc.createElement("div");E.viewTime(v);
+check("nothing laid out from the evidence",/Nothing yet/.test(v.textContent)&&!/23:41|23:51/.test(v.textContent));
+check("board items offered as sources",[...v.querySelectorAll("select option")].some(o=>o.value==="GATE"));
+const [day,src]=v.querySelectorAll("select"),[tm,tx]=v.querySelectorAll("input");
+tm.value="25:99";tx.value="x";[...v.querySelectorAll("button")].find(b=>b.textContent==="Add").click();
+check("a bad time isn't taken",!(S.mytl||[]).length);
+day.value="Fri";tm.value="23:41";tx.value="Tess's code opens the gate";src.value="GATE";[...v.querySelectorAll("button")].find(b=>b.textContent==="Add").click();
+check("an entry goes on",S.mytl.length===1&&S.mytl[0].t==="Fri 23:41"&&S.mytl[0].src==="GATE");
+v=doc.createElement("div");E.viewTime(v);check("and shows with its source",/23:41/.test(v.textContent)&&/Gate log/.test(v.textContent));
+S.mytl.push({t:"Fri 23:55",x:"fan off",src:"PANEL"});
+S.outcome={kind:"strong",at:E.now()};v=doc.createElement("div");E.viewDebrief(v);
+check("debrief counts key moments placed",/Your own timeline had [1-9]\d* of the \d+ key moments/.test(v.textContent));
+check("no page errors",!errs.length);if(errs.length)console.log(errs);
+console.log("ok",ok,"bad",bad);process.exit(0);

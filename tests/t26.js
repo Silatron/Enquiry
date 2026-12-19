@@ -7,13 +7,8 @@ function game(){const dom=new JSDOM(html,{runScripts:"dangerously",pretendToBeVi
 { const {E,S,doc}=game();
   S.logged.push({id:"h_oneeye",text:"Hine: one-headlight car turned in at 23:44 by her oven clock",code:"HINE",time:"Fri 23:44",k:"hine"});
   S.P.hine.hist=S.P.hine.hist||[];E.hineClock();
-  const v=doc.createElement("div");E.viewTime(v);const t=v.textContent;
-  check("Hine clock: no 23:44 row left",!/Fri 23:44/.test(t));
-  check("Hine clock: one 23:41 Hine row",(t.match(/23:41/g)||[]).length>=1&&!/corrected for her fast oven clock/.test(t));
   check("logged time updated",S.logged[0].time==="Fri 23:41");
 }
-{ const {E,S,doc}=game();S.P.hine.clock=true;const v=doc.createElement("div");E.viewTime(v);
-  check("clock checked, nothing logged: correction row shows",/corrected for her fast oven clock/.test(v.textContent)); }
 { const {E,S}=game();S.extra=-42;const r={kind:"file",at:E.now(),snap:{finding:"owen",att:{},weak:"",summary:""}};S.reviews.push(r);E.deliverReview(r);
   check("wrong finding with no hours: 4 hour top-up",S.extra===-38&&r.lines.some(l=>/4 more team hours/.test(l)));
   const r2={kind:"file",at:E.now(),snap:{finding:"nadia",att:{},weak:"",summary:""}};S.reviews.push(r2);S.extra=-42;E.deliverReview(r2);

@@ -1254,19 +1254,38 @@ function viewPeople(v) {
 }
 const DAYIDX = { Thu: -2, Fri: -1, Sat: 0, Sun: 1, Mon: 2 };
 function tlKey(t) { const m = /^(\w{3}) (\d\d):(\d\d)/.exec(t); return m ? (DAYIDX[m[1]] || 0) * 1440 + (+m[2]) * 60 + (+m[3]) : 0; }
+/* The timeline is the player's own: they read the evidence and put each moment where they think it goes. */
+const TL_DAYS = ["Thu", "Fri", "Sat", "Sun", "Mon"];
 function viewTime(v) {
   v.append(el("h2", null, "Timeline"));
-  v.append(el("p", "muted", "Built from what's on your board and the interview points you followed up."));
-  const rows = [];
-  for (const c of S.pinned) for (const e of ((C.DOCS[c] && C.DOCS[c].tl) || [])) rows.push([e.t, e.x, C.DOCS[c].n]);
-  for (const l of S.logged) if (l.time) rows.push([l.code === "HINE" && S.P.hine.clock ? "Fri 23:41" : l.time, l.text, l.taint ? "statement, won't count" : "statement"]);
-  if (S.P.hine.clock && !S.logged.some(l => l.code === "HINE" && l.time)) rows.push(["Fri 23:41", "Hine's one-headlight car, corrected for her fast oven clock", "Hine"]);
-  rows.sort((a, b) => tlKey(a[0]) - tlKey(b[0]));
+  v.append(el("p", "muted", "Your own timeline. Read your evidence and add each moment you think matters, with the time and where it comes from. Nothing goes on here unless you put it here."));
+  S.mytl = S.mytl || [];
+  const rows = S.mytl.map((e, i) => ({ ...e, i })).sort((a, b) => tlKey(a.t) - tlKey(b.t));
   if (!rows.length) v.append(el("p", null, "Nothing yet."));
   const ul = el("ul", "list tl");
-  for (const [t, x, s] of rows) { const li = el("li"); li.append(el("span", "t", t)); const d = el("span"); d.append(document.createTextNode(x)); d.append(el("div", "src", s)); li.append(d); ul.append(li); }
+  for (const e of rows) {
+    const li = el("li"); li.append(el("span", "t", e.t)); const d = el("span"); d.append(document.createTextNode(e.x));
+    const it = e.src && boardItems().find(b => b.code === e.src); d.append(el("div", "src", it ? it.n : e.src ? e.src : "Your own reasoning"));
+    const rm = el("button", "btn3", "Remove"); rm.type = "button"; rm.onclick = () => { S.mytl.splice(e.i, 1); save(); renderAll(); }; d.append(rm);
+    li.append(d); ul.append(li);
+  }
   v.append(ul);
+  const c = el("div", "card"); c.append(el("h3", null, "Add a moment"));
+  const day = el("select"); day.setAttribute("aria-label", "Day"); for (const dd of TL_DAYS) { const o = el("option", null, dd); o.value = dd; day.append(o); } day.value = "Fri";
+  const tm = el("input"); tm.type = "text"; tm.placeholder = "23:41"; tm.maxLength = 5; tm.setAttribute("aria-label", "Time, 24-hour");
+  const tx = el("input"); tx.type = "text"; tx.placeholder = "What happened"; tx.maxLength = 120; tx.setAttribute("aria-label", "What happened"); tx.className = "full";
+  const src = el("select", "full"); src.setAttribute("aria-label", "Where it comes from"); { const o = el("option", null, "Your own reasoning"); o.value = ""; src.append(o); }
+  for (const it of boardItems()) { const o = el("option", null, it.n); o.value = it.code; src.append(o); }
+  const add = el("button", "btn", "Add"); add.type = "button";
+  add.onclick = () => {
+    const m = /^(\d{1,2})[:.]?(\d{2})$/.exec(tm.value.trim()); if (!m || +m[1] > 23 || +m[2] > 59) return toast("Give the time as 24-hour, like 23:41.");
+    if (!tx.value.trim()) return toast("Say what happened.");
+    S.mytl.push({ t: day.value + " " + m[1].padStart(2, "0") + ":" + m[2], x: tx.value.trim(), src: src.value }); save(); renderAll();
+  };
+  const r1 = el("div", "row"); r1.append(day, tm); c.append(r1, tx, src); const r2 = el("div", "row"); r2.append(add); c.append(r2); v.append(c);
 }
+/* Debrief: which of the real key moments the player put on their own timeline, within 10 minutes. */
+function tlCaught(t) { const k = tlKey(t); return (S.mytl || []).some(e => Math.abs(tlKey(e.t) - k) <= 10); }
 /* The case file is the same for whoever you charge: the reviewer's questions only name the person you choose. */
 const ACCUSABLE = ["jordy", "nadia", "owen", "tess", "leigh", "callum"];
 function fileParts(f) {
@@ -1379,7 +1398,9 @@ function viewDebrief(v) {
   v.append(el("h3", null, "What really happened"));
   const have = cleanCodes(); for (const l of S.logged) if (l.code) have.add(l.code);
   const ul = el("ul", "list tl");
-  for (const [t, x, codes] of C.TRUTH) { const li = el("li"); li.append(el("span", "t", t)); const d = el("span", null, x); const got = codes.some(c => have.has(c)); d.append(el("span", "tag " + (got ? "ok" : "bad"), got ? "found" : "missed")); li.append(d); ul.append(li); }
+  let caught = 0; const timed = C.TRUTH.filter(([t]) => /^\w{3} \d\d:\d\d/.test(t));
+  for (const [t, x, codes] of C.TRUTH) { const li = el("li"); li.append(el("span", "t", t)); const d = el("span", null, x); const got = codes.some(c => have.has(c)); d.append(el("span", "tag " + (got ? "ok" : "bad"), got ? "found" : "missed")); if (/^\w{3} \d\d:\d\d/.test(t) && tlCaught(t)) { caught++; d.append(el("span", "tag ok", "on your timeline")); } li.append(d); ul.append(li); }
+  v.append(el("p", "muted", "Your own timeline had " + caught + " of the " + timed.length + " key moments within 10 minutes."));
   v.append(ul);
   const r = el("div", "row"); const b = el("button", "btn2", "Play again from the start"); b.onclick = restart; r.append(b); v.append(r);
 }
