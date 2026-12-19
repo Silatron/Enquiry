@@ -69,10 +69,13 @@ Drop image files (`.jpg`, `.png`, `.webp`) into these folders, named exactly as 
 | `hine.jpg` | Hine Walker |
 | `priya.jpg` | Priya Nair |
 | `leigh.jpg` | Leigh Morgan |
+| `wade.jpg` | Wade Corrigan |
+| `grant.jpg` | Grant Whitfield |
+| `ben.jpg` | Ben Arlo |
 
 **Detective faces** for the character pick go in `public/photos/detective/`, square (about 200 by 200): `a.jpg` to `d.jpg`, in the order the four detectives are listed.
 
-All eight people and all four detectives have photos as of 19 December.
+All eleven people and all four detectives have photos as of 19 December. A still for the winery camera is in `public/photos/evidence/wcam.jpg`; a video saved as `wcam.mp4` there plays on the camera card.
 
 **Scene panoramas** go in `public/photos/scene/`, as wide images of about 3.4 to 1 (for example 2400 by 700):
 
