@@ -7,4 +7,4 @@ public/photos/manifest.js
 dist/
 
 # Production working files (big media; the game only needs what is in public/)
-production/
+/production/
