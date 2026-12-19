@@ -197,6 +197,10 @@ function jobCCTV(id) {
       cb.onchange = () => { cb.checked ? picks.add(i) : picks.delete(i); };
       const still = el("div", "cctv-still"); still.append(el("span", "cctv-ts", f[0]), el("span", null, f[1]));
       row.append(cb, still); box.append(row);
+      // Footage for this frame, if it has been made: photos/evidence/servo-fri2212.mp4 (bars-fri2220.mp4 for the bars).
+      const vk = (j.code === "BARS" ? "bars" : j.code.toLowerCase()) + "-" + f[0].toLowerCase().replace(/[^a-z0-9]/g, "") + "-video";
+      const vsrc = ((window.PHOTO_FILES || {}).evidence || {})[vk];
+      if (vsrc) { const vd = el("video"); vd.src = vsrc; vd.className = "cctv-vid"; vd.controls = true; vd.muted = true; vd.playsInline = true; vd.preload = "metadata"; vd.style.cssText = "width:100%;max-width:420px;border-radius:6px;margin:2px 0 10px;background:#000;display:block"; box.append(vd); }
     });
     b.append(box);
     const r = el("div", "row"); const done = el("button", "btn", "Finish review"); done.onclick = () => finishCCTV(id, [...picks]);
@@ -479,8 +483,14 @@ function squelch(len) {
     src.connect(f); f.connect(gn); gn.connect(actx.destination); src.start();
   } catch (e) {}
 }
-function radioSay(line) {
+function radioSay(line, id) {
   return new Promise(res => {
+    const file = clipFile("radio", id);
+    if (file && file.a) {
+      const a = new Audio(file.a); RADIO.audio = a; let done = false; const fin = () => { if (!done) { done = true; res(); } };
+      a.onended = a.onerror = fin; setTimeout(fin, 4000 + line.x.length * 90);
+      const pr = a.play(); if (pr && pr.catch) pr.catch(fin); return;
+    }
     if (!("speechSynthesis" in window)) return setTimeout(res, 900 + line.x.length * 45);
     const u = new SpeechSynthesisUtterance(line.x.replace(/\bHBI01\b/g, "H B I zero one").replace(/\b1S\b/g, "one S").replace(/We're 7/, "We're seven").replace(/7 at 07:53/, "seven at zero seven fifty-three"));
     const pv = phoneVoiceFor(line.g); if (pv) { u.voice = pv; u.lang = pv.lang; } else u.lang = "en-NZ";
@@ -503,13 +513,13 @@ async function playRadio(mode) {
     await sleep(L.gap ? (mode === "sound" ? 3500 : 2200) : (mode === "sound" ? 350 : 500));
     if (tok !== RADIO.tok) return;
     RADIO.shown = i + 1; const log = $("radioLog"); if (log) { log.append(radioLine(L)); log.lastChild.scrollIntoView && log.lastChild.scrollIntoView({ block: "nearest" }); }
-    if (mode === "sound") { squelch(0.12); await radioSay(L); squelch(0.28); }
+    if (mode === "sound") { squelch(0.12); await radioSay(L, "RADIO_" + String(i + 1).padStart(2, "0")); squelch(0.28); }
     else await sleep(700 + L.x.length * 28);
     if (tok !== RADIO.tok) return;
   }
   RADIO.mode = "done"; renderAll();
 }
-function endRadio() { RADIO.tok++; try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {} S.radio = 1; save(); renderAll(); }
+function endRadio() { RADIO.tok++; try { if (RADIO.audio) RADIO.audio.pause(); } catch (e) {} try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {} S.radio = 1; save(); renderAll(); }
 function viewRadio(v) {
   v.append(el("h2", null, "Saturday morning, on the radio"));
   v.append(el("p", "muted", "You're on call. The police radio is on in the car. Listen to the job come in."));
@@ -1530,6 +1540,8 @@ if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
 function fillVoices() {
   const sel = $("voice"); sel.replaceChildren();
   const opts = [];
+  const F = window.PHOTO_FILES || {};
+  if (Object.keys(F.clips || {}).some(k => k !== "radio")) opts.push(["clips", "Voice: recorded"]);
   if (tts) opts.push(["claude", "Voice: Claude"]);
   if ("speechSynthesis" in window) opts.push(["phone", "Voice: phone"]);
   opts.push(["off", "Voice off"]);
@@ -1538,12 +1550,41 @@ function fillVoices() {
 }
 $("voice").addEventListener("change", e => { voicePick = e.target.value; try { localStorage.setItem(VKEY, voicePick); } catch (x) {} stopVoice(); });
 function unlockPhoneVoice() { if (synthUnlocked || !("speechSynthesis" in window)) return; try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); synthUnlocked = true; } catch (e) {} }
-function stopVoice() { try { if (tts) tts.stop(); } catch (e) {} try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {} talking(false); }
+function stopVoice() { stopClip(); try { if (tts) tts.stop(); } catch (e) {} try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {} talking(false); }
+/* Recorded clips. Drop public/clips/<person>/<CLIP_ID>.mp4 (talking face) or .mp3 (voice only) and the
+   line plays that file; a line with no file falls back to Claude's or the phone's voice. */
+let clipEl = null;
+function clipFile(k, id) { const c = ((window.PHOTO_FILES || {}).clips || {})[k]; return c && id ? c[id] || null : null; }
+function stopClip() {
+  const m = clipEl; if (!m) return; clipEl = null;
+  try { m.pause(); } catch (e) {}
+  if (m.tagName === "VIDEO") { m.remove(); const f = $("face"); if (f) f.style.display = ""; }
+  talking(false);
+}
+function playClip(file, fallback) {
+  stopClip();
+  const box = $("faceBox"), face = $("face"); let m;
+  if (file.v && box) {
+    m = el("video"); m.className = "face photo clip"; m.src = file.v; m.playsInline = true; m.setAttribute("playsinline", ""); m.preload = "auto";
+    if (face && face.tagName === "IMG") m.poster = face.src;
+    m.style.cssText = "object-fit:cover;aspect-ratio:4/5;background:#222;display:block";
+    if (face) { m.style.width = (face.offsetWidth || 200) + "px"; face.style.display = "none"; }
+    box.insertBefore(m, face || null);
+  } else if (file.a) m = new Audio(file.a);
+  else return fallback();
+  clipEl = m;
+  m.onplay = () => { if (clipEl === m) talking(true); };
+  m.onended = () => { if (clipEl === m) stopClip(); };
+  m.onerror = () => { if (clipEl === m) { stopClip(); fallback(); } };
+  const pr = m.play(); if (pr && pr.catch) pr.catch(() => { if (clipEl === m) { stopClip(); fallback(); } });
+}
 const spokenPart = t => t.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
-async function speak(text) {
+async function speak(text, id) {
   const v = $("voice").value, p = C.PEOPLE[cur] || {};
+  stopClip();
   const words = spokenPart(text); if (!words || v === "off") return;
-  if (v === "claude" && tts) {
+  const file = clipFile(cur, id); if (file) return playClip(file, () => speak(text));
+  if ((v === "claude" || v === "clips") && tts) {
     try { await tts.speak(words.slice(0, 2000), { voice: p.voice || "rounded", language: "en" }); }
     catch (e) { if (e && e.code === "not_granted") { tts = null; fillVoices(); sys("Claude's voice was turned off for this page, so your phone's voice will be used."); speak(text); } }
     return;
@@ -1612,7 +1653,7 @@ function startIV(k, mode) {
   else first = CLIP[k][P.lawyer && c.ids.greetLaw ? c.ids.greetLaw : c.ids.greet];
   if (first) { P.hist.push({ t: "a", x: first.line, k: first.id }); P.mood = moodOf(first.mood); addPoints(k, first.id, 0, false); }
   $("iv").hidden = false; $("faceBox").innerHTML = faceSVG(k);
-  save(); renderIV(); if (first) speak(first.line);
+  save(); renderIV(); if (first) speak(first.line, first.id);
 }
 function endIV() {
   if (busy) return; cancelSilence(false); stopVoice();
@@ -1625,7 +1666,7 @@ $("replayBtn").onclick = () => {
   const P = cur && S.P[cur]; if (!P || busy) return;
   const a = [...P.hist].reverse().find(h => h.t === "a"); if (!a) return;
   if ($("voice").value === "off") { toast("Voice is off. Their last line is in the caption."); return; }
-  stopVoice(); speak(a.x);
+  stopVoice(); speak(a.x, a.k);
 };
 $("coachBtn").onclick = () => { coach = !coach; $("coachBtn").textContent = coach ? "Coach on" : "Coach off"; $("coachBtn").setAttribute("aria-pressed", coach); renderIV(); };
 function logLine(cls, text, who) { const d = el("div", cls); if (who) d.append(el("div", "who2", who)); d.append(el("div", null, text)); $("log").append(d); }
@@ -1715,7 +1756,7 @@ function hineClock() {
   const l = CLIP.hine.H_CLOCK; P.clock = true; P.hist.push({ t: "q", x: "Could you read me the time on your oven clock? I'll check it against my phone." });
   P.hist.push({ t: "a", x: l.line, k: l.id, c: "Her oven clock is about 3 minutes fast, so her 23:44 is really about 23:41: it matches the gate log." });
   for (const m of S.logged) if (m.code === "HINE") { m.text = "Hine: one-headlight car turned in about 23:41 (oven clock checked)"; if (m.time) m.time = "Fri 23:41"; }
-  save(); renderIV(); speak(l.line);
+  save(); renderIV(); speak(l.line, l.id);
 }
 function needCaution(k) { const c = C.PEOPLE[k], P = S.P[k]; if (P.mode === "arrest" || P.mode === "pretext") return true; if (!c.cautionAt) return false; return Object.entries(c.cautionAt).some(([n, v]) => P.lay[n] >= v); }
 
@@ -1924,7 +1965,7 @@ function playExt(ext) {
   const qn = P.hist.filter(h => h.t === "q").length;
   P.usedExt.push(ext); P.mood = moodOf(l.mood); S.craft += 1; S.craftLog.push([C.PEOPLE[k].short, "Silence held", 1]); addPoints(k, ext, qn, "");
   P.hist.push({ t: "a", x: l.line, k: ext, p: "Silence held: +1 craft.", c: "You let the silence run, so they added something on their own." });
-  save(); renderIV(); speak(l.line);
+  save(); renderIV(); speak(l.line, ext);
 }
 function craftPoints(tag, ctx) {
   switch (tag) {
@@ -1992,7 +2033,7 @@ async function ask(q) {
       P.hist.push({ t: "a", x: l.line, k: id, p: "Caution given" + (P.toppedUp ? ", completed with the part you'd left out" : "") + (cp ? ": +2 craft." : "."), c: wasReq ? "Right call: their answers from here can be used." : suspect ? "Cautioning early is safe, but it can make them guarded." : "They're a witness with no reason to suspect them, so the caution only cost rapport." });
       if (P.mode === "pretext") P.mode = "arrest";
       const w = minWait - (Date.now() - t0); if (w > 0) await sleep(w);
-      busy = false; save(); renderIV(); speak(said); return;
+      busy = false; save(); renderIV(); speak(said, setId); return;
     }
     if (t && t.caution === "partial") { const miss = (Array.isArray(t.caution_missing) ? t.caution_missing : []).map(n => ({ 1: "the right to remain silent", 2: "that anything they say will be recorded and may be given in evidence", 3: "the right to speak to a lawyer without delay and in private, free of charge" })[n]).filter(Boolean); const left3 = [1, 2, 3].filter(n => !(P.limbs || []).includes(n)).map(n => ({ 1: "the right to remain silent", 2: "that anything they say will be recorded and may be given in evidence", 3: "the right to speak to a lawyer without delay and in private, free of charge" })[n]); notes += " That caution was incomplete" + (left3.length && left3.length < 3 ? ": so far it leaves out " + left3.join(" and ") : miss.length ? ": it left out " + miss.join(" and ") : "") + ". Give the missing part before you go on, or it doesn't count."; }
 
@@ -2103,7 +2144,7 @@ async function ask(q) {
     sys(e && e.code === "not_granted" ? "Claude wasn't allowed on this page, so they can't answer. Allow it when asked and try again." : e && e.code === "rate_limited" ? "Too many questions too fast. Wait a minute and ask again." : "No answer that time. Try asking again.");
   }
   busy = false; save(); renderIV();
-  if (said) { speak(said); startSilence(setId, said); }
+  if (said) { speak(said, setId); startSilence(setId, said); }
 }
 $("form").addEventListener("submit", ev => {
   ev.preventDefault(); if (busy || !cur) return; unlockPhoneVoice();

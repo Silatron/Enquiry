@@ -1,0 +1,55 @@
+{
+  "_about": "Every CCTV shot for Case 1. The game reads the finished files; tools/cctv-finish.js makes them from raw clips named by shot id (W07.mp4, or W07a.mp4 + W07b.mp4 to join). Times are camera clock times on Fri 27 / Sat 28 March 2026.",
+  "cameras": {
+    "cam01": { "label": "CAM-01 WINERY FRONT", "size": [960, 540], "fps": 12, "style": "cam01" },
+    "cam02": { "label": "CAM-02 REAR LOADING", "size": [960, 540], "fps": 12, "style": "cam01" },
+    "servo": { "label": "VALLEY RD SERVICE  CAM3", "size": [800, 450], "fps": 10, "style": "servo" },
+    "oak":   { "label": "OAK ROOM  BAR 2", "size": [800, 450], "fps": 10, "style": "bar" },
+    "settlers": { "label": "SETTLERS ARMS  CAM 1", "size": [800, 450], "fps": 10, "style": "bar" }
+  },
+  "reels": {
+    "wcam":  { "shots": ["W01", "W02", "W03", "W04", "W05", "W06", "W07", "W08", "W09"] },
+    "servo": { "shots": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19"] },
+    "bars":  { "shots": ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08"] }
+  },
+  "shots": [
+    { "id": "W01", "cam": "cam01", "at": "2026-03-27 16:59:05", "secs": 10, "light": "day", "must": "Martin's white Kale Estate ute pulls up at the roller door; Martin gets out and carries a cardboard box inside.", "match": ["martin", "ute-martin"] },
+    { "id": "W02", "cam": "cam01", "at": "2026-03-27 17:06:20", "secs": 5, "light": "day", "must": "Martin drives the ute out of frame up the drive toward the house.", "match": ["ute-martin"] },
+    { "id": "W03", "cam": "cam01", "at": "2026-03-27 19:42:10", "secs": 5, "light": "dusk", "optional": true, "must": "Barbecue: a dozen people with drinks in the yard, far from camera, nobody recognisable.", "match": [] },
+    { "id": "W04", "cam": "cam01", "at": "2026-03-27 21:39:12", "secs": 5, "light": "night", "must": "A plain white single-cab ute drives out of the yard and away down the drive.", "match": ["ute-nadia"] },
+    { "id": "W05", "cam": "cam01", "at": "2026-03-27 21:54:40", "secs": 4, "light": "night", "must": "A motorbike with one headlight rides out of the yard and down the drive.", "match": ["motorbike-jordy"] },
+    { "id": "W06", "cam": "cam01", "at": "2026-03-27 22:04:30", "secs": 5, "light": "night", "must": "A small red hatchback reverses from beside the shed and drives out; its own left headlight is dark, only one front lamp lit.", "match": ["hatch-tess"] },
+    { "id": "W07", "cam": "cam01", "at": "2026-03-27 23:01:00", "secs": 10, "light": "night", "key": true, "must": "Martin walks down the drive alone carrying a torch and a glass of red wine, unlocks the side door of the shed and goes in. The door closes. Nobody else.", "match": ["martin"] },
+    { "id": "W08", "cam": "cam01", "at": "2026-03-28 07:32:10", "secs": 6, "light": "dawn", "must": "A motorbike rides up the drive and stops by the roller door; the young rider in work gear gets off.", "match": ["motorbike-jordy", "jordy"] },
+    { "id": "W09", "cam": "cam02", "at": "2026-03-27 23:01:00", "secs": 3, "light": "loss", "must": "VIDEO LOSS card. Made by the tool, no AI.", "match": [] },
+
+    { "id": "S01", "cam": "servo", "at": "2026-03-27 16:52:31", "secs": 5, "light": "day", "dir": "estate", "frame": "Fri 16:52", "must": "White double-cab ute with Kale Estate signwriting on the door.", "match": ["ute-martin"] },
+    { "id": "S02", "cam": "servo", "at": "2026-03-27 17:18:02", "secs": 6, "light": "day", "dir": "estate", "frame": "Fri 17:18", "must": "Four ordinary cars in a row, about a car length apart.", "match": [] },
+    { "id": "S03", "cam": "servo", "at": "2026-03-27 19:15:40", "secs": 5, "light": "dusk", "dir": "town", "frame": "Fri 19:15", "must": "Milk tanker truck.", "match": ["tanker"] },
+    { "id": "S04", "cam": "servo", "at": "2026-03-27 21:47:18", "secs": 5, "light": "night", "dir": "town", "frame": "Fri 21:47", "must": "Plain white single-cab ute.", "match": ["ute-nadia"] },
+    { "id": "S05", "cam": "servo", "at": "2026-03-27 22:01:09", "secs": 5, "light": "night", "dir": "town", "frame": "Fri 22:01", "must": "Small blue hatchback, both headlights on.", "match": ["hatch-blue"] },
+    { "id": "S06", "cam": "servo", "at": "2026-03-27 22:03:44", "secs": 5, "light": "night", "dir": "estate", "frame": "Fri 22:03", "must": "Older silver sedan.", "match": ["sedan-owen"] },
+    { "id": "S07", "cam": "servo", "at": "2026-03-27 22:12:26", "secs": 5, "light": "night", "dir": "town", "frame": "Fri 22:12", "key": true, "must": "Small red hatchback with its own left headlight dark: only one front lamp lit.", "match": ["hatch-tess"] },
+    { "id": "S08", "cam": "servo", "at": "2026-03-27 22:38:51", "secs": 5, "light": "night", "dir": "town", "frame": "Fri 22:38", "must": "Older silver sedan, sitting low at the back (six cases in the boot).", "match": ["sedan-owen"] },
+    { "id": "S09", "cam": "servo", "at": "2026-03-27 22:51:03", "secs": 5, "light": "night", "dir": "estate", "frame": "Fri 22:51", "must": "Dark 4WD ute with a dog box on the deck and a roof light bar (bar switched off).", "match": ["4wd-wade"] },
+    { "id": "S10", "cam": "servo", "at": "2026-03-27 23:02:37", "secs": 4, "light": "night", "dir": "town", "frame": "Fri 23:02", "must": "A motorbike, single headlight, rider in a dark jacket (not Jordy's bike).", "match": ["motorbike-other"] },
+    { "id": "S11", "cam": "servo", "at": "2026-03-27 23:12:15", "secs": 5, "light": "night", "dir": "estate", "frame": "Fri 23:12", "must": "Light-coloured car; headlight glare hides the make and model.", "match": ["car-light"] },
+    { "id": "S12", "cam": "servo", "at": "2026-03-27 23:29:48", "secs": 5, "light": "night", "dir": "town", "frame": "Fri 23:29", "must": "The same light-coloured car going back; still no make visible.", "match": ["car-light"] },
+    { "id": "S13", "cam": "servo", "at": "2026-03-27 23:34:22", "secs": 5, "light": "night", "dir": "estate", "frame": "Fri 23:34", "key": true, "must": "The red hatchback again, one front lamp lit.", "match": ["hatch-tess"] },
+    { "id": "S14", "cam": "servo", "at": "2026-03-28 00:15:07", "secs": 5, "light": "night", "dir": "town", "frame": "Sat 00:15", "key": true, "must": "The red hatchback again toward town, one front lamp lit.", "match": ["hatch-tess"] },
+    { "id": "S15", "cam": "servo", "at": "2026-03-28 01:20:33", "secs": 5, "light": "night", "dir": "estate", "frame": "Sat 01:20", "must": "Taxi with a roof sign.", "match": ["taxi"] },
+    { "id": "S16", "cam": "servo", "at": "2026-03-28 01:57:12", "secs": 5, "light": "night", "dir": "town", "frame": "Sat 01:57", "must": "The dark 4WD with the dog box and roof light bar going back.", "match": ["4wd-wade"] },
+    { "id": "S17", "cam": "servo", "at": "2026-03-28 06:40:05", "secs": 5, "light": "predawn", "dir": "estate", "frame": "Sat 06:40", "must": "Milk tanker truck.", "match": ["tanker"] },
+    { "id": "S18", "cam": "servo", "at": "2026-03-28 07:24:41", "secs": 5, "light": "dawn", "dir": "estate", "frame": "Sat 07:24", "must": "The small blue hatchback.", "match": ["hatch-blue"] },
+    { "id": "S19", "cam": "servo", "at": "2026-03-28 07:58:19", "secs": 5, "light": "morning", "dir": "estate", "frame": "Sat 07:58", "must": "New Zealand Police patrol car, blue and yellow checks, lights flashing.", "match": ["patrol"] },
+
+    { "id": "B01", "cam": "oak", "at": "2026-03-27 21:58:00", "secs": 5, "light": "bar", "phase": 2, "frame": "Fri 21:58", "must": "A couple at the bar, neither from the estate.", "match": [] },
+    { "id": "B02", "cam": "settlers", "at": "2026-03-27 22:15:00", "secs": 5, "light": "bar", "phase": 2, "frame": "Fri 22:15", "must": "Jordy walks in with two friends.", "match": ["jordy"] },
+    { "id": "B03", "cam": "oak", "at": "2026-03-27 22:20:00", "secs": 6, "light": "bar", "phase": 2, "frame": "Fri 22:20", "must": "Nadia arrives and sits with a man (Ben) in a booth.", "match": ["nadia", "ben"] },
+    { "id": "B04", "cam": "settlers", "at": "2026-03-27 23:10:00", "secs": 6, "light": "bar", "phase": 2, "frame": "Fri 23:10", "must": "A scuffle near the pool table; Jordy stays at his table, not in it.", "match": ["jordy"] },
+    { "id": "B05", "cam": "oak", "at": "2026-03-27 23:20:00", "secs": 5, "light": "bar", "phase": 2, "frame": "Fri 23:20", "must": "Nadia and Ben go out the back door toward the smoking courtyard.", "match": ["nadia", "ben"] },
+    { "id": "B06", "cam": "oak", "at": "2026-03-28 00:12:00", "secs": 6, "light": "bar", "phase": 2, "frame": "Sat 00:12", "must": "Nadia comes back in through the back door; Ben follows a moment later.", "match": ["nadia", "ben"] },
+    { "id": "B07", "cam": "oak", "at": "2026-03-28 00:30:00", "secs": 5, "light": "bar", "phase": 2, "frame": "Sat 00:30", "must": "Nadia and Ben leave together by the front door.", "match": ["nadia", "ben"] },
+    { "id": "B08", "cam": "settlers", "at": "2026-03-28 01:30:00", "secs": 5, "light": "bar", "phase": 2, "frame": "Sat 01:30", "must": "Jordy leaves with his friends.", "match": ["jordy"] }
+  ]
+}

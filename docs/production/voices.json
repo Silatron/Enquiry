@@ -1,0 +1,14 @@
+{
+  "tess":   { "voice_id": "PUT_VOICE_ID_HERE", "design": "New Zealand accent, woman, mid 30s. Warm, quick, customer-service smooth. Under pressure the warmth goes thin and careful, small pauses before facts. Natural, not theatrical." },
+  "nadia":  { "voice_id": "PUT_VOICE_ID_HERE", "design": "New Zealand accent, woman, mid 40s. Low, direct and dry, short sentences, little filler. Grief comes out as anger. Softens only about wine or Martin." },
+  "owen":   { "voice_id": "PUT_VOICE_ID_HERE", "design": "New Zealand accent, man, early 30s. Easy-going, a bit sorry for himself. Talks fast when nervous, mumbles when ashamed, flat and sulky when pushed." },
+  "jordy":  { "voice_id": "PUT_VOICE_ID_HERE", "design": "New Zealand accent, young man, 22. Earnest and a bit breathless, rural Hawke's Bay. Trails off when scared, sounds younger when upset." },
+  "callum": { "voice_id": "PUT_VOICE_ID_HERE", "design": "New Zealand accent, man, 40, primary school teacher. Calm, measured, polite and slightly formal. Quiet and careful when something doesn't add up." },
+  "hine":   { "voice_id": "PUT_VOICE_ID_HERE", "design": "New Zealand accent, Maori woman, late 60s. Warm, chatty, rambles a little, says love and goodness. Kind older neighbour." },
+  "priya":  { "voice_id": "PUT_VOICE_ID_HERE", "design": "New Zealand accent, woman, 50, accountant. Precise, careful and professional, chooses words exactly, gives figures cleanly." },
+  "leigh":  { "voice_id": "PUT_VOICE_ID_HERE", "design": "New Zealand accent, woman, early 50s, city professional. Composed but grieving, quiet, tired, flashes of sharpness when her relationship is questioned." },
+  "wade":   { "voice_id": "PUT_VOICE_ID_HERE", "design": "New Zealand accent, man, late 40s, rural pest controller. Plain, practical, a bit gruff, short sentences." },
+  "grant":  { "voice_id": "PUT_VOICE_ID_HERE", "design": "New Zealand accent, Auckland businessman, late 40s. Smooth, professional, measured, polite even when defensive." },
+  "ben":    { "voice_id": "PUT_VOICE_ID_HERE", "design": "New Zealand accent, man, early 50s, small winery owner. Relaxed, warm, unhurried." },
+  "radio":  { "voice_id": "PUT_VOICE_ID_HERE", "voice_id_male": "PUT_VOICE_ID_HERE", "design": "Police comms dispatcher, New Zealand woman, calm and clear. Patrol officer: New Zealand man, steady. Both get a radio filter afterwards." }
+}

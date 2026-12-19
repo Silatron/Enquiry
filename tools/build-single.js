@@ -11,6 +11,7 @@ html = html.replace(/<script src="([\w\/.-]+\.js)"><\/script>/g, (m, f) => {
   if (f === "photos/manifest.js") {
     // Photos go into the file itself, so the one file still shows them.
     const m = require("./build-photo-manifest.js").list();
+    m.clips = {}; // recorded clips are too big to embed; the one-file copy keeps the phone's voice
     for (const kind in m) for (const k in m[kind]) {
       const file = path.join(pub, decodeURIComponent(m[kind][k]));
       const type = /\.mp4$/i.test(file) ? "video/mp4" : /\.webm$/i.test(file) ? "video/webm" : /\.png$/i.test(file) ? "image/png" : /\.webp$/i.test(file) ? "image/webp" : /\.avif$/i.test(file) ? "image/avif" : "image/jpeg";
