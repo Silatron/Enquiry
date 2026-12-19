@@ -72,6 +72,7 @@ Drop image files (`.jpg`, `.png`, `.webp`) into these folders, named exactly as 
 | `wade.jpg` | Wade Corrigan |
 | `grant.jpg` | Grant Whitfield |
 | `ben.jpg` | Ben Arlo |
+| `martin.jpg` | Martin Kale (shown on the victim card) |
 
 **Detective faces** for the character pick go in `public/photos/detective/`, square (about 200 by 200): `a.jpg` to `d.jpg`, in the order the four detectives are listed.
 

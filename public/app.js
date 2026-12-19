@@ -612,6 +612,7 @@ function viewBoard(v) {
 
   // Victim
   const vc = el("div", "card wb-victim"); vc.append(el("h3", null, "Victim"));
+  { const mp = ((window.PHOTO_FILES || {}).people || {}).martin; if (mp) { const im = el("img"); im.src = mp; im.alt = "Martin Kale"; im.className = "victimphoto"; im.style.cssText = "width:96px;height:106px;object-fit:cover;border-radius:10px;float:right;margin:0 0 8px 10px"; vc.append(im); } }
   const pmIn = cc.has("PM"), pmBack = S.orders.some(o => o.id === "PM" && o.status === "landed");
   const vl = el("ul", "list");
   vl.append(el("li", null, "Martin Kale, 58. Owner and winemaker, Kale Estate."));
