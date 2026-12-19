@@ -48,7 +48,7 @@ const part=(E,id,codes)=>E.grade({finding:"tess",att:{[id]:codes},weak:"",summar
  console.log("RUN 3: don't shut the scene down on Day 1");
  { const {E,S,render}=game();
    S.scene.locked=false;S.scene.contam=true;
-   const full={notacc:["PM","PANEL"],time:["PANEL","TABLET"],who:["PANEL","PCODES"],present:["GATE","SERVO"],inside:["PRINT","THOME"],motive:["MONEY","MCAR"],intent:["PEG"],owen:["OPHONE","TABLET"],nadia:["BARS","NPHONE"],jordy:["BARS","JACCT"],leigh:["LPHONE","LCAM"],grant:["GPHONE","GTRAVEL"],hunter:["HUNT","GATE"]};S.pinned.push("LPHONE","LCAM","GPHONE","GTRAVEL","HUNT");
+   const full={notacc:["PM","PANEL"],time:["PANEL","TABLET"],who:["PANEL","PCODES"],present:["GATE","SERVO"],inside:["PRINT","THOME"],motive:["COMPANY","MCAR"],intent:["PEG"],owen:["OPHONE","TABLET"],nadia:["BARS","NPHONE"],jordy:["BARS","JACCT"],leigh:["LPHONE","LCAM"],grant:["GPHONE","GTRAVEL"],hunter:["HUNT","GATE"]};S.pinned.push("LPHONE","LCAM","GPHONE","GTRAVEL","HUNT");
    const SAID=["PEG","JACCT","TADMIT","TL1","NL1"],put=c=>SAID.includes(c)?S.logged.push({code:c,text:c}):S.pinned.push(c);for(const k in full)for(const c of full[k])put(c);
    check("trampled print isn't usable",!E.cleanCodes().has("PRINT"));
    check("forensic report says why",/covered in crew and staff boot prints/.test(E.docCard("PRINT",{open:true}).textContent));
@@ -59,18 +59,18 @@ const part=(E,id,codes)=>E.grade({finding:"tess",att:{[id]:codes},weak:"",summar
    g=E.grade({finding:"tess",att:{...full,inside:["TCAR"]},weak:"",summary:""});check("lees alone isn't enough",!g.st.inside.full);
    S.pinned.push("PRINTPHOTO");check("a Day 1 photo rescues the print",E.cleanCodes().has("PRINT")&&/matched the tread/.test(E.docCard("PRINT",{open:true}).textContent));
    check("strong with the photo route",E.grade({finding:"tess",att:full,weak:"",summary:""}).kind==="strong");
-   { const open={...full};delete open.leigh;const g2=E.grade({finding:"tess",att:open,weak:"",summary:""});check("red herring left open: not murder ("+g2.kind+")",g2.kind==="workable"); }
+   { S.pinned.push("MONEY");const open={...full};delete open.leigh;const g2=E.grade({finding:"tess",att:open,weak:"",summary:""});check("red herring left open: not murder ("+g2.kind+")",g2.kind==="workable"); }
    { const H=E.CASE.HERRINGS,keep={};for(const k in H){keep[k]=H[k].raise;H[k].raise=["NOT_SEEN"];}const open={...full};delete open.leigh;delete open.grant;delete open.hunter;const g3=E.grade({finding:"tess",att:open,weak:"",summary:""});check("herrings never raised aren't needed ("+g3.kind+")",g3.kind==="strong");for(const k in H)H[k].raise=keep[k]; }
  }
  console.log("RUN 4: Martin's printout, timeline, links, three files");
  for(const want of ["thin","workable","strong"]){
    const {E,S,render}=game();
    S.scene.locked=true;S.scene.contam=false;
-   const full={notacc:["PM","PANEL"],time:["PANEL","TABLET"],who:["PANEL","PCODES"],present:["GATE","SERVO"],inside:["PRINT","THOME"],motive:["MONEY","MCAR"],intent:["PEG"],owen:["OPHONE","TABLET"],nadia:["BARS","NPHONE"],jordy:["BARS","JACCT"],leigh:["LPHONE","LCAM"],grant:["GPHONE","GTRAVEL"],hunter:["HUNT","GATE"]};S.pinned.push("LPHONE","LCAM","GPHONE","GTRAVEL","HUNT");
+   const full={notacc:["PM","PANEL"],time:["PANEL","TABLET"],who:["PANEL","PCODES"],present:["GATE","SERVO"],inside:["PRINT","THOME"],motive:["COMPANY","MCAR"],intent:["PEG"],owen:["OPHONE","TABLET"],nadia:["BARS","NPHONE"],jordy:["BARS","JACCT"],leigh:["LPHONE","LCAM"],grant:["GPHONE","GTRAVEL"],hunter:["HUNT","GATE"]};S.pinned.push("LPHONE","LCAM","GPHONE","GTRAVEL","HUNT");
    const SAID=["PEG","JACCT","TADMIT","TL1","NL1"],put=c=>SAID.includes(c)?S.logged.push({code:c,text:c}):S.pinned.push(c);for(const k in full)for(const c of full[k])put(c);put("TL1");put("NL1");
    const tv=render(E.viewTime).textContent;check(want+": timeline renders with Martin's printout pinned",/Fri 23:12|23:12/.test(tv)&&errs.length===0);
    S.clashes=[{a:"TL1",b:"GATE",why:"",at:0},{a:"PANEL",b:"THOME",why:"",at:0}];
-   const att=want==="strong"?full:want==="workable"?{notacc:full.notacc,who:full.who,present:full.present,owen:["OPHONE"],nadia:["BARS"],jordy:["BARS"],motive:["MONEY"]}:{notacc:full.notacc};
+   const att=want==="strong"?full:want==="workable"?{notacc:full.notacc,who:full.who,present:full.present,owen:["OPHONE"],nadia:["BARS"],jordy:["BARS"],motive:["COMPANY"]}:{notacc:full.notacc};
    const r={kind:"file",snap:{finding:"tess",att,weak:want==="strong"?"Admissions are thin":"",summary:""},at:E.now()};S.reviews.push(r);E.deliverReview(r);
    check(want+": verdict "+r.verdict,want==="thin"?r.verdict==="Sent back":want==="workable"?r.verdict==="Accepted: manslaughter":r.verdict==="Accepted: murder");
    if(want!=="thin"){const d=render(E.viewDebrief).textContent;check(want+": debrief names the real contradiction and the wrong link",/Contradictions you spotted/.test(d)&&/wasn't a real contradiction/.test(d));

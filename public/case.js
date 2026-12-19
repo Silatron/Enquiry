@@ -84,7 +84,51 @@ Last unlock: 23:07.`, brief: "Martin's phone: 21:24 Martin to Grant Whitfield of
   DOORKNOCK: { n: "Door-knock", src: "Valley door-knock", text: "Three of the five valley houses saw and heard nothing. The Brennans, two houses down, heard a vehicle idling on the road by the estate's back boundary at about 23:20 on Friday, and saw a spotlight sweeping the paddocks for twenty minutes or so. They never saw the vehicle. Hine Walker, opposite the estate gate, says she saw cars on Friday night. She's happy to talk.", brief: "Door-knock: the Brennans heard a vehicle idling by the estate's back boundary about 23:20 Friday and saw a spotlight sweeping the paddocks for about twenty minutes; they never saw the vehicle. Hine Walker, opposite the gate, saw cars that night.", tl: [T("Fri 23:20", "Vehicle idling by the back boundary, spotlight in the paddocks (Brennans)")] },
   SERVO: { n: "Service station camera", src: "Valley service station", text: "Camera on the valley road, 7 minutes from the estate gate. Plates are blown out by glare.\nFri 21:47 plain white ute heading toward town\nFri 22:03 silver sedan heading toward the estate\nFri 22:12 red hatchback, left headlight out, heading toward town\nFri 22:38 silver sedan heading toward town\nFri 22:51 dark 4WD with a dog box and a roof light bar, heading toward the estate\nFri 23:12 light-coloured car, make lost in glare, heading toward the estate\nFri 23:29 light-coloured car, make lost in glare, heading toward town\nFri 23:34 red hatchback, left headlight out, heading toward the estate\nSat 00:15 red hatchback, left headlight out, heading toward town\nSat 01:57 dark 4WD with a dog box and a roof light bar, heading toward town", brief: "Service station camera: a dark 4WD with a dog box and light bar toward the estate at 22:51 and back toward town at 01:57; a plain white ute toward town at 21:47; red hatchback with the left headlight out heading toward the estate at 23:34 and back toward town at 00:15; silver sedan toward the estate 22:03 and back 22:38; a light-coloured car, make lost in glare, toward the estate 23:12 and back 23:29. Plates unreadable.", tl: [T("Fri 21:47", "Plain white ute toward town (camera)"), T("Fri 22:03", "Silver sedan toward the estate (camera)"), T("Fri 22:12", "One-headlight red hatchback toward town (camera)"), T("Fri 22:38", "Silver sedan toward town (camera)"), T("Fri 22:51", "Dark 4WD with a dog box toward the estate (camera)"), T("Fri 23:12", "Light-coloured car toward the estate, glare (camera)"), T("Fri 23:29", "Light-coloured car toward town, glare (camera)"), T("Fri 23:34", "One-headlight red hatchback toward the estate (camera)"), T("Sat 00:15", "One-headlight red hatchback toward town (camera)"), T("Sat 01:57", "Dark 4WD with a dog box toward town (camera)")] },
   BARS: { n: "Town bar cameras", src: "Ashby bar cameras", text: "The Oak Room: Nadia Kerr arrives with a man at 22:20. At 23:20 they both go out the back door to the smoking courtyard, which has no camera. She comes back in at 00:12, he follows a minute later, and she leaves at 00:30.\nThe Settler's Arms: Jordy Mason with friends, 22:15 to 01:30, on camera the whole time.", brief: "Bar cameras: Nadia at The Oak Room with a man from 22:20, out of view in the smoking courtyard 23:20 to 00:12, leaves 00:30; Jordy at The Settler's Arms 22:15 to 01:30.", tl: [T("Fri 22:15", "Jordy on camera at The Settler's Arms until 01:30"), T("Fri 22:20", "Nadia on camera at The Oak Room"), T("Fri 23:20", "Nadia out of camera view in the courtyard"), T("Sat 00:12", "Nadia back on camera at The Oak Room"), T("Sat 00:30", "Nadia leaves The Oak Room")] },
-  MONEY: { n: "Financial records", src: "Bank and Companies Office", text: "Since July, 14 event deposits totalling NZ$38,400 were paid into an account of Ashby Events Ltd, not the estate. Companies Office: Tess Haddon is the sole director of Ashby Events Ltd. Martin's own accounts: nothing unusual, except that on 3 October he changed his NZ$450,000 life policy to make Leigh Morgan the only beneficiary.", brief: "Financial records: 14 event deposits since July, NZ$38,400, paid into Ashby Events Ltd. Its sole director is Tess Haddon. On 3 October Martin made Leigh Morgan the only beneficiary of his NZ$450,000 life policy.", tl: [T("Oct 3", "Martin makes Leigh the only beneficiary of his NZ$450,000 life policy")] },
+  MONEY: { n: "Estate bank and booking records", src: "Bank and the estate's booking system", text: `KALE ESTATE - EVENT BOOKINGS, July to February (booking system export)
+Booked   Client             Event               Event date  Deposit quoted
+08 Jul   Patel              Wedding             14 Feb      NZ$4,000
+15 Jul   Morrison           Wedding             21 Mar      NZ$1,500
+22 Jul   Ngata              50th birthday       9 Aug       NZ$1,200
+29 Jul   Fraser             Wedding             7 Feb       NZ$3,500
+05 Aug   Ashby Rotary       Dinner              30 Aug      NZ$900
+12 Aug   Liu                Wedding             28 Feb      NZ$3,500
+26 Aug   Bayview Dental     Staff party         12 Dec      NZ$2,500
+02 Sep   O'Connor           Wedding             17 Jan      NZ$4,000
+09 Sep   Henare             Wedding             10 Jan      NZ$4,000
+23 Sep   Sutton             Engagement          4 Oct       NZ$2,000
+30 Sep   Tane               Christening lunch   19 Oct      NZ$1,500
+07 Oct   Ashby Golf Club    Prizegiving         29 Nov      NZ$3,000
+21 Oct   Kaur               Wedding             24 Jan      NZ$3,000
+04 Nov   McKenzie           Wedding             31 Jan      NZ$2,500
+11 Nov   Valley Realty      Christmas party     13 Dec      NZ$1,800
+25 Nov   Bishop             Wedding             14 Mar      NZ$3,500
+02 Dec   Hohaia             Reunion             3 Jan       NZ$2,700
+09 Dec   Tamati & Rose      Wedding             11 Apr      NZ$3,200
+16 Dec   Ashby Tennis       Club dinner         21 Feb      NZ$2,500
+13 Jan   Wilkins            Wedding             25 Apr      NZ$2,200
+27 Jan   Coromandel Tours   Group tasting       7 Mar       NZ$2,000
+10 Feb   Reid               Wedding             2 May       NZ$2,000
+
+KALE ESTATE - TRADING ACCOUNT, money in, July to February (bank statement, other items left out by the bank's filter: deposits, transfers in)
+02 Jul   Bayside Liquor (wholesale)         NZ$6,840
+16 Jul   MORRISON DEP                       NZ$1,500
+23 Jul   NGATA 50TH                         NZ$1,200
+31 Jul   Bayside Liquor (wholesale)         NZ$5,210
+06 Aug   ASHBY ROTARY                       NZ$900
+28 Aug   Cellar door EFTPOS (August)        NZ$9,455
+03 Sep   OCONNOR WEDDING                    NZ$4,000
+30 Sep   Cellar door EFTPOS (September)     NZ$8,120
+08 Oct   ASHBY GOLF CLUB                    NZ$3,000
+31 Oct   Cellar door EFTPOS (October)       NZ$11,380
+26 Nov   BISHOP DEPOSIT                     NZ$3,500
+28 Nov   Bayside Liquor (wholesale)         NZ$7,015
+17 Dec   ASHBY TENNIS CLUB                  NZ$2,500
+31 Dec   Cellar door EFTPOS (December)      NZ$15,960
+28 Jan   COROMANDEL TOURS                   NZ$2,000
+31 Jan   Cellar door EFTPOS (January)       NZ$14,275
+27 Feb   Cellar door EFTPOS (February)      NZ$12,890
+
+MARTIN KALE - PERSONAL ACCOUNTS: nothing unusual. 3 Oct: his NZ$450,000 life policy changed to make Leigh Morgan the only beneficiary.`, brief: "Estate bank and booking records: 22 event bookings since July with the deposit each client was quoted, and the money that came into the estate's trading account over the same months. Martin's personal accounts: on 3 October he made Leigh Morgan the only beneficiary of his NZ$450,000 life policy.", tl: [T("Oct 3", "Martin makes Leigh the only beneficiary of his NZ$450,000 life policy")] },
   TPHONE: { n: "Tess's phone records", src: "Phone company", text: "Tess Haddon's phone: on the valley cell tower from 23:35 to 00:12. Outbound call to Martin at 23:38.", brief: "Your phone records: on the valley cell tower 23:35 to 00:12, and a call to Martin at 23:38.", tl: [T("Fri 23:35", "Tess's phone on the valley tower until 00:12"), T("Fri 23:38", "Tess's phone calls Martin")] },
   OPHONE: { n: "Owen's phone records", src: "Phone company", text: "Owen Lisle's phone: on the Ashby town tower from 22:50 onward.", brief: "Owen's phone on the town tower from 22:50 onward.", tl: [T("Fri 22:50", "Owen's phone on the town tower from now on")] },
   JPHONE: { n: "Jordy's phone", src: "Phone download, with Jordy Mason's signed consent", text: `Texts with Martin, word for word:
@@ -104,7 +148,7 @@ No texts or calls with Tess, Nadia or Owen on Friday or Saturday.`, brief: "Jord
   NHOME: { n: "Search of Nadia's home", src: "Search", text: "Nadia's cottage on the valley road. A folder of letters to agents about selling her share of the estate. Work boots: size 7 Ridgeline steel caps. No gumboots. Nothing from the ferment room.", brief: "Nadia's cottage: letters about selling her share, steel cap boots, nothing from the ferment room.", tl: [] },
   THOME: { n: "Search of Tess's home", src: "Search", text: "Size 7 Fieldmaster gumboots, freshly washed, with a worn left heel matching the scene print. A printed tour script with the ferment room gas safety talk: \"If the fan is ever off, CO2 pools at floor level. A person on the floor can be unconscious in minutes. Never mute the alarm with anyone inside.\"", brief: "Found at your home: washed size 7 Fieldmaster gumboots with a worn left heel, and your tour script with the gas safety talk.", tl: [] },
   CB_HINE: { n: "Call from Hine Walker", src: "Phone call to the station, Sun 11:20", text: "Hine Walker, who lives opposite the Kale Estate gate, rang the station. She heard about Martin on the radio and says nobody has been to see her. On Friday night she saw a car with only one headlight turn in at the estate gate at about 23:44 by her oven clock, and heard a car go out a while later. She is happy to give a statement.", brief: "Hine Walker rang in: a car with one headlight turned in at the estate gate at about 23:44 on Friday, by her oven clock.", tl: [T("Fri 23:44", "One-headlight car turns in at the gate (Hine's call)")] },
-  MCAR: { n: "Bank printout from Martin's ute", src: "Vehicle exam, Martin's ute", text: "Folded in the glovebox: a printout of the estate's events bank account, printed Thursday. Fourteen lines are highlighted in yellow, all transfers out to \"Ashby Events Ltd\", NZ$38,400 in total. At the top, in Martin's handwriting: \"Ask about these Mon.\"", brief: "Bank printout in Martin's ute: 14 highlighted transfers to Ashby Events Ltd, NZ$38,400; Martin wrote \"Ask about these Mon.\"", tl: [] },
+  MCAR: { n: "Bank printout from Martin's ute", src: "Vehicle exam, Martin's ute", text: "Folded in the glovebox: the accountant's printout of the events bookings, printed Thursday. Fourteen bookings are highlighted in yellow. Beside them, in Priya Nair's writing: \"Deposit not in estate a/c. Client paid Ashby Events Ltd.\" and a total, NZ$38,400. At the top, in Martin's handwriting: \"Ask about these Mon.\"", brief: "Printout in Martin's ute: 14 bookings highlighted, the accountant's note that the clients paid Ashby Events Ltd, not the estate, NZ$38,400; Martin wrote \"Ask about these Mon.\"", tl: [] },
   CB_NADIA: { n: "Call from Nadia Kerr", src: "Phone call to the enquiry, Sun 15:10", text: "Nadia Kerr rang back. She says she forgot to mention something when you spoke: only the manager code can switch off the ferment room fan or mute the gas alarm, and only three people hold it: Martin, Tess Haddon and herself. Staff codes can't do either.", brief: "Nadia rang back: only Martin, Tess and she hold the manager code that can switch off the fan or mute the alarm.", tl: [] },
   CB_OWEN: { n: "Call from Owen Lisle", src: "Phone call to the enquiry, Sun 18:30", text: "Owen Lisle rang, wanting it on record. He says that on Friday, just before 22:10, near the estate gate, he passed Tess Haddon's red hatchback coming the other way. It only had one headlight.", brief: "Owen rang: he passed Tess's red hatchback with one headlight near the gate just before 22:10 on Friday.", tl: [T("Fri 22:07", "Owen passes Tess's one-headlight car near the gate (his call)")] },
   CB_PRIYA: { n: "Call from Priya Nair", src: "Phone call to the station, Mon 09:05", text: "Priya Nair, the estate's accountant, rang. She had a meeting booked with Martin at 8 this morning about the event deposit book. On Thursday afternoon she told him that event deposits had been paid into an account that isn't the estate's. She'd rather not say more on the phone and is happy to come in.", brief: "Priya Nair rang: on Thursday she told Martin event deposits were going into an account that isn't the estate's; they were due to meet at 8 on Monday about the deposit book.", tl: [T("Thu 16:00", "Priya tells Martin deposits went to another account (her call)")] },
@@ -126,6 +170,8 @@ Recorder notes field: "Rear cam out - TH to ring installer".`, brief: "Winery ca
 CAM-01 covers the front yard and main roller door, on movement only, but not the side track to the bond shed and the rear loading door.
 CAM-02, rear loading door by the ferment room corridor: VIDEO LOSS since Sat 14 Mar 09:12.
 Recorder notes field: "Rear cam out - TH to ring installer".`, brief: "Winery camera: Friday night was recorded over before it was downloaded. CAM-02 (rear loading door) has had no picture since 14 March; recorder note \"Rear cam out - TH to ring installer\".", tl: [] },
+  CLIENTS: { n: "Event clients' payment records", src: "The team, from the clients", text: "The team rang the 14 clients whose deposits never reached the estate's account. All 14 paid by bank transfer to account 06-0581-0347712-00, in the name \"Ashby Events\", as their invoice said. The invoices look like the estate's own, with the Kale Estate logo, and were emailed from events@kaleestate.co.nz. Three clients forwarded the emails; each is signed \"Tess, Events & Cellar Door\".", brief: "Event clients' payment records: the 14 clients whose deposits never reached the estate paid account 06-0581-0347712-00, \"Ashby Events\", on estate-style invoices emailed from the events address and signed \"Tess\".", tl: [] },
+  COMPANY: { n: "Companies Office: Ashby Events Ltd", src: "Companies Office register", text: "Ashby Events Ltd. Registered 2 July 2025. Sole director and shareholder: Tess Haddon. Registered office and address for service: 14 Kowhai Street, Ashby. No annual return filed yet.", brief: "Companies Office: Ashby Events Ltd, registered 2 July 2025; sole director and shareholder Tess Haddon; registered office 14 Kowhai Street, Ashby.", tl: [T("Jul 2", "Ashby Events Ltd registered (Companies Office)")] },
   LPHONE: { n: "Leigh's phone records", src: "Phone company", text: "Leigh Morgan's phone: on the city centre tower from 17:50 Friday to 08:45 Saturday, about an hour's drive from the estate. Never on a valley tower. Calls: Martin to her at 20:04, 5 minutes. Texts with her sister until 22:56. First use on Saturday at 07:10.", brief: "Leigh's phone records: on the city centre tower from 17:50 Friday to 08:45 Saturday, never in the valley; Martin rang her at 20:04 for 5 minutes; texts with her sister until 22:56.", tl: [T("Fri 22:56", "Leigh's last text of the night, from the city (her phone records)")] },
   LCAM: { n: "Leigh's apartment cameras", src: "Harbour Street Apartments, building manager", text: "Garage camera: Leigh Morgan's grey Corolla comes in at 18:31 Friday and doesn't move until 09:02 Saturday. The garage has one way in and out, and it's on camera. Lobby camera: she takes a food delivery at the front door at 21:14. Her door fob isn't used again until 08:58 Saturday.", brief: "Leigh's apartment cameras: her car in the garage from 18:31 Friday to 09:02 Saturday; she takes a food delivery at 21:14; her fob isn't used again until 08:58.", tl: [T("Fri 21:14", "Leigh takes a food delivery at her city apartment (camera)")] },
   GPHONE: { n: "Grant Whitfield's phone records", src: "Phone company", text: "Grant Whitfield's phone: on central Auckland towers from 17:30 Friday to 09:45 Saturday, more than 400 km from the estate. He texted Martin at 21:37, then rang his manager at 21:41 for 18 minutes. No other contact with Martin.", brief: "Grant Whitfield's phone records: on central Auckland towers from 17:30 Friday to 09:45 Saturday; texted Martin at 21:37, then rang his manager for 18 minutes.", tl: [T("Fri 21:41", "Grant Whitfield rings his manager from Auckland (phone records)")] },
@@ -187,7 +233,9 @@ const ENQ = [
   { id: "DOORKNOCK", n: "Door-knock the valley", h: 4, d: 8 },
   { id: "SERVO", n: "Service station camera", h: 3, d: 20 },
   { id: "BARS", n: "Town bar cameras", h: 3, d: 20 },
-  { id: "MONEY", n: "Financial records", h: 3, d: 12 },
+  { id: "MONEY", n: "Estate bank and booking records", h: 3, d: 12 },
+  { id: "CLIENTS", n: "Event clients' payment records", h: 3, d: 12 },
+  { id: "COMPANY", n: "Companies Office check", h: 0, d: 1 },
   { id: "TPHONE", n: "Phone records: Tess", h: 3, d: 24, ap: "phone", who: "tess" },
   { id: "OPHONE", n: "Phone records: Owen", h: 3, d: 24, ap: "phone", who: "owen" },
   { id: "JPHONE", n: "Jordy's phone download", h: 2, d: 5, who: "jordy" },
@@ -223,21 +271,21 @@ const GROUNDS = {
   },
   warrant: ["OFFICE", "BLOOD", "PRINTPHOTO", "TABLET", "SCREEN", "DOOR", "ROSTER", "PM", "PANEL", "GATE"],
   search: {
-    tess: ["GATE", "TPHONE", "MPHONE", "HINE", "CB_HINE", "CB_PRIYA", "CB_OWEN", "SERVO", "PRINT", "PRINTPHOTO", "TCAR", "MONEY", "MCAR", "PRIYA", "CALLUM", "CBOOTS", "OSAW", "TLIGHT", "TADMIT"],
+    tess: ["GATE", "TPHONE", "MPHONE", "HINE", "CB_HINE", "CB_PRIYA", "CB_OWEN", "SERVO", "PRINT", "PRINTPHOTO", "TCAR", "MONEY", "MCAR", "CLIENTS", "COMPANY", "PRIYA", "CALLUM", "CBOOTS", "OSAW", "TLIGHT", "TADMIT"],
     owen: ["GATE", "MPHONE", "SHED", "OTHEFT", "OCAR", "OL2"],
     nadia: ["PANEL", "NCODES", "CB_NADIA", "PCODES", "NLEFT", "NBAR"]
   }
 };
 /* A home search also needs a reason to think what you're after is at that address. */
 const NEXUS = {
-  tess: ["PRINT", "PRINTPHOTO", "CBOOTS", "TCAR", "MPHONE", "MONEY", "MCAR"],
+  tess: ["PRINT", "PRINTPHOTO", "CBOOTS", "TCAR", "MPHONE", "MONEY", "MCAR", "CLIENTS", "COMPANY"],
   owen: ["SHED", "OTHEFT", "MPHONE"],
   nadia: ["NCODES", "CB_NADIA"]
 };
 
 /* Hidden timeline for the debrief. codes: what would have shown it. */
 const TRUTH = [
-  ["Thu 16:00", "Priya tells Martin 14 deposits (NZ$38,400) went to Ashby Events Ltd. He prints the list and leaves it in his ute.", ["PRIYA", "MONEY", "CB_PRIYA", "MCAR"]],
+  ["Thu 16:00", "Priya tells Martin 14 deposits (NZ$38,400) went to Ashby Events Ltd. He prints the list and leaves it in his ute.", ["PRIYA", "MONEY", "CLIENTS", "COMPANY", "CB_PRIYA", "MCAR"]],
   ["Fri 21:00", "Nadia shouts at Martin over the sale in front of everyone.", ["NKILL"]],
   ["Fri 21:30", "Jordy skips his tank 6 plunge.", ["TABLET", "ROSTER"]],
   ["Fri 21:40", "Nadia leaves (gate held open).", ["NLEFT"]],
@@ -347,7 +395,7 @@ const PARTS = [
   { id: "who", n: "How it was done", q: "How was it done, and who had the means to do it that way?", src: [["PANEL"], ["NCODES", "CB_NADIA", "PCODES"]], fail: "You haven't shown how it was done, or who could have done it that way." },
   { id: "present", acc: 1, n: "{who} had the opportunity", q: "What puts {who} there at the time?", src: [["GATE"], ["MPHONE", "TPHONE", "SERVO", "HINE", "CB_HINE", "TCAR", "OSAW", "CB_OWEN", "CLIGHT", "TLIGHT"]], fail: "Nothing independent puts your suspect there at the time." },
   { id: "inside", acc: 1, n: "{who} linked to the act", q: "What links {who} to the act itself, not just the place?", src: [["PRINT", "TCAR+TADMIT"], ["THOME", "TCAR", "TADMIT"]], fail: "Being on the property isn't the same as doing it." },
-  { id: "motive", acc: 1, n: "Motive", q: "Why would {who} do it?", src: [["MONEY", "PRIYA", "CB_PRIYA", "TMONEY"], ["MPHONE", "TCAR", "MCAR"]], fail: "Why would they?" },
+  { id: "motive", acc: 1, n: "Motive", q: "Why would {who} do it?", src: [["COMPANY", "TMONEY", "CLIENTS"], ["MPHONE", "TCAR", "MCAR"]], fail: "Why would they?" },
   { id: "intent", acc: 1, opt: "Optional, needed for murder.", n: "Intent", q: "What shows {who} meant Martin to die, or knew he would?", src: [["PEG", "CB_JORDY", "THOME+PANEL"]], fail: "" },
   { id: "lies", acc: 1, opt: "Optional.", n: "{who}'s accounts", q: "Each version {who} gave, and which you accept", src: [["TL1", "TL2", "TL3", "TADMIT"]], fail: "Which of their accounts do you accept, and why?" },
   { id: "tess", rule: "tess", n: "Tess ruled out", q: "Why it wasn't Tess", src: [["NONE"]], fail: "" },
@@ -479,7 +527,7 @@ const PEOPLE = {
     face: { skin: "#eac3a2", hair: "#8a5a2b", style: "long", shirt: "#7a2f45", earrings: 1 },
     lay: { main: 4 }, cur: { main: { 1: "T_L1", 2: "T_L2", 3: "T_L3", 4: "T_L4_AGAIN" } },
     up: { T_L2: { main: 2 }, T_L3: { main: 3 }, T_L4: { main: 4 } },
-    need: { T_AFTER: { main: [1, 2] }, T_L1: { main: [1, 1] }, T_STEER_N: { rap: 2 }, T_STEER_O: { rap: 2 }, T_L4_AGAIN: { main: [4, 4] }, T_PM: { main: [4, 4] }, T_LIGHT_1: { main: [1, 2] }, T_LIGHT_2: { main: [3, 4] }, T_MONEY_2: { shown: "MPHONE", shownAny: ["MONEY", "MCAR"] }, T_BOOK_2: { played: "T_BOOK_1" }, T_DOG_2: { played: "T_DOG_1" } },
+    need: { T_AFTER: { main: [1, 2] }, T_L1: { main: [1, 1] }, T_STEER_N: { rap: 2 }, T_STEER_O: { rap: 2 }, T_L4_AGAIN: { main: [4, 4] }, T_PM: { main: [4, 4] }, T_LIGHT_1: { main: [1, 2] }, T_LIGHT_2: { main: [3, 4] }, T_MONEY_2: { shown: "MPHONE", shownAny: ["MONEY", "MCAR", "CLIENTS", "COMPANY"] }, T_BOOK_2: { played: "T_BOOK_1" }, T_DOG_2: { played: "T_DOG_1" } },
     down: { T_PM: "T_PM_EARLY", T_LIGHT_2: "T_LIGHT_1", T_LIGHT_1: "T_LIGHT_2", T_MONEY_2: "T_MONEY_1", T_BOOK_2: "T_BOOK_1", T_AFTER: "T_L3" },
     ids: { greet: "T_GREET", greetLaw: "T_GREET_LAW", curt: "T_CURT", press: ["T_P1", "T_P2"], improper: ["T_IMPROPER"], yes: ["T_YES", "T_YES_2"], no: ["T_NO", "T_NO_2"], nc: ["T_NC_1", "T_NC_2", "T_NC_3"], caut: ["T_CAUT_REACT"], pretext: ["T_PRETEXT_1", "T_PRETEXT_2"], lawyer: "T_CAUT_LAW" },
     cautionAt: { main: 2 },

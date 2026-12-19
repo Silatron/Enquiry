@@ -58,7 +58,7 @@ const at=(min)=>{E.S.skip+=min-E.now();E.tick(true);};
  btn("Finish exam")[0].click();check("vehicle job done",S.jobs.VEH_MARTIN.done);
  // grading: MCAR counts for motive's second group
  const g=E.grade({finding:"tess",att:{motive:["MONEY","MCAR"]},weak:"",summary:""});
- S.pinned.push("MONEY");const g2=E.grade({finding:"tess",att:{motive:["MONEY","MCAR"]},weak:"",summary:""});check("MCAR completes motive",g2.st.motive.full);
+ S.pinned.push("MONEY","COMPANY");const g2=E.grade({finding:"tess",att:{motive:["COMPANY","MCAR"]},weak:"",summary:""});check("MCAR completes motive",g2.st.motive.full);
  // a fresh game: catching the key frames pins SERVO, flagging everything doesn't
  S.jobs={};S.pinned=S.pinned.filter(c=>c!=="SERVO");{const fr=E.C?null:null;}{const fr=w.CASE.JOBS.CCTV_SERVO.frames;E.finishCCTV("CCTV_SERVO",[...fr.map((f,i)=>f[2]==="must"?i:-1).filter(i=>i>=0),fr.findIndex(f=>f[2]==="key")]);}check("key frames pin SERVO",S.pinned.includes("SERVO"));
  S.jobs={};S.pinned=S.pinned.filter(c=>c!=="SERVO");E.finishCCTV("CCTV_SERVO",[...Array(17).keys()]);check("flag everything doesn't pin",!S.pinned.includes("SERVO")&&S.jobs.CCTV_SERVO.tooMany);

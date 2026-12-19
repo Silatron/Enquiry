@@ -22,7 +22,7 @@ for (const k in FOLLOW) {
 function saidSet(k) { return new Set(S.P[k].hist.filter(h => h.t === "a").map(h => h.k)); }
 function stated(k, pid, said) { const p = PT[k] && PT[k][pid]; if (!p) return false; said = said || saidSet(k); return p.from.some(id => said.has(id)); }
 /* Witness, person of interest or suspect: nobody is a suspect without a reason. */
-const POI = { tess: ["GATE", "TL2", "TL3", "TLIGHT", "OSAW", "CB_OWEN", "HINE", "CB_HINE", "SERVO", "MPHONE", "TPHONE", "MONEY", "PRIYA", "CB_PRIYA", "CALLUM", "PRINT", "TCAR"], owen: ["GATE", "MPHONE", "SHED", "OTHEFT", "OL2", "SERVO", "OCAR", "CS_5"], nadia: ["NCODES", "CB_NADIA", "PANEL", "NKILL"] };
+const POI = { tess: ["GATE", "TL2", "TL3", "TLIGHT", "OSAW", "CB_OWEN", "HINE", "CB_HINE", "SERVO", "MPHONE", "TPHONE", "MONEY", "CLIENTS", "COMPANY", "PRIYA", "CB_PRIYA", "CALLUM", "PRINT", "TCAR"], owen: ["GATE", "MPHONE", "SHED", "OTHEFT", "OL2", "SERVO", "OCAR", "CS_5"], nadia: ["NCODES", "CB_NADIA", "PANEL", "NKILL"] };
 function statusOf(k) { // what the player has decided, plus Suspect once a caution is needed
   const P = S.P[k]; if (P.status === "SUSPECT") return "Suspect";
   if ((S.poiMarks || []).includes(k)) return "Person of interest";
@@ -978,11 +978,11 @@ const RTYPES = [
   { id: "forensic", n: "Forensic examination", h: 6, d: 24, ph: "What should the scene examiner look at?", c: ["PRINT"] },
   { id: "vehicle", n: "Vehicle examination", h: 2, d: 10, ap: "car", ph: "Which vehicle, and why?", c: ["TCAR", "OCAR", "NCAR"] },
   { id: "search", n: "Search warrant", h: 4, d: 10, ap: "search", ph: "Whose address, and what are you looking for?", c: ["THOME", "OHOME", "NHOME"] },
-  { id: "finance", n: "Financial records", h: 3, d: 12, ph: "Whose records, and what are you looking for?", c: ["MONEY"] },
+  { id: "finance", n: "Financial records", h: 3, d: 12, ph: "Whose records, and what are you looking for?", c: ["MONEY", "CLIENTS"] },
   { id: "knock", n: "Area enquiries (door-knock)", h: 4, d: 8, ph: "Where, and what should the team ask?", c: ["DOORKNOCK"] },
-  { id: "check", n: "Records check", h: 0, d: 0, ph: "Who or what should be checked?", c: ["LICENCE", "GTRAVEL", "HUNT"] }
+  { id: "check", n: "Records check", h: 0, d: 0, ph: "Who or what should be checked?", c: ["LICENCE", "GTRAVEL", "HUNT", "COMPANY"] }
 ];
-const RDESC = { WCAM: "the estate's own cameras at the winery (front yard and rear loading door), on the recorder in Martin's office", SERVO: "the camera at the valley service station, on the road between the estate and Ashby town", BARS: "cameras at the bars in Ashby town, including The Oak Room and The Settler's Arms", GATE: "the estate gate keypad entry log", PANEL: "the gas panel log for the ferment room (fan and alarm)", PCODES: "the gas panel installer's records of which codes exist on the ferment room panel and who holds them", TPHONE: "Tess Haddon's phone records", OPHONE: "Owen Lisle's phone records", NPHONE: "Nadia Kerr's phone records", MPHONE: "Martin Kale's own phone", JPHONE: "Jordy Mason's own phone, by his consent", PRINT: "a forensic examination of the ferment room scene", GLASS: "a lab test of the wine glass from the bench (poison, drugs, prints)", TCAR: "Tess Haddon's red hatchback", OCAR: "Owen Lisle's silver sedan", NCAR: "Nadia Kerr's white ute", THOME: "a search of Tess Haddon's home", OHOME: "a search of Owen Lisle's home", NHOME: "a search of Nadia Kerr's home", MONEY: "the estate's financial records and bank accounts", DOORKNOCK: "door-knocking houses along the valley road near the estate gate", LICENCE: "driver licence checks on the people involved", LCAM: "the cameras at Leigh Morgan's apartment building in the city", LPHONE: "Leigh Morgan's phone records", GPHONE: "Grant Whitfield's phone records (the buyer from Te Awa Wine Group)", GTRAVEL: "airline and hotel records for Grant Whitfield", HUNT: "council permit records for night shooting or spotlighting near the estate" };
+const RDESC = { WCAM: "the estate's own cameras at the winery (front yard and rear loading door), on the recorder in Martin's office", SERVO: "the camera at the valley service station, on the road between the estate and Ashby town", BARS: "cameras at the bars in Ashby town, including The Oak Room and The Settler's Arms", GATE: "the estate gate keypad entry log", PANEL: "the gas panel log for the ferment room (fan and alarm)", PCODES: "the gas panel installer's records of which codes exist on the ferment room panel and who holds them", TPHONE: "Tess Haddon's phone records", OPHONE: "Owen Lisle's phone records", NPHONE: "Nadia Kerr's phone records", MPHONE: "Martin Kale's own phone", JPHONE: "Jordy Mason's own phone, by his consent", PRINT: "a forensic examination of the ferment room scene", GLASS: "a lab test of the wine glass from the bench (poison, drugs, prints)", TCAR: "Tess Haddon's red hatchback", OCAR: "Owen Lisle's silver sedan", NCAR: "Nadia Kerr's white ute", THOME: "a search of Tess Haddon's home", OHOME: "a search of Owen Lisle's home", NHOME: "a search of Nadia Kerr's home", MONEY: "the estate's bank statements and its event bookings list", CLIENTS: "asking the event clients how and where they paid their deposits", COMPANY: "a Companies Office search of a company and its directors", DOORKNOCK: "door-knocking houses along the valley road near the estate gate", LICENCE: "driver licence checks on the people involved", LCAM: "the cameras at Leigh Morgan's apartment building in the city", LPHONE: "Leigh Morgan's phone records", GPHONE: "Grant Whitfield's phone records (the buyer from Te Awa Wine Group)", GTRAVEL: "airline and hotel records for Grant Whitfield", HUNT: "council permit records for night shooting or spotlighting near the estate" };
 const WHO = { tess: /\btess|haddon/i, owen: /\bowen|lisle/i, nadia: /\bnadia|\bkerr\b/i, martin: /\bmartin|victim|deceased|\bkale\b/i, jordy: /\bjordy|\bmason\b/i, callum: /\bcallum/i, hine: /\bhine\b|walker/i, priya: /\bpriya|\bnair\b|accountant/i, leigh: /\bleigh|\bmorgan\b|partner|girlfriend/i, grant: /\bgrant\b|whitfield|te awa|\bbuyer/i };
 function localMatch(type, txt) {
   const who = Object.keys(WHO).filter(k => WHO[k].test(txt)), has = r => r.test(txt);
@@ -1038,7 +1038,10 @@ function localMatch(type, txt) {
     }
     case "search": return one({ tess: "THOME", callum: "THOME", owen: "OHOME", nadia: "NHOME", jordy: null, hine: null, priya: null, martin: null }, "Whose address do you want to search?", "");
     case "finance":
-      if (has(/estate|events|deposit|account|bank|books|money|financ|transaction|booking|ashby events/i) || who.includes("tess") || who.includes("martin")) return { ids: ["MONEY"] };
+      { const ids = [];
+        if (has(/client|customer|couple|receipt|invoice|who (they|the clients|people) paid|payee|where (the |did the )?(deposits|money) (go|went)|paid (to|into)|account 06|0347712/i)) ids.push("CLIENTS");
+        if (has(/estate|events|deposit|bank|books|money|financ|transaction|booking|statement|trading/i) && !(ids.length && !has(/statement|estate'?s (bank|account)|bookings? (list|system)|financial records/i)) || who.includes("tess") || who.includes("martin")) ids.push("MONEY");
+        if (ids.length) return { ids }; }
       if (who.length) return { nil: "Nothing in their records stands out." };
       return { vague: "Whose financial records, and what are you looking for?" };
     case "knock":
@@ -1047,6 +1050,7 @@ function localMatch(type, txt) {
     case "check": {
       const ids = [];
       if (who.includes("grant") || has(/flight|airline|airport|hotel|travel/i)) ids.push("GTRAVEL");
+      if (has(/companies office|company|ashby events|director|registered|shareholder|\bltd\b/i)) ids.push("COMPANY");
       if (has(/spotlight|hunt|shoot|shooting|pest|possum|rabbit|permit|dog ?box|light ?bar|4wd|four[- ]wheel|hilux|boundary/i)) ids.push("HUNT");
       if (ids.length) return { ids };
     }
