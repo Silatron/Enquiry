@@ -38,7 +38,8 @@ const part=(E,id,codes)=>E.grade({finding:"tess",att:{[id]:codes},weak:"",summar
    S.P.owen.pending.push("GATE");a=await Q("owen","The gate log has your code at 22:10. Explain that.","PROBE",[pk("O_L2")]);check("Owen shifts: popped out for his jacket",a.k==="O_L2");
    S.pinned.push("OCAR");
    S.P.owen.pending.push("OCAR");a=await Q("owen","There were six cases of Reserve in your boot.","PROBE",[pk("O_L3")]);check("false climax: tearful confession ("+a.k+")",a.k==="O_L3"&&/eyes welling/.test(a.x));
-   check("he still says he never saw Martin",/never even saw Uncle Martin/.test(a.x));
+   check("the theft comes on its own, with Martin left to ask about",!/saw Uncle Martin/.test(a.x));
+   a=await Q("owen","Did you see Uncle Martin while you were there?","PROBE",[pk("O_NOMARTIN")]);check("asked, he says he never saw Martin ("+a.k+")",a.k==="O_NOMARTIN");
    const r={kind:"file",snap:{finding:"owen",att:{present:["GATE"]},weak:"x",summary:""},at:E.now()};E.deliverReview(r);check("charging Owen is sent back: "+r.lines[0],r.verdict==="Sent back");
    check("theft alone doesn't rule him out",!E.grade({finding:"tess",att:{owen:["GATE","OCAR"]},weak:"",summary:""}).st.owen.full);
    S.pinned.push("TABLET","OPHONE");check("Martin alive at 23:05 after Owen left, phone in town: ruled out",E.grade({finding:"tess",att:{owen:["OPHONE","TABLET"]},weak:"",summary:""}).st.owen.full);

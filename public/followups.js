@@ -76,7 +76,7 @@ nadia: [
     { id: "nf_sale", t: "Martin told everyone he was selling", from: ["N_BBQ"], q: [
       ["N_F_SALE_WHEN", "tight", "when Martin announced it", "During his speech, about half eight. He said it like it was good news."],
       ["N_F_SALE_WHO", "tight", "who he was selling to", "A bigger outfit. He didn't name them, but we all knew it was one of the big wine companies."] ] },
-    { id: "nf_shout", t: "She lost her temper in front of everyone", from: ["N_BBQ", "N_KILL"], q: [
+    { id: "nf_shout", t: "She lost her temper in front of everyone", from: ["N_BBQ", "N_KILL", "N_KILL_2"], q: [
       ["N_F_SHOUT_WHAT", "ashamed", "what she said exactly", "I said if he sold to a corporate he'd kill everything we built. (closes her eyes) Those words."],
       ["N_F_SHOUT_TIME", "dry", "how she knows what time it was", "Not long after the speech. Nine, maybe. I wasn't checking my watch while I was yelling."],
       ["N_F_SHOUT_REACT", "upset", "how Martin reacted", "He said \"Noted.\" That's what he always said when he was done arguing."] ] },
@@ -140,7 +140,8 @@ owen: [
       ["O_F_CASES_WHAT", "ashamed", "which wine he took", "The 2019 Reserve Syrah. It's the good stuff.", { main: [3, 3] }],
       ["O_F_CASES_MATE", "guarded", "who the mate is", "(shakes his head) I'm not dropping him in it. He's not part of this.", { main: [3, 3] }],
       ["O_F_CASES_OWE", "ashamed", "how much he owes", "Four grand. He wants it now.", { main: [3, 3] }],
-      ["O_F_CASES_TIME", "plain", "what time he left the estate", "About half ten. I was home before eleven.", { main: [3, 3] }] ] }
+      ["O_F_CASES_TIME", "plain", "what time he left the estate", "About half ten. I was home before eleven.", { main: [3, 3] }],
+      ["O_F_CASES_SEEN", "ashamed", "whether anyone saw him take them", "(shakes his head) No one. The winery was dark. I didn't think anyone saw me.", { main: [3, 3] }] ] }
   ] },
   { id: "road", n: "What he saw out there", pts: [
     { id: "of_tess", t: "He passed Tess's car with one headlight", from: ["O_TESS", "O_TESS_WHEN"], q: [

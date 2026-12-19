@@ -66,7 +66,11 @@ _When: Asked about the winery cameras, the camera recorder or the rear loading d
 
 **T_PANEL** (defensive)  
 I don't know anything about the fan. Nadia has the code too.  
-_When: PANEL, any layer_
+_When: PANEL, layers 1 to 3_
+
+**T_PANEL_L4** (broken)  
+(stares at the table) I don't remember touching anything in there. I just wanted to get out.  
+_When: PANEL, or the alarm or the fan, put at layer 4_
 
 **T_PM_EARLY** (guarded)  
 (shakes her head) I don't know anything about that. I wasn't in there.  
@@ -527,6 +531,10 @@ _When: Asked why she lied, layer 2_
 (colours) It's a figure of speech. I was angry about the sale.  
 _When: Her "you'll kill" line put to her_
 
+**N_KILL_2** (sharp)  
+(jaw tight) I've told you what I meant. I said something stupid at a barbecue, and by half ten I was sitting in a bar with Ben. You already know that.  
+_When: Her "you'll kill" line put to her again, once she has admitted The Oak Room_
+
 **N_PRINT** (sharp)  
 I wear steel caps, not gumboots. Check them.  
 _When: PRINT put_
@@ -865,7 +873,7 @@ _When: SERVO alone at layer 1_
 _When: GATE or MPHONE at layer 1_
 
 **O_L3** (crying)  
-(eyes welling) I took six cases. I owe a mate money. I was going to sell them. I never even saw Uncle Martin, I swear.  
+(eyes welling) I took six cases. I owe a mate money. I was going to sell them.  
 _When: MPHONE, OCAR, or SHED with GATE at layer 2; at rapport 2, GATE alone once the 21 minutes is pointed out calmly_
 
 **O_CASES** (ashamed)  
@@ -1021,7 +1029,7 @@ Wasn't looking at that.
 _When: Stock_
 
 **O_TESS_WHEN** (plain)  
-Just before ten past ten. On the valley road, a minute or two from the gate.  
+Just after ten, I reckon. On the valley road, a minute or two from the gate.  
 _When: Asked when or where he passed Tess, after O_TESS_
 
 **O_ALL_1** (plain)  
@@ -1076,6 +1084,9 @@ Four grand. He wants it now.
 
 **O_F_CASES_TIME** (plain), answers what time he left the estate  
 About half ten. I was home before eleven.
+
+**O_F_CASES_SEEN** (ashamed), answers whether anyone saw him take them  
+(shakes his head) No one. The winery was dark. I didn't think anyone saw me.
 
 #### What he saw out there
 
@@ -2475,6 +2486,30 @@ _When: Stock, when asked for anything else and he has nothing more to add_
 What do you mean?  
 _When: Stock: the question is unclear_
 
+**W_DUNNO_3** (plain)  
+Haven't a clue, eh.  
+_When: Stock_
+
+**W_NOTSURE_2** (plain)  
+Hard to say. It was dark out there.  
+_When: Stock_
+
+**W_NOREM_2** (plain)  
+That's gone, sorry. I wasn't taking notes.  
+_When: Stock_
+
+**W_DIDNT_2** (plain)  
+I was watching for possums, not that.  
+_When: Stock_
+
+**W_WHAT_2** (plain)  
+Come again?  
+_When: Stock_
+
+**W_DUNNO_4** (plain)  
+That's not my side of the fence, mate.  
+_When: Stock_
+
 **W_YES** (plain)  
 Yep.  
 _When: Closed, true answer yes_
@@ -2601,6 +2636,30 @@ _When: Stock, when asked for anything else and he has nothing more to add_
 Sorry, what do you mean?  
 _When: Stock: the question is unclear_
 
+**G_DUNNO_3** (plain)  
+I couldn't speak to that.  
+_When: Stock_
+
+**G_NOTSURE_2** (plain)  
+I'd be guessing, and I'd rather not.  
+_When: Stock_
+
+**G_NOREM_2** (plain)  
+Nothing comes to mind, I'm sorry.  
+_When: Stock_
+
+**G_DIDNT_2** (plain)  
+It didn't register with me.  
+_When: Stock_
+
+**G_WHAT_2** (plain)  
+I'm not sure I follow.  
+_When: Stock_
+
+**G_TOLD_3** (plain)  
+I think I've covered that.  
+_When: Stock_
+
 **G_YES** (plain)  
 Yes.  
 _When: Closed, true answer yes_
@@ -2726,6 +2785,30 @@ _When: Stock, when asked for anything else and he has nothing more to add_
 **B_WHAT_1** (plain)  
 Sorry, what do you mean?  
 _When: Stock: the question is unclear_
+
+**B_DUNNO_3** (plain)  
+Honestly, no idea.  
+_When: Stock_
+
+**B_NOTSURE_2** (plain)  
+Maybe? I wouldn't swear to it.  
+_When: Stock_
+
+**B_NOREM_2** (plain)  
+That's gone, sorry. It was a long night.  
+_When: Stock_
+
+**B_DIDNT_2** (plain)  
+I wasn't paying attention to that.  
+_When: Stock_
+
+**B_WHAT_2** (plain)  
+Sorry, say that again?  
+_When: Stock_
+
+**B_DUNNO_4** (plain)  
+That's more Nadia's world than mine.  
+_When: Stock_
 
 **B_YES** (plain)  
 Yes.  

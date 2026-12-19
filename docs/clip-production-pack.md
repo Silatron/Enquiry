@@ -1,6 +1,6 @@
 # The Enquiry: Case 1 clip production pack
 
-This pack is everything needed to turn the Case 1 demo's 676 text clips into AI-face video clips once the demo has been tested and the image and avatar accounts are open. Nothing here has been generated or paid for yet.
+This pack is everything needed to turn the Case 1 demo's 697 text clips into AI-face video clips once the demo has been tested and the image and avatar accounts are open. Nothing here has been generated or paid for yet.
 
 ## How to use it
 
@@ -28,18 +28,18 @@ Counted from the game files on 19 December, main clips and follow-up clips toget
 
 | Person | Clips |
 |---|---|
-| Tess Haddon | 109 |
-| Nadia Kerr | 82 |
-| Owen Lisle | 82 |
+| Tess Haddon | 110 |
+| Nadia Kerr | 83 |
+| Owen Lisle | 83 |
 | Jordy Mason | 113 |
 | Callum Haddon | 50 |
 | Hine Walker | 48 |
 | Priya Nair | 47 |
 | Leigh Morgan | 50 |
-| Wade Corrigan | 35 |
-| Grant Whitfield | 30 |
-| Ben Arlo | 30 |
-| **Total** | **676** |
+| Wade Corrigan | 41 |
+| Grant Whitfield | 36 |
+| Ben Arlo | 36 |
+| **Total** | **697** |
 
 Plus the 10 radio lines, which are audio only.
 
@@ -80,7 +80,7 @@ Events and cellar door manager, 36. 59 clips.
 | 23 | T_L4_AGAIN | broken | He was fine when I left. He was swearing at me. | Asked again about how Martin was when she left, layer 4 |
 | 24 | T_PM | broken | I grabbed his arms to make him listen. He pulled away and slipped. | PM grip bruises, layer 4 |
 | 25 | T_SIL_MONEY | broken | (voice drops) I didn't think he'd actually bring Priya in on Monday. | Silence extension after T_MONEY_2 |
-| 26 | T_PANEL | defensive | I don't know anything about the fan. Nadia has the code too. | PANEL, any layer |
+| 26 | T_PANEL | defensive | I don't know anything about the fan. Nadia has the code too. | PANEL, layers 1 to 3 |
 | 27 | T_MONEY_1 | brisk | It's the events account. Martin knew about it. | MONEY before MPHONE |
 | 28 | T_MONEY_2 | crumpling | (her face crumples) I was going to pay it back. I would have paid every cent back. | MONEY with MPHONE |
 | 29 | T_BOOK_2 | cold | No comment. | Deposit book raised again |
@@ -209,7 +209,7 @@ Martin's nephew, 31, part-time vineyard hand. 49 clips.
 | 18 | O_NOREM_2 | plain | I don't remember, honestly. | Stock |
 | 19 | O_NOREM_4 | plain | No idea, honestly. Blank. | Stock |
 | 20 | O_DIDNT_1 | plain | Didn't notice, sorry. | Stock |
-| 21 | O_TESS_WHEN | plain | Just before ten past ten. On the valley road, a minute or two from the gate. | Asked when or where he passed Tess, after O_TESS |
+| 21 | O_TESS_WHEN | plain | Just after ten, I reckon. On the valley road, a minute or two from the gate. | Asked when or where he passed Tess, after O_TESS |
 | 22 | O_BAILOUT | sheepish | (sighs) He bailed me out once before. He was sick of it. Fair enough, too. | Open question about him and Martin |
 | 23 | O_L2 | sheepish | (rubs the back of his neck) Okay, I popped out to grab my jacket from the shed. In and out. | GATE or MPHONE at layer 1 |
 | 24 | O_NOTSURE_3 | sheepish | Not really sure on that one. | Stock |
@@ -217,7 +217,7 @@ Martin's nephew, 31, part-time vineyard hand. 49 clips.
 | 26 | O_ROOM | firm | I never went near the ferment room. | Asked if he went in the ferment room, layer 2 or later |
 | 27 | O_L1 | defensive | I wasn't out there Friday. I was home on the computer all night. | Asked where he was, layer 1 |
 | 28 | O_SERVO | dismissive | Heaps of people drive silver cars. | SERVO alone at layer 1 |
-| 29 | O_L3 | crying | (eyes welling) I took six cases. I owe a mate money. I was going to sell them. I never even saw Uncle Martin, I swear. | MPHONE, OCAR, or SHED with GATE at layer 2; at rapport 2, GATE alone once the 21 minutes is pointed out calmly |
+| 29 | O_L3 | crying | (eyes welling) I took six cases. I owe a mate money. I was going to sell them. | MPHONE, OCAR, or SHED with GATE at layer 2; at rapport 2, GATE alone once the 21 minutes is pointed out calmly |
 | 30 | O_CASES | ashamed | They're still in my boot. I haven't sold any. | Asked where the cases are, layer 3 |
 | 31 | O_TEXT | ashamed | I saw his text when I got home. I didn't reply. | Asked about Martin's 22:40 text, layer 3 |
 | 32 | O_P1 | loud | This is rubbish, he was my uncle. | Pressure 1 |
@@ -946,3 +946,31 @@ Follow-ups for Wade, Grant, Ben, Leigh, Priya and Callum.
 | B_F_COURT_WHO | plain | A couple of smokers early on, then just us. It was cold out there. | Follow-up on the courtyard: who else was there |
 | B_F_COURT_PHONE | plain | She didn't touch her phone that I saw. We talked about the job the whole time. | Follow-up on the courtyard: whether Nadia used her phone |
 | B_F_JOB_WHEN | plain | First time was a coffee a few weeks back. Friday was the first time we talked it through properly. | Follow-up on the job: when he first approached her |
+
+## Added 19 December: second dialogue review (22 new, 3 changed)
+
+Changed: O_L3 no longer says he never saw Martin (that is now asked separately and answered by O_NOMARTIN); O_TESS_WHEN is vaguer about the time; T_PANEL now plays only before Tess admits going in.
+
+| Clip | Mood | Line | Plays when |
+|---|---|---|---|
+| T_PANEL_L4 | broken | (stares at the table) I don't remember touching anything in there. I just wanted to get out. | PANEL, or the alarm or the fan, put at layer 4 |
+| N_KILL_2 | sharp | (jaw tight) I've told you what I meant. I said something stupid at a barbecue, and by half ten I was sitting in a bar with Ben. You already know that. | Her "you'll kill" line put to her again, once she has admitted The Oak Room |
+| O_F_CASES_SEEN | ashamed | (shakes his head) No one. The winery was dark. I didn't think anyone saw me. | Follow-up on the cases: whether anyone saw him take them |
+| W_DUNNO_3 | plain | Haven't a clue, eh. | Stock |
+| W_NOTSURE_2 | plain | Hard to say. It was dark out there. | Stock |
+| W_NOREM_2 | plain | That's gone, sorry. I wasn't taking notes. | Stock |
+| W_DIDNT_2 | plain | I was watching for possums, not that. | Stock |
+| W_WHAT_2 | plain | Come again? | Stock |
+| W_DUNNO_4 | plain | That's not my side of the fence, mate. | Stock |
+| G_DUNNO_3 | plain | I couldn't speak to that. | Stock |
+| G_NOTSURE_2 | plain | I'd be guessing, and I'd rather not. | Stock |
+| G_NOREM_2 | plain | Nothing comes to mind, I'm sorry. | Stock |
+| G_DIDNT_2 | plain | It didn't register with me. | Stock |
+| G_WHAT_2 | plain | I'm not sure I follow. | Stock |
+| G_TOLD_3 | plain | I think I've covered that. | Stock |
+| B_DUNNO_3 | plain | Honestly, no idea. | Stock |
+| B_NOTSURE_2 | plain | Maybe? I wouldn't swear to it. | Stock |
+| B_NOREM_2 | plain | That's gone, sorry. It was a long night. | Stock |
+| B_DIDNT_2 | plain | I wasn't paying attention to that. | Stock |
+| B_WHAT_2 | plain | Sorry, say that again? | Stock |
+| B_DUNNO_4 | plain | That's more Nadia's world than mine. | Stock |
