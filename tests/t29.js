@@ -13,6 +13,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   const E=w.__enquiry;E.openEnquiry();
   const tries=[["tess","Tell me about the barbecue.",/^T_BBQ$/],["owen","Can I see your boots?",/^O_SHOES$/],["leigh","When did you last speak to him?",/^L_FRI$/],["jordy","What's your favourite colour?",/DUNNO|NOTSURE/]];
   for(const [k,q,re] of tries){E.startIV(k,"");await E.ask(q);await sleep(1100);const a=E.S.P[k].hist.filter(h=>h.t==="a").pop();check(k+": \""+q+"\" -> "+(a?a.k:"nothing"),a&&re.test(a.k));}
+  E.startIV("nadia","");await E.ask("You have the right to remain silent. You do not have to make any statement. Anything you say will be recorded and may be given in evidence. You have the right to speak with a lawyer without delay and in private, and there are lawyers you can speak to free of charge.");await sleep(1100);check("the New Zealand caution wording counts as a full caution offline",E.S.P.nadia.cautionGiven);
   check("no page errors",!errs.length);if(errs.length)console.log(errs);
   console.log("ok",ok,"bad",bad);fs.unlinkSync(out);process.exit(0);
 })();

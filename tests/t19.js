@@ -15,7 +15,7 @@ const at=(min)=>{E.S.skip+=min-E.now();E.tick(true);};
  // caution in two parts
  E.startIV("owen","");
  let a=await Q("owen","You don't have to say anything and it's recorded","OPEN_TEDS",[pk("O_JOB")],"partial",[3]);
- check("partial flagged with missing lawyer part",/so far it leaves out a lawyer/.test(a.c)&&!S.P.owen.cautionGiven);
+ check("partial flagged with missing lawyer part",/so far it leaves out the right to speak to a lawyer/.test(a.c)&&!S.P.owen.cautionGiven);
  a=await Q("owen","You can also talk to a lawyer without delay, in private and free","OTHER",[],"partial",[1,2]);
  check("top-up completes the caution ("+a.p+")",S.P.owen.cautionGiven&&/completed/.test(a.p));
  // a fresh session forgets old parts

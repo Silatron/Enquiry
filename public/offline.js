@@ -25,9 +25,9 @@
     return "PROBING_WH";
   }
   function caution(l) {
-    const a = /(don'?t|do not|not) (have|need) to (say|answer|talk)|right to (remain silent|say nothing|silence)|(say|answer) nothing/.test(l);
+    const a = /(don'?t|do not|not) (have|need|required) to (say|answer|talk|make (a|any) statement)|right to (remain silent|say nothing|silence|refuse)|remain silent|(say|answer) nothing|no obligation to (say|answer|speak)/.test(l);
     const b = /(record|written down|used in evidence|used as evidence|may be used|can be used|given in evidence)/.test(l);
-    const c = /(lawyer|solicitor|legal advice)/.test(l);
+    const c = /(lawyer|solicitor|legal advice|legal adviser|counsel)/.test(l);
     const n = [a, b, c].filter(Boolean).length;
     return { caution: n === 3 ? "full" : n ? "partial" : "none", caution_missing: [a, b, c].map((x, i) => x ? 0 : i + 1).filter(Boolean) };
   }

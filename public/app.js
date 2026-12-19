@@ -736,7 +736,7 @@ function viewScene(v) {
   if (seen.length) v.append(el("h3", null, "What you examined"));
   for (const it of seen) {
     const c = el("div", "card"); c.append(el("h3", null, it.n));
-    const body = el("div", "doc", it.x + (it.id === "body" && S.scene.head ? " " + it.head : "")); { const ph = photoOf(it.id); const hp = it.head && photoOf("head"); body.append(el("span", ph ? "tag ok" : "tag", it.head ? "Body: " + (ph ? "photo " + ph.n : "not photographed") + " \u00b7 Injury close-up: " + (hp ? "photo " + hp.n : "not photographed") : ph ? "Photo " + ph.n + (it.pin ? ", on the board" : "") : "Not photographed")); } if ((S.scene.bagged || []).includes(it.id)) body.append(el("span", "tag ok", "Bagged as an exhibit"));
+    const body = el("div", "doc", it.x + (it.id === "body" && S.scene.head ? " " + it.head : "")); { const ph = photoOf(it.id); const hp = it.head && photoOf("head"); body.append(el("span", ph ? "tag ok" : "tag", it.head ? "Whole body: " + (ph ? "photo " + ph.n : "not photographed") + " \u00b7 Injury close-up: " + (hp ? "photo " + hp.n : "not photographed") : ph ? "Photo " + ph.n + (it.pin ? ", on the board" : "") : "Not photographed")); } if ((S.scene.bagged || []).includes(it.id)) body.append(el("span", "tag ok", "Bagged as an exhibit"));
     c.append(body); v.append(c);
   }
   const ex = (S.scene.photos || []).filter(ph => !ph.id);
@@ -930,21 +930,21 @@ function lockScene(after) {
 }
 const REASON = [
   { q: "Does that injury fit a man who collapsed from the gas?", o: [
-    ["Yes, people hit their heads when they collapse", 0, "Someone who collapses drops to the floor. He's in a doorway with nothing to hit, and the mark has a straight edge. Something with an edge did this."],
-    ["No. Something with an edge did that, and there's nothing here he could have hit", 1, "That's the right instinct. A straight-edged mark means a hard edge, so find the edge and you find where it happened."],
-    ["I can't say until the post-mortem", 0, "The pathologist will confirm it, but you can already see it doesn't fit. Waiting a day costs you a day."]] },
+    ["Yes, people hit their heads when they collapse", 0, "Then you're working an accident. The post-mortem, and where he could have hit his head, will tell you whether that holds."],
+    ["No, I don't think a fall to the floor did that", 1, "Then something in this building made that mark. A forensic exam of the room could find it, and the post-mortem can say what kind of surface it was."],
+    ["I can't say until the post-mortem", 0, "The pathologist will give a view on the injury. Until then the room stays as it is only if you keep it that way."]] },
   { q: "Is he lying where he died?", o: [
-    ["Yes, he's where the crew found him", 0, "Where he was found isn't always where he died. His face looks darker than his hands. Blood settles to the lowest point after death, so he may have died face down."],
-    ["Maybe not. His face is darker, so he may have died face down and been moved", 1, "Good. Lividity is the pathologist's call, but it's already a reason to ask who touched him, and when."],
-    ["It doesn't matter", 0, "It matters a lot. If he was moved, someone moved him, and that person knows more than the crew does."]] },
+    ["Yes, he's where the crew found him", 0, "Then the way he's lying tells you how it happened."],
+    ["Maybe not. He may have been moved", 1, "Then someone moved him, and whoever found him would know. The pathologist can say how he lay after he died."],
+    ["It doesn't matter", 0, "Then you'll go by where he was found."]] },
   { q: "Which inquiries would tell you more? Pick any.", multi: 1, o: [
-    ["Ask the pathologist to look hard at the head injury and lividity", 1, "The post-mortem gets booked when you open an enquiry. Make sure it answers those two questions."],
-    ["Find the edge he hit, with a forensic exam of the room", 1, "Yes. Blood or hair on an edge tells you where he was hurt."],
-    ["Find out who found him, and whether they moved him", 1, "Yes. Whoever found him may have moved him, and may not have told the crew."],
-    ["Have the wine tested in case it was poisoned", 1, "Fair to rule out. Bag the glass now, because a lab test needs the exhibit. Nothing else here points to poison, so weigh the hours."],
-    ["Find out who could switch the fan off", 1, "Yes. A fan that was off in vintage is the other thing here that doesn't fit an accident."],
-    ["Shut the scene down as a possible homicide", 1, "Yes. Once the body is moved and people walk through, what's on the floor and the edges can be lost. You can stand it down later if the post-mortem says accident."],
-    ["Close it as an accident and wait for the post-mortem", 0, "With an injury like this, closing it now risks losing the scene and the first accounts, and anyone walking through can spoil what's on the floor."]] }
+    ["Ask the pathologist to look hard at the head injury and the body", 1, "The post-mortem gets booked when you open an enquiry. You can say what you want answered."],
+    ["Have the room examined for where he was hurt", 1, "A forensic exam costs team hours. It can find blood, hair or marks on surfaces."],
+    ["Find out who found him, and what they did", 1, "Whoever found him can tell you what they touched, if you ask the right way."],
+    ["Have the wine tested in case it was poisoned", 1, "A lab test needs the glass bagged as an exhibit first, and it costs team hours."],
+    ["Find out how the fan and alarm work, and who can use them", 1, "The panel and the people who use it can tell you that."],
+    ["Shut the scene down as a possible homicide", 1, "That keeps the floor and surfaces as they are, at the cost of the room and the staff's morning. You can stand it down later if the post-mortem says accident."],
+    ["Close it as an accident and wait for the post-mortem", 0, "That frees your team's hours. Whatever is on the floor and the surfaces may not be there later if you change your mind."]] }
 ];
 function thinkItThrough() {
   S.think = S.think || {};
@@ -952,7 +952,7 @@ function thinkItThrough() {
     box.append(el("h2", null, "Think it through"), el("p", "muted", "Nothing here orders anything. It's to help you decide what's worth your team's hours."));
     REASON.forEach((t, qi) => {
       const c = el("div", "card"); c.append(el("h3", null, t.q)); const fb = el("div"); const picks = new Set();
-      const show = () => { fb.replaceChildren(); for (const i of [...picks].sort()) { const o = t.o[i]; fb.append(el("p", o[1] ? "sysline" : "sysline bad", o[2])); } };
+      const show = () => { fb.replaceChildren(); for (const i of [...picks].sort()) { const o = t.o[i]; fb.append(el("p", "sysline", o[2])); } };
       t.o.forEach((o, i) => {
         const b = el("button", "chip", o[0]); b.type = "button";
         b.onclick = () => { if (t.multi) { picks.has(i) ? picks.delete(i) : picks.add(i); } else { picks.clear(); picks.add(i); for (const x of c.querySelectorAll(".chip")) x.setAttribute("aria-pressed", "false"); } b.setAttribute("aria-pressed", picks.has(i)); S.think[qi] = [...picks]; save(); show(); };
@@ -1768,7 +1768,7 @@ QUESTION TO TAG
 ${q}
 
 "sure": false when the wording is garbled, could be read two ways, or you were torn between two tags; otherwise true.
-"caution": did the detective caution the person in this turn, in any words? Three parts: 1, they don't have to say anything; 2, what they say is recorded and may be used in evidence; 3, they can talk to a lawyer without delay, in private and free. "full" for all three, "partial" for one or two, "none" otherwise. "caution_missing" lists missing part numbers. If the detective gives only a part they left out earlier, to complete an earlier caution, that is "partial" with the parts not said in this turn listed as missing.
+"caution": did the detective caution the person in this turn, in any words? Three parts, as in the New Zealand caution: 1, the right to remain silent (they don't have to say anything or make a statement); 2, anything they say will be recorded and may be given in evidence; 3, the right to speak to a lawyer without delay and in private, free of charge. Any words that carry a part count. "full" for all three, "partial" for one or two, "none" otherwise. "caution_missing" lists missing part numbers. If the detective gives only a part they left out earlier, to complete an earlier caution, that is "partial" with the parts not said in this turn listed as missing.
 "explains_purpose": true if, in this turn or earlier in the transcript, the detective explained they are looking into Martin Kale's death.
 "threat_or_promise": true if the detective threatened the person or offered a deal, favour or promise for talking.
 
@@ -1994,7 +1994,7 @@ async function ask(q) {
       const w = minWait - (Date.now() - t0); if (w > 0) await sleep(w);
       busy = false; save(); renderIV(); speak(said); return;
     }
-    if (t && t.caution === "partial") { const miss = (Array.isArray(t.caution_missing) ? t.caution_missing : []).map(n => ({ 1: "the right to say nothing", 2: "that it's recorded and may be used in evidence", 3: "a lawyer without delay, in private and free" })[n]).filter(Boolean); const left3 = [1, 2, 3].filter(n => !(P.limbs || []).includes(n)).map(n => ({ 1: "the right to say nothing", 2: "that it's recorded and may be used in evidence", 3: "a lawyer without delay, in private and free" })[n]); notes += " That caution was incomplete" + (left3.length && left3.length < 3 ? ": so far it leaves out " + left3.join(" and ") : miss.length ? ": it left out " + miss.join(" and ") : "") + ". Give the missing part before you go on, or it doesn't count."; }
+    if (t && t.caution === "partial") { const miss = (Array.isArray(t.caution_missing) ? t.caution_missing : []).map(n => ({ 1: "the right to remain silent", 2: "that anything they say will be recorded and may be given in evidence", 3: "the right to speak to a lawyer without delay and in private, free of charge" })[n]).filter(Boolean); const left3 = [1, 2, 3].filter(n => !(P.limbs || []).includes(n)).map(n => ({ 1: "the right to remain silent", 2: "that anything they say will be recorded and may be given in evidence", 3: "the right to speak to a lawyer without delay and in private, free of charge" })[n]); notes += " That caution was incomplete" + (left3.length && left3.length < 3 ? ": so far it leaves out " + left3.join(" and ") : miss.length ? ": it left out " + miss.join(" and ") : "") + ". Give the missing part before you go on, or it doesn't count."; }
 
     // fixed situations that need no clip choice
     if (P.mode === "pretext" && !P.cautionGiven && tag !== "OTHER") {
