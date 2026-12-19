@@ -70,7 +70,7 @@ _When: PANEL, any layer_
 
 **T_PM_EARLY** (guarded)  
 (shakes her head) I don't know anything about that. I wasn't in there.  
-_When: PM put before layer 4 (Claude added: her brief gives PM a line at layer 4 only)_
+_When: PM put before layer 4_
 
 **T_PM** (broken)  
 I grabbed his arms to make him listen. He pulled away and slipped.  
@@ -202,15 +202,15 @@ _When: Same_
 
 **T_SIL_AFTER** (uneasy)  
 (looks down at her mug) I just hated seeing him so stressed about Monday.  
-_When: Silence extension after T_AFTER (played by the game, never pick)_
+_When: Silence extension after T_AFTER (the game plays this itself)_
 
 **T_SIL_L3** (quiet)  
 (exhales) I shouldn't have even driven back out there.  
-_When: Silence extension after T_L3 (played by the game, never pick)_
+_When: Silence extension after T_L3 (the game plays this itself)_
 
 **T_SIL_MONEY** (broken)  
 (voice drops) I didn't think he'd actually bring Priya in on Monday.  
-_When: Silence extension after T_MONEY_2 (played by the game, never pick)_
+_When: Silence extension after T_MONEY_2 (the game plays this itself)_
 
 **T_CAUT_REACT** (tense)  
 (straightens up) You're cautioning me? Seriously?  
@@ -250,23 +250,23 @@ _When: Stock_
 
 **T_DUNNO_4** (apologetic)  
 I couldn't say, sorry.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **T_DUNNO_5** (uneasy)  
 That's not something I know.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **T_NOTSURE_4** (uneasy)  
 Hard to say.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **T_NOTSURE_5** (uneasy)  
 I'm not really sure.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **T_DIDNT_2** (calm)  
 Didn't really see that.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **T_ALL_1** (calm)  
 That's really all I know.  
@@ -637,19 +637,19 @@ _When: Stock_
 
 **N_NOREM_3** (plain)  
 Couldn't tell you. Wasn't paying attention to that.  
-_When: Stock (added in the demo)_
+_When: Stock_
 
 **N_DIDNT_1** (dry)  
 Didn't notice, sorry.  
-_When: Stock (added in the demo)_
+_When: Stock_
 
 **N_NOTSURE_3** (plain)  
 Couldn't tell you for sure.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **N_NOREM_4** (plain)  
 Can't recall.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **N_ALL_1** (plain)  
 That's it. That's all I've got.  
@@ -966,11 +966,11 @@ _When: Stock_
 
 **O_SIL_L2** (nervous)  
 (scratches neck) I didn't even go near the winery, just straight to the shed.  
-_When: Silence extension after O_L2 (played by the game, never pick)_
+_When: Silence extension after O_L2 (the game plays this itself)_
 
 **O_SIL_TESS** (casual)  
 (shrugs) She was flying, too. Almost missed me.  
-_When: Silence extension after O_TESS (played by the game, never pick)_
+_When: Silence extension after O_TESS (the game plays this itself)_
 
 **O_CAUT_REACT** (panicked)  
 (sits back hard) Oh man... you're reading me my rights?  
@@ -1010,15 +1010,15 @@ _When: Stock_
 
 **O_DUNNO_4** (plain)  
 Dunno, mate.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **O_DUNNO_5** (plain)  
 Couldn't tell you.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **O_DIDNT_2** (plain)  
 Wasn't looking at that.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **O_TESS_WHEN** (plain)  
 Just before ten past ten. On the valley road, a minute or two from the gate.  
@@ -1241,7 +1241,7 @@ _When: Pressure 1 (in test)_
 
 **J_PRESS_PL** (scared)  
 (shaking his head) Look, I was there. Why would I make that up?  
-_When: Pressure 1 when the challenge is about the plunge, plunge layer 1 (played by the game, never pick)_
+_When: Pressure 1 when the challenge is about the plunge, plunge layer 1 (the game plays this itself)_
 
 **PRESS_2** (upset)  
 Am I in trouble? I want to ring my mum.  
@@ -1277,7 +1277,7 @@ _When: "Was the door locked?"_
 
 **CURT** (guarded)  
 Look, are you going to let me explain or just fire questions at me?  
-_When: Third or later closed question in a row (Steve's line)_
+_When: Third or later closed question in a row_
 
 **DUNNO** (guarded)  
 I don't know, sorry.  
@@ -1321,11 +1321,11 @@ _When: Stock_
 
 **J_SIL_MORN** (guilty)  
 (fidgets, glances up) The room felt really heavy, eh. Hard to breathe.  
-_When: Silence extension after J_MORN_1 or DISC_1 (played by the game, never pick)_
+_When: Silence extension after J_MORN_1 or DISC_1 (the game plays this itself)_
 
 **J_SIL_PLUNGE** (upset)  
 (wipes eyes) I told myself I'd just do it in the morning.  
-_When: Silence extension after PLUNGE_2 (played by the game, never pick)_
+_When: Silence extension after PLUNGE_2 (the game plays this itself)_
 
 **J_CAUT_REACT** (alarmed)  
 (eyes wide) Wait, am I getting arrested? You said I wasn't in trouble.  
@@ -1361,11 +1361,11 @@ _When: Stock_
 
 **J_DUNNO_3** (scared)  
 Couldn't tell you.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **J_DIDNT_2** (plain)  
 Didn't notice that.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **J_ALL_1** (plain)  
 Nah, that's about it, I reckon.  
@@ -1696,23 +1696,27 @@ _When: Stock_
 
 **C_NOREM_3** (plain)  
 I honestly can't recall that.  
-_When: Stock (added in the demo)_
+_When: Stock_
 
 **C_DIDNT_1** (plain)  
 I didn't notice, sorry.  
-_When: Stock (added in the demo)_
+_When: Stock_
 
 **C_DUNNO_3** (plain)  
 Couldn't tell you.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **C_DIDNT_2** (plain)  
 Didn't see that.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **C_ALL_1** (plain)  
 That's about all, I'm afraid.  
 _When: Stock, when asked for anything else and they have nothing more to add_
+
+**C_F_CAR_SAT** (plain)  
+Her car was in the drive on Saturday, same spot as always. I didn't look at it.  
+_When: Asked where Tess's car was on Saturday_
 
 ### Follow-up lines, by topic
 
@@ -1904,23 +1908,23 @@ _When: Stock_
 
 **H_NOREM_3** (rueful)  
 Oh, it's gone, love. I can't recall.  
-_When: Stock (added in the demo)_
+_When: Stock_
 
 **H_DIDNT_1** (warm)  
 I didn't notice that, sorry.  
-_When: Stock (added in the demo)_
+_When: Stock_
 
 **H_DUNNO_3** (warm)  
 No idea, love.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **H_NOTSURE_3** (warm)  
 Hard to say, love.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **H_DIDNT_2** (warm)  
 Didn't see that, dear.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **H_ALL_1** (warm)  
 That's all, love.  
@@ -2102,27 +2106,31 @@ _When: Stock_
 
 **P_NOREM_3** (plain)  
 I can't recall that detail.  
-_When: Stock (added in the demo)_
+_When: Stock_
 
 **P_DIDNT_1** (plain)  
 I didn't notice that, I'm afraid.  
-_When: Stock (added in the demo)_
+_When: Stock_
 
 **P_DUNNO_3** (plain)  
 I don't have that information.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **P_NOTSURE_3** (careful)  
 I couldn't say for sure.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **P_DIDNT_2** (plain)  
 That wasn't something I noted.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **P_ALL_1** (plain)  
 That's everything I can tell you.  
 _When: Stock, when asked for anything else and they have nothing more to add_
+
+**P_F_BOOK_CASH** (careful)  
+Some clients paid cash at the cellar door. Those are the ones you can only prove from the deposit book.  
+_When: Follow-up on the deposit book: why it matters_
 
 ### Follow-up lines, by topic
 
@@ -2315,15 +2323,15 @@ _When: Stock_
 
 **L_DUNNO_3** (plain)  
 I really don't know.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **L_DIDNT_1** (plain)  
 I didn't notice.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **L_DIDNT_2** (plain)  
 I didn't see that.  
-_When: Stock (added 18 Dec)_
+_When: Stock_
 
 **L_WHAT_1** (puzzled)  
 Sorry, what do you mean?  
@@ -2336,6 +2344,14 @@ _When: Stock_
 **L_ALL_1** (plain)  
 That's all I know. I wish it was more.  
 _When: Stock, when asked for anything else and they have nothing more to add_
+
+**L_F_POLICY_TOLD** (quiet)  
+He told me over dinner in October. Said he'd sorted it after his brother, and that was that.  
+_When: Follow-up on the life policy: when she found out_
+
+**L_F_NIGHT_SISTER** (plain)  
+My sister. We were texting about her kids until about eleven.  
+_When: Follow-up on her night: who she was texting_
 
 ### Follow-up lines, by topic
 
@@ -2491,6 +2507,26 @@ _When: Pressure 2, ends the interview_
 (sits back) Don't try that on with me.  
 _When: Threat or promise, raises IMPROPER_
 
+**W_F_PERM_START** (plain)  
+I rang the council line from the ute at the farm gate before I headed out. Their log'll have it, just before eleven.  
+_When: Follow-up on his night: how he knows when he started_
+
+**W_F_PERM_END** (plain)  
+Rang off just before two. The dog was knackered and the wind came up.  
+_When: Follow-up on his night: when he finished_
+
+**W_F_FENCE_DIST** (plain)  
+Couple of hundred metres up the ridge from the winery. Close enough to see headlights, not faces.  
+_When: Follow-up: how far he was from the winery_
+
+**W_F_CAR_SURE** (thinking)  
+Pretty sure it was just the one light. From up there a bit of scrub could've blocked the other, I suppose. But I don't reckon.  
+_When: Follow-up on the car: how sure he is it had one headlight_
+
+**W_F_CAR_VIEW** (plain)  
+With its lights on you can see it down the track. Once they went off it's black. After that you're guessing.  
+_When: Follow-up on the car: what he could see once its lights went off_
+
 ## Grant Whitfield
 
 _The buyer, Te Awa Wine Group, 49, on a video call from Auckland. Opens up from Martin's phone._
@@ -2597,6 +2633,26 @@ _When: Pressure 2, ends the interview_
 (sits back) I don't think that's appropriate.  
 _When: Threat or promise, raises IMPROPER_
 
+**G_F_TEXT_TIME** (rueful)  
+Twenty to ten or so. Ten minutes after his message came through.  
+_When: Follow-up on his text: when he sent it_
+
+**G_F_TEXT_REPLY** (plain)  
+No. That was the last I heard from him.  
+_When: Follow-up on his text: whether Martin replied_
+
+**G_F_THU_WHO** (thinking)  
+No names. Just that something on the events side didn't add up and he'd have it out on Monday.  
+_When: Follow-up on Thursday: whether Martin named anyone_
+
+**G_F_THU_MOOD** (plain)  
+Annoyed. Not rattled, just set on sorting it before he signed.  
+_When: Follow-up on Thursday: how Martin sounded_
+
+**G_F_NIGHT_PROOF** (plain)  
+My flight, the hotel and my boss. I rang him from my room after Martin's text.  
+_When: Follow-up on Friday night: who or what can confirm he was in Auckland_
+
 ## Ben Arlo
 
 _Owner and winemaker, Arlo Wines, 51. Nadia's companion at The Oak Room. Opens up from the bar cameras or Nadia's second account._
@@ -2702,3 +2758,23 @@ _When: Pressure 2, ends the interview_
 **B_IMPROPER** (guarded)  
 (puts the cloth down) Don't do that.  
 _When: Threat or promise, raises IMPROPER_
+
+**B_F_NIGHT_HOW** (plain)  
+I got there about ten and grabbed a booth. She came in about twenty past. We left when they called last drinks.  
+_When: Follow-up on Friday night: how he knows the times_
+
+**B_F_NIGHT_UTE** (plain)  
+Yeah. Walked her to her ute and watched her pull out toward the valley road.  
+_When: Follow-up on Friday night: whether he saw her drive off_
+
+**B_F_COURT_WHO** (plain)  
+A couple of smokers early on, then just us. It was cold out there.  
+_When: Follow-up on the courtyard: who else was there_
+
+**B_F_COURT_PHONE** (plain)  
+She didn't touch her phone that I saw. We talked about the job the whole time.  
+_When: Follow-up on the courtyard: whether Nadia used her phone_
+
+**B_F_JOB_WHEN** (plain)  
+First time was a coffee a few weeks back. Friday was the first time we talked it through properly.  
+_When: Follow-up on the job: when he first approached her_

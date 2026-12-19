@@ -1,6 +1,6 @@
 # The Enquiry: Case 1 clip production pack
 
-This pack is everything needed to turn the Case 1 demo's 657 text clips into AI-face video clips once the demo has been tested and the image and avatar accounts are open. Nothing here has been generated or paid for yet.
+This pack is everything needed to turn the Case 1 demo's 676 text clips into AI-face video clips once the demo has been tested and the image and avatar accounts are open. Nothing here has been generated or paid for yet.
 
 ## How to use it
 
@@ -32,14 +32,14 @@ Counted from the game files on 19 December, main clips and follow-up clips toget
 | Nadia Kerr | 82 |
 | Owen Lisle | 82 |
 | Jordy Mason | 113 |
-| Callum Haddon | 49 |
+| Callum Haddon | 50 |
 | Hine Walker | 48 |
-| Priya Nair | 46 |
-| Leigh Morgan | 48 |
-| Wade Corrigan | 30 |
-| Grant Whitfield | 25 |
-| Ben Arlo | 25 |
-| **Total** | **657** |
+| Priya Nair | 47 |
+| Leigh Morgan | 50 |
+| Wade Corrigan | 35 |
+| Grant Whitfield | 30 |
+| Ben Arlo | 30 |
+| **Total** | **676** |
 
 Plus the 10 radio lines, which are audio only.
 
@@ -920,3 +920,29 @@ Owner and winemaker, Arlo Wines, 51. Nadia's companion at The Oak Room. Opens up
 | B_P1 | guarded | I've told you what happened. Check the bar's cameras. | Pressure 1, or any suggestion he's hiding something |
 | B_P2 | guarded | I think we're done here. | Pressure 2, ends the interview |
 | B_IMPROPER | guarded | (puts the cloth down) Don't do that. | Threat or promise, raises IMPROPER |
+
+## Added 19 December: follow-ups (19 new)
+
+Follow-ups for Wade, Grant, Ben, Leigh, Priya and Callum.
+
+| Clip | Mood | Line | Plays when |
+|---|---|---|---|
+| C_F_CAR_SAT | plain | Her car was in the drive on Saturday, same spot as always. I didn't look at it. | Asked where Tess's car was on Saturday |
+| P_F_BOOK_CASH | careful | Some clients paid cash at the cellar door. Those are the ones you can only prove from the deposit book. | Follow-up on the deposit book: why it matters |
+| L_F_POLICY_TOLD | quiet | He told me over dinner in October. Said he'd sorted it after his brother, and that was that. | Follow-up on the life policy: when she found out |
+| L_F_NIGHT_SISTER | plain | My sister. We were texting about her kids until about eleven. | Follow-up on her night: who she was texting |
+| W_F_PERM_START | plain | I rang the council line from the ute at the farm gate before I headed out. Their log'll have it, just before eleven. | Follow-up on his night: how he knows when he started |
+| W_F_PERM_END | plain | Rang off just before two. The dog was knackered and the wind came up. | Follow-up on his night: when he finished |
+| W_F_FENCE_DIST | plain | Couple of hundred metres up the ridge from the winery. Close enough to see headlights, not faces. | Follow-up: how far he was from the winery |
+| W_F_CAR_SURE | thinking | Pretty sure it was just the one light. From up there a bit of scrub could've blocked the other, I suppose. But I don't reckon. | Follow-up on the car: how sure he is it had one headlight |
+| W_F_CAR_VIEW | plain | With its lights on you can see it down the track. Once they went off it's black. After that you're guessing. | Follow-up on the car: what he could see once its lights went off |
+| G_F_TEXT_TIME | rueful | Twenty to ten or so. Ten minutes after his message came through. | Follow-up on his text: when he sent it |
+| G_F_TEXT_REPLY | plain | No. That was the last I heard from him. | Follow-up on his text: whether Martin replied |
+| G_F_THU_WHO | thinking | No names. Just that something on the events side didn't add up and he'd have it out on Monday. | Follow-up on Thursday: whether Martin named anyone |
+| G_F_THU_MOOD | plain | Annoyed. Not rattled, just set on sorting it before he signed. | Follow-up on Thursday: how Martin sounded |
+| G_F_NIGHT_PROOF | plain | My flight, the hotel and my boss. I rang him from my room after Martin's text. | Follow-up on Friday night: who or what can confirm he was in Auckland |
+| B_F_NIGHT_HOW | plain | I got there about ten and grabbed a booth. She came in about twenty past. We left when they called last drinks. | Follow-up on Friday night: how he knows the times |
+| B_F_NIGHT_UTE | plain | Yeah. Walked her to her ute and watched her pull out toward the valley road. | Follow-up on Friday night: whether he saw her drive off |
+| B_F_COURT_WHO | plain | A couple of smokers early on, then just us. It was cold out there. | Follow-up on the courtyard: who else was there |
+| B_F_COURT_PHONE | plain | She didn't touch her phone that I saw. We talked about the job the whole time. | Follow-up on the courtyard: whether Nadia used her phone |
+| B_F_JOB_WHEN | plain | First time was a coffee a few weeks back. Friday was the first time we talked it through properly. | Follow-up on the job: when he first approached her |
