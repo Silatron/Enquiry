@@ -182,6 +182,11 @@ Recorder notes field: "Rear cam out - TH to ring installer".`, brief: "Winery ca
 
 /* Statement codes made from interview notes. The board shows them as the person's account. */
 const STATE = {
+  WNIGHT: { n: "Wade: on the farm boundary", brief: "Wade Corrigan says he was shooting on the Tuck farm boundary from about 22:45 to nearly 02:00 and never crossed the deer fence into the estate." },
+  WCAR: { n: "Wade: one-headlight car to the back of the winery", brief: "Wade Corrigan saw a small car with one headlight come up the side track behind the winery about 23:45 and go round the back by the loading door, lights off; it left the same way just after midnight." },
+  GNIGHT: { n: "Grant: in Auckland", brief: "Grant Whitfield says he was in Auckland on Friday night and his text meant the price, not a threat." },
+  GTHU: { n: "Grant: staff matter before signing", brief: "Grant Whitfield says that on Thursday Martin wanted to sort out a staff matter on the events side before he signed." },
+  BNADIA: { n: "Ben: with Nadia all night", brief: "Ben Arlo says Nadia was with him at The Oak Room from about 22:20 to 00:30, including the courtyard, which has no way out except back through the bar." },
   HINE: { n: "Hine's account", brief: "Your neighbour across the road saw a car with one headlight turn in at the gate at about 23:44." },
   CALLUM: { n: "Callum's account", brief: "Callum says you got into bed at about 00:45, freezing, and said you'd let Biscuit out." },
   PEG: { n: "Jordy: door was pegged", brief: "Jordy says the ferment room door was pegged shut from outside when he arrived." },
@@ -298,7 +303,7 @@ const TRUTH = [
   ["Fri 23:05", "Martin logs tank 6. Last phone unlock 23:07.", ["TABLET", "MPHONE"]],
   ["Fri 23:15", "Tess drives back without telling Callum.", ["TPHONE", "SERVO"]],
   ["Fri 23:38", "Tess rings Martin from the road. No answer.", ["MPHONE", "TPHONE"]],
-  ["Fri 23:41", "Tess comes in on her code. Hine sees the one-eyed car.", ["GATE", "HINE", "CB_HINE"]],
+  ["Fri 23:41", "Tess comes in on her code, takes the side track and parks by the rear loading door, where the camera is down. Hine and Wade Corrigan see the one-eyed car.", ["GATE", "HINE", "CB_HINE", "WCAR", "WCAM"]],
   ["Fri 23:46", "They argue. She grabs his arms and shoves him away. He stumbles over the plunging tool, pitches forward and hits his forehead on the platform lip. He falls face down.", ["PM", "BLOOD", "PRINT", "TADMIT"]],
   ["Fri 23:50", "She mutes the alarm and switches off the fan with her manager code.", ["PANEL", "NCODES", "CB_NADIA", "PCODES", "TTALK", "THOME"]],
   ["Fri 23:53", "She pegs the door from outside.", ["PEG", "CB_JORDY"]],
@@ -393,24 +398,36 @@ const PARTS = [
   { id: "notacc", n: "How he died", q: "What shows how Martin died, and that it wasn't an accident?", src: [["PM"], ["PANEL"]], fail: "Nothing here proves this wasn't an accident." },
   { id: "time", n: "When it happened", q: "What narrows down when it happened?", src: [["PANEL"], ["TABLET", "MPHONE", "JPHONE", "WCAM"]], fail: "Your time window is only the post-mortem's. Narrow it." },
   { id: "who", n: "How it was done", q: "How was it done, and who had the means to do it that way?", src: [["PANEL"], ["NCODES", "CB_NADIA", "PCODES"]], fail: "You haven't shown how it was done, or who could have done it that way." },
-  { id: "present", acc: 1, n: "{who} had the opportunity", q: "What puts {who} there at the time?", src: [["GATE"], ["MPHONE", "TPHONE", "SERVO", "HINE", "CB_HINE", "TCAR", "OSAW", "CB_OWEN", "CLIGHT", "TLIGHT"]], fail: "Nothing independent puts your suspect there at the time." },
+  { id: "present", acc: 1, n: "{who} had the opportunity", q: "What puts {who} there at the time?", src: [["GATE"], ["MPHONE", "TPHONE", "SERVO", "HINE", "CB_HINE", "TCAR", "OSAW", "CB_OWEN", "CLIGHT", "TLIGHT", "WCAR"]], fail: "Nothing independent puts your suspect there at the time." },
   { id: "inside", acc: 1, n: "{who} linked to the act", q: "What links {who} to the act itself, not just the place?", src: [["PRINT", "TCAR+TADMIT"], ["THOME", "TCAR", "TADMIT"]], fail: "Being on the property isn't the same as doing it." },
   { id: "motive", acc: 1, n: "Motive", q: "Why would {who} do it?", src: [["COMPANY", "TMONEY", "CLIENTS"], ["MPHONE", "TCAR", "MCAR"]], fail: "Why would they?" },
   { id: "intent", acc: 1, opt: "Optional, needed for murder.", n: "Intent", q: "What shows {who} meant Martin to die, or knew he would?", src: [["PEG", "CB_JORDY", "THOME+PANEL"]], fail: "" },
   { id: "lies", acc: 1, opt: "Optional.", n: "{who}'s accounts", q: "Each version {who} gave, and which you accept", src: [["TL1", "TL2", "TL3", "TADMIT"]], fail: "Which of their accounts do you accept, and why?" },
   { id: "tess", rule: "tess", n: "Tess ruled out", q: "Why it wasn't Tess", src: [["NONE"]], fail: "" },
   { id: "owen", rule: "owen", n: "Owen ruled out", q: "Why it wasn't Owen", src: [["GATE", "SERVO", "OPHONE"], ["TABLET", "MPHONE", "JPHONE", "WCAM"]], fail: "Owen was there, lied and had a reason. You haven't dealt with him." },
-  { id: "nadia", rule: "nadia", n: "Nadia ruled out", q: "Why it wasn't Nadia", src: [["BARS", "NBAR"], ["NPHONE", "SERVO"]], fail: "Nadia lied about her night. Where was she?" },
+  { id: "nadia", rule: "nadia", n: "Nadia ruled out", q: "Why it wasn't Nadia", src: [["BARS", "NBAR", "BNADIA"], ["NPHONE", "SERVO"]], fail: "Nadia lied about her night. Where was she?" },
   { id: "jordy", rule: "jordy", n: "Jordy ruled out", q: "Why it wasn't Jordy", src: [["BARS", "GATE"], ["JACCT", "PANEL+PM"]], fail: "Jordy found him and has questions to answer. You haven't dealt with him." },
   { id: "leigh", rule: "leigh", n: "Leigh ruled out", q: "Why it wasn't Leigh", src: [["LPHONE"], ["LCAM"]], fail: "Leigh gains NZ$450,000 from his death. Where was she?" },
-  { id: "grant", rule: "grant", rn: "Grant Whitfield", n: "Grant Whitfield ruled out", q: "Why it wasn't Grant Whitfield", src: [["GPHONE"], ["GTRAVEL"]], fail: "The buyer told Martin he'd regret it, hours before he died. Where was he?" },
-  { id: "hunter", rule: "hunter", rn: "The 4WD with the spotlight", n: "The spotlight on the boundary ruled out", q: "Who was out on the boundary with a spotlight, and why it wasn't them", src: [["HUNT"], ["GATE"]], fail: "Someone was on the back boundary with a spotlight that night. Who, and could they have got in?" },
+  { id: "grant", rule: "grant", rn: "Grant Whitfield", n: "Grant Whitfield ruled out", q: "Why it wasn't Grant Whitfield", src: [["GPHONE", "GNIGHT"], ["GTRAVEL"]], fail: "The buyer told Martin he'd regret it, hours before he died. Where was he?" },
+  { id: "hunter", rule: "hunter", rn: "The 4WD with the spotlight", n: "The spotlight on the boundary ruled out", q: "Who was out on the boundary with a spotlight, and why it wasn't them", src: [["HUNT", "WNIGHT"], ["GATE"]], fail: "Someone was on the back boundary with a spotlight that night. Who, and could they have got in?" },
   { id: "callum", rule: "callum", n: "Callum ruled out", q: "Why it wasn't Callum", src: [["NONE"]], fail: "" }
 ];
 
 /* Interview notes. Each clip can offer points; a point becomes evidence once followed up.
    [id, text, code (optional), time (optional, for the timeline)] */
 const POINTS = {
+  W_NIGHT: [["w_night", "Wade: shooting on the Tuck farm boundary from about 22:45 to nearly 02:00, with his dog", "WNIGHT"]],
+  W_FENCE: [["w_fence", "Wade: deer fence all along; no gate from the farm into the estate; never crossed it", "WNIGHT"]],
+  W_PERMIT: [["w_permit", "Wade: rings the council line at the start and finish of a shoot", "WNIGHT"]],
+  W_CAR: [["w_car", "Wade: a small car with one headlight came up the side track behind the winery about 23:45; lights off round the back", "WCAR", "Fri 23:45"]],
+  W_CAR_OUT: [["w_out", "Wade: the same one-headlight car went back out just after midnight", "WCAR", "Sat 00:05"]],
+  W_F_CAR_WHERE: [["w_where", "Wade: the car stopped round the back by the loading door, not in the front yard", "WCAR"]],
+  G_NIGHT: [["g_night", "Grant: in Auckland Friday night; rang his boss after Martin's text", "GNIGHT"]],
+  G_TEXT: [["g_text", "Grant: \"you'll regret this\" meant the price, not a threat", "GNIGHT"]],
+  G_THU: [["g_thu", "Grant: on Thursday Martin wanted to sort out a staff matter on the events side before signing", "GTHU", "Thu"]],
+  B_NIGHT: [["b_night", "Ben: with Nadia at The Oak Room from about 22:20 to 00:30", "BNADIA", "Fri 22:20"]],
+  B_COURT: [["b_court", "Ben: in the courtyard with Nadia the whole time from about 23:20", "BNADIA", "Fri 23:20"]],
+  B_F_COURT_HOW: [["b_walls", "Ben: the courtyard's only way out is back through the bar", "BNADIA"]],
   T_BBQ: [["t_left", "Tess: left the barbecue about 22:10", "TL1", "Fri 22:10"], ["t_nadia", "Tess: Nadia shouted at Martin about 21:00", "NKILL"]],
   T_AFTER: [["t_v1", "Tess: drove home and went to bed (version 1)", "TL1"]],
   T_L1: [["t_v1", "Tess: drove home and went to bed (version 1)", "TL1"]],
@@ -576,7 +593,28 @@ const PEOPLE = {
     need: { L_WORRY_0: { rapMax: 0 }, L_WORRY: { rap: 1 }, L_WHO: { played: "L_WORRY" } },
     down: { L_WORRY: "L_WORRY_0" },
     ids: { greet: "L_GREET", curt: "L_CURT", press: ["L_P1", "L_P2"], improper: ["L_IMPROPER"], yes: ["L_YES", "L_YES_2"], no: ["L_NO", "L_NO_2"], caut: ["L_WHAT_1"] },
-    intro: "Leigh's flat in the city, an hour from the estate. Police told her this morning. A cup of tea sits untouched in front of her." }
+    intro: "Leigh's flat in the city, an hour from the estate. Police told her this morning. A cup of tea sits untouched in front of her." },
+  wade: { n: "Wade Corrigan", short: "Wade", role: "Pest controller with a night shooting permit on the farm behind the estate, 47.", kind: "witness", g: "m", voice: "rounded", rate: .98, pitch: .9, plim: 2, ends: "polite", start: 0,
+    face: { skin: "#d6a27e", hair: "#5a4a3a", style: "messy", shirt: "#3d4a2f", stubble: 1 },
+    lay: {}, cur: {}, up: {},
+    need: { W_CAR_0: { rapMax: 0 }, W_CAR: { rap: 1 }, W_CAR_OUT: { played: "W_CAR" }, W_F_CAR_KIND: { played: "W_CAR" }, W_F_CAR_WHERE: { played: "W_CAR" }, W_F_CAR_TIME: { played: "W_CAR" }, W_F_CAR_WHO: { played: "W_CAR" } },
+    down: { W_CAR: "W_CAR_0" },
+    ids: { greet: "W_GREET", curt: "W_CURT", press: ["W_P1", "W_P2"], improper: ["W_IMPROPER"], yes: ["W_YES", "W_YES_2"], no: ["W_NO", "W_NO_2"], caut: ["W_WHAT_1"] },
+    intro: "Wade meets you at the Tuck farm's back gate, his Hilux parked on the track, a dog watching from the dog box." },
+  grant: { n: "Grant Whitfield", short: "Grant", role: "Acquisitions manager, Te Awa Wine Group, 49. On a video call from Auckland.", kind: "witness", g: "m", voice: "glassy", rate: 1, pitch: .95, plim: 2, ends: "polite", start: 0,
+    face: { skin: "#e8c4a8", hair: "#3a3a3a", style: "neat", shirt: "#2a3a5a" },
+    lay: {}, cur: {}, up: {},
+    need: { G_THU_0: { rapMax: 0 }, G_THU: { rap: 1 } },
+    down: { G_THU: "G_THU_0" },
+    ids: { greet: "G_GREET", curt: "G_CURT", press: ["G_P1", "G_P2"], improper: ["G_IMPROPER"], yes: ["G_YES", "G_YES_2"], no: ["G_NO", "G_NO_2"], caut: ["G_WHAT_1"] },
+    intro: "Grant Whitfield is on a video call from an Auckland office, a harbour view behind him." },
+  ben: { n: "Ben Arlo", short: "Ben", role: "Owner and winemaker, Arlo Wines, Ashby, 51.", kind: "witness", g: "m", voice: "rounded", rate: 1, pitch: .95, plim: 2, ends: "polite", start: 1,
+    face: { skin: "#c9946c", hair: "#8a8a8a", style: "short", shirt: "#5a3a2a", stubble: 1 },
+    lay: {}, cur: {}, up: {},
+    need: { B_F_COURT_HOW: { played: "B_COURT" } },
+    down: {},
+    ids: { greet: "B_GREET", curt: "B_CURT", press: ["B_P1", "B_P2"], improper: ["B_IMPROPER"], yes: ["B_YES", "B_YES_2"], no: ["B_NO", "B_NO_2"], caut: ["B_WHAT_1"] },
+    intro: "Ben Arlo's winery shed in Ashby, barrels stacked to the roof. He's been topping up." }
 };
 
 const FACTS = `FIXED FACTS (never contradict)

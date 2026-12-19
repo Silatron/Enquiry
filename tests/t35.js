@@ -1,0 +1,23 @@
+// Second wave: Wade Corrigan, Grant Whitfield and Ben Arlo open up only from evidence.
+const {JSDOM}=require("jsdom");const fs=require("fs"),os=require("os"),path=require("path"),cp=require("child_process");
+let ok=0,bad=0;const check=(n,c)=>{if(c){ok++;console.log(" ok  ",n)}else{bad++;console.log(" FAIL",n)}};
+const out=path.join(os.tmpdir(),"enquiry-single-t35.html");cp.execFileSync(process.execPath,[path.join(__dirname,"..","tools","build-single.js"),out]);
+const errs=[];const dom=new JSDOM(fs.readFileSync(out,"utf8").replace(/<link[^>]+>/g,""),{runScripts:"dangerously",pretendToBeVisual:true,url:"https://example.test/",beforeParse(w){w.onerror=(m)=>errs.push(String(m));}});
+const w=dom.window;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{for(let i=0;i<40&&!(w.__enquiry&&w.claude);i++)await sleep(100);await sleep(600);
+  const E=w.__enquiry,C=E.CASE;E.openEnquiry();const S=E.S;const doc=w.document;
+  const shown=()=>{const v=doc.createElement("div");E.viewPeople(v);return v.textContent;};
+  check("none of them known at the start",!/Wade Corrigan|Grant Whitfield|Ben Arlo/.test(shown()));
+  S.pinned.push("HUNT");E.tick(true);check("the permit check opens Wade",/Wade Corrigan/.test(shown()));
+  S.pinned.push("MPHONE");E.tick(true);check("Martin's phone opens Grant",/Grant Whitfield/.test(shown()));
+  S.pinned.push("BARS");E.tick(true);check("the bar cameras open Ben",/Ben Arlo/.test(shown()));
+  E.startIV("wade","");
+  await E.ask("What did you see that night?");await sleep(1100);
+  let a=S.P.wade.hist.filter(h=>h.t==="a").pop();check("Wade at rapport 0 keeps the car to himself ("+(a&&a.k)+")",a&&a.k!=="W_CAR");
+  S.P.wade.rap=1;await E.ask("Tell me about any cars you saw near the winery.");await sleep(1100);
+  a=S.P.wade.hist.filter(h=>h.t==="a").pop();check("with rapport, the one-headlight car ("+(a&&a.k)+")",a&&a.k==="W_CAR");
+  check("Wade's car counts toward Tess being there",C.PARTS.find(p=>p.id==="present").src[1].includes("WCAR"));
+  check("Ben's account helps rule Nadia out",C.PARTS.find(p=>p.id==="nadia").src[0].includes("BNADIA"));
+  check("Wade's own account helps rule the spotlight out",C.PARTS.find(p=>p.id==="hunter").src[0].includes("WNIGHT"));
+  check("no page errors",!errs.length);if(errs.length)console.log(errs);
+  fs.unlinkSync(out);console.log("ok",ok,"bad",bad);process.exit(0);})();

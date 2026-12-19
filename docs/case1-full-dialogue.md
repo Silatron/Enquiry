@@ -2364,3 +2364,341 @@ About a week ago, on the phone. And Friday he mentioned Monday again, that's all
 
 **L_F_MONEY_HOW** (plain), answers how he found out  
 I think he'd been going through the books himself late at night. He said it took him ages to see it.
+
+## Wade Corrigan
+
+_Pest controller with the night shooting permit on the farm behind the estate, 47. Opens up from the council permit check._
+
+### Main lines
+
+**W_GREET** (wary)  
+(arms folded) Council rang me. I've got a permit for that block, all above board.  
+_When: First line_
+
+**W_NIGHT** (plain)  
+Started about quarter to eleven on Tuck's back block. Rabbits mostly, a couple of possums. Me and the dog along the fence line till near two.  
+_When: Open question about Friday night or what he was doing_
+
+**W_PERMIT** (plain)  
+It's a council permit. I ring their line when I start and when I finish. They'll have the times.  
+_When: Asked about his permit, or whether anyone can confirm his times_
+
+**W_SPOT** (plain)  
+Yeah, the spotlight's me. That's how you shoot rabbits at night.  
+_When: Asked about the spotlight or the vehicle by the boundary_
+
+**W_FENCE** (plain)  
+Deer fence the whole way along. I don't go over it, never have. There's no gate from Tuck's into the estate.  
+_When: Asked whether he went onto the estate, over the fence, or near the winery_
+
+**W_DOG** (plain)  
+Just me and the dog. Nobody else.  
+_When: Asked who was with him_
+
+**W_CAR_0** (wary)  
+Didn't see much. Cars about, it was a party night out there.  
+_When: Asked what he saw or heard, or about cars, rapport 0_
+
+**W_CAR** (plain)  
+About quarter to twelve a little car came up the side track behind the winery. One headlight. It went round the back of the big shed and the lights went off. I figured it was staff.  
+_When: Asked what he saw or heard, or about cars or the winery, rapport 1 or more_
+
+**W_CAR_OUT** (plain)  
+Then just after midnight it went back out the same way. Same one headlight.  
+_When: Asked whether the car left, or what happened next, after W_CAR_
+
+**W_F_CAR_KIND** (thinking)  
+Small. A hatchback, I reckon. Couldn't tell you the colour, not in the dark.  
+_When: Follow-up on the car: what kind of car_
+
+**W_F_CAR_WHERE** (plain)  
+Round the back, by the loading door. Not the front yard, that's all lit up.  
+_When: Follow-up on the car: where exactly it went_
+
+**W_F_CAR_TIME** (plain)  
+I'd just looked at my phone to text the farmer a possum count. Quarter to twelve, near enough.  
+_When: Follow-up on the car: how he knows the time_
+
+**W_F_CAR_WHO** (plain)  
+Didn't see anyone get out. Too far, and the lights were off.  
+_When: Follow-up on the car: who was in it_
+
+**W_DUNNO_1** (plain)  
+No idea, mate.  
+_When: Stock_
+
+**W_DUNNO_2** (plain)  
+Couldn't tell you.  
+_When: Stock_
+
+**W_NOTSURE_1** (plain)  
+Not sure.  
+_When: Stock_
+
+**W_NOREM_1** (plain)  
+Can't remember that.  
+_When: Stock_
+
+**W_DIDNT_1** (plain)  
+Didn't see that.  
+_When: Stock_
+
+**W_TOLD_1** (plain)  
+Like I said.  
+_When: Stock_
+
+**W_TOLD_2** (plain)  
+Same as before, mate.  
+_When: Stock_
+
+**W_ALL_1** (plain)  
+That's all I saw.  
+_When: Stock, when asked for anything else and he has nothing more to add_
+
+**W_WHAT_1** (plain)  
+What do you mean?  
+_When: Stock: the question is unclear_
+
+**W_YES** (plain)  
+Yep.  
+_When: Closed, true answer yes_
+
+**W_YES_2** (plain)  
+Yeah, that's right.  
+_When: Same_
+
+**W_NO** (plain)  
+Nope.  
+_When: Closed, true answer no_
+
+**W_NO_2** (plain)  
+No, mate.  
+_When: Same_
+
+**W_CURT** (wary)  
+Just ask me what you want to know.  
+_When: Third or later closed question in a row_
+
+**W_P1** (wary)  
+I was shooting rabbits. Ring the council line.  
+_When: Pressure 1, or any suggestion he's hiding something_
+
+**W_P2** (guarded)  
+I'm done. Talk to the council.  
+_When: Pressure 2, ends the interview_
+
+**W_IMPROPER** (guarded)  
+(sits back) Don't try that on with me.  
+_When: Threat or promise, raises IMPROPER_
+
+## Grant Whitfield
+
+_The buyer, Te Awa Wine Group, 49, on a video call from Auckland. Opens up from Martin's phone._
+
+### Main lines
+
+**G_GREET** (polite)  
+(on a video call, tie loosened) Grant Whitfield. I heard this morning. I'm genuinely sorry.  
+_When: First line_
+
+**G_TEXT** (rueful)  
+(winces) That text reads badly, I know. I meant he'd regret walking away from the price. We'd been at it for months. It was a stupid thing to send.  
+_When: Asked about his text to Martin on Friday night_
+
+**G_NIGHT** (plain)  
+I was in Auckland. Flew up Friday afternoon for meetings, at the hotel by six. After Martin's text I rang my boss and told him the deal was dead.  
+_When: Asked where he was on Friday night, or what he did after the text_
+
+**G_DEAL** (plain)  
+Twelve point four million for the estate and the brand. On Thursday Martin had more or less said yes. Then Friday night, no.  
+_When: Asked about the sale or the offer_
+
+**G_THU** (thinking)  
+On Thursday he said he wanted to sort out a staff matter before he signed anything. Something on the events side. He didn't say who.  
+_When: Asked what Martin said on Thursday, or whether anything was holding up the sale, rapport 1 or more_
+
+**G_THU_0** (guarded)  
+I'd rather not get into his business. He was a private man.  
+_When: Asked what Martin said on Thursday, or whether anything was holding up the sale, rapport 0_
+
+**G_STAFF** (plain)  
+I dealt with Martin. I met the winemaker once, Nadia. She made it pretty clear what she thought of us.  
+_When: Asked about the staff or who he dealt with_
+
+**G_ESTATE** (plain)  
+I've been out there twice, both in the daytime. I couldn't tell you the codes or the way round past the cellar door.  
+_When: Asked whether he's been to the estate, or knows the codes or the winery_
+
+**G_DUNNO_1** (plain)  
+I don't know, I'm afraid.  
+_When: Stock_
+
+**G_DUNNO_2** (plain)  
+That's not something I'd know.  
+_When: Stock_
+
+**G_NOTSURE_1** (plain)  
+I'm not sure.  
+_When: Stock_
+
+**G_NOREM_1** (plain)  
+I don't recall.  
+_When: Stock_
+
+**G_DIDNT_1** (plain)  
+I didn't notice.  
+_When: Stock_
+
+**G_TOLD_1** (plain)  
+As I said.  
+_When: Stock_
+
+**G_TOLD_2** (plain)  
+I've answered that.  
+_When: Stock_
+
+**G_ALL_1** (plain)  
+That's everything I can tell you.  
+_When: Stock, when asked for anything else and he has nothing more to add_
+
+**G_WHAT_1** (plain)  
+Sorry, what do you mean?  
+_When: Stock: the question is unclear_
+
+**G_YES** (plain)  
+Yes.  
+_When: Closed, true answer yes_
+
+**G_YES_2** (plain)  
+Yes, that's right.  
+_When: Same_
+
+**G_NO** (plain)  
+No.  
+_When: Closed, true answer no_
+
+**G_NO_2** (plain)  
+No, it wasn't.  
+_When: Same_
+
+**G_CURT** (polite)  
+I'm happy to just tell you, if you'd rather.  
+_When: Third or later closed question in a row_
+
+**G_P1** (guarded)  
+I was four hundred kilometres away. Check whatever you like.  
+_When: Pressure 1, or any suggestion he's hiding something_
+
+**G_P2** (guarded)  
+I think any more of this goes through our lawyers.  
+_When: Pressure 2, ends the interview_
+
+**G_IMPROPER** (guarded)  
+(sits back) I don't think that's appropriate.  
+_When: Threat or promise, raises IMPROPER_
+
+## Ben Arlo
+
+_Owner and winemaker, Arlo Wines, 51. Nadia's companion at The Oak Room. Opens up from the bar cameras or Nadia's second account._
+
+### Main lines
+
+**B_GREET** (polite)  
+(drying his hands on a cloth) Ben Arlo. Nadia said you might call.  
+_When: First line_
+
+**B_NIGHT** (plain)  
+Nadia met me at The Oak Room about twenty past ten. We talked till about half past twelve, then I walked her out to her ute.  
+_When: Open question about Friday night, or asked about Nadia_
+
+**B_COURT** (plain)  
+We went out to the smoking courtyard for a while, from about twenty past eleven. I was smoking, she was talking. She was with me the whole time.  
+_When: Asked about the courtyard, or whether she was ever out of his sight_
+
+**B_F_COURT_HOW** (plain)  
+There's no way out of that courtyard except back through the bar. High walls all round. You'd have seen us come back in.  
+_When: Follow-up on the courtyard: could she have left it_
+
+**B_JOB** (plain)  
+I offered her a job. Head winemaker. She was torn up about it, with Martin and the sale.  
+_When: Asked what they talked about, or why they met_
+
+**B_SECRET** (rueful)  
+She didn't want anyone at Kale to know. Her contract says she can't work for a competitor for a year. I told her we'd sort that out.  
+_When: Asked why Nadia kept it quiet_
+
+**B_DRIVE** (plain)  
+Two glasses over two hours. She drove home and I walked to my place.  
+_When: Asked about drinking or how she got home_
+
+**B_MARTIN** (plain)  
+Knew him to say hello to. Good winemaker. Hard man to work for, by all accounts.  
+_When: Asked about Martin_
+
+**B_DUNNO_1** (plain)  
+Couldn't tell you.  
+_When: Stock_
+
+**B_DUNNO_2** (plain)  
+No idea, sorry.  
+_When: Stock_
+
+**B_NOTSURE_1** (plain)  
+I'm not sure.  
+_When: Stock_
+
+**B_NOREM_1** (plain)  
+I don't remember that.  
+_When: Stock_
+
+**B_DIDNT_1** (plain)  
+I didn't notice.  
+_When: Stock_
+
+**B_TOLD_1** (plain)  
+Like I said.  
+_When: Stock_
+
+**B_TOLD_2** (plain)  
+Same as I told you.  
+_When: Stock_
+
+**B_ALL_1** (plain)  
+That's about all of it.  
+_When: Stock, when asked for anything else and he has nothing more to add_
+
+**B_WHAT_1** (plain)  
+Sorry, what do you mean?  
+_When: Stock: the question is unclear_
+
+**B_YES** (plain)  
+Yes.  
+_When: Closed, true answer yes_
+
+**B_YES_2** (plain)  
+Yeah, that's right.  
+_When: Same_
+
+**B_NO** (plain)  
+No.  
+_When: Closed, true answer no_
+
+**B_NO_2** (plain)  
+No, she didn't.  
+_When: Same_
+
+**B_CURT** (plain)  
+Can I just tell you how the night went?  
+_When: Third or later closed question in a row_
+
+**B_P1** (guarded)  
+I've told you what happened. Check the bar's cameras.  
+_When: Pressure 1, or any suggestion he's hiding something_
+
+**B_P2** (guarded)  
+I think we're done here.  
+_When: Pressure 2, ends the interview_
+
+**B_IMPROPER** (guarded)  
+(puts the cloth down) Don't do that.  
+_When: Threat or promise, raises IMPROPER_

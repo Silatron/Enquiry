@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const KEY = "enquiry-case1-v1";
 const DAYS = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
-const PEOPLE_ORDER = ["jordy", "tess", "nadia", "owen", "leigh", "callum", "hine", "priya"];
+const PEOPLE_ORDER = ["jordy", "tess", "nadia", "owen", "leigh", "callum", "hine", "priya", "wade", "grant", "ben"];
 const CLIP = {}; for (const k in D.clips) { CLIP[k] = {}; for (const c of D.clips[k]) CLIP[k][c.id] = c; }
 /* Interview topics: each statement a person makes has its own follow-up clips (followups.js). */
 const FOLLOW = window.FOLLOW || {}, PT = {};
@@ -47,6 +47,9 @@ function save() { try { checkNewPeople(); localStorage.setItem(KEY, JSON.stringi
 const LATER = {
   callum: { n: "Callum Haddon, Tess's husband", ok: () => (S.P.tess.played || []).some(id => CLIP.tess[id] && /Callum/.test(CLIP.tess[id].line)) || ["GATE", "TPHONE", "MPHONE", "TCAR", "THOME"].some(c => S.pinned.includes(c) || S.seenDocs.includes(c)) },
   hine: { n: "Hine Walker, the neighbour", ok: () => S.seenDocs.includes("DOORKNOCK") || (S.intel || []).some(i => i.id === "CB_HINE") },
+  wade: { n: "Wade Corrigan, who holds the night shooting permit", ok: () => S.pinned.includes("HUNT") || S.seenDocs.includes("HUNT") },
+  grant: { n: "Grant Whitfield, the buyer", ok: () => S.pinned.includes("MPHONE") || S.seenDocs.includes("MPHONE") },
+  ben: { n: "Ben Arlo, Nadia's companion at The Oak Room", ok: () => S.pinned.includes("BARS") || S.seenDocs.includes("BARS") || S.logged.some(l => l.code === "NBAR") || (S.P.nadia.played || []).some(id => /Arlo/.test((CLIP.nadia[id] || {}).line || "")) },
   priya: { n: "Priya Nair, the accountant", ok: () => S.scene.seen.includes("office") || (S.intel || []).some(i => i.id === "CB_PRIYA") || (S.P.leigh && (S.P.leigh.played || []).includes("L_WORRY")) || (S.P.leigh && (S.P.leigh.played || []).some(id => /^L_F_MONEY/.test(id))) }
 };
 function checkNewPeople() {
