@@ -1847,13 +1847,14 @@ ${q}
 "sure": false when the wording is garbled, could be read two ways, or you were torn between two tags; otherwise true.
 "caution": did the detective caution the person in this turn, in any words? Three parts, as in the New Zealand caution: 1, the right to remain silent (they don't have to say anything or make a statement); 2, anything they say will be recorded and may be given in evidence; 3, the right to speak to a lawyer without delay and in private, free of charge. Any words that carry a part count. "full" for all three, "partial" for one or two, "none" otherwise. "caution_missing" lists missing part numbers. If the detective gives only a part they left out earlier, to complete an earlier caution, that is "partial" with the parts not said in this turn listed as missing.
 "explains_purpose": true if, in this turn or earlier in the transcript, the detective explained they are looking into Martin Kale's death.
+"opening": only for what the detective said in THIS turn: {"intro": they said who they are (name or rank), "welfare": they asked how the person is doing or feeling, "why": they said why they are there or what they want to talk about}.
 "threat_or_promise": true if the detective threatened the person or offered a deal, favour or promise for talking.
 
 POINTS THE DETECTIVE HAS NOTED BUT NOT FOLLOWED UP
 ${marked.map(m => m.id + ": " + m.text).join("\n") || "none"}
 "follows_point": the id of the one noted point this question asks for more detail about (who, what, where, when, or "tell me more about"), or null.
 
-Return only: {"tag":one of ${TAGS.join(", ")},"sure":true|false,"reason":"under 15 words","caution":"full"|"partial"|"none","caution_missing":[numbers],"explains_purpose":true|false,"threat_or_promise":true|false,"follows_point":string|null}`;
+Return only: {"tag":one of ${TAGS.join(", ")},"sure":true|false,"reason":"under 15 words","caution":"full"|"partial"|"none","caution_missing":[numbers],"explains_purpose":true|false,"opening":{"intro":true|false,"welfare":true|false,"why":true|false},"threat_or_promise":true|false,"follows_point":string|null}`;
 }
 /* Requests ("Can I see your boots?") and "anything else" invitations are not closed questions. */
 const REQ = /^\s*(can|could|may|might) i\b|^\s*(can|could|would|will) you (show|give|hand|let|walk|take|tell)\b|^\s*(please )?show me\b|would you mind|\banything (else|more)\b|\bis there (anything|something)\b/i;
@@ -2024,6 +2025,15 @@ function endSession(k, msg, opts = {}) {
 }
 
 /* ---------- one question ---------- */
+// Which parts of a good opening the detective's words hold. The tagger's reading counts, and so do plain phrases, so it works offline too.
+function openingParts(q, t) {
+  const o = (t && t.opening) || {}, x = String(q || "");
+  return {
+    intro: !!o.intro || /\b(my name('?s| is)|i'?m (detective|det\b|ds\b|dc\b|constable|sergeant|officer)|i am (detective|constable|sergeant)|this is (detective|my colleague))/i.test(x),
+    welfare: !!o.welfare || /how (are|r) (you|ya)|how('?re| are) you (doing|going|holding up|feeling|getting on)|(are|r) you (ok|okay|alright|all right)|holding up|how have you been|how'?s it going|you doing ok/i.test(x),
+    why: !!o.why || /\b(i'?m|we'?re|i am|we are) here (to|about|because)|here about|why (i'?m|we'?re) here|look(ing)? into|investigat|about (martin|what happened|mr kale|last night|the death)|find out what happened|ask you (some|a few|a couple of) questions|(talk|speak|chat) (to|with) you about/i.test(x)
+  };
+}
 async function ask(q) {
   const k = cur, P = S.P[k], c = C.PEOPLE[k];
   if (!sample) { sys("This page can't reach Claude in this view, so " + c.short + " can't answer here."); return; }
@@ -2050,6 +2060,13 @@ async function ask(q) {
     const fl = new Set(); if (t && t.threat_or_promise) fl.add("IMPROPER");
     let notes = "", pts = 0, chosen = null, layerMove = true;
     const out = (id, why) => { chosen = id; if (why) notes += why; };
+    // A good opening earns one rapport point, once per person: say who you are, ask how they're doing, say why you're here.
+    // On that first turn the opening alone decides any rapport gained.
+    if (qn === 1 && !P.mode) {
+      const op = openingParts(q, t);
+      if (op.intro && op.welfare && op.why) { P.rap = Math.min(3, P.rap + 1); P.set.push("goodOpening"); notes += " Good opening: you said who you are, asked how they're doing and why you're here. +1 rapport."; }
+      else if (op.intro || op.welfare || op.why) { const miss = [!op.intro && "say who you are", !op.welfare && "ask how they're doing", !op.why && "say why you're here"].filter(Boolean); notes += " A fuller opening earns a rapport point: also " + miss.join(" and ") + "."; }
+    }
 
     // a partial caution can be completed by giving the missing part next
     if (t && t.caution === "partial" && !P.cautionGiven) {
@@ -2092,7 +2109,7 @@ async function ask(q) {
     let r = null;
     if (!chosen) {
       r = await sample.json(pickerPrompt(k, q, tag, putNow, bareOK), { modelTier: "default", cache: false });
-      P.rap = Math.max(0, Math.min(3, P.rap + (Number(r.rapport_delta) || 0)));
+      P.rap = Math.max(0, Math.min(3, P.rap + Math.min(qn === 1 && !P.mode ? 0 : 1, Number(r.rapport_delta) || 0)));
       for (const f of (Array.isArray(r.flags) ? r.flags : [])) if (["LED", "IMPROPER"].includes(f)) fl.add(f);
       if (r.adopted && typeof r.adopted === "string") { P.adopted.push(r.adopted.slice(0, 60) + " (Q" + qn + ")"); fl.add("LED"); }
       let id = CLIP[k][r.set_id] && !NEVERPICK.test(r.set_id) ? r.set_id : null;
