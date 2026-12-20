@@ -766,7 +766,7 @@ function openScene(placeId) {
   const back = el("button", "btn3", "Pause"); back.title = "Go back to the case and stay at the scene"; back.onclick = () => closeScene(false);
   head.append(title, back, close);
   const stage = el("div", "svstage"); const track = el("div", "svtrack"); stage.append(track);
-  const hint = el("div", "svhint", "Drag to look around, or use your phone to look. Tap anything worth a closer look. To log something, select Camera and take a photo."); stage.append(hint);
+  const hint = el("div", "svhint", "Drag to look around, or use your phone to look. Pinch or use Zoom in to look closer. Tap anything worth a closer look. To log something, select Camera and take a photo."); stage.append(hint);
   const bar = el("div", "svbar");
   const zr = el("div", "row"); const zo = el("button", "btn3", "Zoom out"); const zi = el("button", "btn3", "Zoom in"); const gy = el("button", "btn3", "Look with phone");
   const cam = el("button", "btn3 cambtn", "Camera"); cam.setAttribute("aria-pressed", "false"); cam.onclick = () => setCam(!SV.cam);
@@ -779,7 +779,7 @@ function openScene(placeId) {
   host.append(head, stage, bar); document.body.append(host);
   SV.els = { host, stage, track, nm, sub, hint, pr, gy, cam };
   setCam(false);
-  stage.addEventListener("pointerdown", svDown); stage.addEventListener("pointermove", svMove); stage.addEventListener("pointerup", svUp); stage.addEventListener("pointercancel", svUp);
+  stage.addEventListener("pointerdown", svDown); stage.addEventListener("pointermove", svMove); stage.addEventListener("pointerup", svUp); stage.addEventListener("pointercancel", svUp); stage.addEventListener("wheel", svWheel, { passive: false }); SV.pts.clear(); SV.pinch = null;
   host.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { SV.x -= 60; svPaint(); } if (e.key === "ArrowRight") { SV.x += 60; svPaint(); } if (e.key === "Escape") closeScene(false); });
   window.addEventListener("resize", svLayout);
   goPlace(placeId || (SV.place && SV.place.id) || A.open);
@@ -827,13 +827,28 @@ function svPaint() {
   SV.y = Math.max(0, Math.min(SV.ph - SV.sh, SV.y));
   SV.els.track.style.transform = "translate3d(" + (-SV.x) + "px," + (-SV.y) + "px,0)";
 }
-function setZoom(z) {
-  z = Math.max(1, Math.min(3.4, z)); const cx = SV.x + SV.sw / 2, cy = SV.y + SV.sh / 2, k = z / SV.zoom;
-  SV.zoom = z; svLayout(); SV.x = cx * k - SV.sw / 2; SV.y = cy * k - SV.sh / 2; svPaint();
+function setZoom(z, fx, fy) {
+  // fx, fy: the point on screen (inside the stage) that stays put, the middle by default
+  if (fx == null) { fx = SV.sw / 2; fy = SV.sh / 2; }
+  z = Math.max(1, Math.min(SV_MAXZOOM, z)); const cx = SV.x + fx, cy = SV.y + fy, k = z / SV.zoom;
+  SV.zoom = z; svLayout(); SV.x = cx * k - fx; SV.y = cy * k - fy; svPaint();
 }
-function svDown(e) { SV.drag = { x: e.clientX, y: e.clientY, sx: SV.x, sy: SV.y, moved: 0 }; try { SV.els.stage.setPointerCapture(e.pointerId); } catch (er) {} SV.els.hint.hidden = true; }
-function svMove(e) { const d = SV.drag; if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; d.moved = Math.max(d.moved, Math.abs(dx) + Math.abs(dy)); SV.x = d.sx - dx; SV.y = d.sy - dy; if (SV.gyro) { SV.x0 = SV.x; SV.y0 = SV.y; SV.a0 = null; } svPaint(); }
+const SV_MAXZOOM = 6;
+// two fingers pinch to zoom; a mouse wheel or trackpad pinch zooms too
+SV.pts = new Map();
+function svPinchStart() { const [a, b] = [...SV.pts.values()]; SV.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, z: SV.zoom }; SV.drag = null; }
+function svWheel(e) {
+  e.preventDefault(); const r = SV.els.stage.getBoundingClientRect();
+  setZoom(SV.zoom * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0025)), e.clientX - r.left, e.clientY - r.top);
+}
+function svDown(e) { SV.pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { SV.els.stage.setPointerCapture(e.pointerId); } catch (er) {} SV.els.hint.hidden = true; if (SV.pts.size === 2) { svPinchStart(); return; } if (SV.pts.size > 2 || SV.pinch) return; SV.drag = { x: e.clientX, y: e.clientY, sx: SV.x, sy: SV.y, moved: 0 }; }
+function svMove(e) {
+  if (SV.pts.has(e.pointerId)) SV.pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (SV.pinch && SV.pts.size >= 2) { const [a, b] = [...SV.pts.values()]; const r = SV.els.stage.getBoundingClientRect(); setZoom(SV.pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / SV.pinch.d, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top); return; }
+  const d = SV.drag; if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; d.moved = Math.max(d.moved, Math.abs(dx) + Math.abs(dy)); SV.x = d.sx - dx; SV.y = d.sy - dy; if (SV.gyro) { SV.x0 = SV.x; SV.y0 = SV.y; SV.a0 = null; } svPaint(); }
 function svUp(e) {
+  SV.pts.delete(e.pointerId);
+  if (SV.pinch) { if (!SV.pts.size) SV.pinch = null; SV.drag = null; return; }
   const d = SV.drag; SV.drag = null; if (!d || d.moved > 10 || e.type === "pointercancel") return;
   let t = null; try { SV.els.stage.releasePointerCapture(e.pointerId); } catch (er) {}
   const hit = document.elementFromPoint(e.clientX, e.clientY); if (hit) t = hit.closest(".svspot");
