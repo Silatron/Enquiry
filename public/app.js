@@ -463,8 +463,8 @@ const RADIO_LINES = [
   { who: "HBI01", g: "m", x: "HBI01, go ahead." },
   { who: "Comms", g: "f", x: "HBI01, job for you. 1S at Kale Estate, 1184 Ashby Valley Road, Ashby Valley. Male, believed to be Martin Kale, has been located by a colleague. The colleague believes he has died by CO2 poisoning. Fire and ambulance also responding." },
   { who: "HBI01", g: "m", x: "HBI01, copy. On our way." },
-  { t: "07:53", gap: 1, who: "HBI01", g: "m", x: "Comms, HBI01. We're 7." },
-  { who: "Comms", g: "f", x: "HBI01, copy. 7 at 07:53." },
+  { t: "07:53", gap: 1, who: "HBI01", g: "m", x: "HBI01, going 7." },
+  { who: "Comms", g: "f", x: "Copy, 10/7, time 07:53." },
   { t: "07:58", gap: 1, who: "HBI01", g: "m", x: "Comms, HBI01. Sitrep." },
   { who: "Comms", g: "f", x: "Go ahead, HBI01." },
   { who: "HBI01", g: "m", x: "Fire have secured the scene and it's safe for entry. Male is deceased. Comms, can you please advise CIB and request their attendance." },
@@ -492,7 +492,7 @@ function radioSay(line, id) {
       const pr = a.play(); if (pr && pr.catch) pr.catch(fin); return;
     }
     if (!("speechSynthesis" in window)) return setTimeout(res, 900 + line.x.length * 45);
-    const u = new SpeechSynthesisUtterance(line.x.replace(/\bHBI01\b/g, "H B I zero one").replace(/\b1S\b/g, "one S").replace(/We're 7/, "We're seven").replace(/7 at 07:53/, "seven at zero seven fifty-three"));
+    const u = new SpeechSynthesisUtterance(line.x.replace(/\bHBI01\b/g, "H B I zero one").replace(/\b1S\b/g, "one S").replace(/going 7/, "going seven").replace(/10\/7, time 07:53/, "ten seven, time seven fifty-three"));
     const pv = phoneVoiceFor(line.g); if (pv) { u.voice = pv; u.lang = pv.lang; } else u.lang = "en-NZ";
     u.rate = 1.12; u.pitch = line.g === "f" ? 1.05 : 0.9;
     let done = false; const fin = () => { if (!done) { done = true; res(); } };
