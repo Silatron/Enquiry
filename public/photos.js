@@ -9,6 +9,8 @@
   // Scene panoramas: the game already shows place.img when it is set.
   const A = window.SCENEART;
   if (A && A.places) for (const p of A.places) if (scene[p.id]) p.img = scene[p.id];
+  // Close-up photos for single things, named <spot id>-close (for example body-close.jpg).
+  if (A) { A.close = A.close || {}; for (const k in scene) { const m = k.match(/^(.+)-close$/); if (m) A.close[m[1]] = scene[k]; } }
 
   // Faces in the interview room: swap the drawn face for the photo, keeping id="face"
   // so the game's talking glow still works.

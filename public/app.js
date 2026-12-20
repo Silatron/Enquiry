@@ -905,7 +905,9 @@ function closeUp(p, s, it, first) {
   sheet(box => {
     const [x, y, w, h] = s.r; const cx = x + w / 2, cy = y + h / 2; let vw = Math.max(w * 2.2, 360), vh = vw * 0.66; if (vh < h * 1.8) { vh = h * 1.8; vw = vh / 0.66; }
     const fr = el("div", "svclose");
-    if (p.img) { fr.style.backgroundImage = "url(" + p.img + ")"; fr.style.backgroundSize = (A.W / vw * 100) + "% auto"; fr.style.backgroundPosition = ((cx - vw / 2) / (A.W - vw) * 100) + "% " + ((cy - vh / 2) / (A.H - vh) * 100) + "%"; }
+    const near = (A.close || {})[it.id];
+    if (near) { fr.style.backgroundImage = "url(" + near + ")"; fr.style.backgroundSize = "cover"; fr.style.backgroundPosition = "35% 50%"; }
+    else if (p.img) { fr.style.backgroundImage = "url(" + p.img + ")"; fr.style.backgroundSize = (A.W / vw * 100) + "% auto"; fr.style.backgroundPosition = ((cx - vw / 2) / (A.W - vw) * 100) + "% " + ((cy - vh / 2) / (A.H - vh) * 100) + "%"; }
     else { fr.innerHTML = p.art.replace(/viewBox="[^"]*"/, 'viewBox="' + (cx - vw / 2) + " " + (cy - vh / 2) + " " + vw + " " + vh + '"').replace('preserveAspectRatio="none"', 'preserveAspectRatio="xMidYMid slice"'); }
     box.append(fr, el("h2", null, it.n), el("div", "doc", it.gone && S.phase !== "intro" ? it.gone : it.x));
     const r = el("div", "row");
@@ -926,7 +928,8 @@ function closeUp(p, s, it, first) {
       const showHead = () => {
         hd.replaceChildren();
         const hf = el("div", "svclose");
-        if (p.img) { hf.style.backgroundImage = fr.style.backgroundImage; hf.style.backgroundSize = (A.W / 120 * 100) + "% auto"; hf.style.backgroundPosition = ((262 - 60) / (A.W - 120) * 100) + "% " + ((592 - 40) / (A.H - 80) * 100) + "%"; }
+        if (near) { hf.style.backgroundImage = "url(" + near + ")"; hf.style.backgroundSize = "260% auto"; hf.style.backgroundPosition = "33% 42%"; }
+        else if (p.img) { const [bx, by, , bh] = s.r; hf.style.backgroundImage = fr.style.backgroundImage; hf.style.backgroundSize = (A.W / 120 * 100) + "% auto"; hf.style.backgroundPosition = ((bx + 40 - 60) / (A.W - 120) * 100) + "% " + ((by + bh / 3 - 40) / (A.H - 80) * 100) + "%"; }
         else hf.innerHTML = p.art.replace(/viewBox="[^"]*"/, 'viewBox="222 562 80 53"').replace('preserveAspectRatio="none"', 'preserveAspectRatio="xMidYMid slice"');
         hd.append(hf, el("div", "doc", it.head));
         const hc = el("div", "row camrow"); hd.append(hc);

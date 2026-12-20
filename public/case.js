@@ -208,7 +208,7 @@ const STATE = {
 
 /* Scene walkthrough. pin: the board item it gives. unlock: people unlocked. */
 const SCENE = [
-  { id: "body", n: "Body", x: "Martin Kale lies face up in the ferment room doorway, arms out to his sides.", gone: "Martin's body went to the mortuary after the Day 1 scene exam. The scene examiner's photos show him face up in the doorway, arms out to his sides.", head: "A swollen, split bruise runs across his forehead. One edge of it is straight. His face and the front of his neck look darker and blotchy, while the backs of his hands are pale." },
+  { id: "body", n: "Body", x: "Martin Kale lies face up on the floor just inside the ferment room door, arms by his sides.", gone: "Martin's body went to the mortuary after the Day 1 scene exam. The scene examiner's photos show him face up on the floor just inside the door, arms by his sides.", head: "A swollen, split bruise runs across his forehead. One edge of it is straight. His face and the front of his neck look darker and blotchy, while the backs of his hands are pale." },
   { id: "platform", n: "Tank 6 platform", x: "A small smear of blood on the steel lip of the access platform, 1.2 m off the floor.", pin: "BLOOD" },
   { id: "lees", n: "Lees by tank 6", x: "A partial boot print in the purple grape sediment: small, ribbed tread, worn left heel.", pin: "PRINTPHOTO" },
   { id: "tool", n: "Plunging tool", x: "Lying on the floor 2 m from tank 6. He was working when something stopped him." },
@@ -224,7 +224,8 @@ const SCENE = [
   { id: "shed", n: "Bond shed", x: "A gap of six cases in the 2019 Reserve Syrah stack.", pin: "SHED" },
   { id: "cellar", n: "Cellar door", x: "The barbecue is cleaned up and the bins are full. By the tasting room door, a slate sign: \"Kale Estate. Family grown since our first vintage, March 2011.\"" },
   { id: "house", n: "Martin's house", x: "Unlocked. The bed hasn't been slept in." },
-  { id: "carpark", n: "Car park", x: "Coarse gravel. No usable tyre marks." }
+  { id: "carpark", n: "Car park", x: "Coarse gravel. No usable tyre marks." },
+  { id: "yardcam", n: "Camera on the main shed", x: "A small white security camera under the roof edge, just left of the roller door. It points down at the yard and the roller door, and a cable runs up into the eave. Whatever it records goes somewhere on site." }
 ];
 
 /* Lines of enquiry. h: team hours. d: delay in hours. ap: needs duty boss approval. who: for per-person orders. */

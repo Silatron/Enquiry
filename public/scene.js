@@ -166,47 +166,49 @@ ${[0,1,2].map(i=>`<rect x="${1820+i*58}" y="340" width="50" height="80" rx="4" f
 `);
 
 window.SCENEART = {
-  W, H,
+  // The scene photos are 4:1 panoramas (2400 x 600 in these units); the drawn art above stretches to fit if a photo is missing.
+  W, H: 600,
   places: [
     { id: "ferment", n: "Ferment room", img: "", art: ferment, spots: [
-      { id: "body", r: [20, 560, 300, 100] }, { id: "glass", r: [530, 310, 60, 80] }, { id: "roster", r: [680, 160, 140, 170] },
-      { id: "platform", r: [1500, 330, 80, 60] }, { id: "tablet", r: [1664, 292, 82, 64] }, { id: "lees", r: [1300, 596, 220, 70] },
-      { id: "tool", r: [1630, 610, 340, 80] },
-      { dud: "Tank 4. Lid down, sealed. Nothing out of place.", r: [860, 60, 170, 540] },
-      { dud: "Tank 5. Lid down, sealed. Nothing out of place.", r: [1080, 60, 180, 540] },
-      { dud: "Tank 7. Lid down, sealed. Nothing out of place.", r: [1960, 60, 170, 540] },
-      { dud: "A warning sign about carbon dioxide in the room.", r: [2170, 140, 150, 100] },
-      { dud: "Fire extinguisher, still sealed.", r: [2190, 400, 56, 110] },
-      { dud: "A hose coiled neatly on the floor. Dry.", r: [2230, 600, 140, 70] },
-      { dud: "Floor drain. Clean.", r: [750, 600, 110, 46] },
-      { dud: "A cleaning bucket. Empty.", r: [1090, 630, 90, 60] },
-      { dud: "Bench with a sample kit and a lab scale.", r: [360, 330, 160, 70] }
+      { dud: "Tank 4. Lid down, sealed. Nothing out of place.", r: [1010, 160, 140, 240] },
+      { dud: "Tank 5. Lid down, sealed. Nothing out of place.", r: [1160, 140, 180, 280] },
+      { dud: "Tank 7. Lid down, sealed. Nothing out of place.", r: [1680, 100, 280, 370] },
+      { dud: "A warning sign about carbon dioxide in the room.", r: [2160, 95, 110, 135] },
+      { dud: "Fire extinguisher, still sealed.", r: [2215, 285, 80, 170] },
+      { dud: "A hose coiled neatly on the floor. Dry.", r: [1945, 340, 230, 230] },
+      { dud: "Floor drain. Clean.", r: [110, 475, 150, 115] },
+      { dud: "Bench with a sample kit and a lab scale.", r: [355, 250, 320, 160] },
+      { id: "body", r: [365, 445, 515, 140] }, { id: "glass", r: [675, 255, 60, 70] }, { id: "roster", r: [630, 160, 100, 85] },
+      { id: "platform", r: [1290, 15, 160, 115] }, { id: "tablet", r: [1540, 195, 80, 70] }, { id: "lees", r: [1265, 475, 215, 115] },
+      { id: "tool", r: [1480, 455, 365, 130] }
     ]},
     { id: "corridor", n: "Corridor", img: "", art: corridor, spots: [
-      { id: "door", r: [500, 96, 110, 380] }, { id: "panel", r: [860, 150, 280, 250] },
-      { go: "office", r: [2250, 130, 130, 320] }, { go: "grounds", r: [2040, 130, 150, 320] },
-      { dud: "Notice board: the vintage schedule and a staff barbecue flyer.", r: [1330, 170, 260, 170] },
-      { dud: "First aid kit. Sealed.", r: [1680, 200, 90, 70] },
-      { dud: "Hi-vis vests on hooks.", r: [1840, 160, 160, 170] }
+      { id: "door", r: [150, 115, 310, 430] }, { id: "panel", r: [910, 150, 130, 150] },
+      { go: "office", r: [1995, 140, 125, 340] }, { go: "grounds", r: [2190, 130, 160, 335] },
+      { dud: "Notice board: the vintage schedule and a staff barbecue flyer.", r: [1135, 158, 260, 180] },
+      { dud: "First aid kit. Sealed.", r: [1470, 195, 95, 80] },
+      { dud: "Hi-vis vests on hooks.", r: [1675, 185, 300, 215] }
     ]},
     { id: "office", n: "Martin's office", img: "", art: office, spots: [
-      { id: "office", r: [1370, 225, 80, 60] }, { id: "office", r: [1500, 410, 250, 90] }, { id: "office", r: [1420, 190, 110, 100] },
-      { id: "mphone", r: [1600, 340, 110, 70] }, { id: "diary", r: [1432, 346, 88, 42] }, { id: "vphoto", r: [1106, 92, 158, 120] },
-      { dud: "Wine books and old trade magazines.", r: [640, 80, 260, 380] },
-      { dud: "Filing cabinet with staff and compliance folders. Nothing out of place.", r: [1880, 210, 170, 260] },
-      { dud: "A wine show certificate for the 2019 Reserve Syrah.", r: [980, 110, 110, 80] },
-      { dud: "Invoices for barrels and bottling. All dated before Friday.", r: [1050, 345, 120, 40] },
-      { dud: "The vineyard in morning light.", r: [140, 90, 420, 250] },
-      { dud: "The left drawers hold stationery and spare keys.", r: [1010, 406, 250, 210] }
+      { dud: "Wine books and old trade magazines.", r: [400, 0, 270, 580] },
+      { dud: "Filing cabinet with staff and compliance folders. Nothing out of place.", r: [1985, 120, 285, 470] },
+      { dud: "A wine show certificate for the 2019 Reserve Syrah.", r: [730, 75, 108, 136] },
+      { dud: "Invoices for barrels and bottling. All dated before Friday.", r: [1285, 280, 240, 80] },
+      { dud: "The vineyard in morning light.", r: [35, 25, 340, 375] },
+      { dud: "The left drawers hold stationery and spare keys.", r: [1275, 350, 115, 200] },
+      { id: "office", r: [1575, 160, 190, 170] }, { id: "office", r: [1290, 115, 205, 105] }, { id: "office", r: [1540, 435, 275, 160] },
+      { id: "office", r: [1792, 188, 108, 165] }, { id: "office", r: [1670, 280, 52, 45] },
+      { id: "diary", r: [1605, 338, 170, 70] }, { id: "mphone", r: [1778, 370, 88, 58] }, { id: "vphoto", r: [880, 48, 240, 198] }
     ]},
     { id: "grounds", n: "Grounds", img: "", art: grounds, spots: [
-      { id: "shed", r: [950, 260, 220, 160] }, { id: "cellar", r: [1390, 200, 400, 220] }, { id: "house", r: [2020, 140, 260, 170] },
-      { id: "carpark", r: [1150, 600, 260, 90] }, { id: "carpark", r: [1800, 600, 400, 90] },
-      { go: "corridor", r: [320, 280, 140, 140] },
-      { dud: "Jordy's motorbike, parked where he left it this morning.", r: [670, 540, 170, 90] },
-      { dud: "The fire crew's truck and an ambulance, parked by the cellar door.", r: [1490, 470, 260, 150] },
-      { id: "cellar", r: [1810, 320, 180, 110] },
-      { dud: "Rows of vines. Nobody has been through them since Thursday.", r: [0, 340, 900, 70] }
+      { dud: "Rows of vines. Nobody has been through them since Thursday.", r: [0, 260, 580, 230] },
+      { dud: "The fire crew's truck and an ambulance, parked by the cellar door.", r: [1485, 265, 200, 100] },
+      { id: "shed", r: [855, 158, 415, 255] }, { id: "cellar", r: [1245, 215, 430, 140] }, { id: "house", r: [1915, 165, 390, 155] },
+      { id: "carpark", r: [1725, 295, 390, 105] },
+      { go: "corridor", r: [620, 270, 90, 105] },
+      { dud: "Jordy's motorbike, parked where he left it this morning.", r: [805, 320, 160, 125] },
+      { id: "cellar", r: [1415, 285, 80, 75] },
+      { id: "yardcam", r: [1255, 230, 52, 44] }
     ]}
   ],
   open: "grounds"
