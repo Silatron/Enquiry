@@ -13,8 +13,10 @@ check("a 'recorded' voice option appears once clips exist",[...doc.getElementByI
 E.openEnquiry();E.startIV("tess","");
 const box=doc.getElementById("faceBox");let v=box.querySelector("video.clip");
 check("Tess's greeting plays her video",!!v&&/clips\/tess\/T_GREET\.mp4$/.test(v.src)&&played.some(s=>/T_GREET\.mp4$/.test(s)));
+await new Promise(r=>setTimeout(r,20)); // let photos.js swap the drawing for the photo
 const face=doc.getElementById("face");
-check("the photo is hidden while the video plays",face&&face.style.display==="none");
+check("the photo is hidden while the video plays",face&&face.tagName==="IMG"&&face.style.display==="none");
+check("only the video shows, not a still photo as well",[...box.children].filter(c=>c.style.display!=="none").length===1);
 check("talking state is on while it plays",(v.dispatchEvent(new w.Event("play")),face.classList.contains("talking")));
 v.dispatchEvent(new w.Event("ended"));
 check("the video goes when it ends and the photo comes back",!box.querySelector("video.clip")&&doc.getElementById("face").style.display==="");

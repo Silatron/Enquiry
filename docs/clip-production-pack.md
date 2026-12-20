@@ -710,7 +710,7 @@ Two voices with a radio filter (narrow band, light crackle, squelch before each 
 1. RADIO_01 (Comms, 07:46): "HBI01, Comms."
 2. RADIO_02 (HBI01): "HBI01, go ahead."
 3. RADIO_03 (Comms): "HBI01, job for you. 1S at Kale Estate, 1184 Ashby Valley Road, Ashby Valley. Male, believed to be Martin Kale, has been located by a colleague. The colleague believes he has died by CO2 poisoning. Fire and ambulance also responding."
-4. RADIO_04 (HBI01): "HBI01, copy. On our way."
+4. RADIO_04 (HBI01): "HBI01, copy. 10-2."
 5. RADIO_05 (HBI01, 07:53): "HBI01, going 7."
 6. RADIO_06 (Comms): "Copy, 10/7, time 07:53."
 7. RADIO_07 (HBI01, 07:58): "Comms, HBI01. Sitrep."

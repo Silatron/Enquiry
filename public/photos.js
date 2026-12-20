@@ -28,6 +28,8 @@
     const img = document.createElement("img");
     img.className = "face photo" + (svg.classList.contains("talking") ? " talking" : "");
     img.id = "face"; img.alt = name; img.src = src;
+    // A talking-face video may already be playing in its place: keep the photo hidden until it ends.
+    if (svg.style.display === "none" || box.querySelector("video.clip")) img.style.display = "none";
     img.onerror = () => { if (img.parentNode) img.replaceWith(svg); }; // fall back to the drawing
     svg.replaceWith(img);
   }
