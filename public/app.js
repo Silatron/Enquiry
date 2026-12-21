@@ -1641,9 +1641,10 @@ let idleEl = null;
 function playIdle() {
   if (!stage || !cur || $("voice").value === "off") return;
   const P = S.P[cur], ids = ((C.PEOPLE[cur].habits || {}).idle || []).filter(id => (clipFile(cur, id) || {}).v); if (!ids.length) return;
-  const uneasy = P.pre >= 1 || (P.lay.main || 1) >= 2, id = ids[uneasy && ids.length > 1 ? 1 : 0];
+  // a different idle each time: any of their idle clips, started a few seconds in at random
+  const id = ids[Math.floor(Math.random() * ids.length)], from = (Math.random() * 4).toFixed(1);
   const i = stage.front === 0 ? 1 : 0, m = stage.v[i];
-  m.classList.remove("shown", "held"); m.style.zIndex = "3"; m.muted = true; m.src = clipFile(cur, id).v; idleEl = m;
+  m.classList.remove("shown", "held"); m.style.zIndex = "3"; m.muted = true; m.src = clipFile(cur, id).v + "#t=" + from; idleEl = m;
   m.onplaying = () => { if (m.requestVideoFrameCallback) m.requestVideoFrameCallback(() => showOnStage(m)); else setTimeout(() => showOnStage(m), 60); };
   m.onplay = null; m.onerror = () => { if (idleEl === m) idleEl = null; };
   m.onended = () => { if (idleEl === m) { if (m.classList.contains("shown")) m.classList.add("held"); idleEl = null; } };
