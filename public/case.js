@@ -568,7 +568,7 @@ const PEOPLE = {
     cautionAt: { main: 2 },
     // How she talks: a short pause before answering, the odd "um" (more once she's nervous), and one habit of
     // drifting off topic when asked about after she left. Each person gets their own mix.
-    habits: { idle: ["T_IDLE_1", "T_IDLE_2"], pause: [500, 1300], um: 0.15, umNervous: 0.45, ums: ["T_UM_1", "T_UM_2", "T_UM_3", "T_UM_4"], tangent: { on: "T_AFTER", line: "T_TAN_WED", cutIn: "T_TAN_BACK_1", left: "T_TAN_BACK_2" } },
+    habits: { idle: ["T_IDLE_1", "T_IDLE_2"], pause: [500, 1300], um: 0.15, umNervous: 0.45, ums: ["T_UM_1", "T_UM_2", "T_UM_3", "T_UM_4"], tangent: { on: "T_AFTER", line: "T_TAN_WED", cutIn: "T_TAN_BACK_1", left: "T_TAN_BACK_2" }, rambles: ["T_RAM_1", "T_RAM_2", "T_RAM_3", "T_RAM_4", "T_RAM_5", "T_RAM_6"] },
     intro: "Tess is at the kitchen table at home in Ashby, both hands round a mug." },
   nadia: { n: "Nadia Kerr", short: "Nadia", role: "Winemaker, 44, nine years at the estate.", kind: "suspect", g: "f", voice: "glassy", rate: 1.02, pitch: .95, plim: 2, ends: "lawyer", start: 1, free: 1,
     face: { skin: "#d9a27f", hair: "#2b2320", style: "bob", shirt: "#3d5a3a" },

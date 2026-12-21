@@ -1,0 +1,40 @@
+// Holding a silence: only after a probing question, with time to ask the next question first (about 7-9 s),
+// sometimes she rambles and sometimes she lets something of value slip, and starting to speak cancels it.
+const {JSDOM}=require("jsdom");const fs=require("fs");const path=(require("path").join(__dirname,"..","public")+"/");
+const ids=["T_GREET","T_MARTIN","T_SIL_MARTIN","T_ST_DAY","T_SIL_DAY","T_CAMS","T_SIL_CAMS","T_BBQ","T_SIL_BBQ","T_RAM_1","T_RAM_2"];
+const PF={scene:{},detective:{},people:{},evidence:{},stills:{tess:"clips/tess/still.jpg"},clips:{tess:Object.fromEntries(ids.map(i=>[i,{v:"clips/tess/"+i+".mp4"}]))}};
+const html=fs.readFileSync(path+"index.html","utf8").replace(/<script src="photos\/manifest\.js"><\/script>/,"<script>window.PHOTO_FILES="+JSON.stringify(PF)+"</script>").replace(/<script src="(\w+\.js)"><\/script>/g,(m,f)=>"<script>"+fs.readFileSync(path+f,"utf8")+"</script>").replace(/<link[^>]+>/g,"");
+const errs=[],recs=[];
+const dom=new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://example.test/",beforeParse(w){w.onerror=m=>errs.push(String(m));w.HTMLMediaElement.prototype.play=function(){return Promise.resolve();};w.HTMLMediaElement.prototype.pause=function(){};w.HTMLMediaElement.prototype.load=function(){};
+  w.SpeechRecognition=function(){const r={start(){r.on=true;recs.push(r);},stop(){r.on=false;r.onend&&r.onend();},abort(){r.on=false;}};return r;};}});
+const w=dom.window,doc=w.document,E=w.__enquiry;let ok=0,bad=0;const check=(n,c)=>{if(c){ok++;console.log(" ok  ",n)}else{bad++;console.log(" FAIL",n)}};
+let tag="PROBING_WH",pick="T_MARTIN";
+E.sample={json:async p=>{if(p.startsWith("You tag"))return {tag,sure:true};return {rapport_delta:0,set_id:pick,adopted:null,flags:[],coach:""};}};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));const said=id=>E.S.P.tess.hist.some(h=>h.t==="a"&&h.k===id);
+const vid=re=>[...doc.querySelectorAll("#faceBox video")].reverse().find(v=>re.test(v.src));
+const finish=async re=>{let v=null;for(let i=0;i<20&&!(v=vid(re));i++)await wait(60);if(!v)return false;v.dispatchEvent(new w.Event("play"));v.dispatchEvent(new w.Event("playing"));await wait(80);v.dispatchEvent(new w.Event("ended"));return true;};
+(async()=>{
+await wait(5400);doc.getElementById("voice").value="clips";E.openEnquiry();E.startIV("tess","");await wait(30);await finish(/T_GREET/);
+w.Math.random=()=>0.9;
+tag="PROBING_WH";pick="T_MARTIN";await E.ask("What was Martin like to work for?");await finish(/T_MARTIN\.mp4/);
+await wait(5500);check("after a probing question she waits, leaving time to ask the next question",!said("T_SIL_MARTIN"));
+check("the silence shows while she waits",!doc.getElementById("silence").hidden);
+await wait(5000);check("if you hold the silence, she adds something of value",said("T_SIL_MARTIN"));
+await finish(/T_SIL_MARTIN/);
+tag="OPEN_TEDS";pick="T_ST_DAY";await E.ask("How are you holding up?");await finish(/T_ST_DAY\.mp4/);
+await wait(11000);check("after small talk there is no held silence",!said("T_SIL_DAY")&&doc.getElementById("silence").hidden);
+w.Math.random=()=>0.1;
+tag="PROBING_WH";pick="T_CAMS";await E.ask("What cameras are there at the winery?");await finish(/T_CAMS\.mp4/);
+await wait(10500);const ram=E.S.P.tess.hist.filter(h=>h.t==="a").pop();
+check("sometimes she just rambles instead",/T_RAM_/.test(ram.k)&&!said("T_SIL_CAMS"));
+await finish(new RegExp(ram.k));await wait(9500);
+check("hold the silence again and the valuable bit comes",said("T_SIL_CAMS"));
+await finish(/T_SIL_CAMS/);
+w.Math.random=()=>0.9;
+tag="PROBING_WH";pick="T_BBQ";await E.ask("Tell me about the barbecue");await finish(/T_BBQ\.mp4/);
+await wait(4000);const r=recs.filter(x=>x.on).pop();
+r&&r.onresult({results:[Object.assign([{transcript:"So what"}],{isFinal:false})]});
+await wait(8000);check("starting to speak stops her filling the gap",!!r&&!said("T_SIL_BBQ"));
+check("no page errors",!errs.length);if(errs.length)console.log(errs.slice(0,3));
+console.log("ok",ok,"bad",bad);process.exit(bad?1:0);
+})();

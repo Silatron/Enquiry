@@ -1840,7 +1840,7 @@ function startListen(auto) {
     heard = ""; partial = "";
     rec = new SR(); rec.lang = "en-NZ"; rec.interimResults = true; rec.continuous = false;
     rec.onstart = () => dbg("mic open"); rec.onaudiostart = () => dbg("mic hearing");
-    rec.onresult = e => { let f = "", p = ""; for (const r of e.results) { if (r.isFinal) f += r[0].transcript; else p += r[0].transcript; } heard = f.trim(); $("q").value = (f + " " + p).trim(); };
+    rec.onresult = e => { let f = "", p = ""; for (const r of e.results) { if (r.isFinal) f += r[0].transcript; else p += r[0].transcript; } heard = f.trim(); $("q").value = (f + " " + p).trim(); if ($("q").value) cancelSilence(true); };
     rec.onerror = e => {
       dbg("mic error " + e.error);
       if (!MIC_HELP[e.error]) return;
@@ -2082,7 +2082,7 @@ Return only: {"tag":one of ${TAGS.join(", ")},"sure":true|false,"reason":"under 
 }
 /* Requests ("Can I see your boots?") and "anything else" invitations are not closed questions. */
 const REQ = /^\s*(can|could|may|might) i\b|^\s*(can|could|would|will) you (show|give|hand|let|walk|take|tell)\b|^\s*(please )?show me\b|would you mind|\banything (else|more)\b|\bis there (anything|something)\b/i;
-const NEVERPICK = /SIL_|_UM_|_TAN_|_IDLE_|PRETEXT|CAUT_REACT|GREET|^H_CLOCK$|^J_PRESS_PL$/;
+const NEVERPICK = /SIL_|_UM_|_TAN_|_IDLE_|_RAM_|PRETEXT|CAUT_REACT|GREET|^H_CLOCK$|^J_PRESS_PL$/;
 // what they said last, and the follow-ups that dig into it, so a short probe ("What work stuff?") picks up the thread
 function lastLineBlock(k, ban) {
   const P = S.P[k], last = [...P.hist].reverse().find(h => h.t === "a" && h.k && !/_UM_|_IDLE_/.test(h.k));
@@ -2223,26 +2223,56 @@ let silTimer = null, silFor = null;
 function cancelSilence(filled) {
   if (!silFor) return;
   clearTimeout(silTimer); silTimer = null;
-  if (filled && cur) { S.P[cur].hist.push({ t: "s", x: "You spoke before the silence ran out. There was more to come.", coach: 1 }); save(); }
+  if (filled && cur && silFor.value && !$("silence").hidden) { S.P[cur].hist.push({ t: "s", x: "You spoke before the silence ran out. There was more to come.", coach: 1 }); save(); }
   silFor = null; $("silence").hidden = true;
 }
-function startSilence(id, text, good) {
-  const ext = D.ext[id], P = S.P[cur]; if (!ext || !CLIP[cur][ext] || P.usedExt.includes(ext) || P.over || P.paused) return;
-  // holding the silence only draws more out of them after a good open or probing question (a tangent is the exception)
-  const tg0 = (C.PEOPLE[cur].habits || {}).tangent; if (!good && !(tg0 && ext === tg0.left)) return;
-  // for someone with a recorded face, a line added on its own only plays once it's recorded, so it never switches to the phone's voice
-  if (hasVideo(cur) && !clipFile(cur, ext)) return;
-  silFor = ext;
-  const tg = (C.PEOPLE[cur].habits || {}).tangent, drift = tg && ext === tg.left;
-  // after a tangent nobody cut short, they catch themselves; otherwise the player can hold the silence for more
-  const show = () => { if (drift) { silTimer = setTimeout(() => playExt(ext), 600); return; } $("silence").hidden = false; silTimer = setTimeout(() => playExt(ext), 4000); };
-  if ($("voice").value === "off") { silTimer = setTimeout(show, 1500); return; }
+/* Holding a silence. Only after a good open or probing question about the case: she finishes, and if the
+   player stays quiet long enough (time to ask the next question if they want to), she fills the gap.
+   Sometimes she just rambles, sometimes she lets something of value slip (the line's follow-on). A ramble
+   can be followed by the valuable bit if the player holds the silence again. */
+const SIL_WAIT = 7000, SIL_JITTER = 2500, SIL_AGAIN = 6000, SIL_SHOW = 2500;
+function afterLine(text, then) {
   // wait for the voice to start and finish, not a guess from the word count
-  const t0 = Date.now(), est = Math.min(15000, spokenPart(text).split(" ").length * 400 + 400); sawTalk = isTalking;
+  if ($("voice").value === "off") { silTimer = setTimeout(then, 1500); return; }
+  const t0 = Date.now(), est = Math.min(15000, spokenPart(text || "").split(" ").length * 400 + 400); sawTalk = isTalking;
   const wait = () => { const el = Date.now() - t0;
-    const done = !isTalking && (sawTalk || el > Math.max(2500, est));
-    if (done || el > 30000) silTimer = setTimeout(show, 1200); else silTimer = setTimeout(wait, 250); };
+    const done = !isTalking && !voiceBusy() && (sawTalk || el > Math.max(2500, est));
+    if (done || el > 30000) then(); else silTimer = setTimeout(wait, 250); };
   silTimer = setTimeout(wait, 400);
+}
+function holdFor(ms) {
+  silTimer = setTimeout(() => { if (silFor) $("silence").hidden = false; silTimer = setTimeout(fillSilence, Math.max(500, ms - SIL_SHOW)); }, SIL_SHOW);
+}
+function startSilence(id, text, good) {
+  const P = S.P[cur]; if (!P || P.over || P.paused) return;
+  const hb = C.PEOPLE[cur].habits || {}, tg = hb.tangent, ext = D.ext[id];
+  const ok = x => x && CLIP[cur][x] && !P.usedExt.includes(x) && (!hasVideo(cur) || clipFile(cur, x));
+  // a tangent nobody cut short: they catch themselves straight after
+  if (tg && ext === tg.left) { if (!ok(ext)) return; silFor = { value: ext, drift: true }; afterLine(text, () => { silTimer = setTimeout(() => playExt(ext), 600); }); return; }
+  if (!good) return;
+  const value = ok(ext) ? ext : null, rambles = (hb.rambles || []).filter(ok);
+  if (!value && !rambles.length) return;
+  // with nothing of value to add, she only sometimes fills the gap
+  if (!value && Math.random() < 0.5) return;
+  silFor = { value, n: 0 };
+  afterLine(text, () => holdFor(SIL_WAIT + Math.random() * SIL_JITTER));
+}
+function fillSilence() {
+  silTimer = null; $("silence").hidden = true;
+  const f = silFor, k = cur; if (!f || !k || busy || isTalking || voiceBusy()) { silFor = null; return; }
+  const P = S.P[k], hb = C.PEOPLE[k].habits || {};
+  const rambles = (hb.rambles || []).filter(x => CLIP[k][x] && !P.usedExt.includes(x) && (!hasVideo(k) || clipFile(k, x)));
+  const ramble = rambles.length && (!f.value || (f.n === 0 && Math.random() < 0.45));
+  if (ramble) {
+    const r = rambles[Math.floor(Math.random() * rambles.length)], l = CLIP[k][r];
+    P.usedExt.push(r); P.mood = moodOf(l.mood);
+    P.hist.push({ t: "a", x: l.line, k: r, c: "You let the silence run. This time she just rambled, but holding it again might bring more." });
+    save(); renderIV(); speak(l.line, r);
+    // the valuable bit can still come if the player holds the silence again
+    if (f.value) { silFor = { value: f.value, n: 1 }; afterLine(l.line, () => holdFor(SIL_AGAIN)); } else silFor = null;
+    return;
+  }
+  silFor = null; if (f.value) playExt(f.value);
 }
 function playExt(ext) {
   silTimer = null; silFor = null; $("silence").hidden = true;
@@ -2430,7 +2460,7 @@ async function ask(q) {
     // their habit of drifting off topic: the first time, they wander off instead of answering
     const tg = hb.tangent;
     if (tg && chosen === tg.on && !P.set.includes("tangent") && CLIP[k][tg.line] && (!hasVideo(k) || clipFile(k, tg.line))) { P.set.push("tangent"); chosen = tg.line; notes += " " + c.short + " drifted off the subject. Cut in (tap their face, or just start talking once they pause) and bring them back."; }
-    goodQ = (tag === "OPEN_TEDS" || tag === "PROBING_WH") && !fl.has("LED") && !fl.has("IMPROPER");
+    goodQ = (tag === "OPEN_TEDS" || tag === "PROBING_WH") && !fl.has("LED") && !fl.has("IMPROPER") && !/^NOD$|_ST_|_NOD|DUNNO|NOTSURE|NOREM|DIDNT|TOLD|WHAT_|_ALL_|_YES|_NO$|_NO_|_OFF_/.test(chosen);
     const l = CLIP[k][chosen]; said = l.line; setId = chosen; P.mood = moodOf(l.mood); if (!(tg && chosen === tg.line)) P.played.push(chosen);
     if (l.on) { P.probed = P.probed || []; P.probed.push(l.on); }
     if (chosen === c.ids.lawyer || chosen === "J_CAUT_LAW") { P.paused = true; P.pauseMsg = c.short + " wants to speak to a lawyer first. Tap Resume when that's done."; if (k !== "jordy") P.lawyer = true; }
