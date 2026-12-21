@@ -3,7 +3,9 @@
 const D = window.CASE_DATA, C = window.CASE;
 const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-const KEY = "enquiry-case1-v1";
+/* Test link: ?try=tess opens a fresh practice game straight into that interview. It keeps its own save, so a real game is never touched. */
+const TRY = ((location.search || "").match(/[?&]try=([a-z]+)/) || [])[1] || "";
+const KEY = "enquiry-case1-v1" + (TRY ? "-try" : "");
 const DAYS = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
 const PEOPLE_ORDER = ["jordy", "tess", "nadia", "owen", "leigh", "callum", "hine", "priya", "wade", "grant", "ben"];
 const CLIP = {}; for (const k in D.clips) { CLIP[k] = {}; for (const c of D.clips[k]) CLIP[k][c.id] = c; }
@@ -2246,12 +2248,15 @@ function fix(d) {
 }
 function start(data) {
   S = fix(data || load());
+  const tryK = TRY && C.PEOPLE[TRY] ? TRY : "";
+  if (tryK) { S = fresh(); S.me = { first: "Test", last: "Run", look: "a" }; S.pace = "quick"; openEnquiry(); S.known = S.known || []; if (!S.known.includes(tryK)) S.known.push(tryK); S.tab = "people"; save(); }
   $("bellBtn").onclick = openAlerts; $("menuBtn").onclick = openMenu;
   $("skip1").onclick = () => { if (S.pace === "real") return; skip(60); }; $("skipNext").onclick = () => { if (S.pace === "real") return; skipNext(); };
   tick(true); renderAll();
   setInterval(() => tick(false), 5000);
   setInterval(renderClock, 1000);
   connectClaude();
+  if (tryK) { startIV(tryK, ""); toast("Test link: a fresh practice game, straight into this interview. Your real game is kept separately."); }
 }
 window.__enquiry = { get S() { return S; }, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), skip, set sample(s) { sample = s; } };
 const hot = window.claude && window.claude.hot;
