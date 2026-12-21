@@ -20,6 +20,8 @@ function list() {
   // Recorded clips: public/clips/<person>/<CLIP_ID>.mp4 (talking face) or .mp3/.m4a (voice only).
   // Listed as clips[person][CLIP_ID] = { v: video } or { a: audio }; a video wins over audio.
   out.clips = {};
+  // Listening loops: public/clips/<person>/IDLE_CALM.mp4 and IDLE_TENSE.mp4 play between lines.
+  out.idle = {};
   const CL = path.join(__dirname, "..", "public", "clips");
   let people = [];
   try { people = fs.readdirSync(CL, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name); } catch (e) {}
@@ -28,6 +30,8 @@ function list() {
     for (const n of fs.readdirSync(path.join(CL, who)).sort()) {
       const x = n.match(/^(.+)\.(mp4|webm|mp3|m4a|wav|ogg)$/i); if (!x) continue;
       const f = "clips/" + encodeURIComponent(who) + "/" + encodeURIComponent(n), isV = /^(mp4|webm)$/i.test(x[2]);
+      const idle = x[1].match(/^IDLE_(\w+)$/i);
+      if (idle) { if (isV) (out.idle[who] = out.idle[who] || {})[idle[1].toLowerCase()] = f; continue; }
       m[x[1]] = m[x[1]] || {}; if (isV) m[x[1]].v = f; else if (!m[x[1]].a) m[x[1]].a = f;
     }
     if (Object.keys(m).length) out.clips[who] = m;

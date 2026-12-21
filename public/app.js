@@ -7,6 +7,8 @@ const KEY = "enquiry-case1-v1";
 const DAYS = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
 const PEOPLE_ORDER = ["jordy", "tess", "nadia", "owen", "leigh", "callum", "hine", "priya", "wade", "grant", "ben"];
 const CLIP = {}; for (const k in D.clips) { CLIP[k] = {}; for (const c of D.clips[k]) CLIP[k][c.id] = c; }
+// A quiet nod for a greeting or small talk that no recorded line answers, in place of "I'm not sure".
+const NOD = "NOD"; for (const k in CLIP) CLIP[k][NOD] = { id: NOD, mood: "calm", line: "(nods, and waits for your question)", when: "Greeting or small talk that no line answers" };
 /* Interview topics: each statement a person makes has its own follow-up clips (followups.js). */
 const FOLLOW = window.FOLLOW || {}, PT = {};
 for (const k in FOLLOW) {
@@ -1582,6 +1584,29 @@ function stopVoice() { stopClip(); try { if (tts) tts.stop(); } catch (e) {} try
 /* Recorded clips. Drop public/clips/<person>/<CLIP_ID>.mp4 (talking face) or .mp3 (voice only) and the
    line plays that file; a line with no file falls back to Claude's or the phone's voice. */
 let clipEl = null;
+// A silent "listening" loop plays between lines, so the face never drops back to a still photo.
+let idleEl = null, idleMood = "calm";
+const TENSE_MOOD = /upset|scared|angry|defens|guard|nerv|cry|cold|irrit|frust|tense|shak|closed|embarr|sulk|annoy|sharp|stiff|flat|wary|tear|panic|rattl|bristl|snap|hostile|curt/i;
+function idleFile(k, mood) { const m = ((window.PHOTO_FILES || {}).idle || {})[k]; return m ? m[mood] || m.calm || null : null; }
+function showIdle() {
+  const box = $("faceBox"), src = cur && idleFile(cur, idleMood);
+  if (!box || !src) return false;
+  const face = $("face");
+  if (!idleEl || !box.contains(idleEl)) {
+    idleEl = el("video"); idleEl.className = "face photo clip idle"; idleEl.muted = true; idleEl.loop = true; idleEl.playsInline = true;
+    idleEl.setAttribute("playsinline", ""); idleEl.setAttribute("muted", ""); idleEl.preload = "auto";
+    idleEl.style.cssText = "object-fit:cover;aspect-ratio:4/5;background:#222;display:block";
+    if (face && face.tagName === "IMG") idleEl.poster = face.src;
+    box.insertBefore(idleEl, face || null);
+  }
+  if (face) { idleEl.style.width = (face.offsetWidth || parseInt(idleEl.style.width) || 200) + "px"; face.style.display = "none"; }
+  if (!idleEl.src || !idleEl.src.endsWith(src)) idleEl.src = src;
+  idleEl.style.display = "block";
+  try { const pr = idleEl.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {}
+  return true;
+}
+function hideIdle() { if (idleEl) { try { idleEl.pause(); } catch (e) {} idleEl.style.display = "none"; } }
+function dropIdle() { if (idleEl) { try { idleEl.pause(); idleEl.removeAttribute("src"); idleEl.load(); } catch (e) {} idleEl.remove(); idleEl = null; } }
 function clipFile(k, id) { const c = ((window.PHOTO_FILES || {}).clips || {})[k]; return c && id ? c[id] || null : null; }
 function stopClip() {
   const m = clipEl; if (!m) return; clipEl = null;
@@ -1590,7 +1615,7 @@ function stopClip() {
     // Let go of the video's data straight away: phones (iPhone Safari above all) keep a removed
     // video's buffers until its source is cleared, and a long interview can run them out of memory.
     try { m.removeAttribute("src"); m.load(); } catch (e) {}
-    m.remove(); const f = $("face"); if (f) f.style.display = "";
+    m.remove(); if (!showIdle()) { const f = $("face"); if (f) f.style.display = ""; }
   }
   talking(false);
 }
@@ -1601,8 +1626,10 @@ function playClip(file, fallback) {
     m = el("video"); m.className = "face photo clip"; m.src = file.v; m.playsInline = true; m.setAttribute("playsinline", ""); m.preload = "auto";
     if (face && face.tagName === "IMG") m.poster = face.src;
     m.style.cssText = "object-fit:cover;aspect-ratio:4/5;background:#222;display:block";
-    if (face) { m.style.width = (face.offsetWidth || 200) + "px"; face.style.display = "none"; }
-    box.insertBefore(m, face || null);
+    const w = (face && face.offsetWidth) || (idleEl && idleEl.offsetWidth) || 200;
+    m.style.width = w + "px"; if (face) face.style.display = "none";
+    if (idleEl && idleEl.style.display !== "none") { m.poster = ""; m.oncanplay = () => { if (clipEl === m) hideIdle(); }; m.style.display = "none"; m.onplaying = () => { if (clipEl === m) { m.style.display = "block"; hideIdle(); } }; }
+    box.insertBefore(m, idleEl || face || null);
   } else if (file.a) { m = clipAudio || (clipAudio = new Audio()); m.src = file.a; }
   else return fallback();
   clipEl = m;
@@ -1616,6 +1643,7 @@ async function speak(text, id) {
   const v = $("voice").value, p = C.PEOPLE[cur] || {};
   stopClip();
   const words = spokenPart(text); if (!words || v === "off") return;
+  const ln = id && CLIP[cur] && CLIP[cur][id]; if (ln) idleMood = TENSE_MOOD.test(ln.mood || "") ? "tense" : "calm";
   const file = clipFile(cur, id); if (file) return playClip(file, () => speak(text));
   if ((v === "claude" || v === "clips") && tts) {
     try { await tts.speak(words.slice(0, 2000), { voice: p.voice || "rounded", language: "en" }); }
@@ -1685,14 +1713,15 @@ function startIV(k, mode) {
   if (mode === "arrest") { P.cautionGiven = true; P.status = "SUSPECT"; S.craft += 2; S.craftLog.push([c.short, "Caution given on arrest", 2]); first = CLIP[k][c.ids.caut[0]]; }
   else first = CLIP[k][P.lawyer && c.ids.greetLaw ? c.ids.greetLaw : c.ids.greet];
   if (first) { P.hist.push({ t: "a", x: first.line, k: first.id }); P.mood = moodOf(first.mood); addPoints(k, first.id, 0, false); }
+  dropIdle(); idleMood = "calm";
   $("iv").hidden = false; $("faceBox").innerHTML = faceSVG(k);
-  save(); renderIV();
+  save(); renderIV(); showIdle();
   { const n = Object.keys((((window.PHOTO_FILES || {}).clips || {})[k]) || {}).length;
     if (n) sys(c.short + " has a recorded voice for " + n + " lines in this test, with the Replay button to hear a line again. Other lines use the phone's voice." + ($("voice").value === "off" ? " Voice is off: turn it on at the top to hear it." : "")); }
   if (first) speak(first.line, first.id);
 }
 function endIV() {
-  if (busy) return; cancelSilence(false); stopVoice();
+  if (busy) return; cancelSilence(false); stopVoice(); dropIdle();
   if (listening) { listening = false; try { dict ? dict.stop() : rec && rec.abort(); } catch (e) {} }
   const P = S.P[cur]; if (P) { P.inSession = false; P.paused = false; }
   cur = null; $("iv").hidden = true; save(); renderAll();
@@ -1806,7 +1835,7 @@ const TAGRULE = {
   LEADING: "LEADING: if a clip exists for agreeing with or correcting a suggestion, use it; otherwise pick a guarded or stock clip. Never pick a clip that reveals more because of a suggestion.",
   CHALLENGE_NO_EVIDENCE: "CHALLENGE_NO_EVIDENCE: pressure has gone up. Pick the pressure clip for the new pressure, or a defensive stock clip. Nothing new.",
   EVIDENCE_PUT: "EVIDENCE_PUT: react to what the items actually show. If an item is the trigger for a clip at the next layer, pick that clip.",
-  OTHER: "OTHER: no question was asked. Pick a short natural clip, or a stock one."
+  OTHER: "OTHER: no question was asked (a greeting, small talk, an introduction or the reason for the visit). Pick a clip only if it is a natural reply to exactly that, such as their greeting. Otherwise return NONE: never a don't-know, not-sure or what clip."
 };
 function recent(k, n) { const nm = C.PEOPLE[k].short.toUpperCase(); return S.P[k].hist.slice(-n).map(h => h.t === "q" ? "DETECTIVE: " + h.x : h.t === "a" ? nm + ": " + h.x : h.t === "e" ? "[Detective shows evidence] " + h.x : "").filter(Boolean).join("\n"); }
 function tagPrompt(k, q, putNow) {
@@ -2149,6 +2178,8 @@ async function ask(q) {
       const allClip = D.clips[k].find(l => /_ALL_/.test(l.id));
       if (id && family(id) === "what" && sure) id = /anything (else|more)/i.test(q) && allClip ? allClip.id : pickStock(k, "notsure");
       if (!id && /anything (else|more)/i.test(q) && allClip) id = allClip.id;
+      const smallTalk = tag === "OTHER" || (q.length < 90 && /^\W*(hi|hello|hey|g'?day|kia ora|morning|good (morning|afternoon|evening))\b|how (are|r) (you|ya)|how'?s it going|you (doing )?(ok|okay|alright)|holding up|how have you been/i.test(q) && !/\b(martin|night|friday|saturday|morning shift|door|tank|car|phone|money|deposit)\b/i.test(q));
+      if (smallTalk && (!id || family(id))) id = NOD;
       if (!id) { id = pickStock(k, "notsure"); notes += " No clip fitted, so they deflected."; }
       else if (family(id)) id = pickStock(k, family(id));
       if (k === "callum" && id === "C_NIGHT") P.set.push("gave045");

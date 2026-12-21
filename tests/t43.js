@@ -1,0 +1,35 @@
+// Between lines the face keeps moving (a silent listening loop), and a greeting gets a nod, not "I'm not sure".
+const {JSDOM}=require("jsdom");const fs=require("fs");const path=(require("path").join(__dirname,"..","public")+"/");
+const PF={scene:{},detective:{},people:{tess:"photos/people/tess.jpg"},evidence:{},clips:{tess:{T_GREET:{v:"clips/tess/T_GREET.mp4"},T_BBQ:{v:"clips/tess/T_BBQ.mp4"}}},idle:{tess:{calm:"clips/tess/IDLE_CALM.mp4",tense:"clips/tess/IDLE_TENSE.mp4"}}};
+const html=fs.readFileSync(path+"index.html","utf8").replace(/<script src="photos\/manifest\.js"><\/script>/,"<script>window.PHOTO_FILES="+JSON.stringify(PF)+"</script>").replace(/<script src="(\w+\.js)"><\/script>/g,(m,f)=>"<script>"+fs.readFileSync(path+f,"utf8")+"</script>").replace(/<link[^>]+>/g,"");
+const errs=[];
+const dom=new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://example.test/",beforeParse(w){w.onerror=(m)=>errs.push(String(m));w.HTMLMediaElement.prototype.play=function(){return Promise.resolve();};w.HTMLMediaElement.prototype.pause=function(){};w.HTMLMediaElement.prototype.load=function(){};}});
+const w=dom.window,doc=w.document,E=w.__enquiry;let ok=0,bad=0;const check=(n,c)=>{if(c){ok++;console.log(" ok  ",n)}else{bad++;console.log(" FAIL",n)}};
+let tag="OTHER",pick="T_NOTSURE_1";
+E.sample={json:async(p)=>{if(p.startsWith("You tag"))return {tag,sure:true};return {rapport_delta:0,set_id:pick,adopted:null,flags:[],coach:""};}};
+(async()=>{
+await new Promise(r=>setTimeout(r,5400));
+doc.getElementById("voice").value="clips";
+E.openEnquiry();E.startIV("tess","");
+const box=doc.getElementById("faceBox");
+await new Promise(r=>setTimeout(r,30));
+const idle=()=>box.querySelector("video.idle"),clip=()=>box.querySelector("video.clip:not(.idle)");
+check("a listening loop is in the interview",!!idle()&&/IDLE_CALM\.mp4$/.test(idle().src)&&idle().loop&&idle().muted);
+check("her greeting plays as a video",!!clip()&&/T_GREET\.mp4$/.test(clip().src));
+clip().dispatchEvent(new w.Event("playing"));
+check("while she talks the loop is hidden",idle().style.display==="none"&&clip().style.display==="block");
+clip().dispatchEvent(new w.Event("ended"));
+check("after her line the loop plays again, not the still photo",!clip()&&idle().style.display==="block"&&doc.getElementById("face").style.display==="none");
+const before=E.S.P.tess.hist.length;await E.ask("Hello Tess");await new Promise(r=>setTimeout(r,30));
+const last=E.S.P.tess.hist.filter(h=>h.t==="a").pop();
+check("a hello gets a nod, not 'I'm not sure'",last.k==="NOD"&&/nods/.test(last.x));
+check("the loop keeps playing through the nod",idle().style.display==="block"&&!clip());
+tag="CLOSED_YN";await E.ask("How are you holding up?");
+check("'how are you' gets a nod too",E.S.P.tess.hist.filter(h=>h.t==="a").pop().k==="NOD");
+tag="OPEN_TEDS";pick="T_NOTSURE_1";await E.ask("Tell me about the barbecue on Friday night");
+check("a real question still gets a real answer",E.S.P.tess.hist.filter(h=>h.t==="a").pop().k!=="NOD");
+E.S.P.tess.inSession&&doc.getElementById("ivEnd").click();await new Promise(r=>setTimeout(r,30));
+check("leaving the interview lets go of the loop",!box.querySelector("video"));
+check("no page errors",!errs.length);if(errs.length)console.log(errs);
+console.log("ok",ok,"bad",bad);process.exit(0);
+})();
