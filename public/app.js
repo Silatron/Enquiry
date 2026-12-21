@@ -2074,6 +2074,8 @@ function cancelSilence(filled) {
 }
 function startSilence(id, text) {
   const ext = D.ext[id], P = S.P[cur]; if (!ext || !CLIP[cur][ext] || P.usedExt.includes(ext) || P.over || P.paused) return;
+  // for someone with a recorded face, a line added on its own only plays once it's recorded, so it never switches to the phone's voice
+  if (hasVideo(cur) && !clipFile(cur, ext)) return;
   silFor = ext;
   const tg = (C.PEOPLE[cur].habits || {}).tangent, drift = tg && ext === tg.left;
   // after a tangent nobody cut short, they catch themselves; otherwise the player can hold the silence for more
@@ -2271,7 +2273,7 @@ async function ask(q) {
     if (k === "priya" && P.pre >= 1 && !P.set.includes("delay")) { P.set.push("delay"); const o = S.orders.find(x => x.id === "MONEY" && x.status === "running"); if (o) o.due = night(o.at + 36 * 60); notes += " Under pressure she's gone cautious: the financial records will take 36 hours, not 12."; }
     // their habit of drifting off topic: the first time, they wander off instead of answering
     const tg = hb.tangent;
-    if (tg && chosen === tg.on && !P.set.includes("tangent") && CLIP[k][tg.line]) { P.set.push("tangent"); chosen = tg.line; notes += " " + c.short + " drifted off the subject. Cut in (tap their face, or just start talking once they pause) and bring them back."; }
+    if (tg && chosen === tg.on && !P.set.includes("tangent") && CLIP[k][tg.line] && (!hasVideo(k) || clipFile(k, tg.line))) { P.set.push("tangent"); chosen = tg.line; notes += " " + c.short + " drifted off the subject. Cut in (tap their face, or just start talking once they pause) and bring them back."; }
     const l = CLIP[k][chosen]; said = l.line; setId = chosen; P.mood = moodOf(l.mood); if (!(tg && chosen === tg.line)) P.played.push(chosen);
     if (l.on) { P.probed = P.probed || []; P.probed.push(l.on); }
     if (chosen === c.ids.lawyer || chosen === "J_CAUT_LAW") { P.paused = true; P.pauseMsg = c.short + " wants to speak to a lawyer first. Tap Resume when that's done."; if (k !== "jordy") P.lawyer = true; }
