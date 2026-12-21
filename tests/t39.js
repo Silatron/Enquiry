@@ -19,9 +19,9 @@ check("the photo is hidden while the video plays",face&&face.tagName==="IMG"&&fa
 check("only the video shows, not a still photo as well",[...box.children].filter(c=>c.style.display!=="none").length===1);
 check("talking state is on while it plays",(v.dispatchEvent(new w.Event("play")),face.classList.contains("talking")));
 v.dispatchEvent(new w.Event("ended"));
-check("the video goes when it ends and the photo comes back",!box.querySelector("video.clip")&&doc.getElementById("face").style.display==="");
+check("when it ends the video holds its last frame, and the photo stays hidden",box.querySelector("video.held")===v&&box.querySelectorAll("video").length===1&&doc.getElementById("face").style.display==="none");
 picks=[pk("T_BBQ")];await E.ask("Tell me about the barbecue");await new Promise(r=>setTimeout(r,50));
-check("a voice-only clip plays as audio, no video",played.some(s=>/T_BBQ\.mp3$/.test(s))&&!box.querySelector("video.clip"));
+check("a voice-only clip plays as audio, no new video",played.some(s=>/T_BBQ\.mp3$/.test(s))&&!box.querySelector("video.clip:not(.held)"));
 picks=[pk("T_MARTIN")];const before=played.length;await E.ask("What was Martin like?");await new Promise(r=>setTimeout(r,50));
 check("a line with no file plays nothing recorded",played.length===before);
 doc.getElementById("voice").value="off";picks=[pk("T_BBQ")];const b2=played.length;await E.ask("And the barbecue again?");await new Promise(r=>setTimeout(r,50));
