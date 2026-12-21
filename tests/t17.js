@@ -43,6 +43,7 @@ const at=(min)=>{E.S.skip+=min-E.now();E.tick(true);};
  check("nugget tip arrives",ids().includes("CS_4"));
  check("all intel processed",S.intelDone.length===11);
  // case file neutral
+ S.pinned.push("STAFF");E.tick&&E.tick(true); // staff known once the staff list is in
  S.file.finding="";v=render(E.viewFile);let h3=[...v.querySelectorAll("h3")].map(h=>h.textContent);
  check("no Tess boxes before a finding ("+h3.join("|")+")",!h3.some(t=>/Tess/.test(t)));
  S.file.finding="";v=render(E.viewFile);check("no point cards before a finding",v.querySelectorAll(".card h3").length<=2&&!/panel|fan|alarm|ferment/i.test(v.textContent));

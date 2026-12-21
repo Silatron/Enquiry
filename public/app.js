@@ -45,8 +45,15 @@ function fresh() {
 }
 function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
 function save() { try { checkNewPeople(); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-/* People beyond the staff and Martin's partner only come to light through the enquiry. */
+/* Nobody is on the People list at the start. Staff come to light from the staff list and sign-in book,
+   or from something you've found that names them; Leigh once police have told her as next of kin. */
+const gotDoc = c => S.pinned.includes(c) || S.seenDocs.includes(c) || S.orders.some(o => o.id === c && (o.status === "landed" || o.status === "done"));
 const LATER = {
+  jordy: { n: "Jordy Mason, the cellar hand", ok: () => gotDoc("STAFF") || gotDoc("GATE") || gotDoc("ROSTER") || S.scene.seen.includes("roster") },
+  tess: { n: "Tess Haddon, the events and cellar door manager", ok: () => gotDoc("STAFF") || gotDoc("GATE") || gotDoc("PCODES") },
+  nadia: { n: "Nadia Kerr, the winemaker", ok: () => gotDoc("STAFF") || gotDoc("PCODES") },
+  owen: { n: "Owen Lisle, the part-time vineyard hand", ok: () => gotDoc("STAFF") || gotDoc("GATE") },
+  leigh: { n: "Leigh Morgan, Martin's partner", ok: () => now() >= 10 * 60 },
   callum: { n: "Callum Haddon, Tess's husband", ok: () => (S.P.tess.played || []).some(id => CLIP.tess[id] && /Callum/.test(CLIP.tess[id].line)) || ["GATE", "TPHONE", "MPHONE", "TCAR", "THOME"].some(c => S.pinned.includes(c) || S.seenDocs.includes(c)) },
   hine: { n: "Hine Walker, the neighbour", ok: () => S.seenDocs.includes("DOORKNOCK") || (S.intel || []).some(i => i.id === "CB_HINE") },
   wade: { n: "Wade Corrigan, who holds the night shooting permit", ok: () => S.pinned.includes("HUNT") || S.seenDocs.includes("HUNT") },
@@ -57,7 +64,9 @@ const LATER = {
 function checkNewPeople() {
   if (!S || !S.P || !S.scene) return;
   const first = !S.known; S.known = S.known || [];
-  for (const k in LATER) if (!S.known.includes(k) && LATER[k].ok()) { S.known.push(k); if (!first) setTimeout(() => toast("You can now interview " + LATER[k].n + "."), 0); }
+  const fresh = [];
+  for (const k in LATER) if (!S.known.includes(k) && LATER[k].ok()) { S.known.push(k); fresh.push(LATER[k].n); }
+  if (!first && fresh.length) setTimeout(() => toast("You can now interview " + (fresh.length > 1 ? fresh.slice(0, -1).join(", ") + " and " + fresh[fresh.length - 1] : fresh[0]) + "."), 0);
 }
 
 /* ---------- time ---------- */
@@ -1024,10 +1033,11 @@ const RTYPES = [
   { id: "search", n: "Search warrant", h: 4, d: 10, ap: "search", ph: "Whose address, and what are you looking for?", c: ["THOME", "OHOME", "NHOME"] },
   { id: "finance", n: "Financial records", h: 3, d: 12, ph: "Whose records, and what are you looking for?", c: ["MONEY", "CLIENTS"] },
   { id: "knock", n: "Area enquiries (door-knock)", h: 4, d: 8, ph: "Where, and what should the team ask?", c: ["DOORKNOCK"] },
-  { id: "check", n: "Records check", h: 0, d: 0, ph: "Who or what should be checked?", c: ["LICENCE", "GTRAVEL", "HUNT", "COMPANY"] }
+  { id: "check", n: "Records check", h: 0, d: 0, ph: "Who or what should be checked?", c: ["LICENCE", "GTRAVEL", "HUNT", "COMPANY", "STAFF"] }
 ];
-const RDESC = { WCAM: "the estate's own cameras at the winery (front yard and rear loading door), on the recorder in Martin's office", SERVO: "the camera at the valley service station, on the road between the estate and Ashby town", BARS: "cameras at the bars in Ashby town, including The Oak Room and The Settler's Arms", GATE: "the estate gate keypad entry log", PANEL: "the gas panel log for the ferment room (fan and alarm)", PCODES: "the gas panel installer's records of which codes exist on the ferment room panel and who holds them", TPHONE: "Tess Haddon's phone records", OPHONE: "Owen Lisle's phone records", NPHONE: "Nadia Kerr's phone records", MPHONE: "Martin Kale's own phone", JPHONE: "Jordy Mason's own phone, by his consent", PRINT: "a forensic examination of the ferment room scene", GLASS: "a lab test of the wine glass from the bench (poison, drugs, prints)", TCAR: "Tess Haddon's red hatchback", OCAR: "Owen Lisle's silver sedan", NCAR: "Nadia Kerr's white ute", THOME: "a search of Tess Haddon's home", OHOME: "a search of Owen Lisle's home", NHOME: "a search of Nadia Kerr's home", MONEY: "the estate's bank statements and its event bookings list", CLIENTS: "asking the event clients how and where they paid their deposits", COMPANY: "a Companies Office search of a company and its directors", DOORKNOCK: "door-knocking houses along the valley road near the estate gate", LICENCE: "driver licence checks on the people involved", LCAM: "the cameras at Leigh Morgan's apartment building in the city", LPHONE: "Leigh Morgan's phone records", GPHONE: "Grant Whitfield's phone records (the buyer from Te Awa Wine Group)", GTRAVEL: "airline and hotel records for Grant Whitfield", HUNT: "council permit records for night shooting or spotlighting near the estate" };
+const RDESC = { STAFF: "the estate's staff list and the staff sign-in book from the office, showing who works there and who was working on Friday", WCAM: "the estate's own cameras at the winery (front yard and rear loading door), on the recorder in Martin's office", SERVO: "the camera at the valley service station, on the road between the estate and Ashby town", BARS: "cameras at the bars in Ashby town, including The Oak Room and The Settler's Arms", GATE: "the estate gate keypad entry log", PANEL: "the gas panel log for the ferment room (fan and alarm)", PCODES: "the gas panel installer's records of which codes exist on the ferment room panel and who holds them", TPHONE: "Tess Haddon's phone records", OPHONE: "Owen Lisle's phone records", NPHONE: "Nadia Kerr's phone records", MPHONE: "Martin Kale's own phone", JPHONE: "Jordy Mason's own phone, by his consent", PRINT: "a forensic examination of the ferment room scene", GLASS: "a lab test of the wine glass from the bench (poison, drugs, prints)", TCAR: "Tess Haddon's red hatchback", OCAR: "Owen Lisle's silver sedan", NCAR: "Nadia Kerr's white ute", THOME: "a search of Tess Haddon's home", OHOME: "a search of Owen Lisle's home", NHOME: "a search of Nadia Kerr's home", MONEY: "the estate's bank statements and its event bookings list", CLIENTS: "asking the event clients how and where they paid their deposits", COMPANY: "a Companies Office search of a company and its directors", DOORKNOCK: "door-knocking houses along the valley road near the estate gate", LICENCE: "driver licence checks on the people involved", LCAM: "the cameras at Leigh Morgan's apartment building in the city", LPHONE: "Leigh Morgan's phone records", GPHONE: "Grant Whitfield's phone records (the buyer from Te Awa Wine Group)", GTRAVEL: "airline and hotel records for Grant Whitfield", HUNT: "council permit records for night shooting or spotlighting near the estate" };
 const WHO = { tess: /\btess|haddon/i, owen: /\bowen|lisle/i, nadia: /\bnadia|\bkerr\b/i, martin: /\bmartin|victim|deceased|\bkale\b/i, jordy: /\bjordy|\bmason\b/i, callum: /\bcallum/i, hine: /\bhine\b|walker/i, priya: /\bpriya|\bnair\b|accountant/i, leigh: /\bleigh|\bmorgan\b|partner|girlfriend/i, grant: /\bgrant\b|whitfield|te awa|\bbuyer/i };
+const STAFF_ASK = /sign.?in|sign.?out|staff (list|records?|book|register|roster|details)|employees?|employment|who (was |were )?(working|on shift|rostered|employed)|who works|work(ing)? roster|staff roster|timesheets?|time ?sheets?|wage|payroll|\brota\b|shifts? (list|roster)|list of (staff|workers|employees)|workers/i;
 function localMatch(type, txt) {
   const who = Object.keys(WHO).filter(k => WHO[k].test(txt)), has = r => r.test(txt);
   const one = (map, vague, nilMsg) => { const ids = who.map(k => map[k]).filter(x => x !== undefined); const good = ids.filter(Boolean); if (good.length) return { ids: [...new Set(good)] }; if (ids.length || who.length) return { nil: nilMsg }; return { vague }; };
@@ -1049,6 +1059,7 @@ function localMatch(type, txt) {
       if (codeAsk) ids.push("PCODES");
       if (has(/panel|gas|\bfan\b|alarm|co2|vent|extract/i) && (!codeAsk || has(/\blogs?\b|event|history|download/i))) ids.push("PANEL");
       if (ids.length) return { ids };
+      if (STAFF_ASK.test(txt)) return { ids: ["STAFF"] };
       if (has(/tablet|plunge|roster/i)) return { redirect: "That's at the scene. Have a look at it when you walk the winery." };
       if (has(/phone|call|text/i)) return { redirect: "For phones, ask for phone records or a phone download." };
       return { vague: "Which system or device? Name it, so the team knows where to go." };
@@ -1096,6 +1107,7 @@ function localMatch(type, txt) {
       if (who.includes("grant") || has(/flight|airline|airport|hotel|travel/i)) ids.push("GTRAVEL");
       if (has(/companies office|company|ashby events|director|registered|shareholder|\bltd\b/i)) ids.push("COMPANY");
       if (has(/spotlight|hunt|shoot|shooting|pest|possum|rabbit|permit|dog ?box|light ?bar|4wd|four[- ]wheel|hilux|boundary/i)) ids.push("HUNT");
+      if (STAFF_ASK.test(txt)) ids.push("STAFF");
       if (ids.length) return { ids };
     }
       if (has(/licen|driv|disqual|nzta|rego|regist|vehicle/i) || who.some(k => ["tess", "owen", "nadia", "jordy"].includes(k))) return { ids: ["LICENCE"] };
@@ -1269,7 +1281,7 @@ function personAvail(k) {
 function freeChat(k) { return C.PEOPLE[k].free && !S.P[k].freeUsed && now() < 1440 + 420; }
 function viewPeople(v) {
   v.append(el("h2", null, "People"));
-  v.append(el("p", "muted", "A formal interview costs 1 team hour. A short first account from Jordy, Tess, Nadia or Owen is free until 07:00 on Day 2."));
+  v.append(el("p", "muted", "A formal interview costs 1 team hour. A short first account from a staff member is free until 07:00 on Day 2."));
   let hidden = 0;
   for (const k of PEOPLE_ORDER) {
     const c = C.PEOPLE[k], P = S.P[k], a = personAvail(k);
