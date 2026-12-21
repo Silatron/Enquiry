@@ -1617,6 +1617,18 @@ function buildFace(k) {
   const v = [0, 1].map(() => { const m = el("video", "clip"); m.playsInline = true; m.setAttribute("playsinline", ""); m.preload = "auto"; w.append(m); return m; });
   box.append(w); stage = { k, w, v, front: -1 };
 }
+/* iPhones only let a video play with sound if a tap once started that same player. The stage swaps between
+   two players, so the Start tap (and any later tap) wakes both, with a tiny silent clip. */
+function blessStage() {
+  if (!stage) return;
+  for (const m of stage.v) {
+    if (m._blessed || m === clipEl || m === idleEl || m.classList.contains("shown")) continue;
+    m._blessed = true; m.muted = false; m.src = "blank.mp4";
+    try { const pr = m.play(); if (pr && pr.then) pr.then(() => { if (m.src.endsWith("blank.mp4")) { m.pause(); m.removeAttribute("src"); } }).catch(() => { m._blessed = false; }); } catch (e) { m._blessed = false; }
+  }
+}
+// never while a line plays: starting another sound on an iPhone pauses the one playing
+document.addEventListener("pointerdown", e => { if (isTalking || clipEl || (e.target && e.target.closest && e.target.closest(".startbtn"))) return; blessStage(); }, { capture: true });
 function releaseVideo(m) { try { m.pause(); m.removeAttribute("src"); m.load(); } catch (e) {} }
 function dropStage() { if (stage) { for (const m of stage.v) releaseVideo(m); stage = null; } }
 // kept for older callers: leaving an interview lets go of every video
@@ -1625,6 +1637,7 @@ function clipFile(k, id) { const c = ((window.PHOTO_FILES || {}).clips || {})[k]
 function stopClip() {
   const m = clipEl; if (!m) return; clipEl = null;
   try { m.pause(); } catch (e) {}
+  if (m._voice) { try { m._voice.pause(); } catch (e) {} m._voice = null; }
   // a video on the stage stays on its last frame; a voice-only clip just stops
   if (stage && stage.v.includes(m)) { if (m.classList.contains("shown")) m.classList.add("held"); else releaseVideo(m); }
   talking(false);
@@ -1636,6 +1649,13 @@ function showOnStage(m) {
   m.classList.remove("held"); m.classList.add("shown"); stage.front = i; stage.w.classList.add("live");
   if (old) setTimeout(() => { if (stage && stage.front === i) { old.classList.remove("shown", "held"); old.style.zIndex = "0"; releaseVideo(old); } }, 300);
 }
+// show a player once a real frame is on screen; some phones never report the frame, so also go by the clock
+function showWhenPainted(m) {
+  let done = false; const go = () => { if (done) return; done = true; m.removeEventListener("timeupdate", tu); showOnStage(m); };
+  const tu = () => { if (m.currentTime > 0.04) go(); };
+  if (!m.requestVideoFrameCallback) { setTimeout(go, 60); return; }
+  m.requestVideoFrameCallback(go); m.addEventListener("timeupdate", tu); setTimeout(go, 300);
+}
 /* After a line, a recorded idle clip (silent, natural small movements, about 15 seconds) fades in, then
    holds its last frame, so the face keeps living while the player thinks of the next question. */
 let idleEl = null;
@@ -1646,7 +1666,7 @@ function playIdle() {
   const id = ids[Math.floor(Math.random() * ids.length)];
   const i = stage.front === 0 ? 1 : 0, m = stage.v[i];
   m.classList.remove("shown", "held"); m.style.zIndex = "3"; m.muted = true; m.src = clipFile(cur, id).v; idleEl = m;
-  m.onplaying = () => { if (m.requestVideoFrameCallback) m.requestVideoFrameCallback(() => showOnStage(m)); else setTimeout(() => showOnStage(m), 60); };
+  m.onplaying = () => showWhenPainted(m);
   m.onplay = null; m.onerror = () => { if (idleEl === m) idleEl = null; };
   m.onended = () => { if (idleEl === m) { if (m.classList.contains("shown")) m.classList.add("held"); idleEl = null; } };
   const pr = m.play(); if (pr && pr.catch) pr.catch(() => { if (idleEl === m) idleEl = null; });
@@ -1655,10 +1675,9 @@ function playClip(file, fallback) {
   stopClip(); idleEl = null; let m;
   if (file.v && stage) {
     const i = stage.front === 0 ? 1 : 0; m = stage.v[i];
-    m.classList.remove("shown", "held"); m.style.zIndex = "3"; m.muted = false; m.src = file.v;
+    m.classList.remove("shown", "held"); m.style.zIndex = "3"; m.muted = false; m._voice = null; m.src = file.v;
     // show it only once a real frame is painted, never an empty player
-    const ready = () => { if (m.requestVideoFrameCallback) m.requestVideoFrameCallback(() => showOnStage(m)); else setTimeout(() => showOnStage(m), 60); };
-    m.onplaying = ready;
+    m.onplaying = () => showWhenPainted(m);
   } else if (file.a) { m = clipAudio || (clipAudio = new Audio()); m.src = file.a; }
   else return fallback();
   clipEl = m;
@@ -1668,12 +1687,25 @@ function playClip(file, fallback) {
   // if the phone pauses a line by itself (another sound took over), carry on from where it stopped
   m._resumes = 0;
   m.onpause = () => { if (clipEl !== m || m.ended || m._resumes >= 3) return; m._resumes++; setTimeout(() => { if (clipEl === m && m.paused && !m.ended) { const p2 = m.play(); if (p2 && p2.catch) p2.catch(() => {}); } }, 200); };
-  const pr = m.play(); if (pr && pr.catch) pr.catch(() => { if (clipEl === m) { stopClip(); fallback(); } });
+  const pr = m.play(); if (pr && pr.catch) pr.catch(err => {
+    if (clipEl !== m) return;
+    // the phone refused sound on this player: keep her face moving (muted video is always allowed) and play her voice through the player a tap woke
+    if (file.v && stage && err && err.name === "NotAllowedError" && !m.muted) {
+      m.muted = true; const a = clipAudio || (clipAudio = new Audio()); a.src = file.v; m._voice = a;
+      const p2 = m.play(); if (p2 && p2.catch) p2.catch(() => { if (clipEl === m) { stopClip(); fallback(); } });
+      const pa = a.play(); if (pa && pa.catch) pa.catch(() => {});
+      return;
+    }
+    stopClip(); fallback();
+  });
 }
 const spokenPart = t => t.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+let speakTok = 0;
 async function speak(text, id) {
-  const v = $("voice").value, p = C.PEOPLE[cur] || {};
+  const v = $("voice").value, p = C.PEOPLE[cur] || {}, tok = ++speakTok;
   stopClip();
+  // on iPhones the sound only comes back a moment after the mic closes, so let it close first
+  if (listening) { stopListen(); await sleep(350); if (tok !== speakTok) return; }
   const words = spokenPart(text); if (!words || v === "off") return;
   const file = clipFile(cur, id); if (file) return playClip(file, () => speak(text));
   if ((v === "claude" || v === "clips") && tts) {
@@ -1732,6 +1764,8 @@ const MIC_HELP = {
   "service-not-allowed": "Your phone's speech recognition is switched off. On iPhone, open the game in Safari, and check Settings, General, Keyboard, Enable Dictation is on. You can still type.",
   "audio-capture": "The phone couldn't hear the microphone. Check nothing else is using it. You can still type."
 };
+// a line still loading or queued counts as talking: on iPhones, opening the mic cuts any sound off
+function voiceBusy() { return !!clipEl || ("speechSynthesis" in window && (speechSynthesis.speaking || speechSynthesis.pending)); }
 function startListen(auto) {
   try {
     heard = ""; partial = "";
@@ -1754,7 +1788,7 @@ function scheduleListen(ms) {
   clearTimeout(autoT); if (!canHandsFree()) return;
   autoT = setTimeout(() => {
     const P = cur && S.P[cur];
-    if (!P || busy || listening || isTalking || P.over || P.paused || $("iv").hidden || document.activeElement === $("q")) return;
+    if (!P || busy || listening || isTalking || voiceBusy() || P.over || P.paused || $("iv").hidden || document.activeElement === $("q")) return;
     if (Date.now() - quietSince > 120000 || autoBlocked) { micUI(); return; }
     startListen(true);
   }, ms);
@@ -1806,7 +1840,7 @@ function waitForStart(go) {
   const b = el("button", "btn startbtn", "Start interview");
   // On iPhones, waking the phone's voice on the same tap cuts a recorded clip off after a word, so the
   // Start tap only starts the line; the phone's voice wakes on the next tap.
-  b.onclick = () => { b.remove(); try { primeClipAudio(); } catch (e) {} go(); };
+  b.onclick = () => { b.remove(); try { blessStage(); primeClipAudio(); } catch (e) {} go(); };
   $("faceBox").append(b);
 }
 function endIV() {
