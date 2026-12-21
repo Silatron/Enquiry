@@ -1834,7 +1834,7 @@ const MIC_HELP = {
   "audio-capture": "The phone couldn't hear the microphone. Check nothing else is using it. You can still type."
 };
 // a line still loading or queued counts as talking: on iPhones, opening the mic cuts any sound off
-function voiceBusy() { return !!clipEl || ("speechSynthesis" in window && (speechSynthesis.speaking || speechSynthesis.pending)); }
+function voiceBusy() { return !!clipEl || chainOn || ("speechSynthesis" in window && (speechSynthesis.speaking || speechSynthesis.pending)); }
 function startListen(auto) {
   try {
     heard = ""; partial = "";
@@ -1868,7 +1868,7 @@ function scheduleListen(ms) {
 $("faceBox").addEventListener("click", e => {
   if (e.target.closest(".startbtn")) return;
   const P = cur && S.P[cur]; if (!P || busy || P.over || P.paused || !isTalking) return;
-  stopVoice(); cancelSilence(false);
+  stopChain(); stopVoice(); cancelSilence(false);
   P.hist.push({ t: "s", x: "You cut in." });
   const tg = (C.PEOPLE[cur].habits || {}).tangent, last = [...P.hist].reverse().find(h => h.t === "a");
   if (tg && last && last.k === tg.line && CLIP[cur][tg.cutIn]) {
@@ -1915,7 +1915,7 @@ function waitForStart(go) {
   $("faceBox").append(b);
 }
 function endIV() {
-  if (busy) return; cancelSilence(false); stopVoice(); dropHeld();
+  if (busy) return; stopChain(); cancelSilence(false); stopVoice(); dropHeld();
   if (listening) { listening = false; try { dict ? dict.stop() : rec && rec.abort(); } catch (e) {} }
   const P = S.P[cur]; if (P) { P.inSession = false; P.paused = false; }
   cur = null; $("iv").hidden = true; save(); renderAll();
@@ -2083,6 +2083,16 @@ Return only: {"tag":one of ${TAGS.join(", ")},"sure":true|false,"reason":"under 
 /* Requests ("Can I see your boots?") and "anything else" invitations are not closed questions. */
 const REQ = /^\s*(can|could|may|might) i\b|^\s*(can|could|would|will) you (show|give|hand|let|walk|take|tell)\b|^\s*(please )?show me\b|would you mind|\banything (else|more)\b|\bis there (anything|something)\b/i;
 const NEVERPICK = /SIL_|_UM_|_TAN_|_IDLE_|_RAM_|PRETEXT|CAUT_REACT|GREET|^H_CLOCK$|^J_PRESS_PL$/;
+// follow-ups that open once a clip is said, so a fuller answer can carry straight on into them
+function opensAfter(k, ban) {
+  const P = S.P[k], said = saidSet(k), bn = ban || [], rec = hasVideo(k), by = {};
+  for (const l of D.clips[k]) {
+    if (!l.on || !PT[k][l.on] || stated(k, l.on, said) || bn.includes(l.id) || P.played.includes(l.id) || !needMet(k, l.id) || (rec && !clipFile(k, l.id))) continue;
+    for (const f of PT[k][l.on].from) (by[f] = by[f] || []).push(l.id + ": " + l.line);
+  }
+  const keys = Object.keys(by).filter(f => CLIP[k][f]);
+  return keys.length ? "OPENS AFTER (follow-ups that can go in \"also\" straight after the clip they follow)\n" + keys.map(f => "after " + f + ":\n  " + by[f].join("\n  ")).join("\n") + "\n" : "";
+}
 // what they said last, and the follow-ups that dig into it, so a short probe ("What work stuff?") picks up the thread
 function lastLineBlock(k, ban) {
   const P = S.P[k], last = [...P.hist].reverse().find(h => h.t === "a" && h.k && !/_UM_|_IDLE_/.test(h.k));
@@ -2113,10 +2123,11 @@ ${C.FACTS}
 ${D.briefs[k]}
 ${CACHE_MARK}CLIPS (id [when it plays]: line)
 ${clips}
-
+${opensAfter(k, bn)}
 HOW TO CHOOSE
 - Only pick a clip whose "when" fits the current layers, rapport and what has been shown. Higher-layer clips need their trigger.
 - FOLLOW-UP clips ("Follow-up on ...") answer a question that digs into something ${c.short} has already said: how they know a time, who else was there, where exactly, what happened next. When the question digs into something they said, pick the matching follow-up clip, not a stock clip. If several fit, pick the one that answers exactly what was asked. Never pick a follow-up that answers a different question from the one asked (for example, a question about how they got on with someone never gets a clip about what their job involves).
+- FULLER ANSWERS ("also"): real people don't answer an open question with one short line. For an open question ("tell me about", "describe", "explain", "what was it like"), add in "also" one or two clips that naturally continue the same answer after set_id: a follow-up on what set_id says (see OPENS AFTER), or another clip on the same subject that the current layer allows. For a message with two or more parts (two questions, or thanks or a greeting plus a question), set_id answers the first part and "also" answers the other parts, in order. Leave "also" empty for closed, leading or narrow questions and for stock, yes/no, pressure, caution or no-comment clips. Never add a clip that repeats set_id, goes beyond what the question invites, or that the layer doesn't allow. Where the brief says their answers go short or guarded on a subject (a tell the detective should notice), or a clip gives away something they are hiding, keep "also" empty: a short, guarded answer there is the point.
 - Stock clips (don't know, not sure, don't remember, didn't) are a last resort: use one only when no other clip answers the question, or the question is outside what ${c.short} knows. Never use one to dodge something their brief says they answer.
 - Never pick a clip marked (already played) again unless the detective asks them to go over it again. People don't repeat a whole story to answer one small question.
 - A question about one part of something already said (where they moved him, the door, a code, a time) gets the clip that answers that part, usually a follow-up, never the whole story again.
@@ -2156,11 +2167,11 @@ ${q}
 
 YOUR JOB
 1. rapport_delta: +1 if the detective explains why they are there, listens, or shows real care; -1 for threats, sarcasm or accusations without evidence; else 0.
-2. Pick the clip that fits the tag's rule, the state and the brief. Return its id as set_id.
+2. Pick the clip that fits the tag's rule, the state and the brief. Return its id as set_id. Then, following FULLER ANSWERS, put any clips that continue or complete the answer in also (0 to 2 ids, in the order she says them).
 3. adopted: if the clip takes up a small detail the detective supplied in a leading question, give that detail in a few words, else null.
 4. flags: "LED" if adopted is not null; "IMPROPER" if the detective threatened or promised something.
 5. coach: one line for the player explaining which technique (or mistake) produced this reaction, under 25 words, without revealing hidden facts. Talk only about the questioning technique. Never suggest what to ask next, and never name a topic, person, place, time, fact or piece of evidence to ask about.
-Return only JSON: {"rapport_delta":-1|0|1,"set_id":string,"adopted":string|null,"flags":[],"coach":string}`;
+Return only JSON: {"rapport_delta":-1|0|1,"set_id":string,"also":[string],"adopted":string|null,"flags":[],"coach":string}`;
 }
 
 /* ---------- clip rules ---------- */
@@ -2230,7 +2241,26 @@ function cancelSilence(filled) {
    player stays quiet long enough (time to ask the next question if they want to), she fills the gap.
    Sometimes she just rambles, sometimes she lets something of value slip (the line's follow-on). A ramble
    can be followed by the valuable bit if the player holds the silence again. */
-const SIL_WAIT = 7000, SIL_JITTER = 2500, SIL_AGAIN = 6000, SIL_SHOW = 2500;
+const SIL_WAIT = 11000, SIL_JITTER = 3000, SIL_AGAIN = 8000, SIL_SHOW = 4000;
+/* A fuller answer is several clips played one after another with a short natural breath between them.
+   Asking again or cutting in stops the rest. The held silence comes after the last one. */
+let chainTok = 0, chainOn = false;
+function stopChain() { chainTok++; chainOn = false; }
+function playChain(list, good) {
+  const tok = ++chainTok; chainOn = true; let i = 0;
+  const next = () => {
+    if (tok !== chainTok) return;
+    const [id, line] = list[i++]; sawTalk = false; speak(line, id);
+    if (i >= list.length) { chainOn = false; const withExt = [...list].reverse().find(([x]) => D.ext[x]) || list[list.length - 1]; startSilence(withExt[0], line, good); return; }
+    const t0 = Date.now(), off = $("voice").value === "off", est = Math.min(15000, spokenPart(line).split(" ").length * 400 + 400); let saw = false;
+    const sounding = () => !!clipEl || ("speechSynthesis" in window && (speechSynthesis.speaking || speechSynthesis.pending));
+    const wait = () => { if (tok !== chainTok) return; if (isTalking || sawTalk) saw = true; const el = Date.now() - t0;
+      const done = off ? el > 1200 : !isTalking && !sounding() && (saw || el > Math.max(2500, est));
+      if (done || el > 30000) setTimeout(next, 350 + Math.random() * 400); else setTimeout(wait, 150); };
+    setTimeout(wait, 300);
+  };
+  next();
+}
 function afterLine(text, then) {
   // wait for the voice to start and finish, not a guess from the word count
   if ($("voice").value === "off") { silTimer = setTimeout(then, 1500); return; }
@@ -2317,7 +2347,7 @@ function openingParts(q, t) {
 async function ask(q) {
   const k = cur, P = S.P[k], c = C.PEOPLE[k];
   if (!sample) { sys("This page can't reach Claude in this view, so " + c.short + " can't answer here."); return; }
-  cancelSilence(true); $("sysbox").replaceChildren(); stopVoice();
+  stopChain(); cancelSilence(true); $("sysbox").replaceChildren(); stopVoice();
   const hb = c.habits || {}, pz = hb.pause || [500, 1000];
   const putNow = P.pending.slice(), snap = JSON.stringify(S), t0 = Date.now(), minWait = pz[0] + Math.random() * (pz[1] - pz[0]);
   busy = true; P.hist.push({ t: "q", x: q }); save(); renderIV(); $("faceBox").classList.add("thinking");
@@ -2328,7 +2358,7 @@ async function ask(q) {
     const u = hb.ums.filter(id => CLIP[k][id] && clipFile(k, id));
     if (u.length) { const id = u[Math.floor(Math.random() * u.length)]; umT = setTimeout(() => { if (busy && cur === k) speak(CLIP[k][id].line, id); }, 250 + Math.random() * 450); }
   }
-  let said = null, setId = "", goodQ = false;
+  let said = null, setId = "", goodQ = false, chainIds = [];
   try {
     // Ask for the answer at the same time as the question type, so the player waits for one lookup, not two in a row.
     const early = sample.json(pickerPrompt(k, q, null, putNow, null), { modelTier: "default", cache: false }).catch(() => null);
@@ -2487,13 +2517,27 @@ async function ask(q) {
     for (const f of fl) P.flags.push(f + " (Q" + qn + ")");
     const p = TAGNAME[tag] + ": " + (pts > 0 ? "+" : "") + pts + " craft" + (t && t.reason ? " (" + String(t.reason).slice(0, 90) + ")" : "") + ".";
     P.hist.push({ t: "a", x: said, k: chosen, p, c: String((r && r.coach) || "").slice(0, 220) + notes + (ex === "minor" ? " Asked with no caution after they became a suspect. A short slip like this is usually weighed, not thrown out." : ex === "serious" ? " Still no caution, several questions in. The reviewer is likely to leave this out." : ""), taint });
+    // a fuller answer: clips that carry on from this one, or answer the other parts of the question
+    chainIds = [];
+    if (r && Array.isArray(r.also) && !(tg && chosen === tg.line) && !P.over && !P.paused && !/^NOD$|_ST_OFF|DUNNO|NOTSURE|NOREM|DIDNT|TOLD|WHAT_|_ALL_|_NC_|_P\d|IMPROPER|CAUT|CURT|PRETEXT/.test(chosen) && (/_ST_/.test(chosen) || !/_YES|_NO$|_NO_/.test(chosen))) {
+      for (const a of r.also.slice(0, 6)) {
+        const cl = CLIP[k][a]; if (chainIds.length >= 2) break; if (!cl || a === chosen || chainIds.includes(a) || NEVERPICK.test(a) || P.played.includes(a) || !needMet(k, a)) continue;
+        if (hasVideo(k) && !clipFile(k, a)) continue;
+        if (family(a) || c.ids.yes.includes(a) || c.ids.no.includes(a) || (c.up && c.up[a])) continue;
+        if (cl.on && !stated(k, cl.on) && !PT[k][cl.on].from.some(f => f === chosen || chainIds.includes(f))) continue;
+        chainIds.push(a); P.played.push(a); if (cl.on) { P.probed = P.probed || []; P.probed.push(cl.on); }
+        addPoints(k, a, qn, taint); P.hist.push({ t: "a", x: cl.line, k: a });
+      }
+      if (chainIds.length) P.mood = moodOf(CLIP[k][chainIds[chainIds.length - 1]].mood);
+    }
     const w = minWait - (Date.now() - t0); if (w > 0) await sleep(w);
   } catch (e) {
     S = JSON.parse(snap); said = null;
     sys(e && e.code === "not_granted" ? "Claude wasn't allowed on this page, so they can't answer. Allow it when asked and try again." : e && e.code === "rate_limited" ? "Too many questions too fast. Wait a minute and ask again." : "No answer that time. Try asking again.");
   }
   clearTimeout(umT); busy = false; save(); renderIV(); $("faceBox").classList.remove("thinking");
-  if (said) { speak(said, setId); startSilence(setId, said, goodQ); }
+  if (said && chainIds.length) playChain([[setId, said], ...chainIds.map(a => [a, CLIP[k][a].line])], goodQ);
+  else if (said) { speak(said, setId); startSilence(setId, said, goodQ); }
   // a line with no voice (a nod, or voice off) never fires "finished talking", so open the mic anyway
   quietSince = Date.now(); scheduleListen(1500);
 }

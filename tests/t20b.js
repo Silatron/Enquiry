@@ -7,4 +7,4 @@ const vs=doc.getElementById("voice");const op=doc.createElement("option");op.val
 const id=Object.keys(D.ext).find(k=>k.startsWith("J_"));
 E.talking(true);E.startSilence(id,"short line",true);
 setTimeout(()=>{const s1=doc.getElementById("silence").hidden;E.talking(false);
- setTimeout(()=>{const s2=doc.getElementById("silence").hidden;console.log("voice",vs.value,"| still talking at 6s, silence hidden:",s1,"| 3s after voice ends, hidden:",s2, s1&&!s2?"PASS":"FAIL");process.exit(0)},3200)},6000);},6000);
+ setTimeout(()=>{const s2=doc.getElementById("silence").hidden;console.log("voice",vs.value,"| still talking at 6s, silence hidden:",s1,"| 3s after voice ends, hidden:",s2, s1&&!s2?"PASS":"FAIL");process.exit(0)},4800)},6000);},6000);

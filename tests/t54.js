@@ -1,4 +1,4 @@
-// Holding a silence: only after a probing question, with time to ask the next question first (about 7-9 s),
+// Holding a silence: only after a probing question, with time to ask the next question first (about 11-14 s),
 // sometimes she rambles and sometimes she lets something of value slip, and starting to speak cancels it.
 const {JSDOM}=require("jsdom");const fs=require("fs");const path=(require("path").join(__dirname,"..","public")+"/");
 const ids=["T_GREET","T_MARTIN","T_SIL_MARTIN","T_ST_DAY","T_SIL_DAY","T_CAMS","T_SIL_CAMS","T_BBQ","T_SIL_BBQ","T_RAM_1","T_RAM_2"];
@@ -19,13 +19,13 @@ w.Math.random=()=>0.9;
 tag="PROBING_WH";pick="T_MARTIN";await E.ask("What was Martin like to work for?");await finish(/T_MARTIN\.mp4/);
 await wait(5500);check("after a probing question she waits, leaving time to ask the next question",!said("T_SIL_MARTIN"));
 check("the silence shows while she waits",!doc.getElementById("silence").hidden);
-await wait(5000);check("if you hold the silence, she adds something of value",said("T_SIL_MARTIN"));
+await wait(9000);check("if you hold the silence, she adds something of value",said("T_SIL_MARTIN"));
 await finish(/T_SIL_MARTIN/);
 tag="OPEN_TEDS";pick="T_ST_DAY";await E.ask("How are you holding up?");await finish(/T_ST_DAY\.mp4/);
-await wait(11000);check("after small talk there is no held silence",!said("T_SIL_DAY")&&doc.getElementById("silence").hidden);
+await wait(15000);check("after small talk there is no held silence",!said("T_SIL_DAY")&&doc.getElementById("silence").hidden);
 w.Math.random=()=>0.1;
 tag="PROBING_WH";pick="T_CAMS";await E.ask("What cameras are there at the winery?");await finish(/T_CAMS\.mp4/);
-await wait(10500);const ram=E.S.P.tess.hist.filter(h=>h.t==="a").pop();
+await wait(12500);const ram=E.S.P.tess.hist.filter(h=>h.t==="a").pop();
 check("sometimes she just rambles instead",/T_RAM_/.test(ram.k)&&!said("T_SIL_CAMS"));
 await finish(new RegExp(ram.k));await wait(9500);
 check("hold the silence again and the valuable bit comes",said("T_SIL_CAMS"));
@@ -34,7 +34,7 @@ w.Math.random=()=>0.9;
 tag="PROBING_WH";pick="T_BBQ";await E.ask("Tell me about the barbecue");await finish(/T_BBQ\.mp4/);
 await wait(4000);const r=recs.filter(x=>x.on).pop();
 r&&r.onresult({results:[Object.assign([{transcript:"So what"}],{isFinal:false})]});
-await wait(8000);check("starting to speak stops her filling the gap",!!r&&!said("T_SIL_BBQ"));
+await wait(12000);check("starting to speak stops her filling the gap",!!r&&!said("T_SIL_BBQ"));
 check("no page errors",!errs.length);if(errs.length)console.log(errs.slice(0,3));
 console.log("ok",ok,"bad",bad);process.exit(bad?1:0);
 })();
