@@ -2128,6 +2128,7 @@ HOW TO CHOOSE
 - Only pick a clip whose "when" fits the current layers, rapport and what has been shown. Higher-layer clips need their trigger.
 - FOLLOW-UP clips ("Follow-up on ...") answer a question that digs into something ${c.short} has already said: how they know a time, who else was there, where exactly, what happened next. When the question digs into something they said, pick the matching follow-up clip, not a stock clip. If several fit, pick the one that answers exactly what was asked. Never pick a follow-up that answers a different question from the one asked (for example, a question about how they got on with someone never gets a clip about what their job involves).
 - FULLER ANSWERS ("also"): real people don't answer an open question with one short line. For an open question ("tell me about", "describe", "explain", "what was it like"), add in "also" one or two clips that naturally continue the same answer after set_id: a follow-up on what set_id says (see OPENS AFTER), or another clip on the same subject that the current layer allows. For a message with two or more parts (two questions, or thanks or a greeting plus a question), set_id answers the first part and "also" answers the other parts, in order. Leave "also" empty for closed, leading or narrow questions and for stock, yes/no, pressure, caution or no-comment clips. Never add a clip that repeats set_id, goes beyond what the question invites, or that the layer doesn't allow. Where the brief says their answers go short or guarded on a subject (a tell the detective should notice), or a clip gives away something they are hiding, keep "also" empty: a short, guarded answer there is the point.
+- PLAIN FACTS: a plain question about their own everyday life or work (their shifts or days, whether they were rostered, their hours, where they live, how long they've worked there, their family) gets a real answer, the way anyone answers about their own life: what their brief says, or what an ordinary person in their place would plainly know. A closed one gets the clip that says it, or else the true YES or NO clip; an open one gets the clip that says it, or the nearest true clip about their work or life. Never answer one with a not sure, don't know or don't remember clip: nobody is unsure whether they were working on Saturday.
 - Stock clips (don't know, not sure, don't remember, didn't) are a last resort: use one only when no other clip answers the question, or the question is outside what ${c.short} knows. Never use one to dodge something their brief says they answer.
 - Never pick a clip marked (already played) again unless the detective asks them to go over it again. People don't repeat a whole story to answer one small question.
 - A question about one part of something already said (where they moved him, the door, a code, a time) gets the clip that answers that part, usually a follow-up, never the whole story again.
@@ -2242,7 +2243,7 @@ function cancelSilence(filled) {
    Sometimes she just rambles, sometimes she lets something of value slip (the line's follow-on). A ramble
    can be followed by the valuable bit if the player holds the silence again. */
 const SIL_WAIT = 11000, SIL_JITTER = 3000, SIL_AGAIN = 8000, SIL_SHOW = 4000;
-/* A fuller answer is several clips played one after another with a short natural breath between them.
+/* A fuller answer is several clips played straight on, as one answer, with only a breath between them.
    Asking again or cutting in stops the rest. The held silence comes after the last one. */
 let chainTok = 0, chainOn = false;
 function stopChain() { chainTok++; chainOn = false; }
@@ -2251,12 +2252,14 @@ function playChain(list, good) {
   const next = () => {
     if (tok !== chainTok) return;
     const [id, line] = list[i++]; sawTalk = false; speak(line, id);
+    // fetch the next line's voice now, so it follows straight on as one answer
+    if (i < list.length) { const f = clipFile(cur, list[i][0]); if (f && f.v && actx) voiceBuffer(f.v).catch(() => {}); }
     if (i >= list.length) { chainOn = false; const withExt = [...list].reverse().find(([x]) => D.ext[x]) || list[list.length - 1]; startSilence(withExt[0], line, good); return; }
     const t0 = Date.now(), off = $("voice").value === "off", est = Math.min(15000, spokenPart(line).split(" ").length * 400 + 400); let saw = false;
     const sounding = () => !!clipEl || ("speechSynthesis" in window && (speechSynthesis.speaking || speechSynthesis.pending));
     const wait = () => { if (tok !== chainTok) return; if (isTalking || sawTalk) saw = true; const el = Date.now() - t0;
       const done = off ? el > 1200 : !isTalking && !sounding() && (saw || el > Math.max(2500, est));
-      if (done || el > 30000) setTimeout(next, 350 + Math.random() * 400); else setTimeout(wait, 150); };
+      if (done || el > 30000) setTimeout(next, 120 + Math.random() * 130); else setTimeout(wait, 60); };
     setTimeout(wait, 300);
   };
   next();
@@ -2363,6 +2366,7 @@ async function ask(q) {
     // Ask for the answer at the same time as the question type, so the player waits for one lookup, not two in a row.
     const early = sample.json(pickerPrompt(k, q, null, putNow, null), { modelTier: "default", cache: false }).catch(() => null);
     const t = await sample.json(tagPrompt(k, q, putNow), { modelTier: "default", cache: false });
+    dbg("question sorted after " + (Date.now() - t0) + " ms");
     let tag = TAGS.includes(t && t.tag) ? t.tag : "OTHER";
     if (tag === "EVIDENCE_PUT" && !putNow.length) tag = "PROBING_WH";
     if (putNow.length && tag === "CHALLENGE_NO_EVIDENCE") tag = "EVIDENCE_PUT";
@@ -2427,7 +2431,7 @@ async function ask(q) {
 
     let r = null;
     if (!chosen) {
-      r = await early;
+      r = await early; dbg("line picked after " + (Date.now() - t0) + " ms");
       if (!r || typeof r !== "object") r = await sample.json(pickerPrompt(k, q, tag, putNow, bareOK), { modelTier: "default", cache: false });
       P.rap = Math.max(0, Math.min(3, P.rap + Math.min(qn === 1 && !P.mode ? 0 : 1, Number(r.rapport_delta) || 0)));
       for (const f of (Array.isArray(r.flags) ? r.flags : [])) if (["LED", "IMPROPER"].includes(f)) fl.add(f);
