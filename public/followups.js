@@ -36,6 +36,7 @@ tess: [
   { id: "job", n: "Martin and her job", pts: [
     { id: "tf_job", t: "Four years working for Martin, running events", from: ["T_MARTIN"], q: [
       ["T_F_JOB_WHAT", "warm", "what her job involves", "Weddings, functions, the cellar door, bookings and deposits. The after-hours tours too."],
+      ["T_F_JOB_REL", "warm", "how she got on with Martin or what their relationship was like", "Really well. He was more a mate than a boss most days. He always backed me with the clients."],
       ["T_F_JOB_TOURS", "calm", "the after-hours tours", "Small groups after hours. I take them through the ferment room and do the gas safety talk. CO2 and all that."],
       ["T_F_JOB_LAST", "guarded", "when she last talked to Martin properly", "At the barbecue. Just work stuff.", { main: [1, 2] }],
       ["T_F_JOB_MOOD", "calm", "how Martin had been lately", "Stressed about the sale, I suppose. Vintage is always mad."] ] }

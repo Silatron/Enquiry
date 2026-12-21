@@ -117,10 +117,17 @@ select.full{width:100%;background:var(--panel);border:1px solid var(--line);font
 .stage{display:flex;flex-direction:column;align-items:center;gap:10px}
 .face{width:min(220px,56vw);height:auto;max-height:32vh;border-radius:24px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 /* between lines: the last frame holds with a slow breath, a little slower and softer while they think */
-.face.held{animation:breathe 4.2s ease-in-out infinite alternate;transform-origin:50% 70%}
-.thinking .face.held{animation-duration:2.8s;filter:brightness(.96)}
+.face.stage{position:relative;overflow:hidden;width:auto;height:min(32vh,calc(min(220px,56vw)*1.25));aspect-ratio:4/5;background:#cbbfae;transition:box-shadow .2s}
+.stage>img.still,.stage>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:transparent}
+.stage>video{opacity:0;transition:opacity .22s ease}
+.stage>video.shown{opacity:1}
+.stage:not(.live)>img.still,.stage>video.held{animation:breathe 4.2s ease-in-out infinite alternate;transform-origin:50% 70%}
+.thinking .stage:not(.live)>img.still,.thinking .stage>video.held{animation-duration:2.8s;filter:brightness(.96)}
+.face.stage.talking{box-shadow:0 0 0 4px rgba(255,255,255,.55),0 6px 24px rgba(0,0,0,.25)}
+#faceBox{position:relative}
+.startbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;font-size:1.05rem;padding:.8em 1.3em;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 @keyframes breathe{from{transform:scale(1)}to{transform:scale(1.014) translateY(-1px)}}
-@media (prefers-reduced-motion:reduce){.face.held{animation:none}}
+@media (prefers-reduced-motion:reduce){.stage>img.still,.stage>video.held{animation:none}.stage>video{transition:none}}
 .cap{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px;min-height:72px}
 .cap .act{font-style:italic;color:var(--soft);font-size:14px}
 .cap .say{font-size:18px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}

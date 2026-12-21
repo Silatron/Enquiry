@@ -11,6 +11,8 @@ await new Promise(r=>setTimeout(r,300));
 check("the interview with Tess is open straight away",!doc.getElementById("iv").hidden&&E.S.P.tess.inSession);
 check("Tess is on the People list",(E.S.known||[]).includes("tess"));
 check("the practice game skips the setup",E.S.phase==="open"&&E.S.pace==="quick"&&!!E.S.me);
+const sb=doc.querySelector(".startbtn");check("on a test link she waits for a Start tap, so her voice can play on a phone",!!sb);sb&&sb.click();
+check("tapping Start plays her greeting",!doc.querySelector(".startbtn")&&[...doc.querySelectorAll("#faceBox video")].some(v=>/T_GREET/.test(v.src)));
 check("her greeting is the first line",E.S.P.tess.hist.some(h=>h.t==="a"&&/GREET/.test(h.k)));
 check("the real saved game is untouched",w.localStorage.getItem("enquiry-case1-v1")===real&&!!w.localStorage.getItem("enquiry-case1-v1-try"));
 check("no page errors",!errs.length);if(errs.length)console.log(errs);

@@ -11,17 +11,18 @@ E.sample={json:async(p)=>{if(p.startsWith("You tag"))return {tag:"OPEN_TEDS",top
 await new Promise(r=>setTimeout(r,5400)); // the voice list fills once the page has waited for Claude
 check("a 'recorded' voice option appears once clips exist",[...doc.getElementById("voice").options].some(o=>o.value==="clips")&&doc.getElementById("voice").value==="clips");
 E.openEnquiry();E.startIV("tess","");
-const box=doc.getElementById("faceBox");let v=box.querySelector("video.clip");
+const box=doc.getElementById("faceBox");let v=[...box.querySelectorAll("video.clip")].find(x=>/T_GREET/.test(x.src));
 check("Tess's greeting plays her video",!!v&&/clips\/tess\/T_GREET\.mp4$/.test(v.src)&&played.some(s=>/T_GREET\.mp4$/.test(s)));
 await new Promise(r=>setTimeout(r,20)); // let photos.js swap the drawing for the photo
 const face=doc.getElementById("face");
-check("the photo is hidden while the video plays",face&&face.tagName==="IMG"&&face.style.display==="none");
-check("only the video shows, not a still photo as well",[...box.children].filter(c=>c.style.display!=="none").length===1);
+check("the face is one stage, not a separate photo that swaps out",face&&face.classList.contains("stage")&&box.children.length===1&&!box.querySelector("svg"));
+v.dispatchEvent(new w.Event("playing"));await new Promise(r=>setTimeout(r,90));
+check("the video fades in only once it is really playing",v.classList.contains("shown"));
 check("talking state is on while it plays",(v.dispatchEvent(new w.Event("play")),face.classList.contains("talking")));
 v.dispatchEvent(new w.Event("ended"));
-check("when it ends the video holds its last frame, and the photo stays hidden",box.querySelector("video.held")===v&&box.querySelectorAll("video").length===1&&doc.getElementById("face").style.display==="none");
+check("when it ends the video holds its last frame",box.querySelector("video.held")===v&&v.classList.contains("shown"));
 picks=[pk("T_BBQ")];await E.ask("Tell me about the barbecue");await new Promise(r=>setTimeout(r,50));
-check("a voice-only clip plays as audio, no new video",played.some(s=>/T_BBQ\.mp3$/.test(s))&&!box.querySelector("video.clip:not(.held)"));
+check("a voice-only clip plays as audio over her held frame",played.some(s=>/T_BBQ\.mp3$/.test(s))&&box.querySelectorAll("video.shown").length===1&&v.classList.contains("shown"));
 picks=[pk("T_MARTIN")];const before=played.length;await E.ask("What was Martin like?");await new Promise(r=>setTimeout(r,50));
 check("a line with no file plays nothing recorded",played.length===before);
 doc.getElementById("voice").value="off";picks=[pk("T_BBQ")];const b2=played.length;await E.ask("And the barbecue again?");await new Promise(r=>setTimeout(r,50));

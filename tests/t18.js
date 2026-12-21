@@ -15,8 +15,8 @@ const at=(min)=>{E.S.skip+=min-E.now();E.tick(true);};
  // ---- Owen
  E.startIV("owen","");
  let a=await Q("owen","How do you communicate with Martin?","OPEN_TEDS",[pk("O_CONTACT")]);check("Owen: contact answered",a.k==="O_CONTACT");
- check("picker sees new clips",/O_SHOES/.test(prompts[1]||"")&&/O_PRINT/.test(prompts[1]||"")&&/O_ROSTER/.test(prompts[1]||""));
- check("tagger told requests are not closed",/request to see, photograph or take something/.test(prompts[0]||""));
+ {const pp=prompts.find(x=>!x.startsWith("You tag"))||"";check("picker sees new clips",/O_SHOES/.test(pp)&&/O_PRINT/.test(pp)&&/O_ROSTER/.test(pp));}
+ check("tagger told requests are not closed",/request to see, photograph or take something/.test(prompts.find(x=>x.startsWith("You tag"))||""));
  a=await Q("owen","Do you text?","CLOSED_YN",[pk("O_YES")]);
  a=await Q("owen","Did you see him?","CLOSED_YN",[pk("O_NOMARTIN")]);
  a=await Q("owen","Can I see your shoes","CLOSED_YN",[pk("O_SHOES")]);check("request doesn't trigger curt ("+a.k+")",a.k==="O_SHOES");

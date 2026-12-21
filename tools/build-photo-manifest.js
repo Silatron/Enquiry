@@ -19,7 +19,7 @@ function list() {
   }
   // Recorded clips: public/clips/<person>/<CLIP_ID>.mp4 (talking face) or .mp3/.m4a (voice only).
   // Listed as clips[person][CLIP_ID] = { v: video } or { a: audio }; a video wins over audio.
-  out.clips = {};
+  out.clips = {}; out.stills = {};
   const CL = path.join(__dirname, "..", "public", "clips");
   let people = [];
   try { people = fs.readdirSync(CL, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name); } catch (e) {}
@@ -31,6 +31,8 @@ function list() {
       m[x[1]] = m[x[1]] || {}; if (isV) m[x[1]].v = f; else if (!m[x[1]].a) m[x[1]].a = f;
     }
     if (Object.keys(m).length) out.clips[who] = m;
+    // A still from the person's own video (clips/<person>/still.jpg) sits under the talking face, so it never shows an empty frame.
+    if (fs.existsSync(path.join(CL, who, "still.jpg"))) { out.stills = out.stills || {}; out.stills[who] = "clips/" + encodeURIComponent(who) + "/still.jpg"; }
   }
   return out;
 }

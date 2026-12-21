@@ -1598,40 +1598,56 @@ function stopVoice() { stopClip(); try { if (tts) tts.stop(); } catch (e) {} try
 /* Recorded clips. Drop public/clips/<person>/<CLIP_ID>.mp4 (talking face) or .mp3 (voice only) and the
    line plays that file; a line with no file falls back to Claude's or the phone's voice. */
 let clipEl = null;
-// After a line ends, the video stays on its last frame (with a slow breath) until the next line
-// starts, so the face never cuts back to a still photo. Only that one frame is kept.
-let heldEl = null;
-function releaseVideo(v) { try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} v.remove(); }
-function dropHeld() { if (heldEl) { releaseVideo(heldEl); heldEl = null; } }
+/* The face stage. Underneath sits a still taken from the person's own video (same framing,
+   same room), and on top two video players take turns. The next line loads in the hidden
+   player and only fades in over the current one once its first frame is really on screen,
+   so the face never goes black, empty or back to a different photo. After a line ends, that
+   last frame stays up with a slow breath until the next line fades in over it. */
+let stage = null;
+function faceStill(k) { return (((window.PHOTO_FILES || {}).stills) || {})[k] || ""; }
+function hasVideo(k) { const c = ((window.PHOTO_FILES || {}).clips || {})[k] || {}; return Object.values(c).some(f => f && f.v); }
+function buildFace(k) {
+  const box = $("faceBox"); dropStage();
+  if (!hasVideo(k)) { box.innerHTML = faceSVG(k); return; }
+  const st = faceStill(k) || (((window.PHOTO_FILES || {}).people) || {})[k] || "";
+  box.replaceChildren();
+  const w = el("div", "face stage"); w.id = "face"; w.setAttribute("role", "img"); w.setAttribute("aria-label", C.PEOPLE[k].n);
+  if (st) { const still = el("img", "still"); still.src = st; still.alt = ""; w.append(still); }
+  const v = [0, 1].map(() => { const m = el("video", "clip"); m.playsInline = true; m.setAttribute("playsinline", ""); m.preload = "auto"; w.append(m); return m; });
+  box.append(w); stage = { k, w, v, front: -1 };
+}
+function releaseVideo(m) { try { m.pause(); m.removeAttribute("src"); m.load(); } catch (e) {} }
+function dropStage() { if (stage) { for (const m of stage.v) releaseVideo(m); stage = null; } }
+// kept for older callers: leaving an interview lets go of every video
+function dropHeld() { dropStage(); }
 function clipFile(k, id) { const c = ((window.PHOTO_FILES || {}).clips || {})[k]; return c && id ? c[id] || null : null; }
-function stopClip(hold) {
+function stopClip() {
   const m = clipEl; if (!m) return; clipEl = null;
   try { m.pause(); } catch (e) {}
-  if (m.tagName === "VIDEO") {
-    // Phones (iPhone Safari above all) keep a removed video's buffers until its source is cleared,
-    // so every video that goes is emptied first; a long interview can't run them out of memory.
-    if (hold && m.isConnected) { dropHeld(); heldEl = m; m.classList.add("held"); m.style.display = "block"; }
-    else { releaseVideo(m); if (!heldEl) { const f = $("face"); if (f) f.style.display = ""; } }
-  }
+  // a video on the stage stays on its last frame; a voice-only clip just stops
+  if (stage && stage.v.includes(m)) { if (m.classList.contains("shown")) m.classList.add("held"); else releaseVideo(m); }
   talking(false);
 }
+function showOnStage(m) {
+  if (!stage || clipEl !== m || m.classList.contains("shown")) return;
+  const i = stage.v.indexOf(m), old = stage.front >= 0 && stage.front !== i ? stage.v[stage.front] : null;
+  m.style.zIndex = "2"; if (old) old.style.zIndex = "1";
+  m.classList.remove("held"); m.classList.add("shown"); stage.front = i; stage.w.classList.add("live");
+  if (old) setTimeout(() => { if (stage && stage.front === i) { old.classList.remove("shown", "held"); old.style.zIndex = "0"; releaseVideo(old); } }, 300);
+}
 function playClip(file, fallback) {
-  stopClip();
-  const box = $("faceBox"), face = $("face"); let m;
-  if (file.v && box) {
-    m = el("video"); m.className = "face photo clip"; m.src = file.v; m.playsInline = true; m.setAttribute("playsinline", ""); m.preload = "auto";
-    if (face && face.tagName === "IMG") m.poster = face.src;
-    m.style.cssText = "object-fit:cover;aspect-ratio:4/5;background:#222;display:block";
-    const w = (face && face.offsetWidth) || (heldEl && heldEl.offsetWidth) || 200;
-    m.style.width = w + "px"; if (face) face.style.display = "none";
-    // Keep showing the last frame until the new line is actually playing, then swap.
-    if (heldEl) { m.poster = ""; m.style.display = "none"; m.onplaying = () => { if (clipEl === m && m.style.display === "none") { m.style.display = "block"; dropHeld(); } }; }
-    box.insertBefore(m, heldEl || face || null);
+  stopClip(); let m;
+  if (file.v && stage) {
+    const i = stage.front === 0 ? 1 : 0; m = stage.v[i];
+    m.classList.remove("shown", "held"); m.style.zIndex = "3"; m.src = file.v;
+    // show it only once a real frame is painted, never an empty player
+    const ready = () => { if (m.requestVideoFrameCallback) m.requestVideoFrameCallback(() => showOnStage(m)); else setTimeout(() => showOnStage(m), 60); };
+    m.onplaying = ready;
   } else if (file.a) { m = clipAudio || (clipAudio = new Audio()); m.src = file.a; }
   else return fallback();
   clipEl = m;
   m.onplay = () => { if (clipEl === m) talking(true); };
-  m.onended = () => { if (clipEl === m) stopClip(true); };
+  m.onended = () => { if (clipEl === m) stopClip(); };
   m.onerror = () => { if (clipEl === m) { stopClip(); fallback(); } };
   const pr = m.play(); if (pr && pr.catch) pr.catch(() => { if (clipEl === m) { stopClip(); fallback(); } });
 }
@@ -1696,7 +1712,7 @@ $("mic").addEventListener("click", () => {
 
 /* ---------- interview screen ---------- */
 function sys(t) { const d = el("div", "sysline", t); $("sysbox").replaceChildren(d); }
-function startIV(k, mode) {
+function startIV(k, mode, opts) {
   const P = S.P[k], c = C.PEOPLE[k];
   const free = !mode && freeChat(k);
   if (!free) { if (left() < 1) return toast("No team hours left for an interview."); spend(1, (mode === "pretext" ? "Driving arrest: " : mode === "arrest" ? "Arrest and interview: " : "Interview: ") + c.short); }
@@ -1709,12 +1725,17 @@ function startIV(k, mode) {
   if (mode === "arrest") { P.cautionGiven = true; P.status = "SUSPECT"; S.craft += 2; S.craftLog.push([c.short, "Caution given on arrest", 2]); first = CLIP[k][c.ids.caut[0]]; }
   else first = CLIP[k][P.lawyer && c.ids.greetLaw ? c.ids.greetLaw : c.ids.greet];
   if (first) { P.hist.push({ t: "a", x: first.line, k: first.id }); P.mood = moodOf(first.mood); addPoints(k, first.id, 0, false); }
-  dropHeld();
-  $("iv").hidden = false; $("faceBox").innerHTML = faceSVG(k);
+  $("iv").hidden = false; buildFace(k);
   save(); renderIV();
   { const n = Object.keys((((window.PHOTO_FILES || {}).clips || {})[k]) || {}).length;
     if (n) sys(c.short + " has a recorded voice for " + n + " lines in this test, with the Replay button to hear a line again. Other lines use the phone's voice." + ($("voice").value === "off" ? " Voice is off: turn it on at the top to hear it." : "")); }
-  if (first) speak(first.line, first.id);
+  // A phone only plays sound after a tap, so when nothing was tapped to get here (a test link), she waits for Start.
+  if (first) { if (opts && opts.wait) waitForStart(() => speak(first.line, first.id)); else speak(first.line, first.id); }
+}
+function waitForStart(go) {
+  const b = el("button", "btn startbtn", "Start interview");
+  b.onclick = () => { b.remove(); try { unlockPhoneVoice(); } catch (e) {} go(); };
+  $("faceBox").append(b);
 }
 function endIV() {
   if (busy) return; cancelSilence(false); stopVoice(); dropHeld();
@@ -1905,7 +1926,7 @@ ${clips}
 
 HOW TO CHOOSE
 - Only pick a clip whose "when" fits the current layers, rapport and what has been shown. Higher-layer clips need their trigger.
-- FOLLOW-UP clips ("Follow-up on ...") answer a question that digs into something ${c.short} has already said: how they know a time, who else was there, where exactly, what happened next. When the question digs into something they said, pick the matching follow-up clip, not a stock clip. If several fit, pick the one that answers exactly what was asked.
+- FOLLOW-UP clips ("Follow-up on ...") answer a question that digs into something ${c.short} has already said: how they know a time, who else was there, where exactly, what happened next. When the question digs into something they said, pick the matching follow-up clip, not a stock clip. If several fit, pick the one that answers exactly what was asked. Never pick a follow-up that answers a different question from the one asked (for example, a question about how they got on with someone never gets a clip about what their job involves).
 - Stock clips (don't know, not sure, don't remember, didn't) are a last resort: use one only when no other clip answers the question, or the question is outside what ${c.short} knows. Never use one to dodge something their brief says they answer.
 - Never pick a clip marked (already played) again unless the detective asks them to go over it again. People don't repeat a whole story to answer one small question.
 - A question about one part of something already said (where they moved him, the door, a code, a time) gets the clip that answers that part, usually a follow-up, never the whole story again.
@@ -1919,10 +1940,13 @@ HOW TO CHOOSE
 - The bare YES and NO clips only when bare_yes_no_allowed is true; otherwise a clip that names the fact, or a WHAT clip if the question was unclear.
 
 LIVE STATE
-turn_classification: ${tag}
+${tag ? `turn_classification: ${tag}
 Rule for this tag: ${TAGRULE[tag]}
 consecutive_closed_count: ${P.closedRun}
-bare_yes_no_allowed: ${bareOK ? "true" : "false"}
+bare_yes_no_allowed: ${bareOK ? "true" : "false"}` : `turn_classification: decide it yourself from the new question, using these rules:
+${TAGS.map(x => "- " + TAGRULE[x]).join("\n")}
+consecutive_closed_count: ${P.closedRun} before this question (one more if this question is a closed yes/no question)
+bare_yes_no_allowed: only if this question is a clear, closed yes/no question`}
 rapport: ${P.rap} (0 to 3)
 pressure: ${P.pre} of ${c.plim}
 story_layers: ${Object.entries(P.lay).map(([n, v]) => n + " layer " + v + " of " + c.lay[n]).join(", ") || "no lie layers"}
@@ -2070,6 +2094,8 @@ async function ask(q) {
   $("act").textContent = THINK[Math.floor(Math.random() * THINK.length)]; $("say").textContent = ""; $("coachline").textContent = "";
   let said = null, setId = "";
   try {
+    // Ask for the answer at the same time as the question type, so the player waits for one lookup, not two in a row.
+    const early = sample.json(pickerPrompt(k, q, null, putNow, null), { modelTier: "default", cache: false }).catch(() => null);
     const t = await sample.json(tagPrompt(k, q, putNow), { modelTier: "default", cache: false });
     let tag = TAGS.includes(t && t.tag) ? t.tag : "OTHER";
     if (tag === "EVIDENCE_PUT" && !putNow.length) tag = "PROBING_WH";
@@ -2135,7 +2161,8 @@ async function ask(q) {
 
     let r = null;
     if (!chosen) {
-      r = await sample.json(pickerPrompt(k, q, tag, putNow, bareOK), { modelTier: "default", cache: false });
+      r = await early;
+      if (!r || typeof r !== "object") r = await sample.json(pickerPrompt(k, q, tag, putNow, bareOK), { modelTier: "default", cache: false });
       P.rap = Math.max(0, Math.min(3, P.rap + Math.min(qn === 1 && !P.mode ? 0 : 1, Number(r.rapport_delta) || 0)));
       for (const f of (Array.isArray(r.flags) ? r.flags : [])) if (["LED", "IMPROPER"].includes(f)) fl.add(f);
       if (r.adopted && typeof r.adopted === "string") { P.adopted.push(r.adopted.slice(0, 60) + " (Q" + qn + ")"); fl.add("LED"); }
@@ -2256,7 +2283,7 @@ function start(data) {
   setInterval(() => tick(false), 5000);
   setInterval(renderClock, 1000);
   connectClaude();
-  if (tryK) { startIV(tryK, ""); toast("Test link: a fresh practice game, straight into this interview. Your real game is kept separately."); }
+  if (tryK) { startIV(tryK, "", { wait: true }); toast("Test link: a fresh practice game, straight into this interview. Your real game is kept separately."); }
 }
 window.__enquiry = { get S() { return S; }, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), skip, set sample(s) { sample = s; } };
 const hot = window.claude && window.claude.hot;
