@@ -54,6 +54,24 @@
       follows_point: followsPoint(p, q)
     }, caution(l));
   }
+  /* Ways a player might ask for each line (public/asks.js). The question is compared with each wording,
+     word by word, with rarer words counting for more, and the closest wording wins. */
+  const LIGHT = new Set("a an the to of at on in is are was were be been am do does did done so um uh like just really please hey hi well oh".split(" "));
+  const atoks = t => String(t || "").toLowerCase().replace(/\([^)]*\)/g, " ").replace(/[^a-z0-9' ]/g, " ").split(/\s+/).filter(w => w && !LIGHT.has(w)).map(stem).filter(Boolean);
+  let IDX = null;
+  function askIndex() {
+    if (IDX) return IDX;
+    const A = window.ASKS || {}, df = new Map(), docs = [];
+    for (const who in A) for (const id in A[who]) for (const a of A[who][id]) { const t = [...new Set(atoks(a))]; docs.push({ id, t }); for (const w of t) df.set(w, (df.get(w) || 0) + 1); }
+    const N = docs.length || 1, idf = w => Math.log(1 + N / (df.get(w) || 0.5));
+    for (const d of docs) d.n = Math.sqrt(d.t.reduce((s, w) => s + idf(w) ** 2, 0)) || 1;
+    return (IDX = { docs, idf });
+  }
+  function askScores(q) {
+    const { docs, idf } = askIndex(), qt = [...new Set(atoks(q))], qn = Math.sqrt(qt.reduce((s, w) => s + idf(w) ** 2, 0)) || 1, best = {};
+    for (const d of docs) { let dot = 0; for (const w of qt) if (d.t.includes(w)) dot += idf(w) ** 2; const sc = dot / (qn * d.n); if (sc > (best[d.id] || 0)) best[d.id] = sc; }
+    return best;
+  }
   function pickJSON(p) {
     const q = section(p, "NEW QUESTION FROM THE DETECTIVE", "YOUR JOB"), l = q.toLowerCase();
     const tagv = (section(p, "turn_classification:", "\n") || "").trim();
@@ -80,6 +98,10 @@
       if (s > bs) { bs = s; best = c; }
     }
     let id = best && bs >= 0.9 ? best.id : null;
+    // a close match to one of the written ways of asking beats the word count above
+    { const sc = askScores(q); let bi = null, bv = 0;
+      for (const c of clips) { const v = (sc[c.id] || 0) - (c.played && !again ? 0.25 : 0); if (v > bv) { bv = v; bi = c.id; } }
+      if (bi && bv >= 0.42) id = bi; }
     if (/They were cautioned last turn/.test(p) && /understand|go on|carry on|continue|ok to|happy to/.test(l)) id = (clips.find(c => /CAUT_PROC/.test(c.id)) || {}).id || id;
     if (/anything (else|more)|is there (anything|something)/.test(l) && !(best && /^Follow-up on/.test(best.when) && bs >= 2)) id = (clips.find(c => /_ALL_/.test(c.id) && !c.played) || clips.find(c => /_ALL_/.test(c.id)) || {}).id || id;
     if (!id && /\b(martin|him|he)\b/.test(l)) id = (clips.find(c => /about Martin/i.test(c.when) && !c.played) || {}).id;

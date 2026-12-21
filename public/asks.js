@@ -1,0 +1,51 @@
+/* The Enquiry: ways a player might ask for each line, used when the game matches questions on the
+   phone itself, with no server. Each line lists a few typical wordings; the phone compares the
+   player's question with these, so it doesn't have to guess from the line's own words.
+   Written by hand. Add more wordings here when a test shows a question going to the wrong line. */
+window.ASKS = {
+tess: {
+  T_ST_DAY: ["how are you", "how are you doing", "how are you holding up", "how is your day", "how have you been", "are you ok", "you alright", "how are you feeling", "how are you coping"],
+  T_ST_JOB: ["what do you do", "what is your job", "what is your role", "where do you work", "what do you do for work", "what is your position at the winery", "what do you do at kale estate"],
+  T_ST_WORK: ["what is it like working there", "do you like your job", "tell me about your work", "do you enjoy working at the winery", "how do you find working there", "what is the team like"],
+  T_ST_ME: ["tell me about yourself", "who do you live with", "are you married", "what is your husband's name", "do you have a family", "tell me about your home life", "do you have kids", "tell me about callum", "do you have any pets", "where do you live"],
+  T_ST_WHY: ["i am here because of martin's death", "we are looking into what happened to martin", "i want to ask you some questions about martin", "i am investigating martin's death", "the reason i am here is martin"],
+  T_ST_THANKS: ["thanks that is all for now", "thank you for your time", "that is all i need", "thanks tess", "we are done for now", "i appreciate your help"],
+  T_ST_OFF_1: ["did you watch the rugby", "what do you think of the weather", "who will win the cricket", "did you see the news", "what is your favourite movie", "how about the all blacks", "seen any good shows lately"],
+  T_ST_OFF_3: ["how much do you earn", "how old are you", "who did you vote for", "are you happy in your marriage", "what is your religion"],
+  T_MARTIN: ["tell me about martin", "what was martin like", "what was he like as a boss", "describe martin", "what kind of person was martin", "what was he like to work for", "tell me about your boss"],
+  T_F_JOB_REL: ["how did you get on with martin", "tell me about your relationship with martin", "what was your relationship like", "were you close to martin", "did you get along with him", "how was your relationship with your boss"],
+  T_F_JOB_WHAT: ["what does your job involve", "what do you do day to day", "what are your duties", "what does an events manager do", "what are you responsible for"],
+  T_F_JOB_TOURS: ["tell me about the tours", "what are the after hours tours", "do you run tours", "do you take people into the ferment room", "do you do the gas safety talk"],
+  T_F_JOB_LAST: ["when did you last talk to martin", "when did you last speak to him", "when was the last time you talked to martin properly", "what did you last talk about"],
+  T_F_JOB_MOOD: ["how had martin been lately", "was martin stressed", "how was martin recently", "had he been worried about anything", "what was his mood like"],
+  T_BBQ: ["tell me about friday night", "tell me about the barbecue", "walk me through the barbecue", "what happened at the barbecue", "what happened on friday night", "tell me about the staff do", "describe the evening", "was there any trouble at the barbecue", "how was the barbecue"],
+  T_F_SHOUT_TIME: ["what time was the argument", "when did nadia have a go at him", "how do you know it was about nine", "what time did the shouting start"],
+  T_F_SHOUT_WHO: ["who else heard it", "who else was there", "who was at the barbecue", "who heard the argument", "who saw nadia shouting"],
+  T_F_SHOUT_REACT: ["how did martin react", "what did martin say to nadia", "what was the shouting about", "what did martin do after nadia had a go", "what was the argument about"],
+  T_F_JORDY_TIME: ["when did jordy leave", "what time did jordy go", "when did jordy head off"],
+  T_F_JORDY_HOW: ["how do you know jordy left", "how do you know he went", "did you see jordy leave"],
+  T_F_TIDY: ["who did the tidying up", "what did tidying up involve", "who helped clean up", "who stayed to pack up"],
+  T_L1: ["what time did you leave", "when did you leave", "when did you head off", "where did you go after the barbecue", "what time did you go home", "when did you leave the winery", "what did you do on friday night after the barbecue"],
+  T_AFTER: ["what did you do after you left", "tell me about after you left", "what happened after you left the barbecue", "walk me through the rest of your night", "tell me what you did for the rest of the night"],
+  T_F_LEFT_HOW: ["how do you know it was ten past ten", "how are you sure of the time you left", "how do you know what time you left"],
+  T_F_LEFT_MARTIN: ["where was martin when you left", "what was martin doing when you left", "did you see martin before you left", "where was he when you went"],
+  T_F_LEFT_ROUTE: ["which way did you drive", "what route did you take home", "which way did you go home", "what road did you take"],
+  T_F_LEFT_PASS: ["did you see anyone on the road", "did you pass anyone", "did you see any cars on the way home", "did anyone see you"],
+  T_F_HOME_TIME: ["what time did you get home", "when did you get home", "when did you arrive home"],
+  T_F_HOME_HOW: ["how do you know what time you got home", "how are you sure when you got home"],
+  T_F_HOME_DID: ["what did you do when you got home", "what did you do at home", "what happened when you got home"],
+  T_F_HOME_WATCH: ["what did you watch", "what was on tv", "what show were you watching"],
+  T_F_BED_TIME: ["what time did you go to bed", "when did you go to sleep", "when did you go to bed"],
+  T_F_DOG_TIME: ["when did you let the dog out", "what time did you let biscuit out"],
+  T_F_DOG_WHERE: ["where did you find the dog", "where was biscuit", "where did biscuit go"],
+  T_CAMS: ["are there cameras at the winery", "does the winery have cctv", "tell me about the cameras", "does the back camera work", "is the camera recording", "where are the cameras"],
+  T_STEER_N: ["who might have wanted to hurt martin", "did martin have any enemies", "did anyone have a problem with martin", "who would want to harm him", "has anyone fallen out with martin"],
+  T_STEER_O: ["tell me about owen", "what is owen like", "who else was around", "was owen around that night", "does owen have money problems"],
+  T_HELPS: ["was owen there that night", "do you think owen did it", "could it have been owen", "was nadia angry enough to do something"],
+  T_PANEL: ["do you know anything about the fan", "do you know the panel code", "who has the code for the gas panel", "did you touch the alarm", "who can turn the fan off"],
+  T_MONEY_1: ["tell me about the money", "what is the events account", "where did the deposits go", "tell me about ashby events"],
+  T_DOG_1: ["what did you do with the dog", "tell me about biscuit", "why did you go out late", "callum says you went out"],
+  T_LIGHT_1: ["is your headlight out", "does your car have a headlight out", "tell me about your headlight", "what car do you drive"],
+  T_ALL_1: ["is there anything else", "anything else you can tell me", "is there anything i have not asked", "anything more"]
+}
+};

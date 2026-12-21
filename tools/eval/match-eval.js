@@ -3,7 +3,7 @@
 const {JSDOM}=require("jsdom");const fs=require("fs");const path=require("path");
 const pub=path.join(__dirname,"..","..","public")+"/";
 const html=fs.readFileSync(pub+"index.html","utf8").replace(/<script src="([\w\/.-]+\.js)"><\/script>/g,(m,f)=>f==="claude-shim.js"?"<script>"+fs.readFileSync(pub+"offline.js","utf8")+"</script>":f==="photos/manifest.js"?"<script>window.PHOTO_FILES={scene:{},people:{},detective:{},evidence:{},clips:{}}</script>":"<script>"+fs.readFileSync(pub+f,"utf8")+"</script>").replace(/<link[^>]+>/g,"");
-const set=JSON.parse(fs.readFileSync(path.join(__dirname,"tess-questions.json"),"utf8"));
+const file=process.argv[2]||"tess-questions.json";const set=JSON.parse(fs.readFileSync(path.join(__dirname,file),"utf8"));
 const dom=new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://example.test/"});
 const w=dom.window,E=w.__enquiry;
 (async()=>{
@@ -19,7 +19,7 @@ const w=dom.window,E=w.__enquiry;
     const id=r&&r.set_id;const good=ok.includes(id)||(id&&E.family(id)&&ok.some(o=>E.family(o)===E.family(id)));
     if(good)hit++;else miss.push([q,id,ok[0]]);
   }
-  console.log(`offline word matching: ${hit} of ${set.length} right (${Math.round(100*hit/set.length)}%)`);
+  console.log(file+`: offline matching: ${hit} of ${set.length} right (${Math.round(100*hit/set.length)}%)`);
   for(const m of miss)console.log("  miss:",m[0],"->",m[1],"(wanted",m[2]+")");
   process.exit(0);
 })();
