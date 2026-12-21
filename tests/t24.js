@@ -38,7 +38,7 @@ const alerted=(S,re)=>S.alerts.some(a=>re.test(JSON.stringify(a)));
    E.startIV("owen","");
    const chip=[...doc.querySelectorAll("#ivChips .chip")].find(c=>/no caution given/.test(c.textContent));
    check("interview chip shows the taint reason",!!chip);
-   const pv=doc.createElement("div");E.viewPeople(pv);check("people tab has a mark button",/Mark as person of interest/.test(pv.textContent));
+   S.pinned.push("STAFF");const pv=doc.createElement("div");E.viewPeople(pv);check("people tab has a mark button",/Mark as person of interest/.test(pv.textContent));
  }
  { const {E,S,doc}=game(false);
    S.pinned.push("GATE","SERVO");S.clashes=[{a:"GATE",b:"SERVO",why:""}];

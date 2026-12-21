@@ -41,6 +41,19 @@ Sat 07:50  ALARM MUTE EXPIRED. ALARM: CO2 HIGH (floor 3.2%)
 Sat 07:56  Alarm cleared, level below set point (floor 1.3%)
 
 Estate record sent with it: "Panel manager code holders, this vintage: M. Kale, T. Haddon, N. Kerr." Switching the fan on needs no code; switching it off or muting the alarm does.`, brief: "Gas panel log: 23:50 Friday alarm muted 8 h by manager override; 23:51 extraction fan OFF with the manager code; CO2 rising from 00:00; 07:42 Saturday fan ON by hand; 07:50 mute expired. The log names no one. Estate record: manager code holders this vintage are M. Kale, T. Haddon, N. Kerr.", tl: [T("Fri 23:50", "Alarm muted 8 h with the manager code"), T("Fri 23:51", "Extraction fan switched off with the manager code"), T("Sat 00:20", "Floor CO2 3%"), T("Sat 00:45", "Floor CO2 8%"), T("Sat 07:42", "Fan switched on by hand"), T("Sat 07:50", "Alarm mute expired")] },
+  STAFF: { n: "Staff list and sign-in book", src: "Kale Estate office", text: `STAFF ON THE BOOKS
+Martin Kale, owner and winemaker
+Nadia Kerr, winemaker
+Tess Haddon, events and cellar door manager
+Jordy Mason, cellar hand (vintage)
+Owen Lisle, vineyard hand (part-time)
+
+STAFF SIGN-IN BOOK, FRIDAY
+06:48  N. Kerr
+07:29  J. Mason
+08:02  O. Lisle
+09:15  T. Haddon
+Nobody signed out. Written across the bottom of the page: "Staff BBQ 5.30, cellar door. All welcome!"`, brief: "Staff list and Friday sign-in book: Nadia Kerr, Jordy Mason, Owen Lisle and Tess Haddon all signed in on Friday morning. Nobody signed out. Staff barbecue from 17:30 at the cellar door.", tl: [] },
   GATE: { n: "Gate log", src: "Estate gate keypad", text: `KALE ESTATE – GATE ACCESS LOG – Thu 00:00 to Sat 08:00
 Entry codes are personal to each holder. Exits are logged by sensor.
 Thu 07:29  ENTRY  Code 11  J. Mason
@@ -259,7 +272,8 @@ const ENQ = [
   { id: "GPHONE", n: "Phone records: Grant Whitfield", h: 3, d: 24, ap: "phone", who: "grant" },
   { id: "GTRAVEL", n: "Travel check: Grant Whitfield", h: 1, d: 12 },
   { id: "HUNT", n: "Permit check: night shooting", h: 1, d: 4 },
-  { id: "LICENCE", n: "Licence check", h: 0, d: 0, why: "Free and instant." }
+  { id: "LICENCE", n: "Licence check", h: 0, d: 0, why: "Free and instant." },
+  { id: "STAFF", n: "Staff list and sign-in book", h: 1, d: 1 }
 ];
 
 /* Duty boss grounds: which board codes count toward each approval. */

@@ -20,7 +20,7 @@ check("buyer's text is on Martin's phone",/You'll regret this, Martin/.test(C.DO
 check("spotlight is in the door-knock",/spotlight/.test(C.DOCS.DOORKNOCK.text));
 S.pinned.push("MONEY","MPHONE");S.seenDocs.push("DOORKNOCK");
 check("raised once read",E.herringRaised("leigh")&&E.herringRaised("grant")&&E.herringRaised("hunter"));
-S.file.finding="tess";const v=doc.createElement("div");E.viewFile(v);
+S.skip+=180;S.file.finding="tess";const v=doc.createElement("div");E.viewFile(v); // Leigh is known once told as next of kin, Sat 10:00
 check("file offers them as people to rule out",/Grant Whitfield/.test(v.textContent)&&/The 4WD with the spotlight/.test(v.textContent)&&/Leigh Morgan/.test(v.textContent));
 check("each herring has two sources to rule it out",["leigh","grant","hunter"].every(id=>C.PARTS.find(p=>p.id===id).src.length===2));
 check("Leigh has a clip for the policy",dom.window.CASE_DATA.clips.leigh.some(c=>c.id==="L_POLICY"));
