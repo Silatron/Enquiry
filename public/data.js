@@ -1,5 +1,15 @@
 /* Generated from the Case 1 Doc tabs (Character prompts, Clip scripts). */
 window.CASE_DATA={"clips":{"tess":[
+{"id": "T_ST_DAY", "mood": "tired", "line": "(turns the mug in her hands) Honestly? Not great. I keep picking up my phone like he's going to text. But I'm okay. Thanks for asking.", "when": "Small talk: asked how she is, how she's holding up or how her day is going"},
+{"id": "T_ST_DAY_2", "mood": "tired", "line": "Still pretty wrecked, to be honest. But I want to help.", "when": "Small talk: asked how she is again, after T_ST_DAY has played"},
+{"id": "T_ST_JOB", "mood": "polite", "line": "I'm the events and cellar door manager at Kale Estate. Weddings, tastings, the after-hours tours. Four years now.", "when": "Small talk: asked what her job is or what she does"},
+{"id": "T_ST_WORK", "mood": "warm", "line": "I love it, mostly. It's a small team, everyone mucks in. Vintage is mad busy, but the weddings are the fun part.", "when": "Small talk: asked what it's like working there, or to tell you about her work"},
+{"id": "T_ST_ME", "mood": "warm", "line": "(small smile) Not much to tell. Me and Callum, and Biscuit, our old dog. She's fourteen and deaf as a post.", "when": "Small talk: asked about herself, her home life or her family"},
+{"id": "T_ST_WHY", "mood": "shaken", "line": "Okay. Whatever you need. I just keep thinking someone should have been there.", "when": "The detective says why they are there or what the interview is for, and asks nothing else"},
+{"id": "T_ST_THANKS", "mood": "polite", "line": "That's okay. Ring me if you need anything else.", "when": "The detective thanks her or says that's all for now"},
+{"id": "T_ST_OFF_1", "mood": "tired", "line": "(small smile) Sorry, I'm not really up for small talk today. Can we just talk about Martin?", "when": "A question with nothing to do with the case or her life: sport, the weather, the news, the detective's own life"},
+{"id": "T_ST_OFF_2", "mood": "guarded", "line": "I don't think that's going to help you, is it? Ask me whatever you need about Friday.", "when": "A question with nothing to do with the case or her life, asked again"},
+{"id": "T_ST_OFF_3", "mood": "guarded", "line": "I'd rather not get into that, if that's okay.", "when": "A personal question that isn't the detective's business and has nothing to do with the case"},
 {"id":"T_GREET","mood":"shaken","line":"(sits, both hands round a mug) Hi. Sorry, I've barely slept. Can I get you a tea or anything?","when":"First line, no lawyer"},
 {"id":"T_GREET_LAW","mood":"guarded","line":"(glances at her lawyer) I've had some advice. I'll listen to what you've got.","when":"First line, lawyer present"},
 {"id":"T_BBQ","mood":"warm","line":"(wraps her hands round the mug) It was a nice night, mostly. The whole team was there. Then about nine Nadia had a go at Martin in front of everyone: \"You sell this place to a corporate and you'll kill everything we built.\" It went pretty quiet after that. Jordy slipped off early, I helped tidy up, and I left about ten past ten.","when":"Open question about the barbecue, any layer"},

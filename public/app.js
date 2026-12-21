@@ -1817,7 +1817,7 @@ const TAGRULE = {
   LEADING: "LEADING: if a clip exists for agreeing with or correcting a suggestion, use it; otherwise pick a guarded or stock clip. Never pick a clip that reveals more because of a suggestion.",
   CHALLENGE_NO_EVIDENCE: "CHALLENGE_NO_EVIDENCE: pressure has gone up. Pick the pressure clip for the new pressure, or a defensive stock clip. Nothing new.",
   EVIDENCE_PUT: "EVIDENCE_PUT: react to what the items actually show. If an item is the trigger for a clip at the next layer, pick that clip.",
-  OTHER: "OTHER: no question was asked (a greeting, small talk, an introduction or the reason for the visit). Pick a clip only if it is a natural reply to exactly that, such as their greeting. Otherwise return NONE: never a don't-know, not-sure or what clip."
+  OTHER: "OTHER: no question was asked (a greeting, small talk, an introduction or the reason for the visit). Pick a clip only if it is a natural reply to exactly that, such as their greeting or a small-talk clip (ids with _ST_). Otherwise return NONE: never a don't-know, not-sure or what clip."
 };
 function recent(k, n) { const nm = C.PEOPLE[k].short.toUpperCase(); return S.P[k].hist.slice(-n).map(h => h.t === "q" ? "DETECTIVE: " + h.x : h.t === "a" ? nm + ": " + h.x : h.t === "e" ? "[Detective shows evidence] " + h.x : "").filter(Boolean).join("\n"); }
 // Everything above this line in a prompt is the same every time for that person, so the server asks Claude to cache it.
@@ -1899,6 +1899,8 @@ HOW TO CHOOSE
 - TOLD clips only when the detective asks the same question again, in nearly the same words. A different question on the same subject is a new question: answer it.
 - A plain question about something their brief says they will tell you (when they last spoke, whether he seemed off, how the alarm is muted) gets the clip that answers it, not a bare yes or no and not a clip about something else.
 - A request to see, photograph or take something (shoes, boots, phone, car) gets the clip that answers that request if there is one, never a don't-know or WHAT clip.
+- Small talk (how they are, how their day is, their job, their work, their home life) gets the matching small-talk clip (ids with _ST_), never a don't-know clip.
+- A question with nothing to do with the case or their life (sport, the weather, the news, the detective's own life) gets a polite brush-off clip (ids with _OFF_), never a don't-know clip.
 - WHAT clips only when the question is garbled or could mean two things. A clear question that no clip answers gets a not-sure or don't-know clip, never WHAT.
 - The bare YES and NO clips only when bare_yes_no_allowed is true; otherwise a clip that names the fact, or a WHAT clip if the question was unclear.
 
@@ -1963,7 +1965,7 @@ function needMet(k, id) {
   return true;
 }
 function curClip(k) { const c = C.PEOPLE[k], P = S.P[k]; for (const n of Object.keys(c.cur)) { const id = c.cur[n][P.lay[n]]; if (id && CLIP[k][id] && needMet(k, id)) return id; } return null; }
-function family(id) { if (/_F_/.test(id)) return null; if (/DUNNO/.test(id)) return "dunno"; if (/NOTSURE/.test(id)) return "notsure"; if (/NOREM|DIDNT/.test(id)) return "norem"; if (/TOLD/.test(id)) return "told"; if (/WHAT/.test(id)) return "what"; if (/_ALL_/.test(id)) return "all"; return null; }
+function family(id) { if (/_F_/.test(id)) return null; if (/DUNNO/.test(id)) return "dunno"; if (/NOTSURE/.test(id)) return "notsure"; if (/NOREM|DIDNT/.test(id)) return "norem"; if (/TOLD/.test(id)) return "told"; if (/WHAT/.test(id)) return "what"; if (/_ALL_/.test(id)) return "all"; if (/_OFF_/.test(id)) return "off"; return null; }
 const REPEAT_ASK = /again|go over|repeat|from the (start|top)|once more|one more time/i;
 const JPLUNGE = /^(J_FRI|PLUNGE_1|ROSTER|PLUNGE_YN|J_F_PL_.*)$/;
 const JCLAIM = /^(J_FRI|PLUNGE_1|ROSTER|PLUNGE_YN|J_PRESS_PL)$/;
@@ -2161,7 +2163,7 @@ async function ask(q) {
       if (id && family(id) === "what" && sure) id = /anything (else|more)/i.test(q) && allClip ? allClip.id : pickStock(k, "notsure");
       if (!id && /anything (else|more)/i.test(q) && allClip) id = allClip.id;
       const smallTalk = tag === "OTHER" || (q.length < 90 && /^\W*(hi|hello|hey|g'?day|kia ora|morning|good (morning|afternoon|evening))\b|how (are|r) (you|ya)|how'?s it going|you (doing )?(ok|okay|alright)|holding up|how have you been/i.test(q) && !/\b(martin|night|friday|saturday|morning shift|door|tank|car|phone|money|deposit)\b/i.test(q));
-      if (smallTalk && (!id || family(id))) id = NOD;
+      if (smallTalk && (!id || (family(id) && family(id) !== "off"))) id = NOD;
       if (!id) { id = pickStock(k, "notsure"); notes += " No clip fitted, so they deflected."; }
       else if (family(id)) id = pickStock(k, family(id));
       if (k === "callum" && id === "C_NIGHT") P.set.push("gave045");
