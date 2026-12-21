@@ -97,7 +97,7 @@
     return { ids, vague: qt.size < 2 };
   }
   const sample = { json: async p => {
-    p = String(p);
+    p = String(p).replace("\n[[cache]]\n", "\n");
     if (p.indexOf("You tag one detective question") === 0) return tagJSON(p);
     if (p.indexOf("You choose which pre-recorded clip") === 0) return pickJSON(p);
     if (p.indexOf("A detective in an investigation game typed a request") === 0) return requestJSON(p);

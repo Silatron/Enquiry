@@ -1584,38 +1584,20 @@ function stopVoice() { stopClip(); try { if (tts) tts.stop(); } catch (e) {} try
 /* Recorded clips. Drop public/clips/<person>/<CLIP_ID>.mp4 (talking face) or .mp3 (voice only) and the
    line plays that file; a line with no file falls back to Claude's or the phone's voice. */
 let clipEl = null;
-// A silent "listening" loop plays between lines, so the face never drops back to a still photo.
-let idleEl = null, idleMood = "calm";
-const TENSE_MOOD = /upset|scared|angry|defens|guard|nerv|cry|cold|irrit|frust|tense|shak|closed|embarr|sulk|annoy|sharp|stiff|flat|wary|tear|panic|rattl|bristl|snap|hostile|curt/i;
-function idleFile(k, mood) { const m = ((window.PHOTO_FILES || {}).idle || {})[k]; return m ? m[mood] || m.calm || null : null; }
-function showIdle() {
-  const box = $("faceBox"), src = cur && idleFile(cur, idleMood);
-  if (!box || !src) return false;
-  const face = $("face");
-  if (!idleEl || !box.contains(idleEl)) {
-    idleEl = el("video"); idleEl.className = "face photo clip idle"; idleEl.muted = true; idleEl.loop = true; idleEl.playsInline = true;
-    idleEl.setAttribute("playsinline", ""); idleEl.setAttribute("muted", ""); idleEl.preload = "auto";
-    idleEl.style.cssText = "object-fit:cover;aspect-ratio:4/5;background:#222;display:block";
-    if (face && face.tagName === "IMG") idleEl.poster = face.src;
-    box.insertBefore(idleEl, face || null);
-  }
-  if (face) { idleEl.style.width = (face.offsetWidth || parseInt(idleEl.style.width) || 200) + "px"; face.style.display = "none"; }
-  if (!idleEl.src || !idleEl.src.endsWith(src)) idleEl.src = src;
-  idleEl.style.display = "block";
-  try { const pr = idleEl.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {}
-  return true;
-}
-function hideIdle() { if (idleEl) { try { idleEl.pause(); } catch (e) {} idleEl.style.display = "none"; } }
-function dropIdle() { if (idleEl) { try { idleEl.pause(); idleEl.removeAttribute("src"); idleEl.load(); } catch (e) {} idleEl.remove(); idleEl = null; } }
+// After a line ends, the video stays on its last frame (with a slow breath) until the next line
+// starts, so the face never cuts back to a still photo. Only that one frame is kept.
+let heldEl = null;
+function releaseVideo(v) { try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} v.remove(); }
+function dropHeld() { if (heldEl) { releaseVideo(heldEl); heldEl = null; } }
 function clipFile(k, id) { const c = ((window.PHOTO_FILES || {}).clips || {})[k]; return c && id ? c[id] || null : null; }
-function stopClip() {
+function stopClip(hold) {
   const m = clipEl; if (!m) return; clipEl = null;
   try { m.pause(); } catch (e) {}
   if (m.tagName === "VIDEO") {
-    // Let go of the video's data straight away: phones (iPhone Safari above all) keep a removed
-    // video's buffers until its source is cleared, and a long interview can run them out of memory.
-    try { m.removeAttribute("src"); m.load(); } catch (e) {}
-    m.remove(); if (!showIdle()) { const f = $("face"); if (f) f.style.display = ""; }
+    // Phones (iPhone Safari above all) keep a removed video's buffers until its source is cleared,
+    // so every video that goes is emptied first; a long interview can't run them out of memory.
+    if (hold && m.isConnected) { dropHeld(); heldEl = m; m.classList.add("held"); m.style.display = "block"; }
+    else { releaseVideo(m); if (!heldEl) { const f = $("face"); if (f) f.style.display = ""; } }
   }
   talking(false);
 }
@@ -1626,15 +1608,16 @@ function playClip(file, fallback) {
     m = el("video"); m.className = "face photo clip"; m.src = file.v; m.playsInline = true; m.setAttribute("playsinline", ""); m.preload = "auto";
     if (face && face.tagName === "IMG") m.poster = face.src;
     m.style.cssText = "object-fit:cover;aspect-ratio:4/5;background:#222;display:block";
-    const w = (face && face.offsetWidth) || (idleEl && idleEl.offsetWidth) || 200;
+    const w = (face && face.offsetWidth) || (heldEl && heldEl.offsetWidth) || 200;
     m.style.width = w + "px"; if (face) face.style.display = "none";
-    if (idleEl && idleEl.style.display !== "none") { m.poster = ""; m.oncanplay = () => { if (clipEl === m) hideIdle(); }; m.style.display = "none"; m.onplaying = () => { if (clipEl === m) { m.style.display = "block"; hideIdle(); } }; }
-    box.insertBefore(m, idleEl || face || null);
+    // Keep showing the last frame until the new line is actually playing, then swap.
+    if (heldEl) { m.poster = ""; m.style.display = "none"; m.onplaying = () => { if (clipEl === m && m.style.display === "none") { m.style.display = "block"; dropHeld(); } }; }
+    box.insertBefore(m, heldEl || face || null);
   } else if (file.a) { m = clipAudio || (clipAudio = new Audio()); m.src = file.a; }
   else return fallback();
   clipEl = m;
   m.onplay = () => { if (clipEl === m) talking(true); };
-  m.onended = () => { if (clipEl === m) stopClip(); };
+  m.onended = () => { if (clipEl === m) stopClip(true); };
   m.onerror = () => { if (clipEl === m) { stopClip(); fallback(); } };
   const pr = m.play(); if (pr && pr.catch) pr.catch(() => { if (clipEl === m) { stopClip(); fallback(); } });
 }
@@ -1643,7 +1626,6 @@ async function speak(text, id) {
   const v = $("voice").value, p = C.PEOPLE[cur] || {};
   stopClip();
   const words = spokenPart(text); if (!words || v === "off") return;
-  const ln = id && CLIP[cur] && CLIP[cur][id]; if (ln) idleMood = TENSE_MOOD.test(ln.mood || "") ? "tense" : "calm";
   const file = clipFile(cur, id); if (file) return playClip(file, () => speak(text));
   if ((v === "claude" || v === "clips") && tts) {
     try { await tts.speak(words.slice(0, 2000), { voice: p.voice || "rounded", language: "en" }); }
@@ -1713,15 +1695,15 @@ function startIV(k, mode) {
   if (mode === "arrest") { P.cautionGiven = true; P.status = "SUSPECT"; S.craft += 2; S.craftLog.push([c.short, "Caution given on arrest", 2]); first = CLIP[k][c.ids.caut[0]]; }
   else first = CLIP[k][P.lawyer && c.ids.greetLaw ? c.ids.greetLaw : c.ids.greet];
   if (first) { P.hist.push({ t: "a", x: first.line, k: first.id }); P.mood = moodOf(first.mood); addPoints(k, first.id, 0, false); }
-  dropIdle(); idleMood = "calm";
+  dropHeld();
   $("iv").hidden = false; $("faceBox").innerHTML = faceSVG(k);
-  save(); renderIV(); showIdle();
+  save(); renderIV();
   { const n = Object.keys((((window.PHOTO_FILES || {}).clips || {})[k]) || {}).length;
     if (n) sys(c.short + " has a recorded voice for " + n + " lines in this test, with the Replay button to hear a line again. Other lines use the phone's voice." + ($("voice").value === "off" ? " Voice is off: turn it on at the top to hear it." : "")); }
   if (first) speak(first.line, first.id);
 }
 function endIV() {
-  if (busy) return; cancelSilence(false); stopVoice(); dropIdle();
+  if (busy) return; cancelSilence(false); stopVoice(); dropHeld();
   if (listening) { listening = false; try { dict ? dict.stop() : rec && rec.abort(); } catch (e) {} }
   const P = S.P[cur]; if (P) { P.inSession = false; P.paused = false; }
   cur = null; $("iv").hidden = true; save(); renderAll();
@@ -1838,6 +1820,8 @@ const TAGRULE = {
   OTHER: "OTHER: no question was asked (a greeting, small talk, an introduction or the reason for the visit). Pick a clip only if it is a natural reply to exactly that, such as their greeting. Otherwise return NONE: never a don't-know, not-sure or what clip."
 };
 function recent(k, n) { const nm = C.PEOPLE[k].short.toUpperCase(); return S.P[k].hist.slice(-n).map(h => h.t === "q" ? "DETECTIVE: " + h.x : h.t === "a" ? nm + ": " + h.x : h.t === "e" ? "[Detective shows evidence] " + h.x : "").filter(Boolean).join("\n"); }
+// Everything above this line in a prompt is the same every time for that person, so the server asks Claude to cache it.
+const CACHE_MARK = "\n[[cache]]\n";
 function tagPrompt(k, q, putNow) {
   const marked = S.marked.filter(m => m.k === k);
   return `You tag one detective question in an investigative interview game, based on the PEACE interview model. Reply with JSON only.
@@ -1863,8 +1847,7 @@ CLOSE CALLS
 - A short recap of what they just said followed by one question ("So you left at ten. What did you do then?") takes the question's tag, not MULTIPLE.
 - A question that checks or digs into something they said ("So someone would have had to enter the code?", "Why is the door not usually pegged?") is PROBING_WH or CLOSED_YN, not CHALLENGE_NO_EVIDENCE. Use CHALLENGE_NO_EVIDENCE only for an accusation, open disbelief or pressure.
 - The text may come from speech recognition: read past small slips and missing punctuation.
-
-PERSON: ${C.PEOPLE[k].n}, ${C.PEOPLE[k].role}
+${CACHE_MARK}PERSON: ${C.PEOPLE[k].n}, ${C.PEOPLE[k].role}
 EVIDENCE PUT THIS TURN: ${putNow.length ? putNow.join(", ") : "none"}
 
 RECENT TRANSCRIPT
@@ -1903,8 +1886,7 @@ ${D.rules}
 ${C.FACTS}
 
 ${D.briefs[k]}
-
-CLIPS (id [when it plays]: line)
+${CACHE_MARK}CLIPS (id [when it plays]: line)
 ${clips}
 
 HOW TO CHOOSE
@@ -2068,7 +2050,7 @@ async function ask(q) {
   if (!sample) { sys("This page can't reach Claude in this view, so " + c.short + " can't answer here."); return; }
   cancelSilence(true); $("sysbox").replaceChildren(); stopVoice();
   const putNow = P.pending.slice(), snap = JSON.stringify(S), t0 = Date.now(), minWait = 500 + Math.random() * 500;
-  busy = true; P.hist.push({ t: "q", x: q }); save(); renderIV();
+  busy = true; P.hist.push({ t: "q", x: q }); save(); renderIV(); $("faceBox").classList.add("thinking");
   $("act").textContent = THINK[Math.floor(Math.random() * THINK.length)]; $("say").textContent = ""; $("coachline").textContent = "";
   let said = null, setId = "";
   try {
@@ -2227,7 +2209,7 @@ async function ask(q) {
     S = JSON.parse(snap); said = null;
     sys(e && e.code === "not_granted" ? "Claude wasn't allowed on this page, so they can't answer. Allow it when asked and try again." : e && e.code === "rate_limited" ? "Too many questions too fast. Wait a minute and ask again." : "No answer that time. Try asking again.");
   }
-  busy = false; save(); renderIV();
+  busy = false; save(); renderIV(); $("faceBox").classList.remove("thinking");
   if (said) { speak(said, setId); startSilence(setId, said); }
 }
 $("form").addEventListener("submit", ev => {
