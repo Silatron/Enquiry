@@ -14,7 +14,7 @@ tess: {
   T_ST_OFF_3: ["how much do you earn", "how old are you", "who did you vote for", "are you happy in your marriage", "what is your religion"],
   T_MARTIN: ["tell me about martin", "what was martin like", "what was he like as a boss", "describe martin", "what kind of person was martin", "what was he like to work for", "tell me about your boss"],
   T_F_JOB_REL: ["how did you get on with martin", "tell me about your relationship with martin", "what was your relationship like", "were you close to martin", "did you get along with him", "how was your relationship with your boss"],
-  T_F_JOB_WHAT: ["what does your job involve", "what do you do day to day", "what are your duties", "what does an events manager do", "what are you responsible for"],
+  T_F_JOB_WHAT: ["what does your job involve", "what do you do day to day", "what are your duties", "what does an events manager do", "what are you responsible for", "what work stuff", "what kind of work stuff", "what sort of work things", "what work things did you talk about"],
   T_F_JOB_TOURS: ["tell me about the tours", "what are the after hours tours", "do you run tours", "do you take people into the ferment room", "do you do the gas safety talk"],
   T_F_JOB_LAST: ["when did you last talk to martin", "when did you last speak to him", "when was the last time you talked to martin properly", "what did you last talk about"],
   T_F_JOB_MOOD: ["how had martin been lately", "was martin stressed", "how was martin recently", "had he been worried about anything", "what was his mood like"],

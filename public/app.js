@@ -5,6 +5,24 @@ const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 /* Test link: ?try=tess opens a fresh practice game straight into that interview. It keeps its own save, so a real game is never touched. */
 const TRY = ((location.search || "").match(/[?&]try=([a-z]+)/) || [])[1] || "";
+/* A fault log for testing on a phone: add &debug=1 to the address and a small log shows what the
+   face players, her voice and the mic did, with a button to copy it. */
+const DEBUG = /[?&]debug=1/.test(location.search || "");
+const dbgLines = [];
+function dbg(m) {
+  if (!DEBUG) return;
+  const d = new Date(), t = d.toTimeString().slice(0, 8) + "." + String(d.getMilliseconds()).padStart(3, "0");
+  dbgLines.push(t + " " + m); if (dbgLines.length > 400) dbgLines.shift();
+  let box = document.getElementById("dbgBox");
+  if (!box && document.body) {
+    box = document.createElement("div"); box.id = "dbgBox";
+    box.style.cssText = "position:fixed;left:4px;right:4px;bottom:4px;max-height:28vh;overflow:auto;z-index:99;background:rgba(0,0,0,.82);color:#9f9;font:11px/1.3 monospace;padding:4px 6px;border-radius:6px;white-space:pre-wrap";
+    const b = document.createElement("button"); b.textContent = "Copy log"; b.style.cssText = "position:sticky;top:0;float:right;font:12px sans-serif;padding:4px 8px";
+    b.onclick = e => { e.stopPropagation(); const txt = navigator.userAgent + "\n" + dbgLines.join("\n"); try { navigator.clipboard.writeText(txt).then(() => { b.textContent = "Copied"; }, () => { b.textContent = "Copy failed"; }); } catch (x) { b.textContent = "Copy failed"; } };
+    const pre = document.createElement("div"); pre.id = "dbgText"; box.append(b, pre); document.body.append(box);
+  }
+  const pre = document.getElementById("dbgText"); if (pre) { pre.textContent = dbgLines.slice(-60).join("\n"); box.scrollTop = box.scrollHeight; }
+}
 const KEY = "enquiry-case1-v1" + (TRY ? "-try" : "");
 const DAYS = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
 const PEOPLE_ORDER = ["jordy", "tess", "nadia", "owen", "leigh", "callum", "hine", "priya", "wade", "grant", "ben"];
@@ -1616,6 +1634,7 @@ function buildFace(k) {
   if (st) { const still = el("img", "still"); still.src = st; still.alt = ""; w.append(still); }
   const v = [0, 1].map(() => { const m = el("video", "clip"); m.playsInline = true; m.setAttribute("playsinline", ""); m.preload = "auto"; w.append(m); return m; });
   box.append(w); stage = { k, w, v, front: -1 };
+  if (DEBUG) v.forEach((m, n) => ["play", "playing", "pause", "ended", "error", "waiting", "stalled"].forEach(ev => m.addEventListener(ev, () => dbg("face" + n + " " + ev + " " + (m.currentSrc || m.src || "").split("/").pop() + (m.muted ? " (muted)" : "") + " t=" + (m.currentTime || 0).toFixed(1)))));
 }
 /* iPhones only let a video play with sound if a tap once started that same player. The stage swaps between
    two players, so the Start tap (and any later tap) wakes both, with a tiny silent clip. */
@@ -1628,7 +1647,7 @@ function blessStage() {
   }
 }
 // never while a line plays: starting another sound on an iPhone pauses the one playing
-document.addEventListener("pointerdown", e => { if (isTalking || clipEl || (e.target && e.target.closest && e.target.closest(".startbtn"))) return; blessStage(); }, { capture: true });
+document.addEventListener("pointerdown", e => { if (e.target && e.target.closest && e.target.closest(".startbtn")) return; if (!actx || actx.state !== "running") { if (!listening) wakeAudio(); } if (isTalking || clipEl || listening) return; blessStage(); }, { capture: true });
 function releaseVideo(m) { try { m.pause(); m.removeAttribute("src"); m.load(); } catch (e) {} }
 function dropStage() { if (stage) { for (const m of stage.v) releaseVideo(m); stage = null; } }
 // kept for older callers: leaving an interview lets go of every video
@@ -1636,6 +1655,7 @@ function dropHeld() { dropStage(); }
 function clipFile(k, id) { const c = ((window.PHOTO_FILES || {}).clips || {})[k]; return c && id ? c[id] || null : null; }
 function stopClip() {
   const m = clipEl; if (!m) return; clipEl = null;
+  if (m._src) { const src = m._src; m._src = null; src.onended = null; try { src.stop(); } catch (e) {} }
   try { m.pause(); } catch (e) {}
   if (m._voice) { try { m._voice.pause(); } catch (e) {} m._voice = null; }
   // a video on the stage stays on its last frame; a voice-only clip just stops
@@ -1669,10 +1689,58 @@ function playIdle() {
   m.onplaying = () => showWhenPainted(m);
   m.onplay = null; m.onerror = () => { if (idleEl === m) idleEl = null; };
   m.onended = () => { if (idleEl === m) { if (m.classList.contains("shown")) m.classList.add("held"); idleEl = null; } };
+  m._resumes = 0; m.onpause = () => { if (idleEl !== m || m.ended || m._resumes >= 2) return; m._resumes++; dbg("idle paused by the phone, restarting"); setTimeout(() => { if (idleEl === m && m.paused && !m.ended) { const p2 = m.play(); if (p2 && p2.catch) p2.catch(() => {}); } }, 150); };
   const pr = m.play(); if (pr && pr.catch) pr.catch(() => { if (idleEl === m) idleEl = null; });
 }
-function playClip(file, fallback) {
+/* Her voice on phones. On iPhones a video player's sound fights with the mic: opening the mic pauses it,
+   and a player a tap never started can't make sound at all. So where the phone allows it, her voice plays
+   through Web Audio, which the Start tap wakes once, and her face plays beside it as muted video, which
+   phones always allow. The old way (the video's own sound) stays as the fallback. */
+const abuf = new Map();
+function wakeAudio() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    if (!actx) actx = new AC();
+    if (!actx.onstatechange) actx.onstatechange = () => dbg("sound " + actx.state);
+    if (actx.state !== "running") { const p = actx.resume(); if (p && p.catch) p.catch(() => {}); }
+    const b = actx.createBuffer(1, 1, 22050), src = actx.createBufferSource(); src.buffer = b; src.connect(actx.destination); src.start(0);
+  } catch (e) { dbg("sound wake failed " + e); }
+}
+function voiceBuffer(url) {
+  if (!abuf.has(url)) {
+    const pr = fetch(url).then(r => { if (!r.ok) throw new Error("fetch " + r.status); return r.arrayBuffer(); })
+      .then(b => new Promise((ok, no) => { const d = actx.decodeAudioData(b, ok, no); if (d && d.then) d.then(ok, no); }));
+    abuf.set(url, pr); pr.catch(() => abuf.delete(url));
+  }
+  return abuf.get(url);
+}
+function videoReady(m) {
+  return new Promise(ok => { if (m.readyState >= 2) return ok(); const done = () => { m.removeEventListener("loadeddata", done); ok(); }; m.addEventListener("loadeddata", done); setTimeout(done, 1500); });
+}
+function playClip(file, fallback, plain) {
   stopClip(); idleEl = null; let m;
+  if (file.v && stage && actx && !plain) {
+    const i = stage.front === 0 ? 1 : 0; m = stage.v[i];
+    m.classList.remove("shown", "held"); m.style.zIndex = "3"; m.muted = true; m._voice = null; m._src = null; m.src = file.v;
+    m.onplaying = () => showWhenPainted(m);
+    clipEl = m; const tok = m._tok = (m._tok || 0) + 1; let gaveUp = false;
+    const usePlain = why => { if (gaveUp || clipEl !== m || m._tok !== tok) return; gaveUp = true; dbg("voice the old way: " + why); playClip(file, fallback, true); };
+    m.onplay = null; m.onerror = () => usePlain("video error");
+    m.onended = () => { if (clipEl === m && m.classList.contains("shown")) m.classList.add("held"); };
+    m._resumes = 0;
+    m.onpause = () => { if (clipEl !== m || m.ended || !m._src || m._resumes >= 3) return; m._resumes++; dbg("face paused by the phone, restarting"); setTimeout(() => { if (clipEl === m && m.paused && !m.ended) { const p2 = m.play(); if (p2 && p2.catch) p2.catch(() => {}); } }, 150); };
+    const slow = setTimeout(() => usePlain("too slow"), 5000);
+    const woke = actx.state === "running" ? null : Promise.race([actx.resume().catch(() => {}), sleep(600)]);
+    Promise.all([voiceBuffer(file.v), woke, videoReady(m)]).then(([buf]) => {
+      clearTimeout(slow); if (gaveUp || clipEl !== m || m._tok !== tok) return;
+      if (actx.state !== "running") return usePlain("sound is " + actx.state);
+      const src = actx.createBufferSource(); src.buffer = buf; src.connect(actx.destination); m._src = src;
+      src.onended = () => { if (clipEl === m && m._src === src) { m._src = null; dbg("line ended"); stopClip(); if (stage && stage.v.includes(m)) playIdle(); } };
+      const pv = m.play(); if (pv && pv.catch) pv.catch(e => dbg("face refused " + (e && e.name)));
+      src.start(0); talking(true); dbg("line playing " + file.v.split("/").pop());
+    }).catch(e => { clearTimeout(slow); usePlain("decode " + (e && (e.message || e.name))); });
+    return;
+  }
   if (file.v && stage) {
     const i = stage.front === 0 ? 1 : 0; m = stage.v[i];
     m.classList.remove("shown", "held"); m.style.zIndex = "3"; m.muted = false; m._voice = null; m.src = file.v;
@@ -1702,6 +1770,7 @@ function playClip(file, fallback) {
 const spokenPart = t => t.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
 let speakTok = 0;
 async function speak(text, id) {
+  dbg("say " + (id || "(phone voice)"));
   const v = $("voice").value, p = C.PEOPLE[cur] || {}, tok = ++speakTok;
   stopClip();
   // on iPhones the sound only comes back a moment after the mic closes, so let it close first
@@ -1770,15 +1839,17 @@ function startListen(auto) {
   try {
     heard = ""; partial = "";
     rec = new SR(); rec.lang = "en-NZ"; rec.interimResults = true; rec.continuous = false;
+    rec.onstart = () => dbg("mic open"); rec.onaudiostart = () => dbg("mic hearing");
     rec.onresult = e => { let f = "", p = ""; for (const r of e.results) { if (r.isFinal) f += r[0].transcript; else p += r[0].transcript; } heard = f.trim(); $("q").value = (f + " " + p).trim(); };
     rec.onerror = e => {
+      dbg("mic error " + e.error);
       if (!MIC_HELP[e.error]) return;
       listening = false;
       // some phones only open the mic from a tap: then the player taps Talk each time, and nothing else changes
       if (auto && e.error === "not-allowed" && !autoBlocked) { autoBlocked = true; micUI(); sys("Your phone only opens the mic when you tap, so tap Talk each time you want to speak. Inside another app's browser it may not listen at all: open it in Safari."); return; }
       srBroken = true; micUI(); sys(MIC_HELP[e.error]);
     };
-    rec.onend = () => { const was = listening; if (listening) { listening = false; micUI(); } if (srBroken) return; const q = $("q").value.trim(); if (q) finishTalk(); else if (was) scheduleListen(250); };
+    rec.onend = () => { dbg("mic closed, heard: " + ($("q").value.trim() || "(nothing)")); const was = listening; if (listening) { listening = false; micUI(); } if (srBroken) return; const q = $("q").value.trim(); if (q) finishTalk(); else if (was) scheduleListen(250); };
     rec.start(); listening = true; micUI(); return true;
   } catch (e) { srBroken = true; listening = false; micUI(); return false; }
 }
@@ -1840,7 +1911,7 @@ function waitForStart(go) {
   const b = el("button", "btn startbtn", "Start interview");
   // On iPhones, waking the phone's voice on the same tap cuts a recorded clip off after a word, so the
   // Start tap only starts the line; the phone's voice wakes on the next tap.
-  b.onclick = () => { b.remove(); try { blessStage(); primeClipAudio(); } catch (e) {} go(); };
+  b.onclick = () => { b.remove(); try { wakeAudio(); blessStage(); primeClipAudio(); } catch (e) {} go(); };
   $("faceBox").append(b);
 }
 function endIV() {
@@ -2036,6 +2107,7 @@ HOW TO CHOOSE
 - Stock clips (don't know, not sure, don't remember, didn't) are a last resort: use one only when no other clip answers the question, or the question is outside what ${c.short} knows. Never use one to dodge something their brief says they answer.
 - Never pick a clip marked (already played) again unless the detective asks them to go over it again. People don't repeat a whole story to answer one small question.
 - A question about one part of something already said (where they moved him, the door, a code, a time) gets the clip that answers that part, usually a follow-up, never the whole story again.
+- A short question that picks up a word or phrase from their last line ("What work stuff?", "What kind of trouble?", "Which car?", "What about him?") digs into that line. Pick the clip that best expands on it: a follow-up on that subject, or else the closest clip about the same subject, even if its "when" was written for a slightly different question. A guarded or vague answer is fine. Never a don't-remember or don't-know clip about something they said a moment ago.
 - "Tell me more", "anything else about that" or "can you tell me anything else": an unplayed follow-up on what they just said if one fits, otherwise an ALL clip (that's all they know). Never a don't-know clip for this.
 - TOLD clips only when the detective asks the same question again, in nearly the same words. A different question on the same subject is a new question: answer it.
 - A plain question about something their brief says they will tell you (when they last spoke, whether he seemed off, how the alarm is muted) gets the clip that answers it, not a bare yes or no and not a clip about something else.
