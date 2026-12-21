@@ -1549,7 +1549,7 @@ function face(m) {
   $("sweat").setAttribute("opacity", (cur && S.P[cur].pre >= 1) || m === "upset" || m === "scared" ? ".9" : "0");
 }
 let isTalking = false, sawTalk = false;
-function talking(on) { isTalking = !!on; if (on) sawTalk = true; const f = $("face"); if (f) f.classList.toggle("talking", !!on); }
+function talking(on) { const was = isTalking; isTalking = !!on; if (on) sawTalk = true; const f = $("face"); if (f) f.classList.toggle("talking", !!on); if (on && typeof stopListen === "function") stopListen(); if (was && !on && cur && !busy && typeof scheduleListen === "function") { quietSince = Date.now(); scheduleListen(600); } }
 
 /* ---------- Claude, voice, listening ---------- */
 let sample = null, tts = null, dict = null;
@@ -1689,7 +1689,7 @@ function micUI() {
   m.classList.toggle("on", listening); m.setAttribute("aria-pressed", listening);
   m.textContent = listening ? "Done" : "Talk"; m.disabled = blocked;
   const who = cur ? C.PEOPLE[cur].short : "them";
-  $("hint").textContent = listening ? "Listening. Speak to " + who + ", then tap Done." : (dict || (SR && !srBroken)) ? "Tap Talk and speak to " + who + ", or type. Tap evidence to put it first." : "Tap Talk, then the microphone on your keyboard and speak. Tap Ask when you've finished.";
+  $("hint").textContent = listening && canHandsFree() ? "Listening. Just speak to " + who + ". Tap their face to cut in while they talk, or type." : listening ? "Listening. Speak to " + who + ", then tap Done." : canHandsFree() && cur && !blocked ? "Tap Talk when you're ready, or type. Once you've started, just speak." : (dict || (SR && !srBroken)) ? "Tap Talk and speak to " + who + ", or type. Tap evidence to put it first." : "Tap Talk, then the microphone on your keyboard and speak. Tap Ask when you've finished.";
 }
 function finishTalk() { const q = $("q").value.trim(); const P = cur && S.P[cur]; if (q && !busy && P && !P.over && !P.paused) { $("q").value = ""; heard = ""; partial = ""; ask(q); } }
 $("mic").addEventListener("click", () => {
@@ -1697,18 +1697,47 @@ $("mic").addEventListener("click", () => {
   if (listening) { listening = false; micUI(); if (dict) { dict.stop().then(finishTalk).catch(finishTalk); return; } if (rec) { try { rec.stop(); } catch (e) { finishTalk(); } } return; }
   heard = ""; partial = ""; $("q").value = "";
   if (dict) { stopVoice(); dict.start().catch(e => { listening = false; micUI(); if (e && e.code === "not_granted") { dict = null; micUI(); sys("The microphone wasn't allowed. You can still type, or use your keyboard's microphone."); } }); listening = true; micUI(); return; }
-  if (SR && !srBroken) {
-    stopVoice(); unlockPhoneVoice();
-    try {
-      rec = new SR(); rec.lang = "en-NZ"; rec.interimResults = true; rec.continuous = false;
-      rec.onresult = e => { let f = "", p = ""; for (const r of e.results) { if (r.isFinal) f += r[0].transcript; else p += r[0].transcript; } heard = f.trim(); $("q").value = (f + " " + p).trim(); };
-      rec.onerror = e => { if (["not-allowed", "service-not-allowed", "audio-capture"].includes(e.error)) { srBroken = true; listening = false; micUI(); $("q").focus(); } };
-      rec.onend = () => { if (listening) { listening = false; micUI(); } if (!srBroken) finishTalk(); };
-      rec.start(); listening = true; micUI(); return;
-    } catch (e) { srBroken = true; }
-  }
+  if (SR && !srBroken) { stopVoice(); unlockPhoneVoice(); quietSince = Date.now(); if (startListen()) return; }
   unlockPhoneVoice(); micUI(); $("q").focus();
 });
+/* Hands-free talking, with the phone's own free speech recognition. After each of their lines the
+   microphone opens by itself; when the player stops talking, the phone ends the turn and the question
+   goes. The mic is never open while they talk (the phone would hear them through its own speaker), so
+   to cut in, the player taps the face. Typing is always there instead. */
+let handsFree = (() => { try { return localStorage.getItem("enquiry-handsfree") !== "off"; } catch (e) { return true; } })();
+let autoT = null, quietSince = 0;
+const canHandsFree = () => handsFree && !!SR && !srBroken && !dict;
+function startListen() {
+  try {
+    heard = ""; partial = "";
+    rec = new SR(); rec.lang = "en-NZ"; rec.interimResults = true; rec.continuous = false;
+    rec.onresult = e => { let f = "", p = ""; for (const r of e.results) { if (r.isFinal) f += r[0].transcript; else p += r[0].transcript; } heard = f.trim(); $("q").value = (f + " " + p).trim(); };
+    rec.onerror = e => { if (["not-allowed", "service-not-allowed", "audio-capture"].includes(e.error)) { srBroken = true; listening = false; micUI(); sys("The microphone isn't available, so type your questions instead."); } };
+    rec.onend = () => { const was = listening; if (listening) { listening = false; micUI(); } if (srBroken) return; const q = $("q").value.trim(); if (q) finishTalk(); else if (was) scheduleListen(250); };
+    rec.start(); listening = true; micUI(); return true;
+  } catch (e) { srBroken = true; listening = false; micUI(); return false; }
+}
+function stopListen() { clearTimeout(autoT); if (!listening) return; listening = false; try { rec && rec.abort(); } catch (e) {} micUI(); }
+// open the mic once they've finished talking; after two quiet minutes, stop and wait for a tap to save the battery
+function scheduleListen(ms) {
+  clearTimeout(autoT); if (!canHandsFree()) return;
+  autoT = setTimeout(() => {
+    const P = cur && S.P[cur];
+    if (!P || busy || listening || isTalking || P.over || P.paused || $("iv").hidden || document.activeElement === $("q")) return;
+    if (Date.now() - quietSince > 120000) { micUI(); return; }
+    startListen();
+  }, ms);
+}
+// tap the face to cut in: they stop mid-line and the mic opens
+$("faceBox").addEventListener("click", e => {
+  if (e.target.closest(".startbtn")) return;
+  const P = cur && S.P[cur]; if (!P || busy || P.over || P.paused || !isTalking) return;
+  stopVoice(); cancelSilence(true);
+  P.hist.push({ t: "s", x: "You cut in." }); save(); renderIV();
+  if (canHandsFree()) { quietSince = Date.now(); startListen(); } else $("q").focus();
+});
+// typing takes over from the mic
+$("q").addEventListener("focus", () => { if (listening && !dict) stopListen(); });
 
 /* ---------- interview screen ---------- */
 function sys(t) { const d = el("div", "sysline", t); $("sysbox").replaceChildren(d); }
@@ -2254,6 +2283,8 @@ async function ask(q) {
   }
   busy = false; save(); renderIV(); $("faceBox").classList.remove("thinking");
   if (said) { speak(said, setId); startSilence(setId, said); }
+  // a line with no voice (a nod, or voice off) never fires "finished talking", so open the mic anyway
+  quietSince = Date.now(); scheduleListen(1500);
 }
 $("form").addEventListener("submit", ev => {
   ev.preventDefault(); if (busy || !cur) return; unlockPhoneVoice();
