@@ -2083,12 +2083,25 @@ Return only: {"tag":one of ${TAGS.join(", ")},"sure":true|false,"reason":"under 
 /* Requests ("Can I see your boots?") and "anything else" invitations are not closed questions. */
 const REQ = /^\s*(can|could|may|might) i\b|^\s*(can|could|would|will) you (show|give|hand|let|walk|take|tell)\b|^\s*(please )?show me\b|would you mind|\banything (else|more)\b|\bis there (anything|something)\b/i;
 const NEVERPICK = /SIL_|_UM_|_TAN_|_IDLE_|PRETEXT|CAUT_REACT|GREET|^H_CLOCK$|^J_PRESS_PL$/;
+// what they said last, and the follow-ups that dig into it, so a short probe ("What work stuff?") picks up the thread
+function lastLineBlock(k, ban) {
+  const P = S.P[k], last = [...P.hist].reverse().find(h => h.t === "a" && h.k && !/_UM_|_IDLE_/.test(h.k));
+  if (!last) return "";
+  const said = saidSet(k), bn = ban || [];
+  const fu = D.clips[k].filter(l => l.on && PT[k][l.on] && PT[k][l.on].from.includes(last.k) && !bn.includes(l.id) && (!hasVideo(k) || clipFile(k, l.id)) && needMet(k, l.id) && !P.played.includes(l.id)).map(l => l.id).join(", ");
+  return `their_last_line: ${last.k}: ${last.x}
+follow_ups_on_their_last_line: ${fu || "none left"}
+(A short question that picks up a word from their_last_line digs into it: answer with one of these follow-ups if one fits, else the closest clip on that subject. Never a don't-know or don't-remember clip about what they just said.)
+`;
+}
 function pickerPrompt(k, q, tag, putNow, bareOK, ban) {
   const c = C.PEOPLE[k], P = S.P[k];
   const ev = P.shown.map(code => { const it = boardItems().find(i => i.code === code); return it ? code + ": " + it.brief : code; }).join("\n") || "None";
   const said = saidSet(k);
   const bn = ban || [];
-  const clips = D.clips[k].filter(l => !NEVERPICK.test(l.id) && !bn.includes(l.id) && needMet(k, l.id) && (!l.on || stated(k, l.on, said))).map(l => l.id + (P.played.includes(l.id) && !family(l.id) ? " (already played)" : "") + " [" + l.when + "]: " + l.line).join("\n");
+  const rec = hasVideo(k);
+  // someone with a recorded face only gets recorded lines, so the voice never switches to the phone's
+  const clips = D.clips[k].filter(l => !NEVERPICK.test(l.id) && !bn.includes(l.id) && (!rec || clipFile(k, l.id)) && needMet(k, l.id) && (!l.on || stated(k, l.on, said))).map(l => l.id + (P.played.includes(l.id) && !family(l.id) ? " (already played)" : "") + " [" + l.when + "]: " + l.line).join("\n");
   const nm = c.short.toUpperCase();
   const tr = P.hist.slice(-40).map(h => h.t === "q" ? "DETECTIVE: " + h.x : h.t === "a" ? nm + ": " + h.x : h.t === "e" ? "[Detective shows evidence] " + h.x : h.t === "s" ? "[" + h.x + "]" : "").filter(Boolean).join("\n");
   return `You choose which pre-recorded clip ${c.n} plays next in a detective game. Every answer is a recorded clip: you never write new words. Follow these rules exactly.
@@ -2125,7 +2138,7 @@ bare_yes_no_allowed: ${bareOK ? "true" : "false"}` : `turn_classification: decid
 ${TAGS.map(x => "- " + TAGRULE[x]).join("\n")}
 consecutive_closed_count: ${P.closedRun} before this question (one more if this question is a closed yes/no question)
 bare_yes_no_allowed: only if this question is a clear, closed yes/no question`}
-rapport: ${P.rap} (0 to 3)
+${lastLineBlock(k, bn)}rapport: ${P.rap} (0 to 3)
 pressure: ${P.pre} of ${c.plim}
 story_layers: ${Object.entries(P.lay).map(([n, v]) => n + " layer " + v + " of " + c.lay[n]).join(", ") || "no lie layers"}
 status: ${statusOf(k).toLowerCase()}${P.cautionGiven ? ", cautioned" : ""}${P.lawyer ? ", lawyer present" : ""}

@@ -9,7 +9,11 @@ tess: [
     { id: "tf_shout", t: "Nadia had a go at Martin about nine", from: ["T_BBQ"], q: [
       ["T_F_SHOUT_TIME", "calm", "how she knows it was about nine", "(thinks) Martin did his speech about half eight, and it kicked off not long after. So about nine. I wasn't looking at a clock."],
       ["T_F_SHOUT_WHO", "calm", "who else heard it", "Everyone who was still there. We were all round the tables."],
-      ["T_F_SHOUT_REACT", "warm", "how Martin reacted", "He just said \"Noted,\" and went and got another beer. That was Martin."] ] },
+      ["T_F_SHOUT_REACT", "warm", "how Martin reacted", "He just said \"Noted,\" and went and got another beer. That was Martin."],
+      ["T_F_SHOUT_WHAT", "calm", "what Nadia was angry about or what the argument was about", "The sale. Martin's been talking to Te Awa about buying the place. Nadia's put nine years into those vines."] ] },
+    { id: "tf_mood", t: "Martin was in good spirits until Nadia's outburst", from: ["T_AFTER", "T_SIL_BBQ"], q: [
+      ["T_F_AFTER_MOOD", "warm", "why she said Martin was in a good mood, or what changed his mood", "Before Nadia went off at him he was in great form. After that he went quiet. Kept to himself."],
+      ["T_F_SPEECH", "warm", "what Martin's speech was about", "Thanking everyone for vintage. He got a bit choked up, actually. Said we were like family."] ] },
     { id: "tf_jordy", t: "Jordy slipped off early", from: ["T_BBQ"], q: [
       ["T_F_JORDY_TIME", "calm", "when Jordy left", "Before ten. I noticed because he hadn't helped stack the chairs."],
       ["T_F_JORDY_HOW", "calm", "how she knows he left", "I heard his motorbike go down the drive. You can't miss it."] ] },
@@ -28,7 +32,8 @@ tess: [
       ["T_F_HOME_DID", "evasive", "what she did after getting home", "Watched a bit of telly. Then bed.", { main: [1, 2] }],
       ["T_F_HOME_WATCH", "evasive", "what she watched", "(hesitates) Just whatever was on. I wasn't really watching.", { main: [1, 2] }],
       ["T_F_BED_TIME", "evasive", "what time she went to bed", "I don't know. Late-ish. I wasn't watching the clock.", { main: [1, 2] }],
-      ["T_F_BED_LATER", "quiet", "what time she went to bed, once she has admitted going back", "About quarter to one.", { main: [3, 4] }] ] },
+      ["T_F_BED_LATER", "quiet", "what time she went to bed, once she has admitted going back", "About quarter to one.", { main: [3, 4] }],
+      ["T_F_HOME_CALLUM", "calm", "what Callum was doing when she got home or whether they talked", "He was brushing his teeth. We said goodnight, that was about it.", { main: [1, 2] }] ] },
     { id: "tf_dog", t: "She let Biscuit out and Biscuit wandered off", from: ["T_DOG_1"], q: [
       ["T_F_DOG_TIME", "evasive", "when she let the dog out", "Late. I don't know exactly.", { main: [1, 4] }],
       ["T_F_DOG_WHERE", "evasive", "where she found the dog", "(looks at the mug) Down the road a bit. It took a while.", { main: [1, 4] }] ] }
@@ -39,7 +44,28 @@ tess: [
       ["T_F_JOB_REL", "warm", "how she got on with Martin or what their relationship was like", "Really well. He was more a mate than a boss most days. He always backed me with the clients."],
       ["T_F_JOB_TOURS", "calm", "the after-hours tours", "Small groups after hours. I take them through the ferment room and do the gas safety talk. CO2 and all that."],
       ["T_F_JOB_LAST", "guarded", "when she last talked to Martin properly", "At the barbecue. Just work stuff.", { main: [1, 2] }],
-      ["T_F_JOB_MOOD", "calm", "how Martin had been lately", "Stressed about the sale, I suppose. Vintage is always mad."] ] }
+      ["T_F_JOB_MOOD", "calm", "how Martin had been lately", "Stressed about the sale, I suppose. Vintage is always mad."] ] },
+    { id: "tf_lastwork", t: "Says she and Martin only talked work at the barbecue", from: ["T_F_JOB_LAST"], q: [
+      ["T_F_LASTWORK_WHAT", "guarded", "what the work stuff was, or what they talked about at the barbecue", "(shrugs) The Henderson wedding, mostly. Numbers for the marquee. Nothing exciting.", { main: [1, 2] }],
+      ["T_F_LASTWORK_HOW", "guarded", "how Martin seemed when they talked, or whether anything was wrong between them", "Tired. A bit short with me, maybe. It was a long night for everyone.", { main: [1, 2] }] ] },
+    { id: "tf_team", t: "A small team where everyone mucks in", from: ["T_ST_WORK", "T_ST_JOB"], q: [
+      ["T_F_WORK_TEAM", "warm", "who else works there or who is on the team", "Nadia's the winemaker, Jordy's our cellar hand, Owen helps in the vineyard. Priya does the books from town."] ] }
+  ] },
+  { id: "life", n: "Tess herself", pts: [
+    { id: "tf_me", t: "Lives with her husband Callum and old dog Biscuit", from: ["T_ST_ME"], q: [
+      ["T_F_ME_CALLUM", "warm", "who Callum is or what he does", "My husband. He teaches at the primary school in Ashby. He's been amazing this weekend."],
+      ["T_F_ME_DOG", "warm", "about Biscuit the dog", "(small smile) She's a spaniel cross. Sleeps most of the day now. She doesn't go far."] ] },
+    { id: "tf_text", t: "Keeps expecting a text from Martin", from: ["T_ST_DAY"], q: [
+      ["T_F_DAY_TEXT", "guarded", "when Martin last texted her, or what about", "(glances at her phone) Friday night. Just work stuff. I can't believe that's the last one.", { main: [1, 2] }] ] },
+    { id: "tf_wed", t: "Has the Henderson wedding coming up", from: ["T_TAN_WED", "T_SIL_L1", "T_F_LASTWORK_WHAT"], q: [
+      ["T_F_WED_WHAT", "warm", "about the Henderson wedding", "Two hundred guests, a marquee on the top lawn. Biggest one we've ever done. I've been planning it since March."] ] },
+    { id: "tf_there", t: "Thinks someone should have been with Martin", from: ["T_ST_WHY"], q: [
+      ["T_F_WHY_THERE", "quiet", "why she said someone should have been there", "He was always down there on his own at night in vintage. We used to tell him off about it."] ] }
+  ] },
+  { id: "cams", n: "The cameras", pts: [
+    { id: "tf_cams", t: "Says the back camera has been playing up", from: ["T_CAMS"], q: [
+      ["T_F_CAMS_WHO", "guarded", "who looks after the cameras or who was meant to fix the back one", "Martin sorted all that. I think the installer's number's on the office wall.", { main: [1, 3] }],
+      ["T_F_CAMS_WHEN", "guarded", "how long the back camera has been playing up", "(shrugs) A while? I don't really look at them.", { main: [1, 3] }] ] }
   ] },
   { id: "money", n: "The money", pts: [
     { id: "tf_money", t: "She took the deposits and meant to pay them back", from: ["T_MONEY_2"], q: [

@@ -1,6 +1,6 @@
 // Small talk gets a real small-talk line, and off-topic questions get a polite brush-off, never "I don't know".
 const {JSDOM}=require("jsdom");const fs=require("fs");const path=(require("path").join(__dirname,"..","public")+"/");
-const PF={scene:{},detective:{},people:{tess:"photos/people/tess.jpg"},evidence:{},clips:{tess:{T_GREET:{v:"clips/tess/T_GREET.mp4"}}}};
+const PF={scene:{},detective:{},people:{tess:"photos/people/tess.jpg"},evidence:{},clips:{tess:Object.assign({T_GREET:{v:"clips/tess/T_GREET.mp4"}},Object.fromEntries(["T_ST_DAY","T_ST_DAY_2","T_ST_JOB","T_ST_WORK","T_ST_ME","T_ST_WHY","T_ST_THANKS","T_ST_OFF_1","T_ST_OFF_2","T_ST_OFF_3","T_DUNNO_1","T_NOTSURE_1","T_NOREM_1"].map(id=>[id,{a:"clips/tess/"+id+".mp3"}])))}};
 const html=fs.readFileSync(path+"index.html","utf8").replace(/<script src="photos\/manifest\.js"><\/script>/,"<script>window.PHOTO_FILES="+JSON.stringify(PF)+"</script>").replace(/<script src="(\w+\.js)"><\/script>/g,(m,f)=>"<script>"+fs.readFileSync(path+f,"utf8")+"</script>").replace(/<link[^>]+>/g,"");
 const errs=[];
 const dom=new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://example.test/",beforeParse(w){w.onerror=(m)=>errs.push(String(m));w.HTMLMediaElement.prototype.play=function(){return Promise.resolve();};w.HTMLMediaElement.prototype.pause=function(){};w.HTMLMediaElement.prototype.load=function(){};}});
