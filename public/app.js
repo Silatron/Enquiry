@@ -1629,17 +1629,31 @@ function stopClip() {
   talking(false);
 }
 function showOnStage(m) {
-  if (!stage || clipEl !== m || m.classList.contains("shown")) return;
+  if (!stage || (clipEl !== m && idleEl !== m) || m.classList.contains("shown")) return;
   const i = stage.v.indexOf(m), old = stage.front >= 0 && stage.front !== i ? stage.v[stage.front] : null;
   m.style.zIndex = "2"; if (old) old.style.zIndex = "1";
   m.classList.remove("held"); m.classList.add("shown"); stage.front = i; stage.w.classList.add("live");
   if (old) setTimeout(() => { if (stage && stage.front === i) { old.classList.remove("shown", "held"); old.style.zIndex = "0"; releaseVideo(old); } }, 300);
 }
+/* After a line, a recorded idle clip (silent, natural small movements, about 15 seconds) fades in, then
+   holds its last frame, so the face keeps living while the player thinks of the next question. */
+let idleEl = null;
+function playIdle() {
+  if (!stage || !cur || $("voice").value === "off") return;
+  const P = S.P[cur], ids = ((C.PEOPLE[cur].habits || {}).idle || []).filter(id => (clipFile(cur, id) || {}).v); if (!ids.length) return;
+  const uneasy = P.pre >= 1 || (P.lay.main || 1) >= 2, id = ids[uneasy && ids.length > 1 ? 1 : 0];
+  const i = stage.front === 0 ? 1 : 0, m = stage.v[i];
+  m.classList.remove("shown", "held"); m.style.zIndex = "3"; m.muted = true; m.src = clipFile(cur, id).v; idleEl = m;
+  m.onplaying = () => { if (m.requestVideoFrameCallback) m.requestVideoFrameCallback(() => showOnStage(m)); else setTimeout(() => showOnStage(m), 60); };
+  m.onplay = null; m.onerror = () => { if (idleEl === m) idleEl = null; };
+  m.onended = () => { if (idleEl === m) { if (m.classList.contains("shown")) m.classList.add("held"); idleEl = null; } };
+  const pr = m.play(); if (pr && pr.catch) pr.catch(() => { if (idleEl === m) idleEl = null; });
+}
 function playClip(file, fallback) {
-  stopClip(); let m;
+  stopClip(); idleEl = null; let m;
   if (file.v && stage) {
     const i = stage.front === 0 ? 1 : 0; m = stage.v[i];
-    m.classList.remove("shown", "held"); m.style.zIndex = "3"; m.src = file.v;
+    m.classList.remove("shown", "held"); m.style.zIndex = "3"; m.muted = false; m.src = file.v;
     // show it only once a real frame is painted, never an empty player
     const ready = () => { if (m.requestVideoFrameCallback) m.requestVideoFrameCallback(() => showOnStage(m)); else setTimeout(() => showOnStage(m), 60); };
     m.onplaying = ready;
@@ -1647,7 +1661,7 @@ function playClip(file, fallback) {
   else return fallback();
   clipEl = m;
   m.onplay = () => { if (clipEl === m) talking(true); };
-  m.onended = () => { if (clipEl === m) stopClip(); };
+  m.onended = () => { if (clipEl === m) { stopClip(); if (stage && stage.v.includes(m)) playIdle(); } };
   m.onerror = () => { if (clipEl === m) { stopClip(); fallback(); } };
   const pr = m.play(); if (pr && pr.catch) pr.catch(() => { if (clipEl === m) { stopClip(); fallback(); } });
 }
@@ -1707,12 +1721,24 @@ $("mic").addEventListener("click", () => {
 let handsFree = (() => { try { return localStorage.getItem("enquiry-handsfree") !== "off"; } catch (e) { return true; } })();
 let autoT = null, quietSince = 0, umT = null;
 const canHandsFree = () => handsFree && !!SR && !srBroken && !dict;
-function startListen() {
+let autoBlocked = false;
+const MIC_HELP = {
+  "not-allowed": "The microphone wasn't allowed. If you opened this inside another app, open it in Safari instead. In Safari, tap the aA button, then Website Settings, and set Microphone to Allow. You can still type.",
+  "service-not-allowed": "Your phone's speech recognition is switched off. On iPhone, open the game in Safari, and check Settings, General, Keyboard, Enable Dictation is on. You can still type.",
+  "audio-capture": "The phone couldn't hear the microphone. Check nothing else is using it. You can still type."
+};
+function startListen(auto) {
   try {
     heard = ""; partial = "";
     rec = new SR(); rec.lang = "en-NZ"; rec.interimResults = true; rec.continuous = false;
     rec.onresult = e => { let f = "", p = ""; for (const r of e.results) { if (r.isFinal) f += r[0].transcript; else p += r[0].transcript; } heard = f.trim(); $("q").value = (f + " " + p).trim(); };
-    rec.onerror = e => { if (["not-allowed", "service-not-allowed", "audio-capture"].includes(e.error)) { srBroken = true; listening = false; micUI(); sys("The microphone isn't available, so type your questions instead."); } };
+    rec.onerror = e => {
+      if (!MIC_HELP[e.error]) return;
+      listening = false;
+      // some phones only open the mic from a tap: then the player taps Talk each time, and nothing else changes
+      if (auto && e.error === "not-allowed" && !autoBlocked) { autoBlocked = true; micUI(); sys("Your phone only opens the mic when you tap, so tap Talk each time you want to speak. Inside another app's browser it may not listen at all: open it in Safari."); return; }
+      srBroken = true; micUI(); sys(MIC_HELP[e.error]);
+    };
     rec.onend = () => { const was = listening; if (listening) { listening = false; micUI(); } if (srBroken) return; const q = $("q").value.trim(); if (q) finishTalk(); else if (was) scheduleListen(250); };
     rec.start(); listening = true; micUI(); return true;
   } catch (e) { srBroken = true; listening = false; micUI(); return false; }
@@ -1724,8 +1750,8 @@ function scheduleListen(ms) {
   autoT = setTimeout(() => {
     const P = cur && S.P[cur];
     if (!P || busy || listening || isTalking || P.over || P.paused || $("iv").hidden || document.activeElement === $("q")) return;
-    if (Date.now() - quietSince > 120000) { micUI(); return; }
-    startListen();
+    if (Date.now() - quietSince > 120000 || autoBlocked) { micUI(); return; }
+    startListen(true);
   }, ms);
 }
 // tap the face to cut in: they stop mid-line and the mic opens
@@ -1764,7 +1790,9 @@ function startIV(k, mode, opts) {
   if (first) { P.hist.push({ t: "a", x: first.line, k: first.id }); P.mood = moodOf(first.mood); addPoints(k, first.id, 0, false); }
   $("iv").hidden = false; buildFace(k);
   save(); renderIV();
-  { const n = Object.keys((((window.PHOTO_FILES || {}).clips || {})[k]) || {}).length;
+  // in-app browsers (inside another app) often can't listen: say so plainly, once
+  if (!SR && !dict) { sys("This browser can't listen to you. To just speak, open this page in Safari or Chrome. You can still type here."); }
+  else { const n = Object.keys((((window.PHOTO_FILES || {}).clips || {})[k]) || {}).length;
     if (n) sys(c.short + " has a recorded voice for " + n + " lines in this test, with the Replay button to hear a line again. Other lines use the phone's voice." + ($("voice").value === "off" ? " Voice is off: turn it on at the top to hear it." : "")); }
   // A phone only plays sound after a tap, so when nothing was tapped to get here (a test link), she waits for Start.
   if (first) { if (opts && opts.wait) waitForStart(() => speak(first.line, first.id)); else speak(first.line, first.id); }
@@ -1942,7 +1970,7 @@ Return only: {"tag":one of ${TAGS.join(", ")},"sure":true|false,"reason":"under 
 }
 /* Requests ("Can I see your boots?") and "anything else" invitations are not closed questions. */
 const REQ = /^\s*(can|could|may|might) i\b|^\s*(can|could|would|will) you (show|give|hand|let|walk|take|tell)\b|^\s*(please )?show me\b|would you mind|\banything (else|more)\b|\bis there (anything|something)\b/i;
-const NEVERPICK = /SIL_|_UM_|_TAN_|PRETEXT|CAUT_REACT|GREET|^H_CLOCK$|^J_PRESS_PL$/;
+const NEVERPICK = /SIL_|_UM_|_TAN_|_IDLE_|PRETEXT|CAUT_REACT|GREET|^H_CLOCK$|^J_PRESS_PL$/;
 function pickerPrompt(k, q, tag, putNow, bareOK, ban) {
   const c = C.PEOPLE[k], P = S.P[k];
   const ev = P.shown.map(code => { const it = boardItems().find(i => i.code === code); return it ? code + ": " + it.brief : code; }).join("\n") || "None";
@@ -2072,8 +2100,10 @@ function cancelSilence(filled) {
   if (filled && cur) { S.P[cur].hist.push({ t: "s", x: "You spoke before the silence ran out. There was more to come.", coach: 1 }); save(); }
   silFor = null; $("silence").hidden = true;
 }
-function startSilence(id, text) {
+function startSilence(id, text, good) {
   const ext = D.ext[id], P = S.P[cur]; if (!ext || !CLIP[cur][ext] || P.usedExt.includes(ext) || P.over || P.paused) return;
+  // holding the silence only draws more out of them after a good open or probing question (a tangent is the exception)
+  const tg0 = (C.PEOPLE[cur].habits || {}).tangent; if (!good && !(tg0 && ext === tg0.left)) return;
   // for someone with a recorded face, a line added on its own only plays once it's recorded, so it never switches to the phone's voice
   if (hasVideo(cur) && !clipFile(cur, ext)) return;
   silFor = ext;
@@ -2142,7 +2172,7 @@ async function ask(q) {
     const u = hb.ums.filter(id => CLIP[k][id] && clipFile(k, id));
     if (u.length) { const id = u[Math.floor(Math.random() * u.length)]; umT = setTimeout(() => { if (busy && cur === k) speak(CLIP[k][id].line, id); }, 250 + Math.random() * 450); }
   }
-  let said = null, setId = "";
+  let said = null, setId = "", goodQ = false;
   try {
     // Ask for the answer at the same time as the question type, so the player waits for one lookup, not two in a row.
     const early = sample.json(pickerPrompt(k, q, null, putNow, null), { modelTier: "default", cache: false }).catch(() => null);
@@ -2274,6 +2304,7 @@ async function ask(q) {
     // their habit of drifting off topic: the first time, they wander off instead of answering
     const tg = hb.tangent;
     if (tg && chosen === tg.on && !P.set.includes("tangent") && CLIP[k][tg.line] && (!hasVideo(k) || clipFile(k, tg.line))) { P.set.push("tangent"); chosen = tg.line; notes += " " + c.short + " drifted off the subject. Cut in (tap their face, or just start talking once they pause) and bring them back."; }
+    goodQ = (tag === "OPEN_TEDS" || tag === "PROBING_WH") && !fl.has("LED") && !fl.has("IMPROPER");
     const l = CLIP[k][chosen]; said = l.line; setId = chosen; P.mood = moodOf(l.mood); if (!(tg && chosen === tg.line)) P.played.push(chosen);
     if (l.on) { P.probed = P.probed || []; P.probed.push(l.on); }
     if (chosen === c.ids.lawyer || chosen === "J_CAUT_LAW") { P.paused = true; P.pauseMsg = c.short + " wants to speak to a lawyer first. Tap Resume when that's done."; if (k !== "jordy") P.lawyer = true; }
@@ -2306,7 +2337,7 @@ async function ask(q) {
     sys(e && e.code === "not_granted" ? "Claude wasn't allowed on this page, so they can't answer. Allow it when asked and try again." : e && e.code === "rate_limited" ? "Too many questions too fast. Wait a minute and ask again." : "No answer that time. Try asking again.");
   }
   clearTimeout(umT); busy = false; save(); renderIV(); $("faceBox").classList.remove("thinking");
-  if (said) { speak(said, setId); startSilence(setId, said); }
+  if (said) { speak(said, setId); startSilence(setId, said, goodQ); }
   // a line with no voice (a nod, or voice off) never fires "finished talking", so open the mic anyway
   quietSince = Date.now(); scheduleListen(1500);
 }

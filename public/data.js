@@ -79,6 +79,8 @@ window.CASE_DATA={"clips":{"tess":[
 {"id": "T_UM_2", "mood": "thinking", "line": "Sorry, um.", "when": "Filler while she thinks (the game plays this itself)"},
 {"id": "T_UM_3", "mood": "thinking", "line": "(thinks) Right.", "when": "Filler while she thinks (the game plays this itself)"},
 {"id": "T_UM_4", "mood": "thinking", "line": "Let me think.", "when": "Filler while she thinks (the game plays this itself)"},
+{"id": "T_IDLE_1", "mood": "calm", "line": "(listens, waiting for your next question)", "when": "Idle after a line, calm: about 15 seconds of small natural movement, no speech (the game plays this itself)"},
+{"id": "T_IDLE_2", "mood": "guarded", "line": "(waits, a little uneasy)", "when": "Idle after a line, once she's nervous: about 15 seconds, no speech (the game plays this itself)"},
 {"id":"T_SIL_AFTER","mood":"uneasy","line":"(looks down at her mug) I just hated seeing him so stressed about Monday.","when":"Silence extension after T_AFTER (the game plays this itself)"},
 {"id":"T_SIL_L3","mood":"quiet","line":"(exhales) I shouldn't have even driven back out there.","when":"Silence extension after T_L3 (the game plays this itself)"},
 {"id":"T_SIL_MONEY","mood":"broken","line":"(voice drops) I didn't think he'd actually bring Priya in on Monday.","when":"Silence extension after T_MONEY_2 (the game plays this itself)"},
