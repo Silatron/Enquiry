@@ -566,6 +566,9 @@ const PEOPLE = {
     down: { T_PM: "T_PM_EARLY", T_LIGHT_2: "T_LIGHT_1", T_LIGHT_1: "T_LIGHT_2", T_MONEY_2: "T_MONEY_1", T_BOOK_2: "T_BOOK_1", T_AFTER: "T_L3" },
     ids: { greet: "T_GREET", greetLaw: "T_GREET_LAW", curt: "T_CURT", press: ["T_P1", "T_P2"], improper: ["T_IMPROPER"], yes: ["T_YES", "T_YES_2"], no: ["T_NO", "T_NO_2"], nc: ["T_NC_1", "T_NC_2", "T_NC_3"], caut: ["T_CAUT_REACT"], pretext: ["T_PRETEXT_1", "T_PRETEXT_2"], lawyer: "T_CAUT_LAW" },
     cautionAt: { main: 2 },
+    // How she talks: a short pause before answering, the odd "um" (more once she's nervous), and one habit of
+    // drifting off topic when asked about after she left. Each person gets their own mix.
+    habits: { pause: [500, 1300], um: 0.15, umNervous: 0.45, ums: ["T_UM_1", "T_UM_2", "T_UM_3", "T_UM_4"], tangent: { on: "T_AFTER", line: "T_TAN_WED", cutIn: "T_TAN_BACK_1", left: "T_TAN_BACK_2" } },
     intro: "Tess is at the kitchen table at home in Ashby, both hands round a mug." },
   nadia: { n: "Nadia Kerr", short: "Nadia", role: "Winemaker, 44, nine years at the estate.", kind: "suspect", g: "f", voice: "glassy", rate: 1.02, pitch: .95, plim: 2, ends: "lawyer", start: 1, free: 1,
     face: { skin: "#d9a27f", hair: "#2b2320", style: "bob", shirt: "#3d5a3a" },

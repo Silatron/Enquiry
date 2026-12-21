@@ -1705,7 +1705,7 @@ $("mic").addEventListener("click", () => {
    goes. The mic is never open while they talk (the phone would hear them through its own speaker), so
    to cut in, the player taps the face. Typing is always there instead. */
 let handsFree = (() => { try { return localStorage.getItem("enquiry-handsfree") !== "off"; } catch (e) { return true; } })();
-let autoT = null, quietSince = 0;
+let autoT = null, quietSince = 0, umT = null;
 const canHandsFree = () => handsFree && !!SR && !srBroken && !dict;
 function startListen() {
   try {
@@ -1732,8 +1732,16 @@ function scheduleListen(ms) {
 $("faceBox").addEventListener("click", e => {
   if (e.target.closest(".startbtn")) return;
   const P = cur && S.P[cur]; if (!P || busy || P.over || P.paused || !isTalking) return;
-  stopVoice(); cancelSilence(true);
-  P.hist.push({ t: "s", x: "You cut in." }); save(); renderIV();
+  stopVoice(); cancelSilence(false);
+  P.hist.push({ t: "s", x: "You cut in." });
+  const tg = (C.PEOPLE[cur].habits || {}).tangent, last = [...P.hist].reverse().find(h => h.t === "a");
+  if (tg && last && last.k === tg.line && CLIP[cur][tg.cutIn]) {
+    // cutting off a tangent brings them back: they apologise and wait for the question again
+    const l = CLIP[cur][tg.cutIn]; S.craft += 1; S.craftLog.push([C.PEOPLE[cur].short, "Brought back on topic", 1]);
+    P.hist.push({ t: "a", x: l.line, k: l.id, p: "Brought back on topic: +1 craft.", c: "You cut the tangent short and steered back. Ask your question again." });
+    save(); renderIV(); speak(l.line, l.id); return;
+  }
+  save(); renderIV();
   if (canHandsFree()) { quietSince = Date.now(); startListen(); } else $("q").focus();
 });
 // typing takes over from the mic
@@ -1934,7 +1942,7 @@ Return only: {"tag":one of ${TAGS.join(", ")},"sure":true|false,"reason":"under 
 }
 /* Requests ("Can I see your boots?") and "anything else" invitations are not closed questions. */
 const REQ = /^\s*(can|could|may|might) i\b|^\s*(can|could|would|will) you (show|give|hand|let|walk|take|tell)\b|^\s*(please )?show me\b|would you mind|\banything (else|more)\b|\bis there (anything|something)\b/i;
-const NEVERPICK = /SIL_|PRETEXT|CAUT_REACT|GREET|^H_CLOCK$|^J_PRESS_PL$/;
+const NEVERPICK = /SIL_|_UM_|_TAN_|PRETEXT|CAUT_REACT|GREET|^H_CLOCK$|^J_PRESS_PL$/;
 function pickerPrompt(k, q, tag, putNow, bareOK, ban) {
   const c = C.PEOPLE[k], P = S.P[k];
   const ev = P.shown.map(code => { const it = boardItems().find(i => i.code === code); return it ? code + ": " + it.brief : code; }).join("\n") || "None";
@@ -2067,7 +2075,9 @@ function cancelSilence(filled) {
 function startSilence(id, text) {
   const ext = D.ext[id], P = S.P[cur]; if (!ext || !CLIP[cur][ext] || P.usedExt.includes(ext) || P.over || P.paused) return;
   silFor = ext;
-  const show = () => { $("silence").hidden = false; silTimer = setTimeout(() => playExt(ext), 4000); };
+  const tg = (C.PEOPLE[cur].habits || {}).tangent, drift = tg && ext === tg.left;
+  // after a tangent nobody cut short, they catch themselves; otherwise the player can hold the silence for more
+  const show = () => { if (drift) { silTimer = setTimeout(() => playExt(ext), 600); return; } $("silence").hidden = false; silTimer = setTimeout(() => playExt(ext), 4000); };
   if ($("voice").value === "off") { silTimer = setTimeout(show, 1500); return; }
   // wait for the voice to start and finish, not a guess from the word count
   const t0 = Date.now(), est = Math.min(15000, spokenPart(text).split(" ").length * 400 + 400); sawTalk = isTalking;
@@ -2080,6 +2090,8 @@ function playExt(ext) {
   silTimer = null; silFor = null; $("silence").hidden = true;
   const k = cur; if (!k || busy) return; const l = CLIP[k][ext], P = S.P[k];
   const qn = P.hist.filter(h => h.t === "q").length;
+  const tg = (C.PEOPLE[k].habits || {}).tangent;
+  if (tg && ext === tg.left) { P.usedExt.push(ext); P.mood = moodOf(l.mood); P.hist.push({ t: "a", x: l.line, k: ext, c: "They drifted off topic and nobody stopped them. Next time, cut in and bring them back." }); save(); renderIV(); speak(l.line, ext); return; }
   P.usedExt.push(ext); P.mood = moodOf(l.mood); S.craft += 1; S.craftLog.push([C.PEOPLE[k].short, "Silence held", 1]); addPoints(k, ext, qn, "");
   P.hist.push({ t: "a", x: l.line, k: ext, p: "Silence held: +1 craft.", c: "You let the silence run, so they added something on their own." });
   save(); renderIV(); speak(l.line, ext);
@@ -2118,9 +2130,16 @@ async function ask(q) {
   const k = cur, P = S.P[k], c = C.PEOPLE[k];
   if (!sample) { sys("This page can't reach Claude in this view, so " + c.short + " can't answer here."); return; }
   cancelSilence(true); $("sysbox").replaceChildren(); stopVoice();
-  const putNow = P.pending.slice(), snap = JSON.stringify(S), t0 = Date.now(), minWait = 500 + Math.random() * 500;
+  const hb = c.habits || {}, pz = hb.pause || [500, 1000];
+  const putNow = P.pending.slice(), snap = JSON.stringify(S), t0 = Date.now(), minWait = pz[0] + Math.random() * (pz[1] - pz[0]);
   busy = true; P.hist.push({ t: "q", x: q }); save(); renderIV(); $("faceBox").classList.add("thinking");
   $("act").textContent = THINK[Math.floor(Math.random() * THINK.length)]; $("say").textContent = ""; $("coachline").textContent = "";
+  // now and then an "um" while they think, in their own recorded voice only, and more of them once they're nervous
+  clearTimeout(umT);
+  if (hb.ums && $("voice").value !== "off" && Math.random() < ((P.pre >= 1 || (P.lay.main || 1) >= 2) ? hb.umNervous : hb.um)) {
+    const u = hb.ums.filter(id => CLIP[k][id] && clipFile(k, id));
+    if (u.length) { const id = u[Math.floor(Math.random() * u.length)]; umT = setTimeout(() => { if (busy && cur === k) speak(CLIP[k][id].line, id); }, 250 + Math.random() * 450); }
+  }
   let said = null, setId = "";
   try {
     // Ask for the answer at the same time as the question type, so the player waits for one lookup, not two in a row.
@@ -2250,7 +2269,10 @@ async function ask(q) {
       else { endSession(k, c.short + " has had enough and ended the interview."); if (k === "hine") { P.timeWeak = true; notes += " Pressured like that, her time won't stand up as evidence now."; } }
     }
     if (k === "priya" && P.pre >= 1 && !P.set.includes("delay")) { P.set.push("delay"); const o = S.orders.find(x => x.id === "MONEY" && x.status === "running"); if (o) o.due = night(o.at + 36 * 60); notes += " Under pressure she's gone cautious: the financial records will take 36 hours, not 12."; }
-    const l = CLIP[k][chosen]; said = l.line; setId = chosen; P.mood = moodOf(l.mood); P.played.push(chosen);
+    // their habit of drifting off topic: the first time, they wander off instead of answering
+    const tg = hb.tangent;
+    if (tg && chosen === tg.on && !P.set.includes("tangent") && CLIP[k][tg.line]) { P.set.push("tangent"); chosen = tg.line; notes += " " + c.short + " drifted off the subject. Cut in (tap their face, or just start talking once they pause) and bring them back."; }
+    const l = CLIP[k][chosen]; said = l.line; setId = chosen; P.mood = moodOf(l.mood); if (!(tg && chosen === tg.line)) P.played.push(chosen);
     if (l.on) { P.probed = P.probed || []; P.probed.push(l.on); }
     if (chosen === c.ids.lawyer || chosen === "J_CAUT_LAW") { P.paused = true; P.pauseMsg = c.short + " wants to speak to a lawyer first. Tap Resume when that's done."; if (k !== "jordy") P.lawyer = true; }
     P.justCautioned = false;
@@ -2281,7 +2303,7 @@ async function ask(q) {
     S = JSON.parse(snap); said = null;
     sys(e && e.code === "not_granted" ? "Claude wasn't allowed on this page, so they can't answer. Allow it when asked and try again." : e && e.code === "rate_limited" ? "Too many questions too fast. Wait a minute and ask again." : "No answer that time. Try asking again.");
   }
-  busy = false; save(); renderIV(); $("faceBox").classList.remove("thinking");
+  clearTimeout(umT); busy = false; save(); renderIV(); $("faceBox").classList.remove("thinking");
   if (said) { speak(said, setId); startSilence(setId, said); }
   // a line with no voice (a nod, or voice off) never fires "finished talking", so open the mic anyway
   quietSince = Date.now(); scheduleListen(1500);
