@@ -1593,6 +1593,7 @@ function primeClipAudio() {
 }
 document.addEventListener("pointerdown", primeClipAudio, { capture: true });
 document.addEventListener("touchend", primeClipAudio, { capture: true });
+document.addEventListener("pointerdown", e => { if (synthUnlocked || isTalking || (e.target && e.target.closest && e.target.closest(".startbtn"))) return; try { unlockPhoneVoice(); } catch (x) {} }, { capture: true });
 function unlockPhoneVoice() { primeClipAudio(); if (synthUnlocked || !("speechSynthesis" in window)) return; try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); synthUnlocked = true; } catch (e) {} }
 function stopVoice() { stopClip(); try { if (tts) tts.stop(); } catch (e) {} try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {} talking(false); }
 /* Recorded clips. Drop public/clips/<person>/<CLIP_ID>.mp4 (talking face) or .mp3 (voice only) and the
@@ -1641,7 +1642,6 @@ let idleEl = null;
 function playIdle() {
   if (!stage || !cur || $("voice").value === "off") return;
   const P = S.P[cur], ids = ((C.PEOPLE[cur].habits || {}).idle || []).filter(id => (clipFile(cur, id) || {}).v); if (!ids.length) return;
-  // a different idle each time: any of their idle clips, started a few seconds in at random
   // Idle clips start and end on her resting face, so play each from the start: a random pick keeps it varied.
   const id = ids[Math.floor(Math.random() * ids.length)];
   const i = stage.front === 0 ? 1 : 0, m = stage.v[i];
@@ -1665,6 +1665,9 @@ function playClip(file, fallback) {
   m.onplay = () => { if (clipEl === m) talking(true); };
   m.onended = () => { if (clipEl === m) { stopClip(); if (stage && stage.v.includes(m)) playIdle(); } };
   m.onerror = () => { if (clipEl === m) { stopClip(); fallback(); } };
+  // if the phone pauses a line by itself (another sound took over), carry on from where it stopped
+  m._resumes = 0;
+  m.onpause = () => { if (clipEl !== m || m.ended || m._resumes >= 3) return; m._resumes++; setTimeout(() => { if (clipEl === m && m.paused && !m.ended) { const p2 = m.play(); if (p2 && p2.catch) p2.catch(() => {}); } }, 200); };
   const pr = m.play(); if (pr && pr.catch) pr.catch(() => { if (clipEl === m) { stopClip(); fallback(); } });
 }
 const spokenPart = t => t.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
@@ -1801,7 +1804,9 @@ function startIV(k, mode, opts) {
 }
 function waitForStart(go) {
   const b = el("button", "btn startbtn", "Start interview");
-  b.onclick = () => { b.remove(); try { unlockPhoneVoice(); } catch (e) {} go(); };
+  // On iPhones, waking the phone's voice on the same tap cuts a recorded clip off after a word, so the
+  // Start tap only starts the line; the phone's voice wakes on the next tap.
+  b.onclick = () => { b.remove(); try { primeClipAudio(); } catch (e) {} go(); };
   $("faceBox").append(b);
 }
 function endIV() {
