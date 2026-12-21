@@ -5,13 +5,17 @@ const root=path.join(__dirname,"..","public");
 const L=list();let ok=0,bad=0;const check=(n,c)=>{if(c){ok++;console.log(" ok  ",n)}else{bad++;console.log(" FAIL",n)}};
 const FACE=["tess","nadia","owen","jordy","callum"];
 const NO_VIDEO=["ben","grant","wade","hine","priya","leigh"];
+// Tess lines voiced on 21 Dec whose faces wait for more HeyGen credits (the game only plays them as fill-ins once filmed).
+const AWAIT_FACE={tess:["T_F_JOB_REL","T_SIL_DAY","T_SIL_DOG","T_SIL_HOME","T_SIL_JOB","T_SIL_LEFTM","T_SIL_REL","T_SIL_SHOUT","T_SIL_TIDY","T_SIL_WORK","T_ST_DAY","T_ST_DAY_2","T_ST_JOB","T_ST_ME","T_ST_OFF_1","T_ST_OFF_2","T_ST_OFF_3","T_ST_THANKS","T_ST_WHY","T_ST_WORK","T_TAN_BACK_1","T_TAN_BACK_2","T_TAN_WED"]};
+const NO_VOICE={tess:["T_IDLE_1","T_IDLE_2"]};
 const lineIds=who=>fs.readdirSync(path.join(root,"clips",who)).filter(n=>/\.mp3$/i.test(n)).map(n=>n.replace(/\.mp3$/i,"")).sort();
 for(const who of FACE){
   const ids=lineIds(who),vids=(L.clips||{})[who]||{};
-  const missing=ids.filter(id=>!(vids[id]&&vids[id].v));
+  const wait=AWAIT_FACE[who]||[],quiet=NO_VOICE[who]||[];
+  const missing=ids.filter(id=>!wait.includes(id)&&!(vids[id]&&vids[id].v));
   check(who+": a face video for each of its "+ids.length+" lines"+(missing.length?" (missing "+missing.slice(0,5).join(", ")+")":""),missing.length===0);
   const mp4=Object.values(vids).filter(c=>c.v).length;
-  check(who+": "+mp4+" face videos listed, all files on disk",mp4===ids.length&&Object.values(vids).filter(c=>c.v).every(c=>fs.existsSync(path.join(root,decodeURIComponent(c.v)))));
+  check(who+": "+mp4+" face videos listed, all files on disk",mp4===ids.length-ids.filter(i=>wait.includes(i)&&!(vids[i]&&vids[i].v)).length+quiet.filter(i=>vids[i]&&vids[i].v).length&&Object.values(vids).filter(c=>c.v).every(c=>fs.existsSync(path.join(root,decodeURIComponent(c.v)))));
   check(who+": still has its photo",!!(L.people||{})[who]);
 }
 const T=(L.clips||{}).tess||{};
