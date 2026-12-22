@@ -191,6 +191,32 @@ summary{cursor:pointer;color:var(--soft);min-height:36px;padding-top:6px}
 .svflash{position:absolute;inset:0;background:#fff;opacity:.85;pointer-events:none;animation:svflash .26s ease-out forwards;z-index:5}
 @keyframes svflash{to{opacity:0}}
 .svclose.finder{outline:3px solid #b3261e;outline-offset:-3px}
+.phone{width:min(330px,100%);margin:8px auto;border-radius:34px;border:10px solid #111;background:#000;box-shadow:0 8px 28px rgba(0,0,0,.35);overflow:hidden;font-family:-apple-system,system-ui,sans-serif}
+.ph-bar{display:flex;justify-content:space-between;padding:6px 16px;color:#fff;font-size:12px;background:var(--wp)}
+.ph-screen{min-height:520px;max-height:62vh;overflow:auto;background:#fff;color:#111}
+.ph-home{background:linear-gradient(160deg,var(--wp),#111)}
+.ph-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;padding:22px 12px}
+.ph-app{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:#fff}
+.ph-icon{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px}
+.ph-name{font-size:11px;text-shadow:0 1px 2px #000}
+.ph-top{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #ddd;position:sticky;top:0;background:#f7f7f7}
+.ph-back{background:none;border:0;color:#0a66c2;font-size:15px;cursor:pointer;padding:0}
+.ph-list{display:flex;flex-direction:column}
+.ph-row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:left;padding:10px 12px;border:0;border-bottom:1px solid #eee;background:#fff;color:#111;font:inherit;font-size:14px}
+button.ph-row{cursor:pointer}
+.ph-sub{grid-column:1/-1;color:#666;font-size:12px}
+.ph-at{color:#888;font-size:12px;text-align:right}
+.ph-in{color:#1d7a35}
+.ph-missed strong{color:#c62828}
+.ph-empty{color:#888;text-align:center;padding:40px 10px}
+.ph-thread{display:flex;flex-direction:column;gap:8px;padding:12px}
+.ph-msg{display:flex;flex-direction:column;max-width:80%}
+.ph-them{align-self:flex-start}.ph-me{align-self:flex-end;align-items:flex-end}
+.ph-bubble{padding:8px 11px;border-radius:16px;font-size:14px;line-height:1.35}
+.ph-them .ph-bubble{background:#e9e9eb;color:#111}.ph-me .ph-bubble{background:#2f7cf6;color:#fff}
+.ph-time{font-size:10px;color:#888;margin:2px 6px}
+.ph-note{white-space:pre-wrap;padding:14px;font-size:15px;background:#fffbe6;min-height:300px}
+.ph-bal{font-size:26px;font-weight:700;padding:14px 12px}
 </style>
 </head>
 <body>
@@ -257,6 +283,7 @@ summary{cursor:pointer;color:var(--soft);min-height:36px;padding-top:6px}
 <script src="case.js"></script>
 <script src="scene.js"></script>
 <script src="followups.js"></script>
+<script src="phones.js"></script>
 <script src="asks.js"></script>
 <script src="photos/manifest.js"></script>
 <script src="photos.js"></script>

@@ -611,6 +611,7 @@ function docCard(code, opts = {}) {
   const r = el("div", "row");
   const t = el("button", "btn2", opts.open ? "Hide" : "Read"); t.onclick = () => { body.hidden = !body.hidden; t.textContent = body.hidden ? "Read" : "Hide"; markSeen(code); };
   r.append(t);
+  if (PHONE_OF[code]) { const pb = el("button", "btn", "Look through the phone"); pb.onclick = () => { markSeen(code); openPhone(PHONE_OF[code]); }; r.append(pb); }
   if (!S.pinned.includes(code)) { const p = el("button", "btn3", "Pin to board"); p.onclick = () => { pin(code); }; r.append(p); }
   else r.append(el("span", "tag ok", "On the board"));
   c.append(r, body);
@@ -623,6 +624,61 @@ function docCard(code, opts = {}) {
   return c;
 }
 const TRIAGE = [["follow", "Follow up"], ["check", "Needs checking"], ["noise", "Noise"]];
+/* ---------- a phone the player looks through themselves ---------- */
+const PHONE_OF = { TNOW: "tess_now", TDL: "tess_restored" };
+function openPhone(id) {
+  const ph = (window.PHONES || {})[id]; if (!ph) return;
+  S.phoneSeen = S.phoneSeen || {}; S.phoneSeen[id] = S.phoneSeen[id] || []; save();
+  sheet(box => {
+    box.append(el("h2", null, ph.owner + "'s phone"));
+    const fr = el("div", "phone"); fr.style.setProperty("--wp", ph.wallpaper || "#334");
+    const bar = el("div", "ph-bar"); bar.append(el("span", null, ph.time || ""), el("span", null, "●●● 4G ▮"));
+    const scr = el("div", "ph-screen"); fr.append(bar, scr); box.append(fr);
+    const close = el("div", "row"); const cb = el("button", "btn2", "Put the phone down"); cb.onclick = closeSheet; close.append(cb); box.append(close);
+    const seen = k => { if (!S.phoneSeen[id].includes(k)) { S.phoneSeen[id].push(k); save(); } };
+    const top = (title, back) => { const h = el("div", "ph-top"); if (back) { const b = el("button", "ph-back", "‹ Back"); b.type = "button"; b.onclick = back; h.append(b); } h.append(el("strong", null, title)); return h; };
+    const home = () => {
+      scr.replaceChildren(); scr.className = "ph-screen ph-home";
+      const g = el("div", "ph-grid");
+      for (const a of ph.apps) { const b = el("button", "ph-app"); b.type = "button"; b.setAttribute("aria-label", a.n);
+        const ic = el("span", "ph-icon", a.icon); ic.style.background = a.colour; b.append(ic, el("span", "ph-name", a.n)); b.onclick = () => openApp(a); g.append(b); }
+      scr.append(g);
+    };
+    const openApp = a => {
+      seen(a.id); scr.replaceChildren(); scr.className = "ph-screen ph-app-screen"; scr.append(top(a.n, home));
+      const list = el("div", "ph-list"); scr.append(list);
+      if (a.id === "messages") {
+        if (!ph.messages.length) list.append(el("p", "ph-empty", "No messages"));
+        for (const th of ph.messages) { const last = th.msgs[th.msgs.length - 1]; const r = el("button", "ph-row"); r.type = "button";
+          r.append(el("strong", null, th.with), el("span", "ph-sub", last.t.slice(0, 48) + (last.t.length > 48 ? "..." : "")), el("span", "ph-at", last.at)); r.onclick = () => thread(th, a); list.append(r); }
+      } else if (a.id === "calls") {
+        if (!ph.calls.length) list.append(el("p", "ph-empty", "No recent calls"));
+        for (const c of ph.calls) { const r = el("div", "ph-row" + (c.dir === "missed" ? " ph-missed" : ""));
+          r.append(el("strong", null, c.who), el("span", "ph-sub", (c.dir === "in" ? "Incoming" : c.dir === "out" ? "Outgoing" : "Missed") + (c.len ? " · " + c.len : "")), el("span", "ph-at", c.at)); list.append(r); }
+      } else if (a.id === "notes") {
+        if (!ph.notes.length) list.append(el("p", "ph-empty", "No notes"));
+        for (const n of ph.notes) { const r = el("button", "ph-row"); r.type = "button"; r.append(el("strong", null, n.title || n.t.split("\n")[0]), el("span", "ph-at", n.at));
+          r.onclick = () => { seen("note:" + (n.title || n.at)); scr.replaceChildren(); scr.append(top(n.title || "Note", () => openApp(a))); const d = el("div", "ph-note", n.t); scr.append(d); }; list.append(r); }
+      } else if (a.id === "photos") {
+        list.append(el("p", "ph-empty", (ph.photos || []).length ? "" : "No photos"));
+      } else if (a.id === "bank") {
+        for (const ac of ph.bank.accounts) { const r = el("button", "ph-row"); r.type = "button"; r.append(el("strong", null, ac.n), el("span", "ph-at", ac.bal));
+          r.onclick = () => { seen("bank:" + ac.n); scr.replaceChildren(); scr.append(top(ac.n, () => openApp(a))); scr.append(el("div", "ph-bal", ac.bal));
+            const l2 = el("div", "ph-list"); for (const [d, t, amt] of ac.tx) { const x = el("div", "ph-row"); x.append(el("span", null, t), el("span", "ph-at" + (amt[0] === "+" ? " ph-in" : ""), amt), el("span", "ph-sub", d)); l2.append(x); } scr.append(l2); }; list.append(r); }
+      } else if (a.id === "settings") {
+        for (const [k, v] of ph.settings) { const r = el("div", "ph-row"); r.append(el("span", null, k), el("span", "ph-sub", v)); list.append(r); }
+      }
+    };
+    const thread = (th, a) => {
+      seen("msg:" + th.with); scr.replaceChildren(); scr.append(top(th.with, () => openApp(a)));
+      const l = el("div", "ph-thread");
+      for (const m of th.msgs) { const w = el("div", "ph-msg " + (m.from === "me" ? "ph-me" : "ph-them")); w.append(el("span", "ph-bubble", m.t), el("span", "ph-time", m.at)); l.append(w); }
+      scr.append(l);
+    };
+    home();
+  });
+}
+
 function markSeen(code) { if (!S.seenDocs.includes(code)) { S.seenDocs.push(code); if (code === "DOORKNOCK") { toast("Hine Walker can now be interviewed."); } save(); renderTabs(); } }
 function pin(code) { if (!S.pinned.includes(code)) S.pinned.push(code); markSeen(code); for (const a of S.alerts) if (a.doc === code) a.read = true; save(); renderAll(); }
 function teamOf(o) {
@@ -2086,6 +2142,11 @@ const REQ = /^\s*(can|could|may|might) i\b|^\s*(can|could|would|will) you (show|
 const NEVERPICK = /SIL_|_UM_|_TAN_|_IDLE_|_RAM_|PRETEXT|CAUT_REACT|GREET|^H_CLOCK$|^J_PRESS_PL$/;
 // follow-ups that open once a clip is said, so a fuller answer can carry straight on into them
 // a long answer covers what its shorter version says, so the shorter one counts as said too
+function phoneHanded(k, id) {
+  if (id !== "T_PHONE_YES" || (S.intel || []).some(i => i.id === "TNOW")) return;
+  S.intel = S.intel || []; S.intel.push({ id: "TNOW", at: now(), kind: "phone", who: "tess" });
+  alert_("Tess has handed you her phone. Look through it on your board.", { doc: "TNOW" });
+}
 function markTwins(k, id) { const tw = (C.PEOPLE[k].twins || {})[id], P = S.P[k]; if (tw) for (const x of tw) if (!P.played.includes(x)) P.played.push(x); }
 function opensAfter(k, ban) {
   const P = S.P[k], said = saidSet(k), bn = ban || [], rec = hasVideo(k), by = {};
@@ -2498,7 +2559,7 @@ async function ask(q) {
     const tg = hb.tangent;
     if (tg && chosen === tg.on && !P.set.includes("tangent") && CLIP[k][tg.line] && (!hasVideo(k) || clipFile(k, tg.line))) { P.set.push("tangent"); chosen = tg.line; notes += " " + c.short + " drifted off the subject. Cut in (tap their face, or just start talking once they pause) and bring them back."; }
     goodQ = (tag === "OPEN_TEDS" || tag === "PROBING_WH") && !fl.has("LED") && !fl.has("IMPROPER") && !/^NOD$|_ST_|_NOD|DUNNO|NOTSURE|NOREM|DIDNT|TOLD|WHAT_|_ALL_|_YES|_NO$|_NO_|_OFF_/.test(chosen);
-    const l = CLIP[k][chosen]; said = l.line; setId = chosen; P.mood = moodOf(l.mood); if (!(tg && chosen === tg.line)) { P.played.push(chosen); markTwins(k, chosen); }
+    const l = CLIP[k][chosen]; said = l.line; setId = chosen; P.mood = moodOf(l.mood); if (!(tg && chosen === tg.line)) { P.played.push(chosen); markTwins(k, chosen); phoneHanded(k, chosen); }
     if (l.on) { P.probed = P.probed || []; P.probed.push(l.on); }
     if (chosen === c.ids.lawyer || chosen === "J_CAUT_LAW") { P.paused = true; P.pauseMsg = c.short + " wants to speak to a lawyer first. Tap Resume when that's done."; if (k !== "jordy") P.lawyer = true; }
     P.justCautioned = false;
@@ -2532,7 +2593,7 @@ async function ask(q) {
         if (hasVideo(k) && !clipFile(k, a)) continue;
         if (family(a) || c.ids.yes.includes(a) || c.ids.no.includes(a) || (c.up && c.up[a])) continue;
         if (cl.on && !stated(k, cl.on) && !PT[k][cl.on].from.some(f => f === chosen || chainIds.includes(f))) continue;
-        chainIds.push(a); P.played.push(a); markTwins(k, a); if (cl.on) { P.probed = P.probed || []; P.probed.push(cl.on); }
+        chainIds.push(a); P.played.push(a); markTwins(k, a); phoneHanded(k, a); if (cl.on) { P.probed = P.probed || []; P.probed.push(cl.on); }
         addPoints(k, a, qn, taint); P.hist.push({ t: "a", x: cl.line, k: a });
       }
       if (chainIds.length) P.mood = moodOf(CLIP[k][chainIds[chainIds.length - 1]].mood);
@@ -2578,7 +2639,7 @@ function start(data) {
   connectClaude();
   if (tryK) { startIV(tryK, "", { wait: true }); toast("Test link: a fresh practice game, straight into this interview. Your real game is kept separately."); }
 }
-window.__enquiry = { get S() { return S; }, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), skip, set sample(s) { sample = s; } };
+window.__enquiry = { get S() { return S; }, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), skip, set sample(s) { sample = s; } };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) try { hot.snapshot(() => S); } catch (e) {}
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);

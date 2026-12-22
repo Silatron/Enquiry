@@ -142,14 +142,9 @@ KALE ESTATE - TRADING ACCOUNT, money in, July to February (bank statement, other
 27 Feb   Cellar door EFTPOS (February)      NZ$12,890
 
 MARTIN KALE - PERSONAL ACCOUNTS: nothing unusual. 3 Oct: his NZ$450,000 life policy changed to make Leigh Morgan the only beneficiary.`, brief: "Estate bank and booking records: 22 event bookings since July with the deposit each client was quoted, and the money that came into the estate's trading account over the same months. Martin's personal accounts: on 3 October he made Leigh Morgan the only beneficiary of his NZ$450,000 life policy.", tl: [T("Oct 3", "Martin makes Leigh the only beneficiary of his NZ$450,000 life policy")] },
-  TPHONE: { n: "Tess's phone records", src: "Phone company", text: "Tess Haddon's phone: on the valley cell tower from 23:35 to 00:12. Outbound call to Martin at 23:38.", brief: "Your phone records: on the valley cell tower 23:35 to 00:12, and a call to Martin at 23:38.", tl: [T("Fri 23:35", "Tess's phone on the valley tower until 00:12"), T("Fri 23:38", "Tess's phone calls Martin")] },
-  TDL: { n: "Tess's phone: restored backup", src: "Digital forensics unit, restored from her cloud backup", text: `Tess Haddon's phone was factory reset on Saturday at 06:52. The digital forensics unit restored it from her last cloud backup (Saturday 02:00).
-Texts with Martin Kale, Friday:
-21:58 Martin: Bring the deposit book Monday 8am. Priya will be there. Don't make me do this the hard way.
-22:03 Tess: Please can we talk tonight
-22:05 Martin: No. Monday.
-Calls: outgoing to Martin at 23:38, not answered.
-Apps: a banking app signed in to two accounts, her own and Ashby Events Ltd.`, brief: "Your restored phone backup (wiped Sat 06:52): Martin's 21:58 text about the deposit book and Monday, your 22:03 plea to talk that night, his 22:05 'No. Monday.', your unanswered call to him at 23:38, and a banking app with an Ashby Events Ltd account.", tl: [T("Fri 21:58", "Martin texts Tess: bring the deposit book Monday 8am"), T("Fri 22:03", "Tess texts Martin: please can we talk tonight"), T("Fri 22:05", "Martin: No. Monday.")] },
+  TPHONE: { n: "Tess's phone records", src: "Phone company", text: "Tess Haddon's phone, Thursday to Saturday. Handset IMEI 35 209611 482713 4 on every call and data session in that time.\nFri 23:35 to 00:12: on the valley cell tower.\nFri 23:38: outbound call to Martin, not answered.\nSat 08:31: incoming call from Nadia Kerr, 3 minutes (same handset).", brief: "Your phone records: on the valley cell tower 23:35 to 00:12, a call to Martin at 23:38, and the same handset (IMEI 35 209611 482713 4) used from Thursday through to Saturday.", tl: [T("Fri 23:35", "Tess's phone on the valley tower until 00:12"), T("Fri 23:38", "Tess's phone calls Martin")] },
+  TNOW: { n: "Tess's phone (handed over in interview)", src: "Looked through in the interview, with her agreement", text: "Tess handed you her phone. Look through it before you give it back.", brief: "Tess let you look through her phone (IMEI 35 209611 482713 4). It was factory reset at 06:52 on Saturday, so it holds nothing from before then; its settings show a cloud backup from Saturday 02:00.", tl: [T("Sat 06:52", "Tess's phone is factory reset")] },
+  TDL: { n: "Tess's phone: restored backup", src: "Digital forensics unit, restored from her cloud backup", text: `The digital forensics unit restored Tess Haddon's phone from her cloud backup of Saturday 02:00, from before it was factory reset at 06:52. Look through it.`, brief: "Your restored phone backup (wiped Sat 06:52): Martin's 21:58 text about the deposit book and Monday, your 22:03 plea to talk that night, his 22:05 'No. Monday.', your unanswered call to him at 23:38, and a banking app with an Ashby Events Ltd account.", tl: [T("Fri 21:58", "Martin texts Tess: bring the deposit book Monday 8am"), T("Fri 22:03", "Tess texts Martin: please can we talk tonight"), T("Fri 22:05", "Martin: No. Monday.")] },
   OPHONE: { n: "Owen's phone records", src: "Phone company", text: "Owen Lisle's phone: on the Ashby town tower from 22:50 onward.", brief: "Owen's phone on the town tower from 22:50 onward.", tl: [T("Fri 22:50", "Owen's phone on the town tower from now on")] },
   JPHONE: { n: "Jordy's phone", src: "Phone download, with Jordy Mason's signed consent", text: `Texts with Martin, word for word:
 Thu 17:12 Martin to Jordy: "Good work today. You're on the 9.30 plunge on 6 tomorrow, it's on the roster."
@@ -202,7 +197,8 @@ Recorder notes field: "Rear cam out - TH to ring installer".`, brief: "Winery ca
 
 /* Statement codes made from interview notes. The board shows them as the person's account. */
 const STATE = {
-  TRESET: { n: "Tess's phone: wiped Saturday morning", brief: "Tess let you look at her phone. It was factory reset at 06:52 on Saturday and holds nothing from before then. She says it kept freezing." },
+  TRESET: { n: "Tess's phone: wiped Saturday morning", brief: "Tess let you look at her phone. It was factory reset at 06:52 on Saturday and holds nothing from before then." },
+  TNEWPH: { n: "Tess: it's a new phone", brief: "Tess says her phone is new: she lost her old one at the barbecue and set this one up on Saturday morning." },
   TMKNEW: { n: "Tess: Martin knew about the account", brief: "Tess says the events account was above board and Martin knew about it." },
   WNIGHT: { n: "Wade: on the farm boundary", brief: "Wade Corrigan says he was shooting on the Tuck farm boundary from just before 23:00 to nearly 02:00 and never crossed the deer fence into the estate." },
   WCAR: { n: "Wade: one-headlight car to the back of the winery", brief: "Wade Corrigan saw a small car with one headlight come up the side track behind the winery about 23:45 and go round the back by the loading door, lights off; it left the same way just after midnight." },
@@ -535,7 +531,7 @@ const POINTS = {
   J_COMMS_2: [["j_text", "Jordy: Martin texted him about 23:06 about the plunge, read it at the pub", null, "Fri 23:06"]],
   J_PHONE_YES: [["j_consent", "Jordy: agreed to let you download his phone"]],
   T_PHONE_YES: [["t_reset", "Tess: let you look at her phone; it was factory reset at 06:52 on Saturday", "TRESET", "Sat 06:52"]],
-  T_PHONE_RESET: [["t_resetwhy", "Tess: says she reset her phone because it kept freezing", "TRESET"]],
+  T_PHONE_RESET: [["t_newphone", "Tess: says it's a new phone; she lost her old one at the barbecue", "TNEWPH"]],
   J_PHONE_NO: [["j_declined", "Jordy: declined to let you download his phone"]],
   J_SHIFT: [["j_shift", "Jordy: vintage shifts start 07:30, night plunges go on the roster"]],
   J_MJOB: [["j_mjob", "Jordy: Martin checked every tank and logged it on the tablet"]],
@@ -666,6 +662,7 @@ Nobody saw the shove, the panel or the peg. Characters know only their own brief
 const CLASHES = [
   { a: ["TMKNEW"], b: ["MPHONE", "MCAR", "CLIENTS", "COMPANY", "PRIYA", "CB_PRIYA"], n: "Tess said Martin knew about the events account, but on Friday night he told her to bring the deposit book to a meeting with the accountant, and the clients' money went to her own company." },
   { a: ["TL1"], b: ["GATE", "HINE", "CB_HINE", "SERVO", "CALLUM", "TPHONE", "MPHONE"], n: "Tess said she drove home and went to bed, but the gate, the cameras, the phones, Hine and Callum put her back at the estate around midnight." },
+  { a: ["TNEWPH"], b: ["TPHONE"], n: "Tess said she lost her old phone at the barbecue and set up a new one on Saturday, but the phone records show the same handset (same IMEI) on Friday night and Saturday morning." },
   { a: ["TL2"], b: ["BARS"], n: "Tess said Jordy used her gate code, but the bar cameras have Jordy in town all night." },
   { a: ["OL1"], b: ["GATE", "SERVO", "SHED", "OCAR", "OTHEFT"], n: "Owen said he was home gaming all night, but his code opened the gate at 22:10 and the Reserve turned up in his boot." },
   { a: ["NL1"], b: ["BARS"], n: "Nadia said she went home to bed, but the bar cameras have her at The Oak Room until 00:30." }
