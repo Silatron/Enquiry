@@ -22,7 +22,9 @@ check("the restored backup points you to the phone, not a summary",!/Bring the d
 E.openPhone("tess_now");let sh=doc.getElementById("sheetHost");
 check("her phone opens with its apps on the home screen",/Messages/.test(sh.textContent)&&/Settings/.test(sh.textContent)&&!/Harbour Bank/.test(sh.textContent));
 const tap=t=>{const b=[...sh.querySelectorAll("button")].find(x=>x.textContent.includes(t));b&&b.click();return !!b;};
-tap("Settings");check("settings show the reset, the cloud backup and the IMEI",/Sat 06:52/.test(sh.textContent)&&/Last backup: Sat 02:00/.test(sh.textContent)&&/35 209611 482713 4/.test(sh.textContent));
+check("the home screen has everyday apps too, and a wallpaper of Biscuit",["Clock","Calculator","Weather","Camera","Maps"].every(t=>sh.textContent.includes(t))&&/biscuit/.test(sh.querySelector(".ph-home").style.backgroundImage));
+tap("Calculator");check("an everyday app opens and has something in it",/Calculator/.test(sh.textContent)&&!!sh.querySelector(".ph-list .ph-row"));tap("Back");
+tap("Settings");check("settings show the date and time of the reset, the cloud backup and the IMEI",/Saturday 12 December, 06:52/.test(sh.textContent)&&/Last backup: Saturday 12 December, 02:00/.test(sh.textContent)&&/35 209611 482713 4/.test(sh.textContent));
 tap("Back");tap("Messages");check("messages are only from Saturday",/Nadia/.test(sh.textContent)&&!/Fri /.test(sh.textContent));
 tap("Nadia");check("a thread opens with each message",/It's about Martin/.test(sh.textContent));
 E.openPhone("tess_restored");sh=doc.getElementById("sheetHost");tap("Messages");tap("Martin");
@@ -30,5 +32,14 @@ const card=sh.textContent;
 check("the restored phone has Friday's texts with Martin",/Bring the deposit book Monday 8am/.test(card)&&/Please can we talk tonight/.test(card));
 tap("Back");tap("Back");tap("Phone");check("and her unanswered 23:38 call to him",/Fri 23:38/.test(sh.textContent)&&/No answer/.test(sh.textContent));
 tap("Back");tap("Notes");tap("To do");check("her notes show she knew the back camera was down",/back camera \(still down since March\)/.test(sh.textContent));
+// looking through it in the interview, without leaving
+doc.getElementById("sheetHost").replaceChildren();
+check("before she hands it over there's no phone button in the interview",(E.startIV("tess",""),doc.getElementById("ivPhone").hidden));
+S.intel=S.intel||[];S.intel.push({id:"TNOW",at:0,kind:"phone",who:"tess"});E.renderIV();
+check("once she has, a button in the interview opens her phone",!doc.getElementById("ivPhone").hidden&&doc.getElementById("ivPhone2").hidden);
+doc.getElementById("ivPhone").click();sh=doc.getElementById("sheetHost");
+check("it opens her phone over the interview, which carries on",/Messages/.test(sh.textContent)&&!doc.getElementById("iv").hidden&&E.cur==="tess");
+S.orders.push({id:"TDL",landedAt:1});E.renderIV();
+check("once the backup is restored, that phone can be opened in the interview too",!doc.getElementById("ivPhone2").hidden);
 check("no page errors",!errs.length);if(errs.length)console.log(errs.slice(0,3));
 console.log("ok",ok,"bad",bad);process.exit(bad?1:0);

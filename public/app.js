@@ -639,13 +639,14 @@ function openPhone(id) {
     const top = (title, back) => { const h = el("div", "ph-top"); if (back) { const b = el("button", "ph-back", "‹ Back"); b.type = "button"; b.onclick = back; h.append(b); } h.append(el("strong", null, title)); return h; };
     const home = () => {
       scr.replaceChildren(); scr.className = "ph-screen ph-home";
+      scr.style.backgroundImage = ph.photo ? `linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.5)), url("${ph.photo}"), linear-gradient(160deg,var(--wp),#111)` : "";
       const g = el("div", "ph-grid");
       for (const a of ph.apps) { const b = el("button", "ph-app"); b.type = "button"; b.setAttribute("aria-label", a.n);
         const ic = el("span", "ph-icon", a.icon); ic.style.background = a.colour; b.append(ic, el("span", "ph-name", a.n)); b.onclick = () => openApp(a); g.append(b); }
       scr.append(g);
     };
     const openApp = a => {
-      seen(a.id); scr.replaceChildren(); scr.className = "ph-screen ph-app-screen"; scr.append(top(a.n, home));
+      seen(a.id); scr.replaceChildren(); scr.className = "ph-screen ph-app-screen"; scr.style.backgroundImage = ""; scr.append(top(a.n, home));
       const list = el("div", "ph-list"); scr.append(list);
       if (a.id === "messages") {
         if (!ph.messages.length) list.append(el("p", "ph-empty", "No messages"));
@@ -665,6 +666,8 @@ function openPhone(id) {
         for (const ac of ph.bank.accounts) { const r = el("button", "ph-row"); r.type = "button"; r.append(el("strong", null, ac.n), el("span", "ph-at", ac.bal));
           r.onclick = () => { seen("bank:" + ac.n); scr.replaceChildren(); scr.append(top(ac.n, () => openApp(a))); scr.append(el("div", "ph-bal", ac.bal));
             const l2 = el("div", "ph-list"); for (const [d, t, amt] of ac.tx) { const x = el("div", "ph-row"); x.append(el("span", null, t), el("span", "ph-at" + (amt[0] === "+" ? " ph-in" : ""), amt), el("span", "ph-sub", d)); l2.append(x); } scr.append(l2); }; list.append(r); }
+      } else if (a.stub) {
+        for (const t of a.stub) list.append(el("div", "ph-row", t));
       } else if (a.id === "settings") {
         for (const [k, v] of ph.settings) { const r = el("div", "ph-row"); r.append(el("span", null, k), el("span", "ph-sub", v)); list.append(r); }
       }
@@ -1984,6 +1987,12 @@ $("replayBtn").onclick = () => {
   if ($("voice").value === "off") { toast("Voice is off. Their last line is in the caption."); return; }
   stopVoice(); speak(a.x, a.k);
 };
+// a phone handed over in the interview can be looked through there and then, and the interview carries on
+const IV_PHONE = { tess: [
+  { btn: "ivPhone", code: "TNOW", phone: "tess_now", have: () => (S.intel || []).some(i => i.id === "TNOW") },
+  { btn: "ivPhone2", code: "TDL", phone: "tess_restored", have: () => S.orders.some(o => o.id === "TDL" && o.landedAt != null) } ] };
+function ivPhones(k) { for (const ph of [].concat(...Object.values(IV_PHONE))) $(ph.btn).hidden = !((IV_PHONE[k] || []).includes(ph) && ph.have()); }
+for (const ph of [].concat(...Object.values(IV_PHONE))) $(ph.btn).onclick = () => { cancelSilence(false); markSeen(ph.code); openPhone(ph.phone); };
 $("coachBtn").onclick = () => { coach = !coach; $("coachBtn").textContent = coach ? "Coach on" : "Coach off"; $("coachBtn").setAttribute("aria-pressed", coach); renderIV(); };
 function logLine(cls, text, who) { const d = el("div", cls); if (who) d.append(el("div", "who2", who)); d.append(el("div", null, text)); $("log").append(d); }
 function split(t) { const acts = (t.match(/\([^)]*\)/g) || []).map(a => a.slice(1, -1)).join(". "); return { act: acts, say: spokenPart(t) }; }
@@ -2002,6 +2011,7 @@ function renderIV() {
   if (!cur) return;
   const k = cur, P = S.P[k], c = C.PEOPLE[k];
   $("ivName").firstChild.textContent = c.n + " "; $("ivRole").textContent = c.role; { const sv = statusOf(k); $("ivName").dataset.st = sv === "Suspect" ? "s" : sv === "Person of interest" ? "p" : "w"; }
+  ivPhones(k);
   $("capWho").textContent = c.short;
   $("log").replaceChildren();
   logLine("ev", c.intro);
@@ -2191,7 +2201,7 @@ ${opensAfter(k, bn)}
 HOW TO CHOOSE
 - Only pick a clip whose "when" fits the current layers, rapport and what has been shown. Higher-layer clips need their trigger.
 - FOLLOW-UP clips ("Follow-up on ...") answer a question that digs into something ${c.short} has already said: how they know a time, who else was there, where exactly, what happened next. When the question digs into something they said, pick the matching follow-up clip, not a stock clip. If several fit, pick the one that answers exactly what was asked. Never pick a follow-up that answers a different question from the one asked (for example, a question about how they got on with someone never gets a clip about what their job involves).
-- FULLER ANSWERS ("also"): real people don't answer an open question with one short line. For an open question ("tell me about", "describe", "explain", "what was it like"), add in "also" one or two clips that naturally continue the same answer after set_id: a follow-up on what set_id says (see OPENS AFTER), or another clip on the same subject that the current layer allows. For a message with two or more parts (two questions, or thanks or a greeting plus a question), set_id answers the first part and "also" answers the other parts, in order. Leave "also" empty for closed, leading or narrow questions and for stock, yes/no, pressure, caution or no-comment clips. Never add a clip that repeats set_id, goes beyond what the question invites, or that the layer doesn't allow. Where the brief says their answers go short or guarded on a subject (a tell the detective should notice), or a clip gives away something they are hiding, keep "also" empty: a short, guarded answer there is the point.
+- FULLER ANSWERS ("also"): pick the one clip that answers what was asked; her longer clips are already a full answer on their own. Use "also" only (a) for a message with two or more parts (two questions, or thanks or a greeting plus a question): set_id answers the first part and "also" answers the other parts, in order; or (b) when set_id is short and a follow-up in OPENS AFTER is simply the next thing a person would say about the very thing asked, so the two read as one answer. Never add a clip that answers something nobody asked (asked about Martin, she doesn't start on her relationship with him unless asked), that repeats what set_id says, or that the layer doesn't allow. Leave "also" empty for closed, leading or narrow questions, and for stock, yes/no, pressure, caution or no-comment clips. Where the brief says their answers go short or guarded on a subject (a tell the detective should notice), or a clip gives away something they are hiding, keep "also" empty: a short, guarded answer there is the point.
 - PLAIN FACTS: a plain question about their own everyday life or work (their shifts or days, whether they were rostered, their hours, where they live, how long they've worked there, their family) gets a real answer, the way anyone answers about their own life: what their brief says, or what an ordinary person in their place would plainly know. A closed one gets the clip that says it, or else the true YES or NO clip; an open one gets the clip that says it. Never answer with a clip about a different subject: a question about their car must not get a line about their drive home, and a question about signing in must not get a line about the gate log. Read each clip's when text and line, and pick one that answers the very thing asked. Never answer one with a not sure, don't know or don't remember clip: nobody is unsure whether they were working on Saturday.
 - Stock clips (don't know, not sure, don't remember, didn't) are a last resort: use one only when no other clip answers the question, or the question is outside what ${c.short} knows. Never use one to dodge something their brief says they answer.
 - Never pick a clip marked (already played) again unless the detective asks them to go over it again. People don't repeat a whole story to answer one small question.
@@ -2593,6 +2603,8 @@ async function ask(q) {
         if (hasVideo(k) && !clipFile(k, a)) continue;
         if (family(a) || c.ids.yes.includes(a) || c.ids.no.includes(a) || (c.up && c.up[a])) continue;
         if (cl.on && !stated(k, cl.on) && !PT[k][cl.on].from.some(f => f === chosen || chainIds.includes(f))) continue;
+        // after a full, long answer a tacked-on follow-up doesn't flow; only a plain answer to another part of the question gets its own line
+        if (CLIP[k][chosen].line.length >= 220 && cl.on) continue;
         chainIds.push(a); P.played.push(a); markTwins(k, a); phoneHanded(k, a); if (cl.on) { P.probed = P.probed || []; P.probed.push(cl.on); }
         addPoints(k, a, qn, taint); P.hist.push({ t: "a", x: cl.line, k: a });
       }
@@ -2639,7 +2651,7 @@ function start(data) {
   connectClaude();
   if (tryK) { startIV(tryK, "", { wait: true }); toast("Test link: a fresh practice game, straight into this interview. Your real game is kept separately."); }
 }
-window.__enquiry = { get S() { return S; }, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), skip, set sample(s) { sample = s; } };
+window.__enquiry = { get S() { return S; }, get cur() { return cur; }, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), skip, set sample(s) { sample = s; } };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) try { hot.snapshot(() => S); } catch (e) {}
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);

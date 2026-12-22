@@ -2,7 +2,7 @@
 // other part of a two-part question. They play one after another with a short pause, the mic stays
 // shut until she's finished, cutting in stops the rest, and lines that don't follow are refused.
 const {JSDOM}=require("jsdom");const fs=require("fs");const path=(require("path").join(__dirname,"..","public")+"/");
-const ids=["T_GREET","T_MARTIN","T_F_JOB_REL","T_F_JOB_WHAT","T_F_JOB_TOURS","T_F_LASTWORK_WHAT","T_SIL_REL","T_BBQ","T_F_SHOUT_WHAT","T_F_JORDY_TIME","T_ST_TEA_NO","T_ST_DAY"];
+const ids=["T_GREET","T_MARTIN","T_F_JOB_REL","T_F_JOB_WHAT","T_F_JOB_TOURS","T_F_LASTWORK_WHAT","T_SIL_REL","T_BBQ","T_F_SHOUT_WHAT","T_F_JORDY_TIME","T_ST_TEA_NO","T_ST_DAY","T_PF_CAR","T_F_SHOUT_ABOUT"];
 const PF={scene:{},detective:{},people:{},evidence:{},stills:{tess:"clips/tess/still.jpg"},clips:{tess:Object.fromEntries(ids.map(i=>[i,{v:"clips/tess/"+i+".mp4"}]))}};
 const html=fs.readFileSync(path+"index.html","utf8").replace(/<script src="photos\/manifest\.js"><\/script>/,"<script>window.PHOTO_FILES="+JSON.stringify(PF)+"</script>").replace(/<script src="(\w+\.js)"><\/script>/g,(m,f)=>"<script>"+fs.readFileSync(path+f,"utf8")+"</script>").replace(/<link[^>]+>/g,"");
 const errs=[],recs=[];
@@ -33,14 +33,17 @@ await wait(12000);check("hold it, and the follow-on of the line that has one com
 await finish(/T_SIL_REL/);
 // lines that can't follow are refused
 pick="T_BBQ";also=["T_F_LASTWORK_WHAT","T_NOTSURE_1","T_YES_1","T_F_SHOUT_WHAT","T_F_JORDY_TIME","T_F_JOB_TOURS"];await E.ask("Tell me about the barbecue");
-const last=E.S.P.tess.hist.filter(h=>h.t==="a").slice(-3).map(h=>h.k);
 check("a line that follows something she hasn't said is refused",!said("T_F_LASTWORK_WHAT"));
-check("only two extra lines, and only ones that follow her answer",last.join()==="T_BBQ,T_F_SHOUT_WHAT,T_F_JORDY_TIME"&&!said("T_F_JOB_TOURS"));
+check("after a long, full answer, follow-ups that only carry it on aren't tacked on",E.S.P.tess.hist.filter(h=>h.t==="a").pop().k==="T_BBQ"&&!said("T_F_SHOUT_WHAT")&&!said("T_F_JORDY_TIME")&&!said("T_F_JOB_TOURS"));
+await finish(/T_BBQ\.mp4/);await wait(300);
+// a long answer to a two-part question still answers the other part
+E.S.P.tess.played=E.S.P.tess.played.filter(x=>x!=="T_BBQ");
+pick="T_BBQ";also=["T_F_SHOUT_WHAT","T_PF_CAR"];await E.ask("Tell me about the barbecue, and what do you drive?");
+check("the other part of a two-part question still gets its line",E.S.P.tess.hist.filter(h=>h.t==="a").slice(-2).map(h=>h.k).join()==="T_BBQ,T_PF_CAR");
 // cutting in stops the rest
-await finish(/T_BBQ\.mp4/);await wait(150);
-const v=vid(/T_F_SHOUT_WHAT/);if(v){v.dispatchEvent(new w.Event("play"));v.dispatchEvent(new w.Event("playing"));}await wait(50);
+const v=vid(/T_BBQ\.mp4/);if(v){v.dispatchEvent(new w.Event("play"));v.dispatchEvent(new w.Event("playing"));}await wait(50);
 doc.getElementById("faceBox").dispatchEvent(new w.Event("click",{bubbles:true}));await wait(2500);
-check("cutting in stops the lines still to come",!vid(/T_F_JORDY_TIME/));
+check("cutting in stops the lines still to come",!vid(/T_PF_CAR/));
 // a two-part message: turning down tea and saying how sorry you are
 pick="T_ST_TEA_NO";also=["T_ST_DAY"];tag="OTHER";await E.ask("No thanks, I'm fine. I'm sorry for your loss, how are you holding up?");
 check("both parts of a two-part message get an answer",E.S.P.tess.hist.filter(h=>h.t==="a").slice(-2).map(h=>h.k).join()==="T_ST_TEA_NO,T_ST_DAY");

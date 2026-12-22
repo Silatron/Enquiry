@@ -6,12 +6,19 @@ window.PHONES = {
   /* Tess hands her phone over in the interview. It was factory reset at 06:52 on Saturday,
      so it holds only what came in after that. Settings shows the cloud backup. */
   tess_now: {
-    owner: "Tess Haddon", time: "11:20", wallpaper: "#3b4a6b",
+    owner: "Tess Haddon", time: "11:20", wallpaper: "#3b4a6b", photo: "photos/phone/biscuit.jpg",
     apps: [
       { id: "messages", n: "Messages", icon: "💬", colour: "#2e9d5b" },
       { id: "calls", n: "Phone", icon: "📞", colour: "#2e7d32" },
       { id: "photos", n: "Photos", icon: "🖼️", colour: "#e0a030" },
       { id: "notes", n: "Notes", icon: "📝", colour: "#d4a017" },
+      { id: "clock", n: "Clock", icon: "⏰", colour: "#222", stub: ["Alarms", "No alarms"] },
+      { id: "calc", n: "Calculator", icon: "🧮", colour: "#ff9500", stub: ["0"] },
+      { id: "weather", n: "Weather", icon: "⛅", colour: "#3a8dde", stub: ["Ashby", "19°  Partly cloudy", "High 23°  Low 11°"] },
+      { id: "camera", n: "Camera", icon: "📷", colour: "#444", stub: ["The camera opens to a dark lens. Nothing to see."] },
+      { id: "maps", n: "Maps", icon: "🗺️", colour: "#34a853", stub: ["Recent", "No recent places"] },
+      { id: "store", n: "App Market", icon: "🛍️", colour: "#1e88e5", stub: ["Updates", "All apps are up to date"] },
+      { id: "music", n: "Tunes", icon: "🎵", colour: "#e91e63", stub: ["Library", "No music on this phone"] },
       { id: "settings", n: "Settings", icon: "⚙️", colour: "#6b7280" }
     ],
     messages: [
@@ -40,21 +47,28 @@ window.PHONES = {
       ["Phone name", "Tess's phone"],
       ["Software", "Up to date"],
       ["IMEI", "35 209611 482713 4"],
-      ["Last reset", "Erase all content and settings, Sat 06:52"],
+      ["Last reset", "Erase all content and settings, Saturday 12 December, 06:52"],
       ["Cloud account", "t.haddon (signed in)"],
-      ["Cloud backup", "On. Last backup: Sat 02:00"]
+      ["Cloud backup", "On. Last backup: Saturday 12 December, 02:00"]
     ]
   },
 
   /* The digital forensics unit restores the phone from that 02:00 Saturday backup. */
   tess_restored: {
-    owner: "Tess Haddon", label: "Tess Haddon's phone, restored from her cloud backup", time: "02:00", wallpaper: "#5a2a3e",
+    owner: "Tess Haddon", label: "Tess Haddon's phone, restored from her cloud backup", time: "02:00", wallpaper: "#5a2a3e", photo: "photos/phone/biscuit.jpg",
     apps: [
       { id: "messages", n: "Messages", icon: "💬", colour: "#2e9d5b" },
       { id: "calls", n: "Phone", icon: "📞", colour: "#2e7d32" },
       { id: "bank", n: "Harbour Bank", icon: "🏦", colour: "#1d4e89" },
       { id: "notes", n: "Notes", icon: "📝", colour: "#d4a017" },
       { id: "photos", n: "Photos", icon: "🖼️", colour: "#e0a030" },
+      { id: "clock", n: "Clock", icon: "⏰", colour: "#222", stub: ["Alarms", "06:30  Tue to Fri  Work"] },
+      { id: "calc", n: "Calculator", icon: "🧮", colour: "#ff9500", stub: ["0"] },
+      { id: "weather", n: "Weather", icon: "⛅", colour: "#3a8dde", stub: ["Ashby", "14°  Clear", "High 24°  Low 9°"] },
+      { id: "camera", n: "Camera", icon: "📷", colour: "#444", stub: ["The camera opens to a dark lens. Nothing to see."] },
+      { id: "maps", n: "Maps", icon: "🗺️", colour: "#34a853", stub: ["Recent", "Kale Estate", "Ashby supermarket"] },
+      { id: "store", n: "App Market", icon: "🛍️", colour: "#1e88e5", stub: ["Updates", "All apps are up to date"] },
+      { id: "music", n: "Tunes", icon: "🎵", colour: "#e91e63", stub: ["Library", "Recently played: Summer Mix"] },
       { id: "settings", n: "Settings", icon: "⚙️", colour: "#6b7280" }
     ],
     messages: [
@@ -101,7 +115,7 @@ window.PHONES = {
     ],
     settings: [
       ["Phone name", "Tess's phone"],
-      ["Restored by", "Digital forensics unit, from the cloud backup of Sat 02:00"],
+      ["Restored by", "Digital forensics unit, from the cloud backup of Saturday 12 December, 02:00"],
       ["Cloud account", "t.haddon"]
     ]
   }
