@@ -1,7 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "node tools/build-photo-manifest.js",
+  "buildCommand": "node tools/build-photo-manifest.js --strip",
   "outputDirectory": "public",
-  "functions": { "api/sample.js": { "maxDuration": 60 } }
+  "functions": {
+    "api/sample.js": {
+      "maxDuration": 60
+    }
+  }
 }
