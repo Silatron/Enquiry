@@ -80,7 +80,7 @@
     const put = section(p, "evidence_put_this_turn:", "\n");
     const lastA = (section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^[A-Z]+: /.test(x) && !/^DETECTIVE: /.test(x)).pop() || "");
     // the offer of a drink is only answered near the start, and only once: a bare "yes" later is about something else
-    const teaGone = section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^DETECTIVE: /.test(x)).length > 3 || /^\S+_TEA_(YES|NO) \(already played\)/m.test(p);
+    const teaGone = section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^DETECTIVE: /.test(x)).length > 4 || /^\S+_TEA_(YES|NO) \(already played\)/m.test(p);
     const clips = section(p, "CLIPS (id [when it plays]: line)", "HOW TO CHOOSE").split("\n").map(x => x.match(/^(\S+)( \(already played\))? \[(.*?)\]: (.*)$/)).filter(Boolean).map(m => ({ id: m[1], played: !!m[2], when: m[3], line: m[4] }));
     const qt = toks(q); if (put && !/^0/.test(put)) qt.push(...toks(put));
     if (/^\s*when\b|what time/.test(l)) qt.push("time"); if (/^\s*where\b/.test(l)) qt.push("place");
