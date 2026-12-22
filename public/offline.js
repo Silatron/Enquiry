@@ -134,7 +134,19 @@
     if (!clips.length) return null;
     const A = window.ASKS || {}, who = Object.keys(A).find(k => clips.some(c => A[k][c.id])) || "";
     const lastA = (section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^[A-Z]+: /.test(x) && !/^DETECTIVE: /.test(x)).pop() || "").replace(/^[A-Z]+: /, "");
-    try { const sc = await Promise.race([M.scores(q, who, clips, lastA), new Promise(r => setTimeout(() => r(null), 8000))]); window.ENQ_LASTEMB = sc; return sc; } catch (e) { return null; }
+    // what she just said: a clip that only makes sense straight after it gets a small lift
+    const norm = s => String(s).toLowerCase().replace(/\([^)]*\)/g, "").replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
+    const all = section(p, "CLIPS (id [when it plays]: line)", "HOW TO CHOOSE").split("\n").map(x => x.match(/^(\S+)( \(already played\))? \[(.*?)\]: (.*)$/)).filter(Boolean);
+    const la = norm(lastA), lastId = la ? (all.find(m => m[2] && norm(m[4]) === la) || all.find(m => m[2] && la.length > 20 && norm(m[4]).startsWith(la.slice(0, 40))) || [])[1] : null;
+    const after = new Set();
+    if (lastId) {
+      const C = window.CASE && window.CASE.PEOPLE && window.CASE.PEOPLE[who], need = (C && C.need) || {};
+      for (const k in need) if (need[k].played === lastId) after.add(k);
+      for (const g of ((window.FOLLOW || {})[who] || [])) for (const pt of g.pts || []) if ((pt.from || []).includes(lastId)) for (const f of pt.q || []) after.add(f[0]);
+    }
+    try { const sc = await Promise.race([M.scores(q, who, clips, lastA), new Promise(r => setTimeout(() => r(null), 8000))]);
+      if (sc) for (const k of after) if (k in sc) sc[k] += 0.1;
+      window.ENQ_LASTEMB = sc; return sc; } catch (e) { return null; }
   }
   const sample = { json: async p => {
     p = String(p).replace("\n[[cache]]\n", "\n");
