@@ -6,7 +6,7 @@ window.PHONES = {
   /* Tess hands her phone over in the interview. It was factory reset at 06:52 on Saturday,
      so it holds only what came in after that. Settings shows the cloud backup. */
   tess_now: {
-    owner: "Tess Haddon", time: "11:20", wallpaper: "#3b4a6b", photo: "photos/phone/biscuit.jpg",
+    owner: "Tess Haddon", live: true, time: "11:20", wallpaper: "#3b4a6b", photo: "photos/phone/biscuit.jpg",
     apps: [
       { id: "messages", n: "Messages", icon: "💬", colour: "#2e9d5b" },
       { id: "calls", n: "Phone", icon: "📞", colour: "#2e7d32" },

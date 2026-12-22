@@ -304,12 +304,12 @@ function decide(o) {
   const who = o.who && C.PEOPLE[o.who] ? C.PEOPLE[o.who].short : "them";
   if (n >= need && nexusOk && left() + o.h >= o.h) {
     o.status = "running"; o.due = night(o.decideAt + o.d * 60);
-    alert_("Duty boss: approved. " + (o.ap === "phone" ? "The production order was granted. " : o.ap === "search" ? "The search warrant was granted. " : o.ap === "warrant" ? "The warrant was granted. " : "") + o.n + ". Result due " + fmt(o.due) + ".", { at: o.decideAt });
+    alert_("Duty boss: approved. " + (o.ap === "phone" ? "The production order was granted. " : o.ap === "search" ? "The search warrant was granted. " : o.ap === "warrant" ? "The warrant was granted. " : o.ap === "device" ? "The search warrant for her phone and its cloud backup was granted. " : "") + o.n + ". Result due " + fmt(o.due) + ".", { at: o.decideAt });
   } else {
     o.status = "refused";
     if (o.nil) { alert_("Duty boss: refused. " + o.n + ". I can't see why that would help, from what you've given me. No hours spent.", { at: o.decideAt }); return; }
     const cs = o.cited || [], tipsOnly = cs.length && cs.every(c => /^CS_/.test(c));
-    const why = !cs.length ? "You haven't given me any grounds. Tick what you hold that points this way." : tipsOnly ? "An anonymous tip on its own isn't grounds. Nobody has checked it. Give me something you've confirmed." : o.ap === "search" && n >= need && !nexusOk ? "You've given me reasons to suspect " + who + ", but nothing that says what you're after is at the house. The court will ask that first." : o.ap === "warrant" ? "A warrant for his phone needs something that says this death is suspicious. Cite what you found at the scene." : o.ap === "search" ? "A search of someone's home needs at least two solid things that point at " + who + ". I'm not seeing that in what you cited." : "Show me something that links " + who + " to the estate on Friday night" + (o.ap === "phone" ? " or to the panel" : "") + ". What you cited doesn't do that yet." + (o.ap === "phone" ? " The court won't grant a production order without it." : "");
+    const why = !cs.length ? "You haven't given me any grounds. Tick what you hold that points this way." : tipsOnly ? "An anonymous tip on its own isn't grounds. Nobody has checked it. Give me something you've confirmed." : o.ap === "search" && n >= need && !nexusOk ? "You've given me reasons to suspect " + who + ", but nothing that says what you're after is at the house. The court will ask that first." : o.ap === "warrant" ? "A warrant for his phone needs something that says this death is suspicious. Cite what you found at the scene." : o.ap === "device" ? "To seize " + who + "'s phone and get into her cloud backup, the court needs a reason to think it holds evidence of this death: her wiping it the morning after, or something that ties her to the estate that night. What you cited doesn't do that yet." : o.ap === "search" ? "A search of someone's home needs at least two solid things that point at " + who + ". I'm not seeing that in what you cited." : "Show me something that links " + who + " to the estate on Friday night" + (o.ap === "phone" ? " or to the panel" : "") + ". What you cited doesn't do that yet." + (o.ap === "phone" ? " The court won't grant a production order without it." : "");
     alert_("Duty boss: refused. " + o.n + ". " + why + " No hours spent.", { at: o.decideAt });
   }
 }
@@ -627,7 +627,10 @@ const TRIAGE = [["follow", "Follow up"], ["check", "Needs checking"], ["noise", 
 /* ---------- a phone the player looks through themselves ---------- */
 const PHONE_OF = { TNOW: "tess_now", TDL: "tess_restored" };
 function openPhone(id) {
-  const ph = (window.PHONES || {})[id]; if (!ph) return;
+  const ph0 = (window.PHONES || {})[id]; if (!ph0) return;
+  // a phone in someone's hand shows the time now, and nothing that hasn't happened yet
+  const ph = ph0.live ? (() => { const t = now(), w = at => { const m = /^(Sat|Sun|Mon|Tue|Wed|Thu|Fri) (\d\d):(\d\d)/.exec(at || ""); return !m || DAYS.indexOf(m[1]) * 1440 + (+m[2]) * 60 + (+m[3]) <= t; };
+    return { ...ph0, time: fmt(t, 1).slice(4), messages: ph0.messages.map(th => ({ ...th, msgs: th.msgs.filter(x => w(x.at)) })).filter(th => th.msgs.length), calls: ph0.calls.filter(c => w(c.at)) }; })() : ph0;
   S.phoneSeen = S.phoneSeen || {}; S.phoneSeen[id] = S.phoneSeen[id] || []; save();
   sheet(box => {
     box.append(el("h2", null, ph.label || ph.owner + "'s phone"));
@@ -1259,13 +1262,20 @@ function newRequest() {
       const pick = new Set();
       const ph = { auth: "", pin: "" };
       if (type.id === "download") {
-        form.append(el("p", "muted", "For someone's own phone, ask them in an interview whether you can look at it first."));
+        form.append(el("p", "muted", "For someone's own phone, ask them in an interview whether you can look at it first. Seizing it needs a search warrant."));
         form.append(el("p", null, "For Martin's phone: how will you examine it?"));
         { const po = phoneOrder(); if (po && po.auth === "power") form.append(el("p", "muted", "You've already looked through it with no consent or warrant. Choose consent or a warrant and the team will re-examine it lawfully (about 2 team hours).")); }
         const ac = el("div", "chips"); const ad = el("p", "muted"); const gr = el("div"); form.append(ac, ad, gr);
+        // seizing someone's own phone (after they've let you look) needs a search warrant: grounds for the duty boss
+        if ((S.intel || []).some(i => i.id === "TNOW")) {
+          const g2 = el("div"); g2.append(el("p", null, "Seizing Tess's phone and restoring her cloud backup needs a search warrant. Your grounds: tick what you hold that justifies it."));
+          const items = boardItems().filter(i => !i.taint); if (!items.length) g2.append(el("p", null, "Your board is empty, so there's nothing to cite yet."));
+          for (const it of items) { const l = el("label", "chk"); const i = el("input"); i.type = "checkbox"; i.dataset.g2 = it.code; i.onchange = () => i.checked ? pick.add(it.code) : pick.delete(it.code); l.append(i, document.createTextNode(it.n)); g2.append(l); }
+          form.append(g2);
+        }
         const DESC = { consent: "Someone from your team drives to the city and asks Leigh to sign a consent form. About 1 extra team hour.", warrant: "Put your grounds to the duty boss, who wants something that says this death is suspicious. About 1 extra team hour if approved.", power: "You hold the phone from the scene, but looking through it is a separate search. With no consent or warrant it's quick and free, but the defence will call it unlawful and the judge decides whether to keep it out. You can still get consent or a warrant later and re-examine it." };
         for (const k of Object.keys(AUTH)) { const b = el("button", "chip", AUTH[k]); b.type = "button"; b.dataset.auth = k; b.onclick = () => { ph.auth = k; for (const x of ac.children) x.setAttribute("aria-pressed", String(x === b)); ad.textContent = DESC[k]; paintGr(); }; ac.append(b); }
-        const paintGr = () => { gr.replaceChildren(); pick.clear(); if (ph.auth !== "warrant") return; const items = boardItems().filter(i => !i.taint); gr.append(el("p", "muted", "Your grounds: tick what you hold that justifies this.")); if (!items.length) gr.append(el("p", null, "Your board is empty, so there's nothing to cite yet.")); for (const it of items) { const l = el("label", "chk"); const i = el("input"); i.type = "checkbox"; i.onchange = () => i.checked ? pick.add(it.code) : pick.delete(it.code); l.append(i, document.createTextNode(it.n)); gr.append(l); } };
+        const paintGr = () => { gr.replaceChildren(); pick.clear(); for (const x of form.querySelectorAll("input[data-g2]")) if (x.checked) pick.add(x.dataset.g2); if (ph.auth !== "warrant") return; const items = boardItems().filter(i => !i.taint); gr.append(el("p", "muted", "Your grounds: tick what you hold that justifies this.")); if (!items.length) gr.append(el("p", null, "Your board is empty, so there's nothing to cite yet.")); for (const it of items) { const l = el("label", "chk"); const i = el("input"); i.type = "checkbox"; i.onchange = () => i.checked ? pick.add(it.code) : pick.delete(it.code); l.append(i, document.createTextNode(it.n)); gr.append(l); } };
         const pl = el("label", "field"); pl.append(el("span", null, "PIN, if you know it"));
         const pi = el("input"); pi.type = "text"; pi.inputMode = "numeric"; pi.maxLength = 8; pi.placeholder = "6 digits"; pi.id = "pinIn"; pi.autocomplete = "off"; pi.oninput = () => { ph.pin = pi.value; }; pl.append(pi); form.append(pl);
         form.append(el("p", "muted", "Without the right PIN the lab has to break into the phone, which takes days."));

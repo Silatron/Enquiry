@@ -15,11 +15,20 @@ check("before she's let you look, the team says to ask her first",r0&&/Ask her i
 S.P.tess.hist.push({t:"a",x:"Sure. Have a look.",k:"T_PHONE_YES"});
 const r1=E.localMatch("download","Seize Tess's phone and recover what was wiped");
 check("once she has, seizing it goes to the digital forensics unit",r1&&r1.ids&&r1.ids[0]==="TDL");
-const e=C.ENQ.find(x=>x.id==="TDL");check("no warrant needed, and the result takes a while",!e.ap&&e.d>=24);
+const e=C.ENQ.find(x=>x.id==="TDL");check("seizing it and restoring the backup needs a search warrant from the duty boss",e.ap==="device"&&e.d>=24&&C.GROUNDS.device.tess.includes("TRESET"));
+{const o1={id:"TDL",n:e.n,h:e.h,d:e.d,ap:"device",who:"tess",cited:[],decideAt:E.now(),status:"asking"};E.decide(o1);check("with no grounds the duty boss refuses",o1.status==="refused");
+ S.pinned.push("TRESET");const o2={...o1,cited:["TRESET"],status:"asking"};E.decide(o2);check("her wiping it the morning after is grounds, and the warrant is granted",o2.status==="running");S.pinned.pop();}
+check("the restored phone says it was done under a warrant",/search warrant/.test(C.DOCS.TDL.src));
+check("confronted with the IMEI after her new-phone story, she has a line that shuts it down",/nothing more to say about the phone/.test(D.clips.tess.find(c=>c.id==="T_PHONE_IMEI").line)&&C.PEOPLE.tess.need.T_PHONE_IMEI.shown==="TPHONE");
+check("her deposit-book denial only comes once the book from her car is put to her, and goes on the board",C.PEOPLE.tess.need.T_BOOK_1.shown==="TCAR"&&C.POINTS.T_BOOK_1[0][2]==="TBOOK"&&!!C.STATE.TBOOK);
+check("the offline copy knows how people answer her offer of tea",w.ASKS.tess.T_ST_TEA_YES.includes("yes please")&&w.ASKS.tess.T_ST_TEA_NO.includes("no thanks"));
+check("the restored backup can break her money lie too",C.PEOPLE.tess.need.T_MONEY_2.shownAny.includes("TDL"));
 // looking through her phone yourself
 const doc=w.document;
 check("the restored backup points you to the phone, not a summary",!/Bring the deposit book/.test(C.DOCS.TDL.text));
-E.openPhone("tess_now");let sh=doc.getElementById("sheetHost");
+S.skip+=9*60-E.now();E.openPhone("tess_now");let sh=doc.getElementById("sheetHost");
+check("at 9 in the morning her phone shows 09:00 and nothing that hasn't come in yet",/09:00/.test(sh.querySelector(".ph-bar").textContent)&&(()=>{[...sh.querySelectorAll("button")].find(x=>x.textContent.includes("Messages")).click();const t=sh.textContent;return /Nadia/.test(t)&&!/Callum|Sophie/.test(t);})());
+S.skip+=20*60-E.now();E.openPhone("tess_now");sh=doc.getElementById("sheetHost");
 check("her phone opens with its apps on the home screen",/Messages/.test(sh.textContent)&&/Settings/.test(sh.textContent)&&!/Harbour Bank/.test(sh.textContent));
 const tap=t=>{const b=[...sh.querySelectorAll("button")].find(x=>x.textContent.includes(t));b&&b.click();return !!b;};
 check("the home screen has everyday apps too, and a wallpaper of Biscuit",["Clock","Calculator","Weather","Camera","Maps"].every(t=>sh.textContent.includes(t))&&/biscuit/.test(sh.querySelector(".ph-home").style.backgroundImage));

@@ -38,6 +38,7 @@ window.CASE_DATA={"clips":{"tess":[
 {"id": "T_PF_AGE", "mood": "calm", "line": "Thirty-six.", "when": "Plain fact: how old she is."},
 {"id": "T_PHONE_YES", "mood": "calm", "line": "(slides her phone across the table) Sure. Have a look.", "when": "Asked if they can look at, check or see her phone, or whether she'll let them download it (she hands it over)"},
 {"id": "T_PHONE_RESET", "mood": "guarded", "line": "(shrugs) It's a new phone. I lost my old one at the barbecue, so I set this one up Saturday morning.", "when": "Asked why her phone has been reset or wiped, or why there's nothing on it before Saturday"},
+{"id": "T_PHONE_IMEI", "mood": "guarded", "line": "(goes quiet, looks down at her hands) I've got nothing more to say about the phone.", "when": "Shown the phone records (TPHONE) after saying it was a new phone: the records show the same handset, by its IMEI, on Friday night and Saturday. Also when pressed again on the new-phone story after that."},
 {"id":"T_STEER_N","mood":"confiding","line":"(lowers her voice) You heard what Nadia said to him.","when":"Rapport 2 or more, asked who might have wanted to hurt Martin"},
 {"id":"T_STEER_O","mood":"confiding","line":"Owen's always short of money. Martin bailed him out before.","when":"Rapport 2 or more, asked about Owen or who else was around"},
 {"id":"T_HELPS","mood":"guarded","line":"(shrugs) I wouldn't be surprised.","when":"A leading question that helps her, like \"Was Owen around?\""},
