@@ -17,8 +17,11 @@ const r1=E.localMatch("download","Seize Tess's phone and recover what was wiped"
 check("once she has, seizing it goes to the digital forensics unit",r1&&r1.ids&&r1.ids[0]==="TDL");
 const e=C.ENQ.find(x=>x.id==="TDL");check("seizing it and restoring the backup needs a search warrant from the duty boss",e.ap==="device"&&e.d>=24&&C.GROUNDS.device.tess.includes("TRESET"));
 {const o1={id:"TDL",n:e.n,h:e.h,d:e.d,ap:"device",who:"tess",cited:[],decideAt:E.now(),status:"asking"};E.decide(o1);check("with no grounds the duty boss refuses",o1.status==="refused");
- S.pinned.push("TRESET");const o2={...o1,cited:["TRESET"],status:"asking"};E.decide(o2);check("her wiping it the morning after is grounds, and the warrant is granted",o2.status==="running");S.pinned.pop();}
-check("the restored phone says it was done under a warrant",/search warrant/.test(C.DOCS.TDL.src));
+ S.logged.push({code:"TRESET",text:"wipe"});const o2={...o1,cited:["TRESET"],status:"asking"};E.decide(o2);check("the wipe on its own isn't enough for a warrant",o2.status==="refused");
+ S.logged.push({code:"TNEWPH",text:"new phone"});const o3={...o1,cited:["TRESET","TNEWPH"],status:"asking"};E.decide(o3);check("nor is the wipe plus her new-phone story, with nothing tying her to that night",o3.status==="refused");
+ S.pinned.push("GATE");const o4={...o1,cited:["TRESET","GATE"],status:"asking"};E.decide(o4);check("the wipe plus the gate log gets the warrant",o4.status==="running");S.pinned.pop();S.logged=S.logged.filter(l=>!["TRESET","TNEWPH"].includes(l.code));}
+check("she can agree to it being taken, if you've built rapport, or say she needs it",C.PEOPLE.tess.need.T_PHONE_TAKE_YES.rap===2&&C.PEOPLE.tess.need.T_PHONE_TAKE_NO.rapMax===1&&C.POINTS.T_PHONE_TAKE_YES[0][2]==="TTAKE");
+check("the restored phone comes from the forensics unit",/Digital forensics unit/.test(C.DOCS.TDL.src));
 check("confronted with the IMEI after her new-phone story, she has a line that shuts it down",/nothing more to say about the phone/.test(D.clips.tess.find(c=>c.id==="T_PHONE_IMEI").line)&&C.PEOPLE.tess.need.T_PHONE_IMEI.shown==="TPHONE");
 check("her deposit-book denial only comes once the book from her car is put to her, and goes on the board",C.PEOPLE.tess.need.T_BOOK_1.shown==="TCAR"&&C.POINTS.T_BOOK_1[0][2]==="TBOOK"&&!!C.STATE.TBOOK);
 check("the offline copy knows how people answer her offer of tea",w.ASKS.tess.T_ST_TEA_YES.includes("yes please")&&w.ASKS.tess.T_ST_TEA_NO.includes("no thanks"));
@@ -52,6 +55,15 @@ S.orders.push({id:"TDL",landedAt:1});E.renderIV();
 check("once the backup is restored, that phone can be opened in the interview too",!doc.getElementById("ivPhone2").hidden);
 
 S.logged.push({code:"TRESET",text:"Tess: phone factory reset Sat 06:52"});E.newRequest();sh=doc.getElementById("sheetHost");[...sh.querySelectorAll("button.chip")].find(b=>b.textContent==="Phone download").click();
-check("the request form asks for grounds to seize her phone, and lists what's on your board",/needs a search warrant/.test(sh.textContent)&&!!sh.querySelector("input[data-g2=TRESET]"));
+check("the request form asks for grounds to seize her phone, and lists what's on your board",/you need a search warrant/.test(sh.textContent)&&!!sh.querySelector("input[data-g2=TRESET]"));
+// consent route: no duty boss
+S.orders=S.orders.filter(o=>o.id!=="TDL");S.P.tess.played.push("T_PHONE_TAKE_YES");E.submitRequest({id:"download",n:"Phone download"},"seize tess phone",{ids:["TDL"]},[],{auth:"",pin:""});
+{const od=S.orders.filter(o=>o.id==="TDL").pop();check("once she's agreed, the phone goes to the forensics unit with no warrant",od&&!od.ap&&od.status==="running");}
+// the transcript at the end of an interview
+{const P=S.P.tess;P.hist.push({t:"s",x:"Session 9, test"});P.sessions=9;P.hist.push({t:"q",x:"Tell me about the barbecue"});P.hist.push({t:"a",x:"It was a nice night, mostly.",k:"T_BBQ"});
+ doc.getElementById("sheetHost").replaceChildren();E.showTranscript("tess",9);const tsh=doc.getElementById("sheetHost");
+ check("the transcript shows that interview's questions and answers",/Transcript: Tess Haddon, interview 9/.test(tsh.textContent)&&/You: Tell me about the barbecue/.test(tsh.textContent)&&/It was a nice night/.test(tsh.textContent)&&!/Sure. Have a look/.test(tsh.textContent));
+ const nb=[...tsh.querySelectorAll("button.mk")].find(b=>/Note this answer/.test(b.textContent));const before=S.marked.length;nb&&nb.click();
+ check("an answer missed in the room can be noted from the transcript",!!nb&&S.marked.length>before&&S.marked.some(m=>m.k==="tess"));}
 check("no page errors",!errs.length);if(errs.length)console.log(errs.slice(0,3));
 console.log("ok",ok,"bad",bad);process.exit(bad?1:0);

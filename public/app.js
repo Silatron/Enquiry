@@ -294,13 +294,15 @@ function land(o) {
   if (o.id === "LICENCE") { alert_("Licence check back: " + C.DOCS.LICENCE.text.split("\n").slice(0, 2).join(" "), { doc: o.id, at: o.due }); return; }
   alert_(o.n + " is back.", { doc: o.id, at: o.due });
 }
+// what she did or said about the phone itself: not enough on its own for a warrant to search it
+const DEVICE_STORY = ["TRESET", "TNEWPH", "TIMEI", "TTAKE"];
 function decide(o) {
   const cited = new Set(o.cited.filter(c => cleanCodes().has(c)));
   const g = C.GROUNDS[o.ap];
   const list = o.nil ? [] : Array.isArray(g) ? g : g[o.who];
   const n = list.filter(c => cited.has(c)).length;
-  const need = o.ap === "search" ? 2 : 1;
-  const nexusOk = o.ap !== "search" || ((C.NEXUS || {})[o.who] || []).some(c => cited.has(c));
+  const need = o.ap === "search" || o.ap === "device" ? 2 : 1;
+  const nexusOk = o.ap === "device" ? list.some(c => cited.has(c) && !DEVICE_STORY.includes(c)) : o.ap !== "search" || ((C.NEXUS || {})[o.who] || []).some(c => cited.has(c));
   const who = o.who && C.PEOPLE[o.who] ? C.PEOPLE[o.who].short : "them";
   if (n >= need && nexusOk && left() + o.h >= o.h) {
     o.status = "running"; o.due = night(o.decideAt + o.d * 60);
@@ -309,7 +311,7 @@ function decide(o) {
     o.status = "refused";
     if (o.nil) { alert_("Duty boss: refused. " + o.n + ". I can't see why that would help, from what you've given me. No hours spent.", { at: o.decideAt }); return; }
     const cs = o.cited || [], tipsOnly = cs.length && cs.every(c => /^CS_/.test(c));
-    const why = !cs.length ? "You haven't given me any grounds. Tick what you hold that points this way." : tipsOnly ? "An anonymous tip on its own isn't grounds. Nobody has checked it. Give me something you've confirmed." : o.ap === "search" && n >= need && !nexusOk ? "You've given me reasons to suspect " + who + ", but nothing that says what you're after is at the house. The court will ask that first." : o.ap === "warrant" ? "A warrant for his phone needs something that says this death is suspicious. Cite what you found at the scene." : o.ap === "device" ? "To seize " + who + "'s phone and get into her cloud backup, the court needs a reason to think it holds evidence of this death: her wiping it the morning after, or something that ties her to the estate that night. What you cited doesn't do that yet." : o.ap === "search" ? "A search of someone's home needs at least two solid things that point at " + who + ". I'm not seeing that in what you cited." : "Show me something that links " + who + " to the estate on Friday night" + (o.ap === "phone" ? " or to the panel" : "") + ". What you cited doesn't do that yet." + (o.ap === "phone" ? " The court won't grant a production order without it." : "");
+    const why = !cs.length ? "You haven't given me any grounds. Tick what you hold that points this way." : tipsOnly ? "An anonymous tip on its own isn't grounds. Nobody has checked it. Give me something you've confirmed." : o.ap === "search" && n >= need && !nexusOk ? "You've given me reasons to suspect " + who + ", but nothing that says what you're after is at the house. The court will ask that first." : o.ap === "warrant" ? "A warrant for his phone needs something that says this death is suspicious. Cite what you found at the scene." : o.ap === "device" ? (n && !nexusOk ? "Wiping a phone, or telling a story about it, isn't a crime on its own. Show me something that ties " + who + " to the estate or to Martin that night, and I'll put it to the judge with the wipe." : "To seize " + who + "'s phone and get into her cloud backup, the judge needs at least two solid things: something that ties her to the estate or to Martin that night, and a reason to think the phone holds evidence. What you cited doesn't do that yet.") : o.ap === "search" ? "A search of someone's home needs at least two solid things that point at " + who + ". I'm not seeing that in what you cited." : "Show me something that links " + who + " to the estate on Friday night" + (o.ap === "phone" ? " or to the panel" : "") + ". What you cited doesn't do that yet." + (o.ap === "phone" ? " The court won't grant a production order without it." : "");
     alert_("Duty boss: refused. " + o.n + ". " + why + " No hours spent.", { at: o.decideAt });
   }
 }
@@ -1262,13 +1264,14 @@ function newRequest() {
       const pick = new Set();
       const ph = { auth: "", pin: "" };
       if (type.id === "download") {
-        form.append(el("p", "muted", "For someone's own phone, ask them in an interview whether you can look at it first. Seizing it needs a search warrant."));
+        form.append(el("p", "muted", "For someone's own phone, ask them in an interview whether you can look at it first. To take it away, they have to agree or you need a search warrant."));
         form.append(el("p", null, "For Martin's phone: how will you examine it?"));
         { const po = phoneOrder(); if (po && po.auth === "power") form.append(el("p", "muted", "You've already looked through it with no consent or warrant. Choose consent or a warrant and the team will re-examine it lawfully (about 2 team hours).")); }
         const ac = el("div", "chips"); const ad = el("p", "muted"); const gr = el("div"); form.append(ac, ad, gr);
         // seizing someone's own phone (after they've let you look) needs a search warrant: grounds for the duty boss
-        if ((S.intel || []).some(i => i.id === "TNOW")) {
-          const g2 = el("div"); g2.append(el("p", null, "Seizing Tess's phone and restoring her cloud backup needs a search warrant. Your grounds: tick what you hold that justifies it."));
+        if ((S.intel || []).some(i => i.id === "TNOW") && S.P.tess.played.includes("T_PHONE_TAKE_YES")) form.append(el("p", null, "Tess agreed in interview to you taking her phone, so it can go to the forensics unit without a warrant."));
+        else if ((S.intel || []).some(i => i.id === "TNOW")) {
+          const g2 = el("div"); g2.append(el("p", null, "To seize Tess's phone and restore her cloud backup without her agreement, you need a search warrant. Your grounds: tick what you hold that justifies it."));
           const items = boardItems().filter(i => !i.taint); if (!items.length) g2.append(el("p", null, "Your board is empty, so there's nothing to cite yet."));
           for (const it of items) { const l = el("label", "chk"); const i = el("input"); i.type = "checkbox"; i.dataset.g2 = it.code; i.onchange = () => i.checked ? pick.add(it.code) : pick.delete(it.code); l.append(i, document.createTextNode(it.n)); g2.append(l); }
           form.append(g2);
@@ -1314,6 +1317,7 @@ function submitRequest(type, txt, m, cited, ph) {
     if (S.pinned.includes(id) && !S.orders.some(o => o.id === id)) { toast("That's already on the board from your own work."); continue; }
     if (S.orders.some(o => o.id === id && o.status !== "refused")) { toast("Your team already has " + C.ENQ.find(e => e.id === id).n.toLowerCase() + " in hand."); continue; }
     const e = { ...C.ENQ.find(e => e.id === id), ask: txt, type: type.id };
+    if (id === "TDL" && S.P.tess.played.includes("T_PHONE_TAKE_YES")) { delete e.ap; e.auth = "consent"; toast("Tess agreed to you taking her phone, so no warrant is needed."); }
     if (id === "MPHONE" && ph && ph.auth) {
       e.auth = ph.auth; if (ph.auth !== "power") e.h += 1; if (ph.auth === "warrant") e.ap = "warrant";
       const pin = String(ph.pin || "").replace(/\D/g, "");
@@ -1383,6 +1387,7 @@ function viewPeople(v) {
     else {
       const free = freeChat(k);
       const b = el("button", "btn", free ? "Talk now (free)" : "Interview (1 h)"); b.disabled = !free && left() < 1; b.onclick = () => startIV(k, ""); r.append(b);
+      if (S.P[k] && S.P[k].hist.some(h => h.t === "q")) { const tb = el("button", "btn3", "Transcripts"); tb.onclick = () => showTranscript(k, 0); r.append(tb); }
       if (c.driving && S.pinned.includes("LICENCE")) {
         const d1 = el("button", "btn2", "Arrest for driving while disqualified (1 h)"); d1.disabled = left() < 1; d1.onclick = () => startIV(k, "pretext"); r.append(d1);
         const d2 = el("button", "btn2", "Arrest and fully inform (1 h)"); d2.disabled = left() < 1; d2.onclick = () => startIV(k, "arrest"); r.append(d2);
@@ -1987,8 +1992,32 @@ function waitForStart(go) {
 function endIV() {
   if (busy) return; stopChain(); cancelSilence(false); stopVoice(); dropHeld();
   if (listening) { listening = false; try { dict ? dict.stop() : rec && rec.abort(); } catch (e) {} }
-  const P = S.P[cur]; if (P) { P.inSession = false; P.paused = false; }
+  const P = S.P[cur], k = cur; if (P) { P.inSession = false; P.paused = false; }
   cur = null; $("iv").hidden = true; save(); renderAll();
+  if (P && sessionHist(P, P.sessions).some(h => h.t === "q")) showTranscript(k, P.sessions);
+}
+/* The interview transcript: shown when an interview ends, and any time from the person's card.
+   Every answer can be noted from here, the same as in the room, so a point missed live isn't lost. */
+function sessionHist(P, n) {
+  const out = []; let s = 0;
+  for (const h of P.hist) { if (h.t === "s" && /^Session \d+,/.test(h.x)) s = +h.x.match(/^Session (\d+)/)[1]; if (!n || s === n) out.push(h); }
+  return out;
+}
+function showTranscript(k, n) {
+  const P = S.P[k], c = C.PEOPLE[k];
+  sheet(box => {
+    box.append(el("h2", null, "Transcript: " + c.n + (n ? ", interview " + n : "")));
+    box.append(el("p", "muted", "Read back through it. Note any answer you missed in the room; noted points wait on your board to be followed up."));
+    const t = el("div", "transcript");
+    for (const h of sessionHist(P, n)) {
+      if (h.t === "s" && /^Session \d+,/.test(h.x)) t.append(el("p", "ts-sess", h.x));
+      else if (h.t === "q") { const d = el("p", "ts-q"); d.append(el("strong", null, "You: "), document.createTextNode(h.x)); t.append(d); }
+      else if (h.t === "e") t.append(el("p", "ts-e", "You put to " + c.short + ": " + h.x));
+      else if (h.t === "a") { const d = el("p", "ts-a"); d.append(el("strong", null, c.short + ": "), document.createTextNode(h.x)); t.append(d); markRow(k, h.k, false, null, t); }
+    }
+    box.append(t);
+    const r = el("div", "row"); const cb = el("button", "btn", "Done"); cb.onclick = closeSheet; r.append(cb); box.append(r);
+  });
 }
 $("ivEnd").onclick = endIV;
 $("replayBtn").onclick = () => {
@@ -2006,15 +2035,15 @@ for (const ph of [].concat(...Object.values(IV_PHONE))) $(ph.btn).onclick = () =
 $("coachBtn").onclick = () => { coach = !coach; $("coachBtn").textContent = coach ? "Coach on" : "Coach off"; $("coachBtn").setAttribute("aria-pressed", coach); renderIV(); };
 function logLine(cls, text, who) { const d = el("div", cls); if (who) d.append(el("div", "who2", who)); d.append(el("div", null, text)); $("log").append(d); }
 function split(t) { const acts = (t.match(/\([^)]*\)/g) || []).map(a => a.slice(1, -1)).join(". "); return { act: acts, say: spokenPart(t) }; }
-function markRow(k, id, main, qn) {
+function markRow(k, id, main, qn, into) {
   const pts = C.POINTS[id]; if (!pts) return;
   const left = pts.filter(([pid]) => !S.logged.some(m => m.id === pid) && !S.marked.some(m => m.id === pid));
   const onBoard = pts.every(([pid]) => S.logged.some(m => m.id === pid));
   const d = el("div", "markrow");
   const b = el("button", "mk", onBoard ? "\u2713 On the board" : left.length ? "Note this answer" : "\u2022 Noted"); b.type = "button"; b.disabled = !left.length;
-  b.onclick = () => { for (const [pid, text] of pts) { if (S.marked.some(m => m.id === pid) || S.logged.some(m => m.id === pid)) continue; const men = S.P[k].mentioned.find(m => m.id === pid) || {}; S.marked.push({ id: pid, text, k, code: men.code, time: men.time, taint: men.taint || "" }); } if (!S.noteTip) { S.noteTip = 1; toast("Noted. To put a point on the board, ask a who, what, where or when question about it."); } save(); renderIV(); };
+  b.onclick = () => { for (const [pid, text] of pts) { if (S.marked.some(m => m.id === pid) || S.logged.some(m => m.id === pid)) continue; const men = S.P[k].mentioned.find(m => m.id === pid) || {}; S.marked.push({ id: pid, text, k, code: men.code, time: men.time, taint: men.taint || "" }); } if (!S.noteTip) { S.noteTip = 1; toast("Noted. To put a point on the board, ask a who, what, where or when question about it."); } save(); if (into) { b.textContent = "\u2022 Noted"; b.disabled = true; } else renderIV(); };
   d.append(b);
-  (main ? $("marks") : $("log")).append(d);
+  (into || (main ? $("marks") : $("log"))).append(d);
 }
 const TAGNAME = { OPEN_TEDS: "Open (TED)", PROBING_WH: "Probing WH", CLOSED_YN: "Closed yes/no", MULTIPLE: "Multiple", LEADING: "Leading", CHALLENGE_NO_EVIDENCE: "Challenge, no evidence", EVIDENCE_PUT: "Evidence put", OTHER: "No question" };
 function renderIV() {
@@ -2661,7 +2690,7 @@ function start(data) {
   connectClaude();
   if (tryK) { startIV(tryK, "", { wait: true }); toast("Test link: a fresh practice game, straight into this interview. Your real game is kept separately."); }
 }
-window.__enquiry = { get S() { return S; }, get cur() { return cur; }, newRequest, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), skip, set sample(s) { sample = s; } };
+window.__enquiry = { get S() { return S; }, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), skip, set sample(s) { sample = s; } };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) try { hot.snapshot(() => S); } catch (e) {}
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);

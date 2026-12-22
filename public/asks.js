@@ -37,6 +37,7 @@ tess: {
   T_F_NEWPH_GOT: ["where did you get this phone", "where did you buy the new phone", "how did you get a new phone so early", "which shop was open on saturday morning"],
   T_F_NEWPH_WHEN: ["when did you set this phone up", "when did you get this phone", "why did you set it up so early", "what time did you set the new phone up"],
   T_F_NEWPH_REPORT: ["did you report the old phone lost", "did you ring the phone company", "did you report it", "have you cancelled the old phone"],
+  T_PHONE_TAKE_YES: ["can we take your phone", "can i keep your phone", "can we send your phone away to be examined", "would you let us take the phone for a forensic examination", "can we hold on to your phone"],
   T_PHONE_IMEI: ["the records show the same phone", "same imei", "it is the same handset", "you didn't lose your phone"],
   T_PHONE_RESET: ["why has your phone been reset", "why is there nothing on your phone", "why is your phone empty"],
   T_PF_HOME: ["where do you live", "how far away do you live", "how far is it from home to the estate"],
