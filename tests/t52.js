@@ -33,7 +33,7 @@ const s=voice()[0];s.on=false;s.onended();await wait(750);
 check("when her voice ends, the mic opens",live().length===1);
 check("and she keeps moving quietly while she waits",vids().some(v=>/T_IDLE_1/.test(v.src)&&v._p&&v.muted));
 const r=live()[0];r.onresult({results:[Object.assign([{transcript:"What did you do after the barbecue"}],{isFinal:true})]});r.on=false;r.onend();
-await wait(1200);const a=vids().find(v=>/T_AFTER/.test(v.src));a&&a.dispatchEvent(new w.Event("loadeddata"));await wait(300);
+let a=null;for(let i=0;i<60&&!(a=vids().find(v=>/T_AFTER/.test(v.src)));i++)await wait(80);a&&a.dispatchEvent(new w.Event("loadeddata"));await wait(300);
 check("her answer plays the same way: muted face, voice through the woken sound",!!a&&a.muted&&a._p&&voice().length===1);
 check("the mic never opened over her voice",!cutOff.length&&!live().length);
 check("a fault log shows on the page with &debug=1",!!doc.getElementById("dbgBox")&&/line playing T_AFTER/.test(doc.getElementById("dbgText").textContent));

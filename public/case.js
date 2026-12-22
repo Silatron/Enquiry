@@ -143,6 +143,13 @@ KALE ESTATE - TRADING ACCOUNT, money in, July to February (bank statement, other
 
 MARTIN KALE - PERSONAL ACCOUNTS: nothing unusual. 3 Oct: his NZ$450,000 life policy changed to make Leigh Morgan the only beneficiary.`, brief: "Estate bank and booking records: 22 event bookings since July with the deposit each client was quoted, and the money that came into the estate's trading account over the same months. Martin's personal accounts: on 3 October he made Leigh Morgan the only beneficiary of his NZ$450,000 life policy.", tl: [T("Oct 3", "Martin makes Leigh the only beneficiary of his NZ$450,000 life policy")] },
   TPHONE: { n: "Tess's phone records", src: "Phone company", text: "Tess Haddon's phone: on the valley cell tower from 23:35 to 00:12. Outbound call to Martin at 23:38.", brief: "Your phone records: on the valley cell tower 23:35 to 00:12, and a call to Martin at 23:38.", tl: [T("Fri 23:35", "Tess's phone on the valley tower until 00:12"), T("Fri 23:38", "Tess's phone calls Martin")] },
+  TDL: { n: "Tess's phone: restored backup", src: "Digital forensics unit, restored from her cloud backup", text: `Tess Haddon's phone was factory reset on Saturday at 06:52. The digital forensics unit restored it from her last cloud backup (Saturday 02:00).
+Texts with Martin Kale, Friday:
+21:58 Martin: Bring the deposit book Monday 8am. Priya will be there. Don't make me do this the hard way.
+22:03 Tess: Please can we talk tonight
+22:05 Martin: No. Monday.
+Calls: outgoing to Martin at 23:38, not answered.
+Apps: a banking app signed in to two accounts, her own and Ashby Events Ltd.`, brief: "Your restored phone backup (wiped Sat 06:52): Martin's 21:58 text about the deposit book and Monday, your 22:03 plea to talk that night, his 22:05 'No. Monday.', your unanswered call to him at 23:38, and a banking app with an Ashby Events Ltd account.", tl: [T("Fri 21:58", "Martin texts Tess: bring the deposit book Monday 8am"), T("Fri 22:03", "Tess texts Martin: please can we talk tonight"), T("Fri 22:05", "Martin: No. Monday.")] },
   OPHONE: { n: "Owen's phone records", src: "Phone company", text: "Owen Lisle's phone: on the Ashby town tower from 22:50 onward.", brief: "Owen's phone on the town tower from 22:50 onward.", tl: [T("Fri 22:50", "Owen's phone on the town tower from now on")] },
   JPHONE: { n: "Jordy's phone", src: "Phone download, with Jordy Mason's signed consent", text: `Texts with Martin, word for word:
 Thu 17:12 Martin to Jordy: "Good work today. You're on the 9.30 plunge on 6 tomorrow, it's on the roster."
@@ -195,6 +202,7 @@ Recorder notes field: "Rear cam out - TH to ring installer".`, brief: "Winery ca
 
 /* Statement codes made from interview notes. The board shows them as the person's account. */
 const STATE = {
+  TRESET: { n: "Tess's phone: wiped Saturday morning", brief: "Tess let you look at her phone. It was factory reset at 06:52 on Saturday and holds nothing from before then. She says it kept freezing." },
   TMKNEW: { n: "Tess: Martin knew about the account", brief: "Tess says the events account was above board and Martin knew about it." },
   WNIGHT: { n: "Wade: on the farm boundary", brief: "Wade Corrigan says he was shooting on the Tuck farm boundary from just before 23:00 to nearly 02:00 and never crossed the deer fence into the estate." },
   WCAR: { n: "Wade: one-headlight car to the back of the winery", brief: "Wade Corrigan saw a small car with one headlight come up the side track behind the winery about 23:45 and go round the back by the loading door, lights off; it left the same way just after midnight." },
@@ -259,6 +267,7 @@ const ENQ = [
   { id: "TPHONE", n: "Phone records: Tess", h: 3, d: 24, ap: "phone", who: "tess" },
   { id: "OPHONE", n: "Phone records: Owen", h: 3, d: 24, ap: "phone", who: "owen" },
   { id: "JPHONE", n: "Jordy's phone download", h: 2, d: 5, who: "jordy" },
+  { id: "TDL", n: "Tess's phone: restore from cloud backup", h: 4, d: 30, who: "tess" },
   { id: "NPHONE", n: "Phone records: Nadia", h: 3, d: 24, ap: "phone", who: "nadia" },
   { id: "TCAR", n: "Vehicle exam: Tess's hatchback", h: 2, d: 10, ap: "car", who: "tess" },
   { id: "OCAR", n: "Vehicle exam: Owen's sedan", h: 2, d: 10, ap: "car", who: "owen" },
@@ -525,6 +534,8 @@ const POINTS = {
   J_MOFF: [["j_moff", "Jordy: Martin was quiet at the barbecue"]],
   J_COMMS_2: [["j_text", "Jordy: Martin texted him about 23:06 about the plunge, read it at the pub", null, "Fri 23:06"]],
   J_PHONE_YES: [["j_consent", "Jordy: agreed to let you download his phone"]],
+  T_PHONE_YES: [["t_reset", "Tess: let you look at her phone; it was factory reset at 06:52 on Saturday", "TRESET", "Sat 06:52"]],
+  T_PHONE_RESET: [["t_resetwhy", "Tess: says she reset her phone because it kept freezing", "TRESET"]],
   J_PHONE_NO: [["j_declined", "Jordy: declined to let you download his phone"]],
   J_SHIFT: [["j_shift", "Jordy: vintage shifts start 07:30, night plunges go on the roster"]],
   J_MJOB: [["j_mjob", "Jordy: Martin checked every tank and logged it on the tablet"]],
@@ -564,7 +575,7 @@ const PEOPLE = {
     face: { skin: "#eac3a2", hair: "#8a5a2b", style: "long", shirt: "#7a2f45", earrings: 1 },
     lay: { main: 4 }, cur: { main: { 1: "T_L1", 2: "T_L2", 3: "T_L3", 4: "T_L4_AGAIN" } },
     up: { T_L2: { main: 2 }, T_L3: { main: 3 }, T_L4: { main: 4 } },
-    need: { T_FR_FRIDAY: { main: [1, 1] }, T_PANEL: { main: [1, 3] }, T_PANEL_L4: { main: [4, 4] }, T_AFTER: { main: [1, 2] }, T_L1: { main: [1, 1] }, T_STEER_N: { rap: 2 }, T_STEER_O: { rap: 2 }, T_L4_AGAIN: { main: [4, 4] }, T_PM: { main: [4, 4] }, T_LIGHT_1: { main: [1, 2] }, T_LIGHT_2: { main: [3, 4] }, T_MONEY_2: { shown: "MPHONE", shownAny: ["MONEY", "MCAR", "CLIENTS", "COMPANY"] }, T_BOOK_2: { played: "T_BOOK_1" }, T_DOG_2: { played: "T_DOG_1" } },
+    need: { T_FR_FRIDAY: { main: [1, 1] }, T_PHONE_RESET: { played: "T_PHONE_YES" }, T_PANEL: { main: [1, 3] }, T_PANEL_L4: { main: [4, 4] }, T_AFTER: { main: [1, 2] }, T_L1: { main: [1, 1] }, T_STEER_N: { rap: 2 }, T_STEER_O: { rap: 2 }, T_L4_AGAIN: { main: [4, 4] }, T_PM: { main: [4, 4] }, T_LIGHT_1: { main: [1, 2] }, T_LIGHT_2: { main: [3, 4] }, T_MONEY_2: { shown: "MPHONE", shownAny: ["MONEY", "MCAR", "CLIENTS", "COMPANY"] }, T_BOOK_2: { played: "T_BOOK_1" }, T_DOG_2: { played: "T_DOG_1" } },
     down: { T_PM: "T_PM_EARLY", T_LIGHT_2: "T_LIGHT_1", T_LIGHT_1: "T_LIGHT_2", T_MONEY_2: "T_MONEY_1", T_BOOK_2: "T_BOOK_1", T_AFTER: "T_L3" },
     ids: { greet: "T_GREET", greetLaw: "T_GREET_LAW", curt: "T_CURT", press: ["T_P1", "T_P2"], improper: ["T_IMPROPER"], yes: ["T_YES", "T_YES_2"], no: ["T_NO", "T_NO_2"], nc: ["T_NC_1", "T_NC_2", "T_NC_3"], caut: ["T_CAUT_REACT"], pretext: ["T_PRETEXT_1", "T_PRETEXT_2"], lawyer: "T_CAUT_LAW" },
     cautionAt: { main: 2 },
