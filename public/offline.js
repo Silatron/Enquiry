@@ -83,7 +83,7 @@
     const qt = toks(q); if (put && !/^0/.test(put)) qt.push(...toks(put));
     if (/^\s*when\b|what time/.test(l)) qt.push("time"); if (/^\s*where\b/.test(l)) qt.push("place");
     const qset = new Set(qt), again = /again|go over|repeat|from the (start|top)|once more/.test(l);
-    const stockRe = /_(DUNNO|NOTSURE|NOREM|DIDNT|TOLD|WHAT)(_\d+)?$|^(DUNNO|NOTSURE|NOREMEMBER|TOLD|WHATMEAN)$/;
+    const stockRe = /^[A-Z]_(DUNNO|NOTSURE|NOREM|DIDNT|TOLD|WHAT)(_\d+)?$|^(DUNNO|NOTSURE|NOREMEMBER|TOLD|WHATMEAN)$/;
     let best = null, bs = 0;
     for (const c of clips) {
       if (stockRe.test(c.id) || /_ALL_|^(YES|NO|[A-Z]_YES|[A-Z]_NO)$|_CURT$|CURT/.test(c.id)) continue;
