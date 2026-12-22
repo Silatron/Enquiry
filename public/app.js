@@ -1889,7 +1889,7 @@ function micUI() {
 function finishTalk() { const q = $("q").value.trim(); const P = cur && S.P[cur]; if (q && !busy && P && !P.over && !P.paused) { $("q").value = ""; heard = ""; partial = ""; ask(q); } }
 $("mic").addEventListener("click", () => {
   const P = cur && S.P[cur]; if (busy || !P || P.over || P.paused) return; cancelSilence(true);
-  if (listening) { listening = false; micUI(); if (dict) { dict.stop().then(finishTalk).catch(finishTalk); return; } if (rec) { try { rec.stop(); } catch (e) { finishTalk(); } } return; }
+  if (listening) { listening = false; micUI(); if (dict) { dict.stop().then(finishTalk).catch(finishTalk); return; } if (rec) { try { rec.stop(); } catch (e) { finishTalk(); } setTimeout(() => { if ($("q").value.trim() && !busy) finishTalk(); }, 1500); } return; }
   heard = ""; partial = ""; $("q").value = "";
   if (dict) { stopVoice(); dict.start().catch(e => { listening = false; micUI(); if (e && e.code === "not_granted") { dict = null; micUI(); sys("The microphone wasn't allowed. You can still type, or use your keyboard's microphone."); } }); listening = true; micUI(); return; }
   if (SR && !srBroken) { stopVoice(); unlockPhoneVoice(); quietSince = Date.now(); if (startListen()) return; }
@@ -1902,7 +1902,7 @@ $("mic").addEventListener("click", () => {
 let handsFree = (() => { try { return localStorage.getItem("enquiry-handsfree") !== "off"; } catch (e) { return true; } })();
 let autoT = null, quietSince = 0, umT = null;
 const canHandsFree = () => handsFree && !!SR && !srBroken && !dict;
-let autoBlocked = false;
+let autoBlocked = false, micDog = null;
 const MIC_HELP = {
   "not-allowed": "The microphone wasn't allowed. If you opened this inside another app, open it in Safari instead. In Safari, tap the aA button, then Website Settings, and set Microphone to Allow. You can still type.",
   "service-not-allowed": "Your phone's speech recognition is switched off. On iPhone, open the game in Safari, and check Settings, General, Keyboard, Enable Dictation is on. You can still type.",
@@ -1915,7 +1915,12 @@ function startListen(auto) {
     heard = ""; partial = "";
     rec = new SR(); rec.lang = "en-NZ"; rec.interimResults = true; rec.continuous = false;
     rec.onstart = () => dbg("mic open"); rec.onaudiostart = () => dbg("mic hearing");
-    rec.onresult = e => { let f = "", p = ""; for (const r of e.results) { if (r.isFinal) f += r[0].transcript; else p += r[0].transcript; } heard = f.trim(); $("q").value = (f + " " + p).trim(); if ($("q").value) cancelSilence(true); };
+    // iPhones sometimes leave the mic "listening" but deaf after a line has played: if nothing at all comes
+    // back for a while, start it afresh (the player sees nothing; it just hears them again)
+    const me = rec; clearTimeout(micDog);
+    const dog = () => { micDog = setTimeout(() => { if (rec !== me || !listening || $("q").value.trim()) return; dbg("mic stuck, restarting"); listening = false; me.onend = null; me.onerror = null; try { me.abort(); } catch (e) {} if (cur && canHandsFree() && Date.now() - quietSince < 120000) startListen(auto); else micUI(); }, 9000); };
+    dog();
+    rec.onresult = e => { dog(); let f = "", p = ""; for (const r of e.results) { if (r.isFinal) f += r[0].transcript; else p += r[0].transcript; } heard = f.trim(); $("q").value = (f + " " + p).trim(); if ($("q").value) cancelSilence(true); };
     rec.onerror = e => {
       dbg("mic error " + e.error);
       if (!MIC_HELP[e.error]) return;
@@ -1928,7 +1933,7 @@ function startListen(auto) {
     rec.start(); listening = true; micUI(); return true;
   } catch (e) { srBroken = true; listening = false; micUI(); return false; }
 }
-function stopListen() { clearTimeout(autoT); if (!listening) return; listening = false; try { rec && rec.abort(); } catch (e) {} micUI(); }
+function stopListen() { clearTimeout(autoT); clearTimeout(micDog); if (!listening) return; listening = false; try { rec && rec.abort(); } catch (e) {} micUI(); }
 // open the mic once they've finished talking; after two quiet minutes, stop and wait for a tap to save the battery
 function scheduleListen(ms) {
   clearTimeout(autoT); if (!canHandsFree()) return;
