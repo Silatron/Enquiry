@@ -2661,7 +2661,7 @@ function start(data) {
   connectClaude();
   if (tryK) { startIV(tryK, "", { wait: true }); toast("Test link: a fresh practice game, straight into this interview. Your real game is kept separately."); }
 }
-window.__enquiry = { get S() { return S; }, get cur() { return cur; }, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), skip, set sample(s) { sample = s; } };
+window.__enquiry = { get S() { return S; }, get cur() { return cur; }, newRequest, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), skip, set sample(s) { sample = s; } };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) try { hot.snapshot(() => S); } catch (e) {}
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);

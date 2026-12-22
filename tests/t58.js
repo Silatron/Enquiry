@@ -50,5 +50,8 @@ doc.getElementById("ivPhone").click();sh=doc.getElementById("sheetHost");
 check("it opens her phone over the interview, which carries on",/Messages/.test(sh.textContent)&&!doc.getElementById("iv").hidden&&E.cur==="tess");
 S.orders.push({id:"TDL",landedAt:1});E.renderIV();
 check("once the backup is restored, that phone can be opened in the interview too",!doc.getElementById("ivPhone2").hidden);
+
+S.logged.push({code:"TRESET",text:"Tess: phone factory reset Sat 06:52"});E.newRequest();sh=doc.getElementById("sheetHost");[...sh.querySelectorAll("button.chip")].find(b=>b.textContent==="Phone download").click();
+check("the request form asks for grounds to seize her phone, and lists what's on your board",/needs a search warrant/.test(sh.textContent)&&!!sh.querySelector("input[data-g2=TRESET]"));
 check("no page errors",!errs.length);if(errs.length)console.log(errs.slice(0,3));
 console.log("ok",ok,"bad",bad);process.exit(bad?1:0);
