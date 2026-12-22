@@ -2084,6 +2084,8 @@ Return only: {"tag":one of ${TAGS.join(", ")},"sure":true|false,"reason":"under 
 const REQ = /^\s*(can|could|may|might) i\b|^\s*(can|could|would|will) you (show|give|hand|let|walk|take|tell)\b|^\s*(please )?show me\b|would you mind|\banything (else|more)\b|\bis there (anything|something)\b/i;
 const NEVERPICK = /SIL_|_UM_|_TAN_|_IDLE_|_RAM_|PRETEXT|CAUT_REACT|GREET|^H_CLOCK$|^J_PRESS_PL$/;
 // follow-ups that open once a clip is said, so a fuller answer can carry straight on into them
+// a long answer covers what its shorter version says, so the shorter one counts as said too
+function markTwins(k, id) { const tw = (C.PEOPLE[k].twins || {})[id], P = S.P[k]; if (tw) for (const x of tw) if (!P.played.includes(x)) P.played.push(x); }
 function opensAfter(k, ban) {
   const P = S.P[k], said = saidSet(k), bn = ban || [], rec = hasVideo(k), by = {};
   for (const l of D.clips[k]) {
@@ -2495,7 +2497,7 @@ async function ask(q) {
     const tg = hb.tangent;
     if (tg && chosen === tg.on && !P.set.includes("tangent") && CLIP[k][tg.line] && (!hasVideo(k) || clipFile(k, tg.line))) { P.set.push("tangent"); chosen = tg.line; notes += " " + c.short + " drifted off the subject. Cut in (tap their face, or just start talking once they pause) and bring them back."; }
     goodQ = (tag === "OPEN_TEDS" || tag === "PROBING_WH") && !fl.has("LED") && !fl.has("IMPROPER") && !/^NOD$|_ST_|_NOD|DUNNO|NOTSURE|NOREM|DIDNT|TOLD|WHAT_|_ALL_|_YES|_NO$|_NO_|_OFF_/.test(chosen);
-    const l = CLIP[k][chosen]; said = l.line; setId = chosen; P.mood = moodOf(l.mood); if (!(tg && chosen === tg.line)) P.played.push(chosen);
+    const l = CLIP[k][chosen]; said = l.line; setId = chosen; P.mood = moodOf(l.mood); if (!(tg && chosen === tg.line)) { P.played.push(chosen); markTwins(k, chosen); }
     if (l.on) { P.probed = P.probed || []; P.probed.push(l.on); }
     if (chosen === c.ids.lawyer || chosen === "J_CAUT_LAW") { P.paused = true; P.pauseMsg = c.short + " wants to speak to a lawyer first. Tap Resume when that's done."; if (k !== "jordy") P.lawyer = true; }
     P.justCautioned = false;
@@ -2529,7 +2531,7 @@ async function ask(q) {
         if (hasVideo(k) && !clipFile(k, a)) continue;
         if (family(a) || c.ids.yes.includes(a) || c.ids.no.includes(a) || (c.up && c.up[a])) continue;
         if (cl.on && !stated(k, cl.on) && !PT[k][cl.on].from.some(f => f === chosen || chainIds.includes(f))) continue;
-        chainIds.push(a); P.played.push(a); if (cl.on) { P.probed = P.probed || []; P.probed.push(cl.on); }
+        chainIds.push(a); P.played.push(a); markTwins(k, a); if (cl.on) { P.probed = P.probed || []; P.probed.push(cl.on); }
         addPoints(k, a, qn, taint); P.hist.push({ t: "a", x: cl.line, k: a });
       }
       if (chainIds.length) P.mood = moodOf(CLIP[k][chainIds[chainIds.length - 1]].mood);

@@ -445,6 +445,8 @@ const POINTS = {
   B_COURT: [["b_court", "Ben: in the courtyard with Nadia the whole time from about 23:20", "BNADIA", "Fri 23:20"]],
   B_F_COURT_HOW: [["b_walls", "Ben: the courtyard's only way out is back through the bar", "BNADIA"]],
   T_BBQ: [["t_left", "Tess: left the barbecue about 22:10", "TL1", "Fri 22:10"], ["t_nadia", "Tess: Nadia shouted at Martin about 21:00", "NKILL"]],
+  T_FR_FRIDAY: [["t_left", "Tess: left the barbecue about 22:10", "TL1", "Fri 22:10"], ["t_nadia", "Tess: Nadia shouted at Martin about 21:00", "NKILL"], ["t_v1", "Tess: drove home and went to bed (version 1)", "TL1"]],
+  T_FR_BBQ: [["t_nadia", "Tess: Nadia shouted at Martin about 21:00", "NKILL"]],
   T_AFTER: [["t_v1", "Tess: drove home and went to bed (version 1)", "TL1"]],
   T_L1: [["t_v1", "Tess: drove home and went to bed (version 1)", "TL1"]],
   T_L2: [["t_v2", "Tess: says Jordy used her code (version 2)", "TL2"]],
@@ -562,12 +564,13 @@ const PEOPLE = {
     face: { skin: "#eac3a2", hair: "#8a5a2b", style: "long", shirt: "#7a2f45", earrings: 1 },
     lay: { main: 4 }, cur: { main: { 1: "T_L1", 2: "T_L2", 3: "T_L3", 4: "T_L4_AGAIN" } },
     up: { T_L2: { main: 2 }, T_L3: { main: 3 }, T_L4: { main: 4 } },
-    need: { T_PANEL: { main: [1, 3] }, T_PANEL_L4: { main: [4, 4] }, T_AFTER: { main: [1, 2] }, T_L1: { main: [1, 1] }, T_STEER_N: { rap: 2 }, T_STEER_O: { rap: 2 }, T_L4_AGAIN: { main: [4, 4] }, T_PM: { main: [4, 4] }, T_LIGHT_1: { main: [1, 2] }, T_LIGHT_2: { main: [3, 4] }, T_MONEY_2: { shown: "MPHONE", shownAny: ["MONEY", "MCAR", "CLIENTS", "COMPANY"] }, T_BOOK_2: { played: "T_BOOK_1" }, T_DOG_2: { played: "T_DOG_1" } },
+    need: { T_FR_FRIDAY: { main: [1, 1] }, T_PANEL: { main: [1, 3] }, T_PANEL_L4: { main: [4, 4] }, T_AFTER: { main: [1, 2] }, T_L1: { main: [1, 1] }, T_STEER_N: { rap: 2 }, T_STEER_O: { rap: 2 }, T_L4_AGAIN: { main: [4, 4] }, T_PM: { main: [4, 4] }, T_LIGHT_1: { main: [1, 2] }, T_LIGHT_2: { main: [3, 4] }, T_MONEY_2: { shown: "MPHONE", shownAny: ["MONEY", "MCAR", "CLIENTS", "COMPANY"] }, T_BOOK_2: { played: "T_BOOK_1" }, T_DOG_2: { played: "T_DOG_1" } },
     down: { T_PM: "T_PM_EARLY", T_LIGHT_2: "T_LIGHT_1", T_LIGHT_1: "T_LIGHT_2", T_MONEY_2: "T_MONEY_1", T_BOOK_2: "T_BOOK_1", T_AFTER: "T_L3" },
     ids: { greet: "T_GREET", greetLaw: "T_GREET_LAW", curt: "T_CURT", press: ["T_P1", "T_P2"], improper: ["T_IMPROPER"], yes: ["T_YES", "T_YES_2"], no: ["T_NO", "T_NO_2"], nc: ["T_NC_1", "T_NC_2", "T_NC_3"], caut: ["T_CAUT_REACT"], pretext: ["T_PRETEXT_1", "T_PRETEXT_2"], lawyer: "T_CAUT_LAW" },
     cautionAt: { main: 2 },
     // How she talks: a short pause before answering, the odd "um" (more once she's nervous), and one habit of
     // drifting off topic when asked about after she left. Each person gets their own mix.
+    twins: { T_FR_FRIDAY: ["T_BBQ", "T_L1", "T_AFTER"], T_FR_BBQ: ["T_BBQ"], T_FR_MARTIN: ["T_MARTIN"], T_FR_JOB: ["T_ST_JOB", "T_ST_WORK"], T_PF_SAT: [], T_PF_DAYS: [], T_PF_HOME: [] },
     habits: { idle: ["T_IDLE_1", "T_IDLE_2"], pause: [500, 1300], um: 0.15, umNervous: 0.45, ums: ["T_UM_1", "T_UM_2", "T_UM_3", "T_UM_4"], tangent: { on: "T_AFTER", line: "T_TAN_WED", cutIn: "T_TAN_BACK_1", left: "T_TAN_BACK_2" }, rambles: ["T_RAM_1", "T_RAM_2", "T_RAM_3", "T_RAM_4", "T_RAM_5", "T_RAM_6"] },
     intro: "Tess is at the kitchen table at home in Ashby, both hands round a mug." },
   nadia: { n: "Nadia Kerr", short: "Nadia", role: "Winemaker, 44, nine years at the estate.", kind: "suspect", g: "f", voice: "glassy", rate: 1.02, pitch: .95, plim: 2, ends: "lawyer", start: 1, free: 1,

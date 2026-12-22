@@ -6,27 +6,27 @@
 window.FOLLOW = {
 tess: [
   { id: "bbq", n: "The barbecue", pts: [
-    { id: "tf_shout", t: "Nadia had a go at Martin about nine", from: ["T_BBQ"], q: [
+    { id: "tf_shout", t: "Nadia had a go at Martin about nine", from: ["T_BBQ", "T_FR_FRIDAY", "T_FR_BBQ"], q: [
       ["T_F_SHOUT_TIME", "calm", "how she knows it was about nine", "(thinks) Martin did his speech about half eight, and it kicked off not long after. So about nine. I wasn't looking at a clock."],
       ["T_F_SHOUT_WHO", "calm", "who else heard it", "Everyone who was still there. We were all round the tables."],
       ["T_F_SHOUT_REACT", "warm", "how Martin reacted", "He just said \"Noted,\" and went and got another beer. That was Martin."],
       ["T_F_SHOUT_WHAT", "calm", "what Nadia was angry about or what the argument was about", "The sale. Martin's been talking to Te Awa about buying the place. Nadia's put nine years into those vines."] ] },
-    { id: "tf_mood", t: "Martin was in good spirits until Nadia's outburst", from: ["T_AFTER", "T_SIL_BBQ"], q: [
+    { id: "tf_mood", t: "Martin was in good spirits until Nadia's outburst", from: ["T_AFTER", "T_SIL_BBQ", "T_FR_FRIDAY", "T_FR_BBQ"], q: [
       ["T_F_AFTER_MOOD", "warm", "why she said Martin was in a good mood, or what changed his mood", "Before Nadia went off at him he was in great form. After that he went quiet. Kept to himself."],
       ["T_F_SPEECH", "warm", "what Martin's speech was about", "Thanking everyone for vintage. He got a bit choked up, actually. Said we were like family."] ] },
-    { id: "tf_jordy", t: "Jordy slipped off early", from: ["T_BBQ"], q: [
+    { id: "tf_jordy", t: "Jordy slipped off early", from: ["T_BBQ", "T_FR_FRIDAY"], q: [
       ["T_F_JORDY_TIME", "calm", "when Jordy left", "Before ten. I noticed because he hadn't helped stack the chairs."],
       ["T_F_JORDY_HOW", "calm", "how she knows he left", "I heard his motorbike go down the drive. You can't miss it."] ] },
-    { id: "tf_tidy", t: "She helped tidy up", from: ["T_BBQ"], q: [
+    { id: "tf_tidy", t: "She helped tidy up", from: ["T_BBQ", "T_FR_FRIDAY", "T_FR_BBQ"], q: [
       ["T_F_TIDY", "calm", "what tidying up involved or who helped", "Stacking chairs, bins, putting the leftover food in the chiller. Mostly me by the end."] ] },
-    { id: "tf_left", t: "She left about ten past ten", from: ["T_BBQ", "T_L1"], q: [
+    { id: "tf_left", t: "She left about ten past ten", from: ["T_BBQ", "T_L1", "T_FR_FRIDAY"], q: [
       ["T_F_LEFT_HOW", "calm", "how she knows it was ten past ten", "I looked at the clock on the dash as I pulled out. Ten past, or just about."],
       ["T_F_LEFT_MARTIN", "guarded", "where Martin was or what he was doing when she left", "He'd gone up to the house by then. I locked the cellar door and went."],
       ["T_F_LEFT_ROUTE", "calm", "which way she drove", "Down the valley road, same as always. Twenty-five minutes or so."],
       ["T_F_LEFT_PASS", "guarded", "whether she passed anyone or saw anyone on the road", "Not that I noticed. A car or two, maybe. It was dark."] ] }
   ] },
   { id: "home", n: "Getting home", pts: [
-    { id: "tf_home", t: "Got home and Callum was heading to bed", from: ["T_AFTER", "T_L1"], q: [
+    { id: "tf_home", t: "Got home and Callum was heading to bed", from: ["T_AFTER", "T_L1", "T_FR_FRIDAY"], q: [
       ["T_F_HOME_TIME", "calm", "what time she got home", "Half ten, roughly."],
       ["T_F_HOME_HOW", "calm", "how she knows what time she got home", "Callum was just going up. He always goes up about half ten."],
       ["T_F_HOME_DID", "evasive", "what she did after getting home", "Watched a bit of telly. Then bed.", { main: [1, 2] }],
@@ -39,7 +39,7 @@ tess: [
       ["T_F_DOG_WHERE", "evasive", "where she found the dog", "(looks at the mug) Down the road a bit. It took a while.", { main: [1, 4] }] ] }
   ] },
   { id: "job", n: "Martin and her job", pts: [
-    { id: "tf_job", t: "Four years working for Martin, running events", from: ["T_MARTIN"], q: [
+    { id: "tf_job", t: "Four years working for Martin, running events", from: ["T_MARTIN", "T_FR_MARTIN", "T_FR_JOB"], q: [
       ["T_F_JOB_WHAT", "warm", "what her job involves", "Weddings, functions, the cellar door, bookings and deposits. The after-hours tours too."],
       ["T_F_JOB_REL", "warm", "how she got on with Martin or what their relationship was like", "Really well. He was more a mate than a boss most days. He always backed me with the clients."],
       ["T_F_JOB_TOURS", "calm", "the after-hours tours", "Small groups after hours. I take them through the ferment room and do the gas safety talk. CO2 and all that."],
@@ -48,7 +48,7 @@ tess: [
     { id: "tf_lastwork", t: "Says she and Martin only talked work at the barbecue", from: ["T_F_JOB_LAST"], q: [
       ["T_F_LASTWORK_WHAT", "guarded", "what the work stuff was, or what they talked about at the barbecue", "(shrugs) The Henderson wedding, mostly. Numbers for the marquee. Nothing exciting.", { main: [1, 2] }],
       ["T_F_LASTWORK_HOW", "guarded", "how Martin seemed when they talked, or whether anything was wrong between them", "Tired. A bit short with me, maybe. It was a long night for everyone.", { main: [1, 2] }] ] },
-    { id: "tf_team", t: "A small team where everyone mucks in", from: ["T_ST_WORK", "T_ST_JOB"], q: [
+    { id: "tf_team", t: "A small team where everyone mucks in", from: ["T_ST_WORK", "T_ST_JOB", "T_FR_JOB"], q: [
       ["T_F_WORK_TEAM", "warm", "who else works there or who is on the team", "Nadia's the winemaker, Jordy's our cellar hand, Owen helps in the vineyard. Priya does the books from town."] ] }
   ] },
   { id: "life", n: "Tess herself", pts: [
@@ -57,7 +57,7 @@ tess: [
       ["T_F_ME_DOG", "warm", "about Biscuit the dog", "(small smile) She's a spaniel cross. Sleeps most of the day now. She doesn't go far."] ] },
     { id: "tf_text", t: "Keeps expecting a text from Martin", from: ["T_ST_DAY"], q: [
       ["T_F_DAY_TEXT", "guarded", "when Martin last texted her, or what about", "(glances at her phone) Friday night. Just work stuff. I can't believe that's the last one.", { main: [1, 2] }] ] },
-    { id: "tf_wed", t: "Has the Henderson wedding coming up", from: ["T_TAN_WED", "T_SIL_L1", "T_F_LASTWORK_WHAT"], q: [
+    { id: "tf_wed", t: "Has the Henderson wedding coming up", from: ["T_TAN_WED", "T_SIL_L1", "T_F_LASTWORK_WHAT", "T_FR_JOB"], q: [
       ["T_F_WED_WHAT", "warm", "about the Henderson wedding", "Two hundred guests, a marquee on the top lawn. Biggest one we've ever done. I've been planning it since March."] ] },
     { id: "tf_there", t: "Thinks someone should have been with Martin", from: ["T_ST_WHY"], q: [
       ["T_F_WHY_THERE", "quiet", "why she said someone should have been there", "He was always down there on his own at night in vintage. We used to tell him off about it."] ] }
