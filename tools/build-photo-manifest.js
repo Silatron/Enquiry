@@ -36,31 +36,12 @@ function list() {
   }
   return out;
 }
-// On Vercel the big files (voices, faces, scene photos, CCTV) are not kept in each deploy: they are served free
-// from jsDelivr, which reads them straight from this public GitHub repo at the exact commit being deployed.
-// That keeps every deploy under about 2 MB, so the free plan's 10 GB of deployment storage lasts.
-function mediaBase() {
-  if (process.env.MEDIA_BASE !== undefined) return process.env.MEDIA_BASE;
-  const e = process.env, sha = e.VERCEL_GIT_COMMIT_SHA, own = e.VERCEL_GIT_REPO_OWNER, repo = e.VERCEL_GIT_REPO_SLUG;
-  return sha && own && repo ? "https://cdn.jsdelivr.net/gh/" + own + "/" + repo + "@" + sha + "/public/" : "";
-}
-function withBase(o, base) {
-  if (!base) return o;
-  const f = v => typeof v === "string" ? (/^(clips|photos)\//.test(v) ? base + v : v) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, f(x)])) : v;
-  return f(o);
-}
-function manifestJS(base) { return "window.PHOTO_FILES = " + JSON.stringify(withBase(list(), base || ""), null, 1) + ";\n"; }
+function manifestJS() { return "window.PHOTO_FILES = " + JSON.stringify(list(), null, 1) + ";\n"; }
 
 if (require.main === module) {
-  const base = mediaBase();
+  fs.writeFileSync(path.join(DIR, "manifest.js"), manifestJS());
   const l = list();
   const nclips = Object.values(l.clips).reduce((a, m) => a + Object.keys(m).length, 0);
   console.log("Photo manifest written:", Object.keys(l.scene).length, "scene,", Object.keys(l.people).length, "people,", Object.keys(l.detective).length, "detective,", Object.keys(l.evidence).length, "evidence,", nclips, "clips");
-  fs.writeFileSync(path.join(DIR, "manifest.js"), manifestJS(base));
-  if (base && process.argv.includes("--strip")) {
-    // the files now come from the CDN, so leave them out of this deploy
-    for (const d of ["clips", "photos/scene", "photos/people", "photos/detective", "photos/evidence"]) fs.rmSync(path.join(__dirname, "..", "public", d), { recursive: true, force: true });
-    console.log("Media served from", base, "and left out of this deploy");
-  }
 }
-module.exports = { list, manifestJS, mediaBase, withBase };
+module.exports = { list, manifestJS };
