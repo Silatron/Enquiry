@@ -630,7 +630,7 @@ function openPhone(id) {
   const ph = (window.PHONES || {})[id]; if (!ph) return;
   S.phoneSeen = S.phoneSeen || {}; S.phoneSeen[id] = S.phoneSeen[id] || []; save();
   sheet(box => {
-    box.append(el("h2", null, ph.owner + "'s phone"));
+    box.append(el("h2", null, ph.label || ph.owner + "'s phone"));
     const fr = el("div", "phone"); fr.style.setProperty("--wp", ph.wallpaper || "#334");
     const bar = el("div", "ph-bar"); bar.append(el("span", null, ph.time || ""), el("span", null, "●●● 4G ▮"));
     const scr = el("div", "ph-screen"); fr.append(bar, scr); box.append(fr);

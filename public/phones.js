@@ -48,7 +48,7 @@ window.PHONES = {
 
   /* The digital forensics unit restores the phone from that 02:00 Saturday backup. */
   tess_restored: {
-    owner: "Tess Haddon (restored from cloud backup)", time: "02:00", wallpaper: "#5a2a3e",
+    owner: "Tess Haddon", label: "Tess Haddon's phone, restored from her cloud backup", time: "02:00", wallpaper: "#5a2a3e",
     apps: [
       { id: "messages", n: "Messages", icon: "💬", colour: "#2e9d5b" },
       { id: "calls", n: "Phone", icon: "📞", colour: "#2e7d32" },
