@@ -69,6 +69,9 @@ tess: [
       ["T_F_CAMS_WHO", "guarded", "who looks after the cameras or who was meant to fix the back one", "Martin sorted all that. I think the installer's number's on the office wall.", { main: [1, 3] }],
       ["T_F_CAMS_WHEN", "guarded", "how long the back camera has been playing up", "(shrugs) A while? I don't really look at them.", { main: [1, 3] }] ] }
   ] },
+  { id: "back", n: "Going back to the estate", pts: [
+    { id: "tf_nohelp", t: "Says Martin slipped but was fine when she left", from: ["T_L4"], q: [
+      ["T_F_NOHELP", "broken", "why she didn't call for help or an ambulance, or why she left him", "(voice cracks) Because he was fine! He was up, he was swearing at me. If I'd thought for one second he was hurt..."] ] } ] },
   { id: "phone", n: "Her phone", pts: [
     { id: "tf_newph", t: "Says it's a new phone; she lost her old one at the barbecue", from: ["T_PHONE_RESET"], q: [
       ["T_F_NEWPH_WHERE", "guarded", "where or how she lost the old phone", "(shrugs) Somewhere at the barbecue. It'll turn up in a bin bag, probably."],
