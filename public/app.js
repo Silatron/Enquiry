@@ -631,6 +631,7 @@ const PHONE_OF = { TNOW: "tess_now", TDL: "tess_restored" };
 function openPhone(id) {
   const ph0 = (window.PHONES || {})[id]; if (!ph0) return;
   // a phone in someone's hand shows the time now, and nothing that hasn't happened yet
+  const phoneShows = at => { if (!ph0.live) return true; const m = /^(Sat|Sun|Mon|Tue|Wed|Thu|Fri) (\d\d):(\d\d)/.exec(at || ""); return !m || DAYS.indexOf(m[1]) * 1440 + (+m[2]) * 60 + (+m[3]) <= now(); };
   const ph = ph0.live ? (() => { const t = now(), w = at => { const m = /^(Sat|Sun|Mon|Tue|Wed|Thu|Fri) (\d\d):(\d\d)/.exec(at || ""); return !m || DAYS.indexOf(m[1]) * 1440 + (+m[2]) * 60 + (+m[3]) <= t; };
     return { ...ph0, time: fmt(t, 1).slice(4), messages: ph0.messages.map(th => ({ ...th, msgs: th.msgs.filter(x => w(x.at)) })).filter(th => th.msgs.length), calls: ph0.calls.filter(c => w(c.at)) }; })() : ph0;
   S.phoneSeen = S.phoneSeen || {}; S.phoneSeen[id] = S.phoneSeen[id] || []; save();
@@ -666,7 +667,13 @@ function openPhone(id) {
         for (const n of ph.notes) { const r = el("button", "ph-row"); r.type = "button"; r.append(el("strong", null, n.title || n.t.split("\n")[0]), el("span", "ph-at", n.at));
           r.onclick = () => { seen("note:" + (n.title || n.at)); scr.replaceChildren(); scr.append(top(n.title || "Note", () => openApp(a))); const d = el("div", "ph-note", n.t); scr.append(d); }; list.append(r); }
       } else if (a.id === "photos") {
-        list.append(el("p", "ph-empty", (ph.photos || []).length ? "" : "No photos"));
+        const ps = (ph.photos || []).filter(x => !ph.live || phoneShows(x.at));
+        if (!ps.length) list.append(el("p", "ph-empty", "No photos"));
+        const grid = el("div", "ph-photos");
+        for (const x of ps) { const b = el("button", "ph-thumb"); b.type = "button"; b.setAttribute("aria-label", "Photo, " + x.at); b.style.backgroundImage = 'url("' + x.src + '")';
+          b.onclick = () => { seen("photo:" + x.src); scr.replaceChildren(); scr.append(top(x.at, () => openApp(a))); const im = el("img", "ph-big"); im.src = x.src; im.alt = "Photo, " + x.at; scr.append(im); if (x.cap) scr.append(el("p", "ph-sub", x.cap)); };
+          grid.append(b); }
+        list.append(grid);
       } else if (a.id === "bank") {
         for (const ac of ph.bank.accounts) { const r = el("button", "ph-row"); r.type = "button"; r.append(el("strong", null, ac.n), el("span", "ph-at", ac.bal));
           r.onclick = () => { seen("bank:" + ac.n); scr.replaceChildren(); scr.append(top(ac.n, () => openApp(a))); scr.append(el("div", "ph-bal", ac.bal));
@@ -680,7 +687,7 @@ function openPhone(id) {
     const thread = (th, a) => {
       seen("msg:" + th.with); scr.replaceChildren(); scr.append(top(th.with, () => openApp(a)));
       const l = el("div", "ph-thread");
-      for (const m of th.msgs) { const w = el("div", "ph-msg " + (m.from === "me" ? "ph-me" : "ph-them")); w.append(el("span", "ph-bubble", m.t), el("span", "ph-time", m.at)); l.append(w); }
+      for (const m of th.msgs) { const w = el("div", "ph-msg " + (m.from === "me" ? "ph-me" : "ph-them")); if (m.from !== "me" && m.from !== "them") w.append(el("span", "ph-from", m.from)); w.append(el("span", "ph-bubble", m.t), el("span", "ph-time", m.at)); l.append(w); }
       scr.append(l);
     };
     home();

@@ -32,17 +32,35 @@ window.PHONES = {
         { at: "Sat 10:47", from: "them", t: "Tess, I've just heard. I'm so sorry. Can you call me when you're up to it? There are a couple of things we need to talk about." } ] },
       { with: "Callum", msgs: [
         { at: "Sat 12:10", from: "them", t: "Getting milk. Need anything else?" },
-        { at: "Sat 12:11", from: "me", t: "No x" } ] },
+        { at: "Sat 12:11", from: "me", t: "No x" },
+        { at: "Sat 16:20", from: "them", t: "Took Biscuit round the block. She's knackered, lying on the deck like a queen" } ] },
       { with: "Sophie Henderson", msgs: [
-        { at: "Sat 13:05", from: "them", t: "Hi Tess! Just checking in about the marquee numbers for the 10th 😊 no rush!" } ] }
+        { at: "Sat 13:05", from: "them", t: "Hi Tess! Just checking in about the marquee numbers for the 10th 😊 no rush!" } ] },
+      { with: "Kale Estate crew", msgs: [
+        { at: "Sat 09:02", from: "Jordy", t: "is it true?? someone said martin" },
+        { at: "Sat 09:15", from: "Owen", t: "Can't believe it. Nadia what happened" },
+        { at: "Sat 09:30", from: "Nadia", t: "Police have asked us all to stay away from the estate today. Please don't post anything online. I'll let you know more when I can." },
+        { at: "Sat 09:31", from: "Jordy", t: "ok 💔" } ] },
+      { with: "Kirsty", msgs: [
+        { at: "Sat 11:02", from: "them", t: "Just saw it on the news. Thinking of you. Want me to come over?" },
+        { at: "Sat 11:40", from: "me", t: "Maybe tomorrow. Thanks Kirst x" } ] },
+      { with: "Ashby Vet Clinic", msgs: [
+        { at: "Sat 09:00", from: "them", t: "Reminder: Biscuit is due for her check-up on Tue 15 Dec at 10:00am. Reply Y to confirm or call us to change." } ] }
     ],
     calls: [
       { at: "Sat 08:31", who: "Nadia", dir: "in", len: "3 min" },
       { at: "Sat 09:40", who: "Mum", dir: "missed", len: "" },
+      { at: "Sat 11:45", who: "Kirsty", dir: "in", len: "14 min" },
+      { at: "Sat 15:30", who: "Callum", dir: "out", len: "2 min" },
+      { at: "Sat 17:15", who: "Priya Nair", dir: "missed", len: "" },
       { at: "Sat 19:02", who: "Mum", dir: "out", len: "11 min" }
     ],
-    photos: [],
-    notes: [],
+    photos: [
+      { src: "photos/phone/biscuit.jpg", at: "Sat 16:41", cap: "" }
+    ],
+    notes: [
+      { title: "Shopping", at: "Sat", t: "Milk\nDog roll\nBread\nTissues" }
+    ],
     settings: [
       ["Phone name", "Tess's phone"],
       ["Software", "Up to date"],
@@ -87,11 +105,25 @@ window.PHONES = {
         { at: "Fri 14:12", from: "me", t: "On it 👍" } ] },
       { with: "Sophie Henderson", msgs: [
         { at: "Wed 11:20", from: "them", t: "Deposit's gone through! Can you confirm you got it? 😊" },
-        { at: "Wed 11:31", from: "me", t: "Got it, thanks Sophie! All sorted. Talk soon about the marquee x" } ] }
+        { at: "Wed 11:31", from: "me", t: "Got it, thanks Sophie! All sorted. Talk soon about the marquee x" } ] },
+      { with: "Kale Estate crew", msgs: [
+        { at: "Fri 09:12", from: "Nadia", t: "BBQ tonight from 5:30 at the cellar door. Last pick is done 🍇 bring a plate if you want, Martin's doing the meat" },
+        { at: "Fri 09:20", from: "Owen", t: "🙌" },
+        { at: "Fri 09:41", from: "me", t: "I'm doing salads and dessert, don't bring more pav Jordy 😂" },
+        { at: "Fri 09:45", from: "Jordy", t: "no promises" } ] },
+      { with: "Mum", msgs: [
+        { at: "Thu 19:30", from: "them", t: "Are you and Callum still coming for Christmas lunch? Bring Biscuit x" },
+        { at: "Thu 20:02", from: "me", t: "Yes we'll be there. Might be a bit late, busy week x" } ] },
+      { with: "Kirsty", msgs: [
+        { at: "Wed 18:05", from: "them", t: "Drinks Saturday?? I need a catch up" },
+        { at: "Wed 18:40", from: "me", t: "Can't this weekend, work stuff. Soon though!" } ] }
     ],
     calls: [
       { at: "Fri 23:38", who: "Martin", dir: "out", len: "No answer" },
-            { at: "Thu 16:41", who: "Martin", dir: "missed", len: "" }
+      { at: "Fri 17:40", who: "Callum", dir: "in", len: "1 min" },
+      { at: "Thu 20:05", who: "Mum", dir: "out", len: "22 min" },
+      { at: "Thu 16:41", who: "Martin", dir: "missed", len: "" },
+      { at: "Wed 10:02", who: "Sophie Henderson", dir: "in", len: "6 min" }
     ],
     bank: {
       accounts: [
@@ -107,10 +139,13 @@ window.PHONES = {
           ["Aug", "LIU M  wedding deposit", "+$3,500.00"] ] }
       ]
     },
-    photos: [],
+    photos: [
+      { src: "photos/phone/house.jpg", at: "Sun", cap: "" },
+      { src: "photos/phone/callum.jpg", at: "Tue", cap: "" }
+    ],
     notes: [
       { title: "Henderson wedding", at: "Wed", t: "200 guests. Marquee Tues 8th. Ring caterer re numbers!! Sophie wants the long tables." },
-      { title: "To do", at: "Mon", t: "Ring installer about back camera (still down since March)\nOrder more tasting glasses\nRoster for Easter weekend" },
+      { title: "To do", at: "Mon", t: "Ring installer about back camera (still down since March)\nOrder more tasting glasses\nRoster for New Year weekend" },
       { title: "", at: "Thu", t: "pay back by Xmas\n38.4" }
     ],
     settings: [
