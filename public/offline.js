@@ -136,6 +136,7 @@
     T_PHONE_WITHDRAW: /(?!)/, // the game plays this itself
     T_ABOUT_NADIA: /nadia|winemaker/, T_ABOUT_OWEN: /owen|nephew/, T_ABOUT_JORDY: /jordy|cellar hand/, T_ABOUT_PRIYA: /priya|accountant|books/, T_ABOUT_LEIGH: /leigh|partner/, T_ABOUT_HINE: /hine|neighbour|across the road/,
     T_PF_OWN_MONEY: /\b(money|debt|debts|bills|financ\w*|broke|owe|mortgage|struggl\w*)\b/, T_PF_SALE_WHO: /\b(sale|sell\w*|te awa|buyer)\b/,
+    T_PF_FERM: /\bferment/,
     T_F_JOB_TOURS: /\b(tours?|ferment|safety|groups?|show (people|visitors))\b/
   };
   async function embScores(p) {

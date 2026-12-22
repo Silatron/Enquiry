@@ -38,6 +38,9 @@ doc.getElementById("sheetHost").replaceChildren();
 const P2=S().P.tess;P2.set=P2.set.filter(x=>x!=="phone_taken");P2.set.push("phone_taken");P2.played=P2.played.filter(x=>!/IMEI|WITHDRAW/.test(x));P2.hist=P2.hist.filter(h=>!/IMEI|WITHDRAW/.test(h.k||""));
 pick="T_PHONE_IMEI";await E.ask("Same handset, isn't it?");
 check("if she's already let you take it, she doesn't snatch it back",said("T_PHONE_IMEI")&&!said("T_PHONE_WITHDRAW"));
+// after she's taken it back, asking to take it gets her refusal, not a yes
+{ const P3=S().P.tess; P3.rap=3; if(!P3.set.includes("phone_withdrawn"))P3.set.push("phone_withdrawn"); P3.set=P3.set.filter(x=>x!=="phone_taken"); P3.played=P3.played.filter(x=>!/TAKE/.test(x));
+  check("once she's taken it back, she won't let you take it, even at high rapport",!E.needMet("tess","T_PHONE_TAKE_YES")&&E.needMet("tess","T_PHONE_TAKE_NO")); }
 check("no page errors",errs.length===0||(console.log(errs),false));
 console.log("ok",ok,"bad",bad);process.exit(bad?1:0);
 })();

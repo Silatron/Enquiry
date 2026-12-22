@@ -2234,7 +2234,7 @@ function phoneHanded(k, id) {
   if (id === "T_PHONE_SIGN" && !tp.withdrawn) { tp.consent = "form"; tp.consentAt = now(); }
   if (id === "T_PHONE_CONSENT_OK" && !tp.withdrawn && tp.consent !== "form") { tp.consent = "verbal"; tp.consentAt = now(); }
   if (id === "T_PHONE_TAKE_YES" && !P.set.includes("phone_taken")) P.set.push("phone_taken");
-  if (id === "T_PHONE_WITHDRAW") { tp.withdrawn = true; tp.withdrawnAt = now(); ivPhones(k); alert_("Tess has taken her phone back."); }
+  if (id === "T_PHONE_WITHDRAW") { if (!P.set.includes("phone_withdrawn")) P.set.push("phone_withdrawn"); tp.withdrawn = true; tp.withdrawnAt = now(); ivPhones(k); alert_("Tess has taken her phone back."); }
   if (id !== "T_PHONE_YES" || (S.intel || []).some(i => i.id === "TNOW")) return;
   if (!P.set.includes("phone_lent")) P.set.push("phone_lent");
   S.intel = S.intel || []; S.intel.push({ id: "TNOW", at: now(), kind: "phone", who: "tess" });
@@ -2354,6 +2354,7 @@ function needMet(k, id) {
   for (const [key, v] of Object.entries(n)) {
     if (key === "rap" && P.rap < v) return false;
     if (key === "rapMax" && P.rap > v) return false;
+    if (key === "rapMaxOr" && P.rap > v[0] && !P.set.includes(v[1])) return false; // [rapport, flag]: low rapport, or the flag is set
     if (key === "flag" && !P.set.includes(v)) return false;
     if (key === "flagNot" && P.set.includes(v)) return false;
     if (key === "shown" && !P.shown.includes(v)) return false;

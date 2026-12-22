@@ -57,7 +57,7 @@ tess: [
     { id: "tf_me", t: "Lives with her husband Callum and old dog Biscuit", from: ["T_ST_ME", "T_GREET"], q: [
       ["T_F_ME_CALLUM", "warm", "who Callum is or what he does", "My husband. He teaches at the primary school in Ashby. He's been amazing this weekend."],
       ["T_F_ME_DOG", "warm", "about Biscuit the dog", "(small smile) She's a spaniel cross. Sleeps most of the day now. She doesn't go far."] ] },
-    { id: "tf_text", t: "Keeps expecting a text from Martin", from: ["T_ST_DAY"], q: [
+    { id: "tf_text", t: "Keeps expecting a text from Martin", from: ["T_ST_DAY", "T_TEXT_MARTIN"], q: [
       ["T_F_DAY_TEXT", "guarded", "when Martin last texted her, or what about", "(glances at her phone) Friday night. Just work stuff. I can't believe that's the last one.", { main: [1, 2] }] ] },
     { id: "tf_wed", t: "Has the Henderson wedding coming up", from: ["T_TAN_WED", "T_SIL_L1", "T_F_LASTWORK_WHAT", "T_FR_JOB"], q: [
       ["T_F_WED_WHAT", "warm", "about the Henderson wedding", "Two hundred guests, a marquee on the top lawn. Biggest one we've ever done. I've been planning it since March."] ] },
