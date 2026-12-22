@@ -4,7 +4,7 @@ const D = window.CASE_DATA, C = window.CASE;
 const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 /* Test link: ?try=tess opens a fresh practice game straight into that interview. It keeps its own save, so a real game is never touched. */
-const TRY = ((location.search || "").match(/[?&]try=([a-z]+)/) || [])[1] || "";
+const TRY = ((location.search || "").match(/[?&]try=([a-z]+)/) || [])[1] || window.ENQUIRY_TRY || "";
 /* A fault log for testing on a phone: add &debug=1 to the address and a small log shows what the
    face players, her voice and the mic did, with a button to copy it. */
 const DEBUG = /[?&]debug=1/.test(location.search || "");
