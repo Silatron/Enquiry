@@ -74,7 +74,7 @@
     for (const d of docs.concat(more)) { let dot = 0; for (const w of qt) if (d.t.includes(w)) dot += idf(w) ** 2; const sc = (d.soft || 1) * dot / (qn * d.n); if (sc > (best[d.id] || 0)) best[d.id] = sc; }
     return best;
   }
-  function pickJSON(p) {
+  function pickJSON(p, emb) {
     const q = section(p, "NEW QUESTION FROM THE DETECTIVE", "YOUR JOB"), l = q.toLowerCase();
     const tagv = (section(p, "turn_classification:", "\n") || "").trim();
     const put = section(p, "evidence_put_this_turn:", "\n");
@@ -103,9 +103,9 @@
     // a close match to one of the written ways of asking beats the word count above
     { const A = (window.ASKS || {}), have = id => Object.values(A).some(x => x[id]);
       const extra = clips.filter(c => !have(c.id) && !stockRe.test(c.id)).map(c => [c.id, c.when.replace(/^Follow-up on [^:]*:\s*/, "")]);
-      const sc = askScores(q, extra); let bi = null, bv = 0;
+      const sc = emb || askScores(q, extra); let bi = null, bv = 0;
       for (const c of clips) { const v = (sc[c.id] || 0) - (c.played && !again ? 0.1 : 0); if (v > bv) { bv = v; bi = c.id; } }
-      if (bi && bv >= 0.42) id = bi; }
+      if (emb) { id = bi && bv >= EMB_MIN ? bi : null; } else if (bi && bv >= 0.42) id = bi; }
     if (/They were cautioned last turn/.test(p) && /understand|go on|carry on|continue|ok to|happy to/.test(l)) id = (clips.find(c => /CAUT_PROC/.test(c.id)) || {}).id || id;
     if (/anything (else|more)|is there (anything|something)/.test(l) && !(best && /^Follow-up on/.test(best.when) && bs >= 2)) id = (clips.find(c => /_ALL_/.test(c.id) && !c.played) || clips.find(c => /_ALL_/.test(c.id)) || {}).id || id;
     if (!id && /\b(martin|him|he)\b/.test(l)) id = (clips.find(c => /about Martin/i.test(c.when) && !c.played) || {}).id;
@@ -114,7 +114,7 @@
       id = id || (clips.find(c => /(^|_)DUNNO/.test(c.id)) || clips.find(c => /(^|_)NOTSURE/.test(c.id)) || clips[0] || {}).id;
     }
     const kind = /\b(sorry for your loss|must be hard|take your time|i understand|thank you|thanks|appreciate|i'?m here because|looking into)\b/.test(l) ? 1 : /\b(liar|lying|bullshit|stupid|idiot|or else)\b/.test(l) ? -1 : 0;
-    return { rapport_delta: kind, set_id: id, adopted: null, flags: [], coach: "Offline test mode: answers are picked by simple word matching, not the AI." };
+    return { rapport_delta: kind, set_id: id, adopted: null, flags: [], coach: emb ? "Answer picked on the phone, by meaning." : "Answer picked on the phone, by word matching (the meaning model hasn't loaded)." };
   }
   function requestJSON(p) {
     const req = section(p, "REQUEST:", "\n"), qt = new Set(toks(req));
@@ -122,10 +122,22 @@
     const ids = []; for (const [, id, d] of opts) { const dt = toks(d); let s = 0; for (const w of qt) if (dt.includes(w)) s++; if (s >= 2 || (s >= 1 && dt.length <= 6)) ids.push(id); }
     return { ids, vague: qt.size < 2 };
   }
+  // the meaning model, when it has loaded: scores each line offered by closeness in meaning to the question
+  const EMB_MIN = 0.42;
+  async function embScores(p) {
+    const M = window.ENQ_EMBED; if (!M || M.failed) return null;
+    if (!M.ready) { M.load().catch(() => {}); return null; } // still downloading: the word matcher answers this one
+    const q = section(p, "NEW QUESTION FROM THE DETECTIVE", "YOUR JOB");
+    const clips = section(p, "CLIPS (id [when it plays]: line)", "HOW TO CHOOSE").split("\n").map(x => x.match(/^(\S+)( \(already played\))? \[(.*?)\]: (.*)$/)).filter(Boolean).map(m => ({ id: m[1], played: !!m[2], when: m[3] }))
+      .filter(c => !/_(DUNNO|NOTSURE|NOREM|DIDNT|TOLD|WHAT)(_\d+)?$|_ALL_|CURT|CAUT|_NC_|_NC$|_P\d|PRESS|IMPROPER|SULKY|PRETEXT/.test(c.id));
+    if (!clips.length) return null;
+    const A = window.ASKS || {}, who = Object.keys(A).find(k => clips.some(c => A[k][c.id])) || "";
+    try { const sc = await Promise.race([M.scores(q, who, clips), new Promise(r => setTimeout(() => r(null), 8000))]); window.ENQ_LASTEMB = sc; return sc; } catch (e) { return null; }
+  }
   const sample = { json: async p => {
     p = String(p).replace("\n[[cache]]\n", "\n");
     if (p.indexOf("You tag one detective question") === 0) return tagJSON(p);
-    if (p.indexOf("You choose which pre-recorded clip") === 0) return pickJSON(p);
+    if (p.indexOf("You choose which pre-recorded clip") === 0) return pickJSON(p, await embScores(p));
     if (p.indexOf("A detective in an investigation game typed a request") === 0) return requestJSON(p);
     throw new Error("offline mode can't answer this prompt");
   } };

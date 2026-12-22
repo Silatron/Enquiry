@@ -1970,6 +1970,7 @@ function startIV(k, mode, opts) {
   const free = !mode && freeChat(k);
   if (!free) { if (left() < 1) return toast("No team hours left for an interview."); spend(1, (mode === "pretext" ? "Driving arrest: " : mode === "arrest" ? "Arrest and interview: " : "Interview: ") + c.short); }
   else P.freeUsed = true;
+  if (window.ENQ_EMBED && !window.ENQ_EMBED.failed) window.ENQ_EMBED.warm(k);
   cur = k; P.inSession = true; P.sessions++; P.pre = 0; P.closedRun = 0; P.over = false; P.paused = false; P.dumpNC = false; P.pending = []; P.sulkyN = 0; P.pretextN = 0; P.limbs = []; P.toppedUp = false;
   P.mode = mode || ""; if (mode !== "arrest") P.cautionGiven = false;
   if (P.unavail && P.unavail <= now()) P.unavail = 0;

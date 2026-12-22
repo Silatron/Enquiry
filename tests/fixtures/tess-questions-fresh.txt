@@ -40,3 +40,8 @@ Are there any security cameras on site? | T_CAMS
 Mind if I have a look through your phone? | T_PHONE_YES
 How come there's nothing on here before Saturday? | T_PHONE_RESET
 How did you lose your old one? | T_F_NEWPH_WHERE
+# Steve's iPhone test, 22 Dec
+How do you think Martin died? | T_HOW_DIED
+Who had issues with Martin? | T_WHO_ISSUES T_STEER_N
+Who is in charge without Martin? | T_PF_INCHARGE
+Did you kill him? | T_DENY
