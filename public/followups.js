@@ -67,6 +67,12 @@ tess: [
       ["T_F_CAMS_WHO", "guarded", "who looks after the cameras or who was meant to fix the back one", "Martin sorted all that. I think the installer's number's on the office wall.", { main: [1, 3] }],
       ["T_F_CAMS_WHEN", "guarded", "how long the back camera has been playing up", "(shrugs) A while? I don't really look at them.", { main: [1, 3] }] ] }
   ] },
+  { id: "phone", n: "Her phone", pts: [
+    { id: "tf_newph", t: "Says it's a new phone; she lost her old one at the barbecue", from: ["T_PHONE_RESET"], q: [
+      ["T_F_NEWPH_WHERE", "guarded", "where or how she lost the old phone", "(shrugs) Somewhere at the barbecue. It'll turn up in a bin bag, probably."],
+      ["T_F_NEWPH_GOT", "guarded", "where she got the new phone, or how she got one so early on a Saturday", "I had an old one in the drawer. I just set it up."],
+      ["T_F_NEWPH_WHEN", "guarded", "when or why she set it up so early on Saturday", "First thing. I couldn't sleep."],
+      ["T_F_NEWPH_REPORT", "guarded", "whether she reported the old phone lost or rang the phone company", "No. Didn't get round to it. It's a phone."] ] } ] },
   { id: "money", n: "The money", pts: [
     { id: "tf_money", t: "She took the deposits and meant to pay them back", from: ["T_MONEY_2"], q: [
       ["T_F_MONEY_HOW", "crumpling", "how she took the money or moved it", "(barely audible) I do the events banking. I moved the deposits across to my company's account. I was always going to move them back."],
