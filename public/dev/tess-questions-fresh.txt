@@ -14,10 +14,11 @@ Were you meant to be working this weekend? | T_PF_SAT
 Is there a sign in book for staff? | T_PF_SIGNIN
 Who are the other staff? | T_F_WORK_TEAM
 Describe Martin for me. | T_FR_MARTIN
+Do you text or call him? | T_TEXT_MARTIN
 Did you two get along? | T_F_JOB_REL
 Was anything bothering him lately? | T_F_JOB_MOOD
 What time did you start on Friday? | T_PF_FRISTART
-Take me through your Friday. | T_FR_FRIDAY
+Tell me what you know. | T_FR_FRIDAY
 How much did you drink that night? | T_PF_DRINK
 What was Nadia so angry about? | T_F_SHOUT_WHAT
 What did Martin say back to her? | T_F_SHOUT_REACT
@@ -45,3 +46,4 @@ How do you think Martin died? | T_HOW_DIED
 Who had issues with Martin? | T_WHO_ISSUES T_STEER_N
 Who is in charge without Martin? | T_PF_INCHARGE
 Did you kill him? | T_DENY
+Tell me about the speech. | T_F_SPEECH

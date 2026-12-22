@@ -33,6 +33,7 @@ window.CASE_DATA={"clips":{"tess":[
 {"id": "T_PF_PANEL", "mood": "calm", "line": "Yes. I need it for the tours.", "when": "Plain fact: whether she has a code for the gas panel in the ferment room."},
 {"id": "T_PF_PANEL_WHO", "mood": "calm", "line": "Me, Nadia and Martin. It's the manager code.", "when": "Plain fact: who has the code for the gas panel, or who else has it. Not when the panel log is put to her."},
 {"id": "T_DENY", "mood": "shaken", "line": "(stares at you) No. God, no. I would never hurt Martin.", "when": "Asked straight out whether she killed Martin, hurt him or had anything to do with his death"},
+{"id": "T_TEXT_MARTIN", "mood": "calm", "line": "Yeah, all the time. Mostly work stuff, bookings and rosters. He was hopeless with email.", "when": "Asked whether or how often she texted, rang or messaged Martin"},
 {"id": "T_HOW_DIED", "mood": "quiet", "line": "(shakes her head) Nadia said it was the gas. Some kind of accident in the ferment room. That's all I know.", "when": "Asked how she thinks Martin died, or what she thinks happened to him"},
 {"id": "T_WHO_ISSUES", "mood": "guarded", "line": "(hesitates) Nobody, really. Him and Nadia had words about the sale. That's about it.", "when": "Asked who had problems with Martin, who didn't get on with him, or whether he had enemies, before she trusts you"},
 {"id": "T_PF_INCHARGE", "mood": "calm", "line": "I don't know, honestly. Nadia runs the wine side. Nobody's said anything about the rest yet.", "when": "Plain question: who is in charge now, or who runs the estate without Martin"},

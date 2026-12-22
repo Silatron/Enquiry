@@ -90,7 +90,7 @@ function checkNewPeople() {
 }
 
 /* ---------- time ---------- */
-const now = () => S.g0 + (Date.now() - S.r0) / 60000 + S.skip;
+const now = () => S.g0 + (Date.now() - S.r0) / 60000 + S.skip, outerNow = now;
 function fmt(t, short) { t = Math.floor(t); const d = Math.floor(t / 1440), m = t % 1440; const hh = String(Math.floor(m / 60)).padStart(2, "0"), mm = String(m % 60).padStart(2, "0"); return (short ? "" : "Day " + (d + 1) + " ") + DAYS[d % 7] + " " + hh + ":" + mm; }
 function night(t) { const d = Math.floor(t / 1440), m = t - d * 1440; if (m >= 22 * 60) return (d + 1) * 1440 + 7 * 60; if (m < 7 * 60) return d * 1440 + 7 * 60; return t; }
 const nextMorning = t => { const d = Math.floor(t / 1440), m = t - d * 1440; return m < 7 * 60 ? d * 1440 + 420 : (d + 1) * 1440 + 420; };
@@ -630,7 +630,9 @@ const TRIAGE = [["follow", "Follow up"], ["check", "Needs checking"], ["noise", 
 const PHONE_OF = { TNOW: "tess_now", TDL: "tess_restored" };
 function openPhone(id) {
   const ph0 = (window.PHONES || {})[id]; if (!ph0) return;
-  // a phone in someone's hand shows the time now, and nothing that hasn't happened yet
+  // a phone in someone's hand shows the time now, and nothing that hasn't happened yet.
+  // The test link jumps straight into her interview at 8am, so there the phone reads as Saturday evening, when she'd really be seen.
+  const now = () => TRY ? Math.max(outerNow(), 19 * 60 + 30) : outerNow();
   const phoneShows = at => { if (!ph0.live) return true; const m = /^(Sat|Sun|Mon|Tue|Wed|Thu|Fri) (\d\d):(\d\d)/.exec(at || ""); return !m || DAYS.indexOf(m[1]) * 1440 + (+m[2]) * 60 + (+m[3]) <= now(); };
   const ph = ph0.live ? (() => { const t = now(), w = at => { const m = /^(Sat|Sun|Mon|Tue|Wed|Thu|Fri) (\d\d):(\d\d)/.exec(at || ""); return !m || DAYS.indexOf(m[1]) * 1440 + (+m[2]) * 60 + (+m[3]) <= t; };
     return { ...ph0, time: fmt(t, 1).slice(4), messages: ph0.messages.map(th => ({ ...th, msgs: th.msgs.filter(x => w(x.at)) })).filter(th => th.msgs.length), calls: ph0.calls.filter(c => w(c.at)) }; })() : ph0;

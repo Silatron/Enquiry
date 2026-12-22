@@ -48,7 +48,7 @@
     const put = section(p, "EVIDENCE PUT THIS TURN:", "\n");
     const all = (section(p, "RECENT TRANSCRIPT", "QUESTION TO TAG") + "\n" + q).toLowerCase(), l = q.toLowerCase();
     return Object.assign({
-      tag: tag(q, put && put !== "none"), sure: true, reason: "offline word match",
+      tag: tag(q, put && put !== "none"), sure: true, reason: "",
       explains_purpose: /martin|death|died|investigat|looking into|what happened to/.test(all),
       threat_or_promise: /\b(or else|if you don'?t|you'?ll regret|go easier|easier on you|i promise|do you a favour|make a deal|cut you a deal|won'?t charge|let you go if)\b/.test(l),
       follows_point: followsPoint(p, q)
@@ -79,6 +79,8 @@
     const tagv = (section(p, "turn_classification:", "\n") || "").trim();
     const put = section(p, "evidence_put_this_turn:", "\n");
     const lastA = (section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^[A-Z]+: /.test(x) && !/^DETECTIVE: /.test(x)).pop() || "");
+    // the offer of a drink is only answered near the start, and only once: a bare "yes" later is about something else
+    const teaGone = section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^DETECTIVE: /.test(x)).length > 3 || /^\S+_TEA_(YES|NO) \(already played\)/m.test(p);
     const clips = section(p, "CLIPS (id [when it plays]: line)", "HOW TO CHOOSE").split("\n").map(x => x.match(/^(\S+)( \(already played\))? \[(.*?)\]: (.*)$/)).filter(Boolean).map(m => ({ id: m[1], played: !!m[2], when: m[3], line: m[4] }));
     const qt = toks(q); if (put && !/^0/.test(put)) qt.push(...toks(put));
     if (/^\s*when\b|what time/.test(l)) qt.push("time"); if (/^\s*where\b/.test(l)) qt.push("place");
@@ -86,7 +88,7 @@
     const stockRe = /^[A-Z]_(DUNNO|NOTSURE|NOREM|DIDNT|TOLD|WHAT)(_\d+)?$|^(DUNNO|NOTSURE|NOREMEMBER|TOLD|WHATMEAN)$/;
     let best = null, bs = 0;
     for (const c of clips) {
-      if (stockRe.test(c.id) || /_ALL_|^(YES|NO|[A-Z]_YES|[A-Z]_NO)$|_CURT$|CURT/.test(c.id)) continue;
+      if (stockRe.test(c.id) || /_ALL_|^(YES|NO|[A-Z]_YES|[A-Z]_NO)$|_CURT$|CURT/.test(c.id)) continue; if (GATE[c.id] && !GATE[c.id].test(l)) continue; if (/_TEA_(YES|NO)$/.test(c.id) && teaGone) continue;
       const wt = toks(c.when), lt = toks(c.line);
       if (/\bwhere\b/i.test(c.when)) wt.push("place"); if (/\bwhen\b|what time/i.test(c.when)) wt.push("time");
       if (/CAUT|_NC_|_NC$|_P\d|PRESS|IMPROPER|SULKY|PRETEXT/.test(c.id)) continue;
@@ -105,7 +107,7 @@
       const extra = clips.filter(c => !have(c.id) && !stockRe.test(c.id)).map(c => [c.id, c.when.replace(/^Follow-up on [^:]*:\s*/, "")]);
       // with the meaning model: its closeness, nudged by the word match so exact wordings still count
       const ws = askScores(q, extra), sc = emb ? Object.fromEntries(Object.keys(emb).map(k => [k, emb[k] + 0.3 * (ws[k] || 0)])) : ws; let bi = null, bv = 0;
-      for (const c of clips) { if (/^A leading question/i.test(c.when) && tagv !== "LEADING") continue; const v = (sc[c.id] || 0) - (c.played && !again ? 0.1 : 0); if (v > bv) { bv = v; bi = c.id; } }
+      for (const c of clips) { if (/^A leading question/i.test(c.when) && tagv !== "LEADING") continue; if (GATE[c.id] && !GATE[c.id].test(l)) continue; if (/_TEA_(YES|NO)$/.test(c.id) && teaGone) continue; const v = (sc[c.id] || 0) - (c.played && !again ? 0.1 : 0); if (v > bv) { bv = v; bi = c.id; } }
       if (emb) { id = bi && bv >= EMB_MIN ? bi : null; } else if (bi && bv >= 0.42) id = bi; }
     if (/They were cautioned last turn/.test(p) && /understand|go on|carry on|continue|ok to|happy to/.test(l)) id = (clips.find(c => /CAUT_PROC/.test(c.id)) || {}).id || id;
     if (/anything (else|more)|is there (anything|something)/.test(l) && !(best && /^Follow-up on/.test(best.when) && bs >= 2)) id = (clips.find(c => /_ALL_/.test(c.id) && !c.played) || clips.find(c => /_ALL_/.test(c.id)) || {}).id || id;
@@ -125,6 +127,12 @@
   }
   // the meaning model, when it has loaded: scores each line offered by closeness in meaning to the question
   const EMB_MIN = 0.42;
+  // a few lines only make sense if the question says so in words: a flat denial needs the question to be about
+  // killing or hurting him, the tours answer needs tours. Without this a close-sounding question can pull them in.
+  const GATE = {
+    T_DENY: /\b(kill(ed)?|hurt|harm(ed)?|murder(ed)?|death|died|dead|involved|responsible|did (it|this)|do (it|this))\b/,
+    T_F_JOB_TOURS: /\b(tours?|ferment|safety|groups?|show (people|visitors))\b/
+  };
   async function embScores(p) {
     const M = window.ENQ_EMBED; if (!M || M.failed) return null;
     if (!M.ready) { M.load().catch(() => {}); return null; } // still downloading: the word matcher answers this one
