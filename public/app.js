@@ -630,6 +630,7 @@ const TRIAGE = [["follow", "Follow up"], ["check", "Needs checking"], ["noise", 
 const PHONE_OF = { TNOW: "tess_now", TDL: "tess_restored" };
 function openPhone(id) {
   const ph0 = (window.PHONES || {})[id]; if (!ph0) return;
+  if (id === "tess_now") { if ((S.tphone || {}).withdrawn) { toast("Tess took her phone back. You'd need her consent again, or a warrant."); return; } tessPhoneLooked(); }
   // a phone in someone's hand shows the time now, and nothing that hasn't happened yet.
   // The test link jumps straight into her interview at 8am, so there the phone reads as Saturday evening, when she'd really be seen.
   const now = () => TRY ? Math.max(outerNow(), 19 * 60 + 30) : outerNow();
@@ -1533,6 +1534,14 @@ function viewDebrief(v) {
   { const po = phoneOrder();
     if (po && po.status !== "asking") f.append(el("li", null, "You examined Martin's phone " + (po.reAuth ? "first with no consent or warrant, then put it right and re-examined it " + (po.auth === "consent" ? "with Leigh Morgan's consent" : "under a search warrant") + ". The defence can still raise the first look, but the evidence now rests on a lawful search" : po.auth === "consent" ? "with Leigh Morgan's consent" : po.auth === "warrant" ? "under a search warrant" : "with no consent or warrant, which the defence will call an unlawful search of his texts") + ". " + (po.pinOk ? "You worked out the PIN from his office, so the download came back in hours." : "Without the PIN, the lab had to break in, which took days. The answer was in his office: his diary and the first vintage photo.")));
     else if (!(S.scene.bagged || []).includes("mphone")) f.append(el("li", null, "You didn't seize Martin's phone, so his texts from Friday night never reached your file.")); }
+  { const tp = S.tphone || {};
+    if ((S.intel || []).some(i => i.id === "TNOW")) {
+      const how = tp.consent === "form" ? "she signed a consent form" : "you told her it was voluntary and she could withdraw her consent at any time";
+      if (tp.lookedBare && tp.consent) f.append(el("li", null, "You looked through Tess's phone before " + how + ". You put it right afterwards, but the defence can still argue her consent wasn't informed for that first look."));
+      else if (tp.lookedBare) f.append(el("li", null, "You looked through Tess's phone without a signed consent form, and without telling her it was voluntary and she could withdraw. The defence will argue her consent wasn't informed, and the judge may keep out what you saw on it."));
+      else if (tp.consent) f.append(el("li", null, "Before you looked through Tess's phone, " + how + "."));
+      if (tp.withdrawn) f.append(el("li", null, "Tess took her phone back once she was caught out over the reset. What you'd already seen still counts."));
+    } }
   { const DB = { CB_HINE: "Nobody door-knocked the valley, so Hine Walker rang in herself on Sunday. Area enquiries would have found her sooner.", CB_NADIA: "Nadia only told you who holds the manager code when she rang back on Sunday. Asking who could switch off the fan would have got it in interview.", CB_OWEN: "Owen only told you about passing a car on the road when he rang on Sunday. You hadn't asked what he saw.", CB_PRIYA: "Priya only reached you when she rang on Monday. Talking to the estate's accountant early would have shown the money sooner.", CB_JORDY: "Jordy only mentioned the pegged door when he rang on Monday. Asking how he got into the room would have got it in interview." };
     for (const i of (S.intel || []).filter(i => i.kind === "call")) if (DB[i.id]) f.append(el("li", null, DB[i.id]));
     const tips = (S.intel || []).filter(i => i.kind === "tip");
@@ -2043,7 +2052,7 @@ $("replayBtn").onclick = () => {
 };
 // a phone handed over in the interview can be looked through there and then, and the interview carries on
 const IV_PHONE = { tess: [
-  { btn: "ivPhone", code: "TNOW", phone: "tess_now", have: () => (S.intel || []).some(i => i.id === "TNOW") },
+  { btn: "ivPhone", code: "TNOW", phone: "tess_now", have: () => (S.intel || []).some(i => i.id === "TNOW") && !(S.tphone || {}).withdrawn },
   { btn: "ivPhone2", code: "TDL", phone: "tess_restored", have: () => S.orders.some(o => o.id === "TDL" && o.landedAt != null) } ] };
 function ivPhones(k) { for (const ph of [].concat(...Object.values(IV_PHONE))) $(ph.btn).hidden = !((IV_PHONE[k] || []).includes(ph) && ph.have()); }
 for (const ph of [].concat(...Object.values(IV_PHONE))) $(ph.btn).onclick = () => { cancelSilence(false); markSeen(ph.code); openPhone(ph.phone); };
@@ -2207,10 +2216,19 @@ const NEVERPICK = /SIL_|_UM_|_TAN_|_IDLE_|_RAM_|PRETEXT|CAUT_REACT|GREET|^H_CLOC
 // follow-ups that open once a clip is said, so a fuller answer can carry straight on into them
 // a long answer covers what its shorter version says, so the shorter one counts as said too
 function phoneHanded(k, id) {
+  const P = S.P[k], tp = S.tphone = S.tphone || {};
+  // what she has agreed to: lending the phone, a signed form, being told she can withdraw, letting it go to forensics
+  if (id === "T_PHONE_SIGN" && !tp.withdrawn) { tp.consent = "form"; tp.consentAt = now(); }
+  if (id === "T_PHONE_CONSENT_OK" && !tp.withdrawn && tp.consent !== "form") { tp.consent = "verbal"; tp.consentAt = now(); }
+  if (id === "T_PHONE_TAKE_YES" && !P.set.includes("phone_taken")) P.set.push("phone_taken");
+  if (id === "T_PHONE_WITHDRAW") { tp.withdrawn = true; tp.withdrawnAt = now(); ivPhones(k); alert_("Tess has taken her phone back."); }
   if (id !== "T_PHONE_YES" || (S.intel || []).some(i => i.id === "TNOW")) return;
+  if (!P.set.includes("phone_lent")) P.set.push("phone_lent");
   S.intel = S.intel || []; S.intel.push({ id: "TNOW", at: now(), kind: "phone", who: "tess" });
   alert_("Tess has handed you her phone. Look through it on your board.", { doc: "TNOW" });
 }
+// a phone looked through on her say-so: was she told it was voluntary, or did she sign, before you looked?
+function tessPhoneLooked() { const tp = S.tphone = S.tphone || {}; if (!tp.consent && !tp.lookedBare) tp.lookedBare = now(); }
 function markTwins(k, id) { const tw = (C.PEOPLE[k].twins || {})[id], P = S.P[k]; if (tw) for (const x of tw) if (!P.played.includes(x)) P.played.push(x); }
 function opensAfter(k, ban) {
   const P = S.P[k], said = saidSet(k), bn = ban || [], rec = hasVideo(k), by = {};
@@ -2651,7 +2669,11 @@ async function ask(q) {
     P.hist.push({ t: "a", x: said, k: chosen, p, c: String((r && r.coach) || "").slice(0, 220) + notes + (ex === "minor" ? " Asked with no caution after they became a suspect. A short slip like this is usually weighed, not thrown out." : ex === "serious" ? " Still no caution, several questions in. The reviewer is likely to leave this out." : ""), taint });
     // a fuller answer: clips that carry on from this one, or answer the other parts of the question
     chainIds = [];
-    if (r && Array.isArray(r.also) && !(tg && chosen === tg.line) && !P.over && !P.paused && !/^NOD$|_ST_OFF|DUNNO|NOTSURE|NOREM|DIDNT|TOLD|WHAT_|_ALL_|_NC_|_P\d|IMPROPER|CAUT|CURT|PRETEXT/.test(chosen) && (/_ST_/.test(chosen) || !/_YES|_NO$|_NO_/.test(chosen))) {
+    // asking for her phone and, in the same breath, giving her the consent form or telling her she can withdraw
+    if (k === "tess" && chosen === "T_PHONE_YES" && !(tg && chosen === tg.line)) { const add = /consent form|\bsign\b/i.test(q) ? "T_PHONE_SIGN" : /\b(withdraw|voluntar\w*|any ?time|change your mind|(do not|don't) have to)\b/i.test(q) ? "T_PHONE_CONSENT_OK" : null;
+      if (add) { r = r && typeof r === "object" ? r : {}; r.also = [add].concat(Array.isArray(r.also) ? r.also : []); } }
+    if (c.then && c.then[chosen] && !P.played.includes(c.then[chosen]) && needMet(k, c.then[chosen])) { r = r && typeof r === "object" ? r : {}; r.also = [c.then[chosen]].concat(Array.isArray(r.also) ? r.also : []); }
+    if (r && Array.isArray(r.also) && !(tg && chosen === tg.line) && !P.over && !P.paused && !/^NOD$|_ST_OFF|DUNNO|NOTSURE|NOREM|DIDNT|TOLD|WHAT_|_ALL_|_NC_|_P\d|IMPROPER|CAUT|CURT|PRETEXT/.test(chosen) && (/_ST_|^T_PHONE_YES$/.test(chosen) || !/_YES|_NO$|_NO_/.test(chosen))) {
       for (const a of r.also.slice(0, 6)) {
         const cl = CLIP[k][a]; if (chainIds.length >= 2) break; if (!cl || a === chosen || chainIds.includes(a) || NEVERPICK.test(a) || P.played.includes(a) || !needMet(k, a)) continue;
         if (family(a) || c.ids.yes.includes(a) || c.ids.no.includes(a) || (c.up && c.up[a])) continue;

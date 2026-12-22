@@ -133,6 +133,7 @@
   // killing or hurting him, the tours answer needs tours. Without this a close-sounding question can pull them in.
   const GATE = {
     T_DENY: /\b(kill(ed)?|hurt|harm(ed)?|murder(ed)?|death|died|dead|involved|responsible|did (it|this)|do (it|this))\b/,
+    T_PHONE_WITHDRAW: /(?!)/, // the game plays this itself
     T_F_JOB_TOURS: /\b(tours?|ferment|safety|groups?|show (people|visitors))\b/
   };
   async function embScores(p) {

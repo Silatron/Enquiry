@@ -49,6 +49,8 @@ tess: {
   T_F_WORK_TEAM: ["who else works at the winery", "who else works there", "who is on the team", "who are your workmates", "who else is on the staff"],
   T_F_WED_WHAT: ["what is the henderson wedding", "tell me about the henderson wedding", "what wedding", "how big is the wedding"],
   T_TEXT_MARTIN: ["do you text or call him", "do you text martin", "do you call martin", "how often do you talk to martin", "do you message him much", "were you in touch with martin a lot", "how do you usually contact martin"],
+  T_PHONE_SIGN: ["can you sign this consent form", "please sign the consent form", "i need you to sign a consent form", "here is a consent form to sign", "would you sign this form so i can look at your phone", "sign here to say i can search your phone", "can you sign a consent form for your phone"],
+  T_PHONE_CONSENT_OK: ["you are giving consent for me to look through your phone and you can withdraw it at any time", "do you understand you can withdraw your consent at any time", "this is voluntary and you can stop me at any time", "you can take your phone back at any time", "you are consenting to me looking through your mobile and you can change your mind at any time", "just so you know you can withdraw consent whenever you like", "you don't have to let me and you can stop at any time"],
   T_DENY: ["did you kill him", "did you kill martin", "did you hurt martin", "did you have anything to do with his death", "were you involved in martin's death"],
   T_HOW_DIED: ["how do you think martin died", "what do you think happened to martin", "how did martin die", "what happened to him"],
   T_WHO_ISSUES: ["who had issues with martin", "did martin have any enemies", "who didn't get on with martin", "did anyone have a problem with martin"],
