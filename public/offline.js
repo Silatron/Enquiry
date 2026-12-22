@@ -105,7 +105,7 @@
       const extra = clips.filter(c => !have(c.id) && !stockRe.test(c.id)).map(c => [c.id, c.when.replace(/^Follow-up on [^:]*:\s*/, "")]);
       // with the meaning model: its closeness, nudged by the word match so exact wordings still count
       const ws = askScores(q, extra), sc = emb ? Object.fromEntries(Object.keys(emb).map(k => [k, emb[k] + 0.3 * (ws[k] || 0)])) : ws; let bi = null, bv = 0;
-      for (const c of clips) { const v = (sc[c.id] || 0) - (c.played && !again ? 0.1 : 0); if (v > bv) { bv = v; bi = c.id; } }
+      for (const c of clips) { if (/^A leading question/i.test(c.when) && tagv !== "LEADING") continue; const v = (sc[c.id] || 0) - (c.played && !again ? 0.1 : 0); if (v > bv) { bv = v; bi = c.id; } }
       if (emb) { id = bi && bv >= EMB_MIN ? bi : null; } else if (bi && bv >= 0.42) id = bi; }
     if (/They were cautioned last turn/.test(p) && /understand|go on|carry on|continue|ok to|happy to/.test(l)) id = (clips.find(c => /CAUT_PROC/.test(c.id)) || {}).id || id;
     if (/anything (else|more)|is there (anything|something)/.test(l) && !(best && /^Follow-up on/.test(best.when) && bs >= 2)) id = (clips.find(c => /_ALL_/.test(c.id) && !c.played) || clips.find(c => /_ALL_/.test(c.id)) || {}).id || id;
@@ -133,7 +133,8 @@
       .filter(c => !/_(DUNNO|NOTSURE|NOREM|DIDNT|TOLD|WHAT)(_\d+)?$|_ALL_|CURT|CAUT|_NC_|_NC$|_P\d|PRESS|IMPROPER|SULKY|PRETEXT/.test(c.id));
     if (!clips.length) return null;
     const A = window.ASKS || {}, who = Object.keys(A).find(k => clips.some(c => A[k][c.id])) || "";
-    try { const sc = await Promise.race([M.scores(q, who, clips), new Promise(r => setTimeout(() => r(null), 8000))]); window.ENQ_LASTEMB = sc; return sc; } catch (e) { return null; }
+    const lastA = (section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^[A-Z]+: /.test(x) && !/^DETECTIVE: /.test(x)).pop() || "").replace(/^[A-Z]+: /, "");
+    try { const sc = await Promise.race([M.scores(q, who, clips, lastA), new Promise(r => setTimeout(() => r(null), 8000))]); window.ENQ_LASTEMB = sc; return sc; } catch (e) { return null; }
   }
   const sample = { json: async p => {
     p = String(p).replace("\n[[cache]]\n", "\n");

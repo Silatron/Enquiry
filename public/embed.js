@@ -34,11 +34,14 @@
   window.ENQ_EMBED = {
     get ready() { return !!ex; }, get failed() { return failed; }, load,
     // best closeness (0 to 1) of the question to each line offered: { id: score }
-    async scores(q, who, clips) {
+    // ctx is what they said last: a short follow-up ("how come there's nothing on here?") is read with it
+    async scores(q, who, clips, ctx) {
       await load();
       const list = []; for (const c of clips) for (const a of anchors(who, c.id, c.when)) list.push([c.id, a]);
-      const [qv] = await embed([clean(q)]), av = await embed(list.map(x => x[1])), best = {};
-      list.forEach(([id], i) => { const v = av[i]; let d = 0; for (let k = 0; k < v.length; k++) d += v[k] * qv[k]; if (d > (best[id] || -1)) best[id] = d; });
+      const qs = [clean(q)]; if (ctx) qs.push(clean(ctx + ". " + q));
+      const qv = await embed(qs), av = await embed(list.map(x => x[1])), best = {};
+      const dot = (a, b) => { let d = 0; for (let k = 0; k < a.length; k++) d += a[k] * b[k]; return d; };
+      list.forEach(([id], i) => { const v = av[i], d1 = dot(v, qv[0]), d = qv[1] ? Math.max(d1, (d1 + dot(v, qv[1])) / 2) : d1; if (d > (best[id] || -1)) best[id] = d; });
       return best;
     },
     // embed every line of a person ahead of time, so the first question isn't slow
