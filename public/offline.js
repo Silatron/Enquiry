@@ -110,7 +110,7 @@
       for (const c of clips) { if (/^A leading question/i.test(c.when) && tagv !== "LEADING") continue; if (GATE[c.id] && !GATE[c.id].test(l)) continue; if (/_TEA_(YES|NO)$/.test(c.id) && teaGone) continue; const v = (sc[c.id] || 0) - (c.played && !again ? 0.1 : 0); if (v > bv) { bv = v; bi = c.id; } }
       if (emb) { id = bi && bv >= EMB_MIN ? bi : null; } else if (bi && bv >= 0.42) id = bi; }
     // a bare "yes" or "okay" once the small talk is over isn't a question: she just waits for the next one
-    if (teaGone && /^\s*(yes|yeah|yep|yup|ok(ay)?|right|sure|cool|mm+|uh[- ]?huh|go on|alright)\W*$/.test(l)) id = (clips.find(c => c.id === "NOD") || {}).id || id;
+    if (teaGone && /^\s*(yes|yeah|yep|yup|ok(ay)?|right|sure|cool|mm+|uh[- ]?huh|go on|alright)\W*$/.test(l)) id = "NOD";
     if (/They were cautioned last turn/.test(p) && /understand|go on|carry on|continue|ok to|happy to/.test(l)) id = (clips.find(c => /CAUT_PROC/.test(c.id)) || {}).id || id;
     if (/anything (else|more)|is there (anything|something)/.test(l) && !(best && /^Follow-up on/.test(best.when) && bs >= 2)) id = (clips.find(c => /_ALL_/.test(c.id) && !c.played) || clips.find(c => /_ALL_/.test(c.id)) || {}).id || id;
     if (!id && /\b(martin|him|he)\b/.test(l)) id = (clips.find(c => /about Martin/i.test(c.when) && !c.played) || {}).id;
