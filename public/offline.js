@@ -4,7 +4,7 @@
    still one of the pre-written clips and the game's own rules still decide what is unlocked.
    It is much less clever than the AI: use it to test the case, not the interview feel. */
 (function () {
-  if (window.claude) return;
+  if (window.ENQ_OFFLINE) return;
   const STOP = new Set("a an the and or but so to of in on at for with from by about into than then that this these those is are was were be been being am do does did done have has had having i you he she it we they me him her us them my your his its our their mine yours what who whom whose which why how can could would should will shall may might must just really very any some anything something there not no yes yeah okay ok please tell me know think say said get got go going one also like well asked ask uncle detective else want more when where i'm im sorry loss".split(" "));
   const SYN = { left: "leave", leaving: "leave", went: "leave", go: "leave", gone: "leave", drove: "drive", driving: "drive", driven: "drive", car: "vehicle", ute: "vehicle", vehicle: "vehicle", texted: "text", texts: "text", texting: "text", message: "text", messaged: "text", rang: "call", ring: "call", called: "call", phoned: "call", phone: "phone", mobile: "phone", cell: "phone", argued: "argument", argue: "argument", row: "argument", fight: "argument", yelled: "argument", shouted: "argument", time: "time", oclock: "time", clock: "time", night: "night", evening: "night", friday: "friday", saturday: "saturday", morning: "morning", found: "find", finding: "find", plunged: "plunge", plunging: "plunge", money: "money", cash: "money", deposit: "money", deposits: "money", paid: "money", pay: "money", debt: "money", owe: "money", owed: "money", boots: "shoe", boot: "shoe", shoes: "shoe", footprint: "print", killed: "kill", killing: "kill", died: "dead", death: "dead", dead: "dead", martin: "martin", kale: "martin", relationship: "relationship", partner: "relationship", girlfriend: "relationship", wife: "relationship", seen: "see", saw: "see", see: "see", noticed: "see", notice: "see", gate: "gate", camera: "camera", cctv: "camera", footage: "camera", alarm: "alarm", fan: "fan", code: "code", codes: "code", pin: "code", panel: "code", keypad: "code", door: "door", peg: "door", pegged: "door", tank: "tank", tanks: "tank", barbecue: "bbq", bbq: "bbq", party: "bbq", sale: "sell", sell: "sell", selling: "sell", sold: "sell", offer: "sell", job: "work", work: "work", worked: "work", working: "work", shift: "work", roster: "roster", home: "home", house: "home", flat: "home", bed: "home", sleep: "home" };
   const stem = w => { if (SYN[w]) return SYN[w]; let s = w.replace(/'s$/, ""); if (SYN[s]) return SYN[s]; s = s.replace(/ied$/, "y").replace(/(ing|ed|es|[^s]s)$/, m => m.length > 1 && !/^(ing|ed|es)$/.test(m) ? m[0] : ""); return SYN[s] || s; };
@@ -67,9 +67,11 @@
     for (const d of docs) d.n = Math.sqrt(d.t.reduce((s, w) => s + idf(w) ** 2, 0)) || 1;
     return (IDX = { docs, idf });
   }
-  function askScores(q) {
+  function askScores(q, extra) {
     const { docs, idf } = askIndex(), qt = [...new Set(atoks(q))], qn = Math.sqrt(qt.reduce((s, w) => s + idf(w) ** 2, 0)) || 1, best = {};
-    for (const d of docs) { let dot = 0; for (const w of qt) if (d.t.includes(w)) dot += idf(w) ** 2; const sc = dot / (qn * d.n); if (sc > (best[d.id] || 0)) best[d.id] = sc; }
+    // lines with no written wordings are matched on what they answer, as the game describes them
+    const more = (extra || []).map(([id, text]) => { const t = [...new Set(atoks(text))]; return { id, t, n: Math.sqrt(t.reduce((s, w) => s + idf(w) ** 2, 0)) || 1, soft: 0.85 }; });
+    for (const d of docs.concat(more)) { let dot = 0; for (const w of qt) if (d.t.includes(w)) dot += idf(w) ** 2; const sc = (d.soft || 1) * dot / (qn * d.n); if (sc > (best[d.id] || 0)) best[d.id] = sc; }
     return best;
   }
   function pickJSON(p) {
@@ -99,8 +101,10 @@
     }
     let id = best && bs >= 0.9 ? best.id : null;
     // a close match to one of the written ways of asking beats the word count above
-    { const sc = askScores(q); let bi = null, bv = 0;
-      for (const c of clips) { const v = (sc[c.id] || 0) - (c.played && !again ? 0.25 : 0); if (v > bv) { bv = v; bi = c.id; } }
+    { const A = (window.ASKS || {}), have = id => Object.values(A).some(x => x[id]);
+      const extra = clips.filter(c => !have(c.id) && !stockRe.test(c.id)).map(c => [c.id, c.when.replace(/^Follow-up on [^:]*:\s*/, "")]);
+      const sc = askScores(q, extra); let bi = null, bv = 0;
+      for (const c of clips) { const v = (sc[c.id] || 0) - (c.played && !again ? 0.1 : 0); if (v > bv) { bv = v; bi = c.id; } }
       if (bi && bv >= 0.42) id = bi; }
     if (/They were cautioned last turn/.test(p) && /understand|go on|carry on|continue|ok to|happy to/.test(l)) id = (clips.find(c => /CAUT_PROC/.test(c.id)) || {}).id || id;
     if (/anything (else|more)|is there (anything|something)/.test(l) && !(best && /^Follow-up on/.test(best.when) && bs >= 2)) id = (clips.find(c => /_ALL_/.test(c.id) && !c.played) || clips.find(c => /_ALL_/.test(c.id)) || {}).id || id;
@@ -125,5 +129,7 @@
     if (p.indexOf("A detective in an investigation game typed a request") === 0) return requestJSON(p);
     throw new Error("offline mode can't answer this prompt");
   } };
-  window.claude = { offline: true, _pick: pickJSON, use: async name => name === "sample" ? sample : null };
+  // on the site this stands by: when Claude can't be reached (or ?offline=1), the shim uses it instead
+  window.ENQ_OFFLINE = sample;
+  if (!window.claude && !document.querySelector('script[src*="claude-shim"]')) window.claude = { offline: true, _pick: pickJSON, use: async name => name === "sample" ? sample : null };
 })();

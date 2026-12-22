@@ -1,0 +1,71 @@
+# Gemini's question list for Tess (22 Dec), in interview order. "question | expected ids (any)". Lines starting "!" are game steps.
+Kia ora Tess, how are you holding up? | T_ST_DAY
+How's your day been so far? | T_ST_DAY T_ST_DAY_2
+I'm here because we're looking into what happened to Martin. | T_ST_WHY
+No thanks, I'm fine. | T_ST_TEA_NO
+Take your time. Okay to keep going? | T_ST_GOON
+Tell me a bit about yourself. | T_ST_ME
+Are you married? | T_ST_ME T_F_ME_CALLUM
+What does Callum do? | T_F_ME_CALLUM
+Do you have kids? | T_PF_KIDS
+How old are you? | T_PF_AGE
+Where do you live? | T_PF_HOME
+How far is your place from the estate? | T_PF_HOME
+What's your role at Kale Estate? | T_ST_JOB
+Tell me about your job. | T_FR_JOB
+What's it like working there? | T_ST_WORK
+What days and hours do you usually work? | T_PF_DAYS
+Were you rostered on Saturday? | T_PF_SAT
+Do staff sign in and out? | T_PF_SIGNIN
+Who else works at the winery? | T_F_WORK_TEAM
+Tell me about the after-hours tours. | T_F_JOB_TOURS
+Do you do the gas safety talk? | T_F_JOB_TOURS
+What's the Henderson wedding? | T_F_WED_WHAT
+Tell me about Martin. | T_FR_MARTIN
+Was he a good boss? | T_MARTIN
+How did you get on with him? | T_F_JOB_REL
+Had Martin been stressed or different lately? | T_F_JOB_MOOD
+Did Martin usually stay late? | T_PF_LATE
+What time did you get to work on Friday? | T_PF_FRISTART
+When did you last speak to Martin properly? | T_F_JOB_LAST
+What work stuff? | T_F_LASTWORK_WHAT
+Walk me through Friday from the start. | T_FR_FRIDAY
+Tell me about the barbecue. | T_FR_BBQ T_BBQ
+Did you have much to drink at the barbecue? | T_PF_DRINK
+What time did Nadia have a go at him? | T_F_SHOUT_TIME
+How do you know it was about nine? | T_F_SHOUT_TIME
+Who else heard it? | T_F_SHOUT_WHO
+What was the argument about? | T_F_SHOUT_WHAT
+How did Martin react? | T_F_SHOUT_REACT
+What was his speech about? | T_F_SPEECH
+When did Jordy leave? | T_F_JORDY_TIME
+How do you know Jordy left? | T_F_JORDY_HOW
+Who helped tidy up? | T_F_TIDY T_F_TIDY_WHO
+What time did you leave? | T_L1 T_F_LEFT_TIME
+How do you know it was ten past ten? | T_F_LEFT_HOW
+Where was Martin when you left? | T_F_LEFT_MARTIN
+What did you do after you left? | T_AFTER T_L1
+Which way did you drive home? | T_F_LEFT_ROUTE
+Did you see anyone on the road? | T_F_LEFT_PASS
+What time did you get home? | T_F_HOME_TIME
+What did you do when you got home? | T_F_HOME_DID
+What did you watch? | T_F_HOME_WATCH
+What time did you go to bed? | T_F_BED_TIME T_F_BED_LATER
+What was Callum doing? | T_F_HOME_CALLUM
+How did you hear about Martin? | T_FR_SAT
+What car do you drive? | T_PF_CAR
+Where did you park on Friday? | T_PF_PARK
+Is your left headlight out? | T_PF_LIGHT
+Do you have a gate code? | T_PF_CODE
+Do you have a code for the gas panel? | T_PF_PANEL
+Who else has the gas panel code? | T_PF_PANEL_WHO
+Tell me about the cameras. | T_CAMS
+Can I have a look at your phone? | T_PHONE_YES
+Why is your phone empty? | T_PHONE_RESET
+Where did you lose your old phone? | T_F_NEWPH_WHERE
+Where did you get this phone? | T_F_NEWPH_GOT
+Who might have wanted to hurt Martin? | T_STEER_N T_STEER_O T_DUNNO_1 T_DUNNO_2 T_DUNNO_3 T_DUNNO_4
+!put MONEY
+Tell me about the Ashby Events account. | T_MONEY_1
+!put TCAR
+Why was the deposit book in your car? | T_BOOK_1 T_L4

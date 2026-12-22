@@ -1,0 +1,42 @@
+# Fresh wordings (not used to tune the matcher). Same order as a real interview.
+Hi Tess, thanks for seeing me. How are you going? | T_ST_DAY T_ST_DAY_2
+I'm sorry about Martin. I'm here to find out what happened to him. | T_ST_WHY
+I'm all good for a drink, thanks. | T_ST_TEA_NO
+So who's at home with you? | T_ST_ME
+And your husband, what's his line of work? | T_F_ME_CALLUM
+Any children? | T_PF_KIDS
+Whereabouts do you live? | T_PF_HOME
+What exactly is your job title? | T_ST_JOB
+Talk me through what your job involves. | T_FR_JOB T_F_JOB_WHAT
+Do you enjoy it there? | T_ST_WORK
+Which days are you normally working? | T_PF_DAYS
+Were you meant to be working this weekend? | T_PF_SAT
+Is there a sign in book for staff? | T_PF_SIGNIN
+Who are the other staff? | T_F_WORK_TEAM
+Describe Martin for me. | T_FR_MARTIN
+Did you two get along? | T_F_JOB_REL
+Was anything bothering him lately? | T_F_JOB_MOOD
+What time did you start on Friday? | T_PF_FRISTART
+Take me through your Friday. | T_FR_FRIDAY
+How much did you drink that night? | T_PF_DRINK
+What was Nadia so angry about? | T_F_SHOUT_WHAT
+What did Martin say back to her? | T_F_SHOUT_REACT
+Who was around when that happened? | T_F_SHOUT_WHO
+When did Jordy head off? | T_F_JORDY_TIME
+Who stayed back to clean up? | T_F_TIDY T_F_TIDY_WHO
+Where was Martin when you headed off? | T_F_LEFT_MARTIN
+What route did you take home? | T_F_LEFT_ROUTE
+Did you pass any cars? | T_F_LEFT_PASS
+When did you get in the door at home? | T_F_HOME_TIME
+What was your husband up to when you got in? | T_F_HOME_CALLUM
+What did you watch on TV? | T_F_HOME_WATCH
+How did you find out Martin was dead? | T_FR_SAT
+What are you driving these days? | T_PF_CAR
+Where do you usually park? | T_PF_PARK
+Have you got your own code for the gate? | T_PF_CODE
+Can you get into the gas panel? | T_PF_PANEL
+Who knows the code for the gas panel? | T_PF_PANEL_WHO
+Are there any security cameras on site? | T_CAMS
+Mind if I have a look through your phone? | T_PHONE_YES
+How come there's nothing on here before Saturday? | T_PHONE_RESET
+How did you lose your old one? | T_F_NEWPH_WHERE

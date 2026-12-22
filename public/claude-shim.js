@@ -18,11 +18,21 @@
     return { status: r.status, data };
   }
 
+  // with no Claude (no credit left, no access code, offline=1 in the link), the on-phone matcher answers instead
+  let offline = /[?&]offline=1/.test(location.search); try { if (sessionStorage.getItem("enquiry-offline")) offline = true; } catch (e) {}
+  const goOffline = why => { if (!offline) { offline = true; try { sessionStorage.setItem("enquiry-offline", why || "1"); } catch (e) {} } };
   const sample = {
     async json(prompt) {
+      if (offline && window.ENQ_OFFLINE) return window.ENQ_OFFLINE.json(prompt);
+      try { return await online(prompt); }
+      catch (e) { if (!window.ENQ_OFFLINE) throw e; goOffline(String(e && e.message || e)); return window.ENQ_OFFLINE.json(prompt); }
+    }
+  };
+  async function online(prompt) {
+    {
       let { status, data } = await post(prompt);
       if (status === 401) {
-        const c = window.prompt("Enter the test access code to play the interviews:");
+        const c = window.prompt("Enter the test access code to play the interviews with Claude, or press Cancel to play without it:");
         if (!c) throw new Error("No access code");
         setCode(c.trim());
         ({ status, data } = await post(prompt));
@@ -31,7 +41,7 @@
       if (status !== 200 || !data || !data.json) throw new Error((data && data.error) || ("Server error " + status));
       return data.json;
     }
-  };
+  }
 
   window.claude = {
     use(name) { return Promise.resolve(name === "sample" ? sample : null); }

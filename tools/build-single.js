@@ -8,7 +8,7 @@ const out = process.argv.slice(2).find(a => !a.startsWith("--")) || path.join(__
 let html = fs.readFileSync(path.join(pub, "index.html"), "utf8");
 const inline = f => "<script>\n" + fs.readFileSync(path.join(pub, f), "utf8").replace(/<\/script/gi, "<\\/script") + "\n</script>";
 html = html.replace(/<script src="([\w\/.-]+\.js)"><\/script>/g, (m, f) => {
-  if (f === "claude-shim.js") return inline("offline.js");
+  if (f === "claude-shim.js") return "";
   if (f === "photos/manifest.js") {
     // Photos go into the file itself, so the one file still shows them.
     const m = require("./build-photo-manifest.js").list();
