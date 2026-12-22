@@ -54,7 +54,7 @@ tess: [
       ["T_F_WORK_TEAM", "warm", "who else works there or who is on the team", "Nadia's the winemaker, Jordy's our cellar hand, Owen helps in the vineyard. Priya does the books from town."] ] }
   ] },
   { id: "life", n: "Tess herself", pts: [
-    { id: "tf_me", t: "Lives with her husband Callum and old dog Biscuit", from: ["T_ST_ME"], q: [
+    { id: "tf_me", t: "Lives with her husband Callum and old dog Biscuit", from: ["T_ST_ME", "T_GREET"], q: [
       ["T_F_ME_CALLUM", "warm", "who Callum is or what he does", "My husband. He teaches at the primary school in Ashby. He's been amazing this weekend."],
       ["T_F_ME_DOG", "warm", "about Biscuit the dog", "(small smile) She's a spaniel cross. Sleeps most of the day now. She doesn't go far."] ] },
     { id: "tf_text", t: "Keeps expecting a text from Martin", from: ["T_ST_DAY"], q: [

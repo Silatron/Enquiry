@@ -13,8 +13,13 @@ Which days are you normally working? | T_PF_DAYS
 Were you meant to be working this weekend? | T_PF_SAT
 Is there a sign in book for staff? | T_PF_SIGNIN
 Who are the other staff? | T_F_WORK_TEAM
+Tell me about Nadia. | T_ABOUT_NADIA
+What is Jordy like? | T_ABOUT_JORDY
+Who is Owen? | T_ABOUT_OWEN
+Tell me about Callum. | T_F_ME_CALLUM T_ST_ME
 Describe Martin for me. | T_FR_MARTIN
 Do you text or call him? | T_TEXT_MARTIN
+How do you usually contact Martin? | T_TEXT_MARTIN
 Did you two get along? | T_F_JOB_REL
 Was anything bothering him lately? | T_F_JOB_MOOD
 What time did you start on Friday? | T_PF_FRISTART
