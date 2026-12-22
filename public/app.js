@@ -2213,7 +2213,7 @@ function markTwins(k, id) { const tw = (C.PEOPLE[k].twins || {})[id], P = S.P[k]
 function opensAfter(k, ban) {
   const P = S.P[k], said = saidSet(k), bn = ban || [], rec = hasVideo(k), by = {};
   for (const l of D.clips[k]) {
-    if (!l.on || !PT[k][l.on] || stated(k, l.on, said) || bn.includes(l.id) || P.played.includes(l.id) || !needMet(k, l.id) || (rec && !clipFile(k, l.id))) continue;
+    if (!l.on || !PT[k][l.on] || stated(k, l.on, said) || bn.includes(l.id) || P.played.includes(l.id) || !needMet(k, l.id)) continue; // lines not yet recorded still play, in the phone's voice
     for (const f of PT[k][l.on].from) (by[f] = by[f] || []).push(l.id + ": " + l.line);
   }
   const keys = Object.keys(by).filter(f => CLIP[k][f]);
@@ -2224,7 +2224,7 @@ function lastLineBlock(k, ban) {
   const P = S.P[k], last = [...P.hist].reverse().find(h => h.t === "a" && h.k && !/_UM_|_IDLE_/.test(h.k));
   if (!last) return "";
   const said = saidSet(k), bn = ban || [];
-  const fu = D.clips[k].filter(l => l.on && PT[k][l.on] && PT[k][l.on].from.includes(last.k) && !bn.includes(l.id) && (!hasVideo(k) || clipFile(k, l.id)) && needMet(k, l.id) && !P.played.includes(l.id)).map(l => l.id).join(", ");
+  const fu = D.clips[k].filter(l => l.on && PT[k][l.on] && PT[k][l.on].from.includes(last.k) && !bn.includes(l.id) && needMet(k, l.id) && !P.played.includes(l.id)).map(l => l.id).join(", ");
   return `their_last_line: ${last.k}: ${last.x}
 follow_ups_on_their_last_line: ${fu || "none left"}
 (A short question that picks up a word from their_last_line digs into it: answer with one of these follow-ups if one fits, else the closest clip on that subject. Never a don't-know or don't-remember clip about what they just said.)
@@ -2237,7 +2237,7 @@ function pickerPrompt(k, q, tag, putNow, bareOK, ban) {
   const bn = ban || [];
   const rec = hasVideo(k);
   // someone with a recorded face only gets recorded lines, so the voice never switches to the phone's
-  const clips = D.clips[k].filter(l => !NEVERPICK.test(l.id) && !bn.includes(l.id) && (!rec || clipFile(k, l.id)) && needMet(k, l.id) && (!l.on || stated(k, l.on, said))).map(l => l.id + (P.played.includes(l.id) && !family(l.id) ? " (already played)" : "") + " [" + l.when + "]: " + l.line).join("\n");
+  const clips = D.clips[k].filter(l => !NEVERPICK.test(l.id) && !bn.includes(l.id) && needMet(k, l.id) && (!l.on || stated(k, l.on, said))).map(l => l.id + (P.played.includes(l.id) && !family(l.id) ? " (already played)" : "") + " [" + l.when + "]: " + l.line).join("\n");
   const nm = c.short.toUpperCase();
   const tr = P.hist.slice(-40).map(h => h.t === "q" ? "DETECTIVE: " + h.x : h.t === "a" ? nm + ": " + h.x : h.t === "e" ? "[Detective shows evidence] " + h.x : h.t === "s" ? "[" + h.x + "]" : "").filter(Boolean).join("\n");
   return `You choose which pre-recorded clip ${c.n} plays next in a detective game. Every answer is a recorded clip: you never write new words. Follow these rules exactly.
@@ -2652,7 +2652,6 @@ async function ask(q) {
     if (r && Array.isArray(r.also) && !(tg && chosen === tg.line) && !P.over && !P.paused && !/^NOD$|_ST_OFF|DUNNO|NOTSURE|NOREM|DIDNT|TOLD|WHAT_|_ALL_|_NC_|_P\d|IMPROPER|CAUT|CURT|PRETEXT/.test(chosen) && (/_ST_/.test(chosen) || !/_YES|_NO$|_NO_/.test(chosen))) {
       for (const a of r.also.slice(0, 6)) {
         const cl = CLIP[k][a]; if (chainIds.length >= 2) break; if (!cl || a === chosen || chainIds.includes(a) || NEVERPICK.test(a) || P.played.includes(a) || !needMet(k, a)) continue;
-        if (hasVideo(k) && !clipFile(k, a)) continue;
         if (family(a) || c.ids.yes.includes(a) || c.ids.no.includes(a) || (c.up && c.up[a])) continue;
         if (cl.on && !stated(k, cl.on) && !PT[k][cl.on].from.some(f => f === chosen || chainIds.includes(f))) continue;
         // after a full, long answer a tacked-on follow-up doesn't flow; only a plain answer to another part of the question gets its own line

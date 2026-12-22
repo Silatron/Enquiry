@@ -83,7 +83,7 @@ tess: {
   T_F_DOG_WHERE: ["where did you find the dog", "where was biscuit", "where did biscuit go"],
   T_CAMS: ["are there cameras at the winery", "does the winery have cctv", "tell me about the cameras", "does the back camera work", "is the camera recording", "where are the cameras"],
   T_STEER_N: ["who might have wanted to hurt martin", "did martin have any enemies", "did anyone have a problem with martin", "who would want to harm him", "has anyone fallen out with martin"],
-  T_STEER_O: ["tell me about owen", "what is owen like", "who else was around", "was owen around that night", "does owen have money problems"],
+  T_STEER_O: ["tell me about owen", "what is owen like", "was owen around that night", "does owen have money problems"],
   T_HELPS: ["was owen there that night", "do you think owen did it", "could it have been owen", "was nadia angry enough to do something"],
   T_PANEL: ["do you know anything about the fan", "did you touch the alarm", "who can turn the fan off"],
   T_MONEY_1: ["tell me about the money", "what is the events account", "where did the deposits go", "tell me about ashby events"],

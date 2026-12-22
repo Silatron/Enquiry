@@ -103,7 +103,8 @@
     // a close match to one of the written ways of asking beats the word count above
     { const A = (window.ASKS || {}), have = id => Object.values(A).some(x => x[id]);
       const extra = clips.filter(c => !have(c.id) && !stockRe.test(c.id)).map(c => [c.id, c.when.replace(/^Follow-up on [^:]*:\s*/, "")]);
-      const sc = emb || askScores(q, extra); let bi = null, bv = 0;
+      // with the meaning model: its closeness, nudged by the word match so exact wordings still count
+      const ws = askScores(q, extra), sc = emb ? Object.fromEntries(Object.keys(emb).map(k => [k, emb[k] + 0.3 * (ws[k] || 0)])) : ws; let bi = null, bv = 0;
       for (const c of clips) { const v = (sc[c.id] || 0) - (c.played && !again ? 0.1 : 0); if (v > bv) { bv = v; bi = c.id; } }
       if (emb) { id = bi && bv >= EMB_MIN ? bi : null; } else if (bi && bv >= 0.42) id = bi; }
     if (/They were cautioned last turn/.test(p) && /understand|go on|carry on|continue|ok to|happy to/.test(l)) id = (clips.find(c => /CAUT_PROC/.test(c.id)) || {}).id || id;
