@@ -2261,7 +2261,7 @@ function playChain(list, good) {
     const sounding = () => !!clipEl || ("speechSynthesis" in window && (speechSynthesis.speaking || speechSynthesis.pending));
     const wait = () => { if (tok !== chainTok) return; if (isTalking || sawTalk) saw = true; const el = Date.now() - t0;
       const done = off ? el > 1200 : !isTalking && !sounding() && (saw || el > Math.max(2500, est));
-      if (done || el > 30000) setTimeout(next, 120 + Math.random() * 130); else setTimeout(wait, 60); };
+      if (done || el > 120000) setTimeout(next, 120 + Math.random() * 130); else setTimeout(wait, 60); };
     setTimeout(wait, 300);
   };
   next();
@@ -2272,7 +2272,7 @@ function afterLine(text, then) {
   const t0 = Date.now(), est = Math.min(15000, spokenPart(text || "").split(" ").length * 400 + 400); sawTalk = isTalking;
   const wait = () => { const el = Date.now() - t0;
     const done = !isTalking && !voiceBusy() && (sawTalk || el > Math.max(2500, est));
-    if (done || el > 30000) then(); else silTimer = setTimeout(wait, 250); };
+    if (done || el > 120000) then(); else silTimer = setTimeout(wait, 250); };
   silTimer = setTimeout(wait, 400);
 }
 function holdFor(ms) {
