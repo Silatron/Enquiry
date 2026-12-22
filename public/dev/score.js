@@ -1,0 +1,24 @@
+/* Test aid (not part of the game): scores the on-phone matcher in a real browser, with the meaning model.
+   Open the game with ?try=tess&offline=1, then in the console: (await import("/dev/score.js")).run("tess-questions-fresh.txt")
+   Results also land in window.__score. */
+export async function run(file, opts = {}) {
+  const E = window.__enquiry, txt = await fetch("/dev/" + file, { cache: "no-store" }).then(r => r.text());
+  E.sample = window.ENQ_OFFLINE; document.getElementById("voice").value = "off";
+  if (!opts.words) { await window.ENQ_EMBED.load(); await window.ENQ_EMBED.warm("tess"); }
+  else window.ENQ_EMBED.load = () => Promise.reject(new Error("off"));
+  E.startIV("tess", "");
+  const P = () => E.S.P.tess; let n = 0, right = 0; const rows = [];
+  window.__score = { done: false, rows, n: 0, right: 0 };
+  for (const raw of txt.split("\n")) {
+    const line = raw.trim(); if (!line || line.startsWith("#")) continue;
+    if (line.startsWith("!put ")) { const c = line.slice(5).trim(); if (!P().shown.includes(c)) P().shown.push(c); if (!E.S.pinned.includes(c)) E.S.pinned.push(c); continue; }
+    const [q, exp] = line.split("|").map(x => x.trim()); const ok = exp.split(/\s+/);
+    const before = P().hist.length; await E.ask(q);
+    const got = P().hist.slice(before).filter(h => h.t === "a").map(h => h.k), hit = got.some(k => ok.includes(k));
+    const sc = window.ENQ_LASTEMB || {}, top = Object.entries(sc).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => k + " " + v.toFixed(2)).join(", ");
+    n++; if (hit) right++; rows.push((hit ? "ok   " : "MISS ") + q + " -> " + (got.join(",") || "nothing") + (hit ? "" : " (wanted " + ok.join("/") + ") [" + top + "]"));
+    window.__score.n = n; window.__score.right = right;
+  }
+  window.__score.done = true; E.endIV && E.endIV(); document.getElementById("sheetHost").replaceChildren();
+  return "score " + right + "/" + n;
+}
