@@ -639,7 +639,7 @@ function openPhone(id) {
     return { ...ph0, time: fmt(t, 1).slice(4), messages: ph0.messages.map(th => ({ ...th, msgs: th.msgs.filter(x => w(x.at)) })).filter(th => th.msgs.length), calls: ph0.calls.filter(c => w(c.at)) }; })() : ph0;
   S.phoneSeen = S.phoneSeen || {}; S.phoneSeen[id] = S.phoneSeen[id] || []; save();
   sheet(box => {
-    box.append(el("h2", null, ph.label || ph.owner + "'s phone"));
+    const hd = el("div", "row ph-head"); const tb = el("button", "btn2", "Put the phone down"); tb.onclick = closeSheet; hd.append(el("h2", null, ph.label || ph.owner + "'s phone"), tb); box.append(hd);
     const fr = el("div", "phone"); fr.style.setProperty("--wp", ph.wallpaper || "#334");
     const bar = el("div", "ph-bar"); bar.append(el("span", null, ph.time || ""), el("span", null, "●●● 4G ▮"));
     const scr = el("div", "ph-screen"); fr.append(bar, scr); box.append(fr);
@@ -1373,7 +1373,20 @@ function defenceNotes() {
   out.push("Everything you gathered goes to the defence, including the Crime Stoppers tips, the call-backs and anything that pointed at someone else.");
   return out;
 }
-function sheet(fill) { const h = $("sheetHost"); h.replaceChildren(); const s = el("div", "sheet"); const b = el("div"); b.setAttribute("role", "dialog"); b.setAttribute("aria-modal", "true"); s.append(b); s.onclick = e => { if (e.target === s) closeSheet(); }; fill(b); h.append(s); }
+function sheet(fill) { const h = $("sheetHost"); h.replaceChildren(); const s = el("div", "sheet"); const b = el("div"); b.setAttribute("role", "dialog"); b.setAttribute("aria-modal", "true"); s.append(b); s.onclick = e => { if (e.target === s) closeSheet(); }; fill(b); h.append(s); holdScroll(s, b); }
+// On a phone, a drag that reaches the top or bottom of a sheet must not carry on to the page behind it:
+// in an app's built-in browser that drag can pull the whole browser down and close the game.
+function holdScroll(s, b) {
+  let y0 = 0;
+  s.addEventListener("touchstart", e => { y0 = e.touches[0].clientY; }, { passive: true });
+  s.addEventListener("touchmove", e => {
+    const dy = e.touches[0].clientY - y0, inBox = b.contains(e.target);
+    if (!inBox) { e.preventDefault(); return; }
+    // let anything inside that scrolls on its own (a message list) scroll first
+    for (let n = e.target; n && n !== b; n = n.parentElement) { if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) { if ((dy > 0 && n.scrollTop > 0) || (dy < 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1)) return; } }
+    if ((dy > 0 && b.scrollTop <= 0) || (dy < 0 && b.scrollTop + b.clientHeight >= b.scrollHeight - 1)) e.preventDefault();
+  }, { passive: false });
+}
 function closeSheet() { $("sheetHost").replaceChildren(); }
 function personAvail(k) {
   const P = S.P[k], c = C.PEOPLE[k];

@@ -70,8 +70,9 @@ p{margin:6px 0}
 .tl .t{font-weight:700;font-variant-numeric:tabular-nums}
 .tl .src{font-size:12px;color:var(--soft)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:14px;max-width:90vw;box-shadow:0 6px 20px rgba(0,0,0,.3);z-index:50}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:40}
-.sheet>div{background:var(--bg);width:100%;max-width:760px;max-height:85vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:16px calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:40;overscroll-behavior:contain;touch-action:none}
+.ph-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.ph-head h2{margin:0}
+.sheet>div{background:var(--bg);width:100%;max-width:760px;max-height:85vh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;border-radius:20px 20px 0 0;padding:16px calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
 .chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px}
 .chk input{width:22px;height:22px}
 textarea,input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
