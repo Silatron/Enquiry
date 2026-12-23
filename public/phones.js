@@ -207,8 +207,11 @@ window.PHONES = {
       ]
     },
     photos: [
-      { src: "photos/phone/house.jpg", at: "Sun", cap: "" },
-      { src: "photos/phone/callum.jpg", at: "Tue", cap: "" }
+      { src: "photos/phone/biscuit-couch.jpg", at: "Wed", cap: "" },
+      { src: "photos/phone/callum.jpg", at: "Tue", cap: "" },
+      { src: "photos/phone/house-car.jpg", at: "Mon", cap: "" },
+      { src: "photos/phone/biscuit-river.jpg", at: "Sun", cap: "" },
+      { src: "photos/phone/house.jpg", at: "Sun", cap: "" }
     ],
     notes: [
       { title: "Henderson wedding", at: "Wed", t: "200 guests. Marquee Tues 8th. Ring caterer re numbers!! Sophie wants the long tables." },
