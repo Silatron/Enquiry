@@ -1,4 +1,4 @@
-# Outside model's set (Steve pasted 23 Dec, Gemini or Grok). Expected ids are theirs, unchanged.
+# Gemini's round-3 set (Steve pasted 23 Dec). Expected ids are Gemini's, unchanged.
 Kia ora Tess, I'm a detective from the CIB, thanks for sitting down with me. | T_ST_WHY
 No thanks, I'm right for a cuppa. | T_ST_TEA_NO
 I'm good, thanks, just water if that's alright. | T_ST_TEA_NO
