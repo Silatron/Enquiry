@@ -2298,8 +2298,11 @@ function pickerPrompt(k, q, tag, putNow, bareOK, ban) {
   const said = saidSet(k);
   const bn = ban || [];
   const rec = hasVideo(k);
+  // evidence put with this question counts as shown, so the lines that answer it are offered on this turn
+  const added = (putNow || []).filter(e => !P.shown.includes(e)); P.shown.push(...added);
   // someone with a recorded face only gets recorded lines, so the voice never switches to the phone's
   const clips = D.clips[k].filter(l => !NEVERPICK.test(l.id) && !bn.includes(l.id) && needMet(k, l.id) && (!l.on || stated(k, l.on, said))).map(l => l.id + (P.played.includes(l.id) && !family(l.id) ? " (already played)" : "") + " [" + l.when + "]: " + l.line).join("\n");
+  P.shown.splice(P.shown.length - added.length, added.length);
   const nm = c.short.toUpperCase();
   const tr = P.hist.slice(-40).map(h => h.t === "q" ? "DETECTIVE: " + h.x : h.t === "a" ? nm + ": " + h.x : h.t === "e" ? "[Detective shows evidence] " + h.x : h.t === "s" ? "[" + h.x + "]" : "").filter(Boolean).join("\n");
   return `You choose which pre-recorded clip ${c.n} plays next in a detective game. Every answer is a recorded clip: you never write new words. Follow these rules exactly.
