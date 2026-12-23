@@ -90,7 +90,7 @@
     if (/^\s*when\b|what time/.test(l)) qt.push("time"); if (/^\s*where\b/.test(l)) qt.push("place");
     const detail = /\bwhat (colou?r|size|brand|make|model|number)\b|\bwearing\b|\bhow (many|tall|heavy|big)\b/.test(l);
     // a remark or accusation rather than a question
-    const statement = !/\?\s*$/.test(q) && !/^\s*(who|what|where|when|which|why|how|whose|did|do|does|was|were|is|are|have|has|had|can|could|would|will|should|tell|describe|explain|walk|talk|take|run|show|go on|and)\b/.test(l);
+    const statement = !/\?\s*$/.test(q) && !/^\s*(who|what|where|when|which|why|how|whose|did|do|does|was|were|is|are|have|has|had|can|could|would|will|should|tell|describe|explain|walk|talk|take|run|show|go on|and|please|sign|give|hand|let|have a|sit|look|come)\b/.test(l);
     const qset = new Set(qt), again = /again|go over|repeat|from the (start|top)|once more/.test(l);
     const stockRe = /^[A-Z]_(DUNNO|NOTSURE|NOREM|DIDNT|TOLD|WHAT)(_\d+)?$|^(DUNNO|NOTSURE|NOREMEMBER|TOLD|WHATMEAN)$/;
     let best = null, bs = 0;
@@ -120,13 +120,14 @@
       for (const c of clips) { if (/^A leading question/i.test(c.when) && tagv !== "LEADING" && !(/_HELPS$/.test(c.id) && pointsAway)) continue; if (GATE[c.id] && !GATE[c.id].test(l)) continue; if (/_TEA_(YES|NO)$/.test(c.id) && teaGone) continue;
         // a statement ("I think you wiped your phone") doesn't ask a follow-up's question, so follow-ups only answer it on a written wording
         if (statement && /^Follow-up on/.test(c.when) && (ws[c.id] || 0) < 0.6) continue;
-        const v = (sc[c.id] || 0) - (c.played && !again ? 0.1 : 0) + (GATE[c.id] && sc[c.id] ? 0.1 : 0); ranked.push([c.id, v]); if (v > bv) { bv = v; bi = c.id; } } // a line whose key words the question uses gets a small lift
+        if (pointsAway && /_ABOUT_/.test(c.id)) continue;
+        const v = (sc[c.id] || 0) - (c.played && !again ? 0.1 : 0) + (GATE[c.id] && sc[c.id] ? 0.1 : 0) + (pointsAway && /_HELPS$/.test(c.id) ? 0.15 : 0); ranked.push([c.id, v]); if (v > bv) { bv = v; bi = c.id; } } // a line whose key words the question uses gets a small lift
       ranked.sort((a, b) => b[1] - a[1]); window.ENQ_LASTPICK = ranked.slice(0, 3).map(([k, v]) => k + " " + v.toFixed(2)).join(", ");
       // a weak match is worse than an honest "I'm not sure": below the bar she gives a stock answer instead
       if (emb) id = bi && bv >= (statement ? EMB_STATEMENT : EMB_MIN) ? bi : null;
       else if (bi && bv >= 0.42) id = bi;
       // a small detail she has no line for (what colour, what he was wearing, how many) gets "I didn't notice", not a nearby line about the same night
-      if (emb && id && detail && bv < 0.9 && (ws[id] || 0) < 0.3) id = (clips.find(c => /_DIDNT_/.test(c.id) && !c.played) || clips.find(c => /_DIDNT_/.test(c.id)) || {}).id || null; }
+      if (emb && id && detail && (ws[id] || 0) < 0.3) id = (clips.find(c => /_DIDNT_/.test(c.id) && !c.played) || clips.find(c => /_DIDNT_/.test(c.id)) || {}).id || null; }
     // a bare "yes" or "okay" once the small talk is over isn't a question: she just waits for the next one
     if (teaGone && /^\s*(yes|yeah|yep|yup|ok(ay)?|right|sure|cool|mm+|uh[- ]?huh|go on|alright)\W*$/.test(l)) id = "NOD";
     if (/They were cautioned last turn/.test(p) && /understand|go on|carry on|continue|ok to|happy to/.test(l)) id = (clips.find(c => /CAUT_PROC/.test(c.id)) || {}).id || id;
@@ -157,6 +158,7 @@
   const GATE = {
     T_DENY: /\b(kill(ed)?|hurt|harm(ed)?|murder(ed)?|involved|responsible|did (it|this)|do (it|this)|to do with)\b/,
     T_PHONE_WITHDRAW: /(?!)/, // the game plays this itself
+    T_ST_WHY: /^(?!\s*(who|what|where|when|which|why|how|did|do|does|was|were|is|are|could|would|can|will|have|has)\b)(?!.*\?\s*$)/,
     T_ABOUT_NADIA: /nadia|winemaker/, T_ABOUT_OWEN: /owen|nephew/, T_ABOUT_JORDY: /jordy|cellar hand/, T_ABOUT_PRIYA: /priya|accountant|books/, T_ABOUT_LEIGH: /leigh|partner/, T_ABOUT_HINE: /hine|neighbour|across the road/,
     T_PF_OWN_MONEY: /\b(money|debt|debts|bills|financ\w*|broke|owe|mortgage|struggl\w*)\b/, T_PF_SALE_WHO: /\b(sale|sell\w*|te awa|buyer)\b/,
     T_PF_FERM: /\bferment/,
@@ -177,13 +179,17 @@
     const all = section(p, "CLIPS (id [when it plays]: line)", "HOW TO CHOOSE").split("\n").map(x => x.match(/^(\S+)( \(already played\))? \[(.*?)\]: (.*)$/)).filter(Boolean);
     const la = norm(lastA), lastId = la ? (all.find(m => m[2] && norm(m[4]) === la) || all.find(m => m[2] && la.length > 20 && norm(m[4]).startsWith(la.slice(0, 40))) || [])[1] : null;
     const after = new Set();
+    const isVague = t => { const x = String(t).toLowerCase(); return /^\s*and\b/.test(x) || (/\b(it|that|this|then|there|he|him|she|her|they|them|back|else)\b/.test(x) && toks(x).length <= 3); };
+    const vague = isVague(q);
+    let ctx = lastA;
+    if (vague) { const dq = section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^DETECTIVE: /.test(x)).map(x => x.replace(/^DETECTIVE: /, "")).reverse().find(x => !isVague(x)); if (dq) ctx = dq + ". " + lastA; }
     if (lastId) {
       const C = window.CASE && window.CASE.PEOPLE && window.CASE.PEOPLE[who], need = (C && C.need) || {};
       for (const k in need) if (need[k].played === lastId) after.add(k);
-      for (const g of ((window.FOLLOW || {})[who] || [])) for (const pt of g.pts || []) if ((pt.from || []).includes(lastId)) for (const f of pt.q || []) after.add(f[0]);
+      for (const g of ((window.FOLLOW || {})[who] || [])) for (const pt of g.pts || []) if ((pt.from || []).includes(lastId) || (pt.q || []).some(f => f[0] === lastId)) for (const f of pt.q || []) after.add(f[0]);
     }
-    try { const sc = await Promise.race([M.scores(q, who, clips, lastA), new Promise(r => setTimeout(() => r(null), 8000))]);
-      if (sc) for (const k of after) if (k in sc) sc[k] += 0.1;
+    try { const sc = await Promise.race([M.scores(q, who, clips, ctx), new Promise(r => setTimeout(() => r(null), 8000))]);
+      if (sc) for (const k of after) if (k in sc && k !== lastId) sc[k] += vague ? 0.2 : 0.1;
       window.ENQ_LASTEMB = sc; return sc; } catch (e) { return null; }
   }
   const sample = { json: async p => {

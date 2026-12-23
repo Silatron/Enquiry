@@ -44,7 +44,7 @@ check("her face moves while she answers",a.classList.contains("shown"));
 await wait(1600);check("the mic never opened over her answer",!live().length&&!cutOff.length);
 // a player the phone won't allow sound on still shows her moving face, with her voice through the woken sound player
 for(const v of vids())v._ios=false;pick="T_BBQ";
-E.ask("Tell me about the barbecue");await wait(1500);
+E.hush();E.ask("Tell me about the barbecue");await wait(1500);
 const b=vids().find(v=>/T_AFTER|T_BBQ/.test(v.src)&&v._p);
 check("if the phone refuses sound on a player, the face still plays (muted) instead of a still photo",!!b&&b.muted);
 check("and her voice still plays alongside it",refused.length>0&&w.__soundOn().some(m=>!(m instanceof w.HTMLVideoElement)));

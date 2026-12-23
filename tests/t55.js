@@ -44,11 +44,13 @@ check("the other part of a two-part question still gets its line",E.S.P.tess.his
 const v=vid(/T_BBQ\.mp4/);if(v){v.dispatchEvent(new w.Event("play"));v.dispatchEvent(new w.Event("playing"));}await wait(50);
 doc.getElementById("faceBox").dispatchEvent(new w.Event("click",{bubbles:true}));await wait(2500);
 check("cutting in stops the lines still to come",!vid(/T_PF_CAR/));
+// she finishes what she was saying before the next question goes (talking over her no longer cuts her off)
+E.hush();await wait(700);
 // a two-part message: turning down tea and saying how sorry you are
 pick="T_ST_TEA_NO";also=["T_ST_DAY"];tag="OTHER";await E.ask("No thanks, I'm fine. I'm sorry for your loss, how are you holding up?");
 check("both parts of a two-part message get an answer",E.S.P.tess.hist.filter(h=>h.t==="a").slice(-2).map(h=>h.k).join()==="T_ST_TEA_NO,T_ST_DAY");
 // a yes/no or stock answer never gets extra lines
-pick="T_F_JOB_TOURS";also=[];await E.ask("Do you do tours?");
+E.hush();await wait(700);pick="T_F_JOB_TOURS";also=[];await E.ask("Do you do tours?");
 check("no extra lines when the picker adds none",E.S.P.tess.hist.filter(h=>h.t==="a").pop().k==="T_F_JOB_TOURS");
 check("no page errors",!errs.length);if(errs.length)console.log(errs.slice(0,3));
 console.log("ok",ok,"bad",bad);process.exit(bad?1:0);
