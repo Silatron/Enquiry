@@ -74,8 +74,12 @@
     for (const d of docs.concat(more)) { let dot = 0; for (const w of qt) if (d.t.includes(w)) dot += idf(w) ** 2; const sc = (d.soft || 1) * dot / (qn * d.n); if (sc > (best[d.id] || 0)) best[d.id] = sc; }
     return best;
   }
+  // their own name said as a form of address ("How old are you, Tess?") isn't part of the question
+  const NAMES = { T: "tess", N: "nadia", O: "owen", J: "jordy", C: "callum", H: "hine", P: "priya", L: "leigh", W: "wade", G: "grant", B: "ben" };
+  const unaddress = (q, p) => { const m = String(p).match(/\n([A-Z])_[A-Z0-9_]+( \(already played\))? \[/), name = m && NAMES[m[1]]; if (!name) return q;
+    return q.replace(new RegExp("(^|,\\s*)" + name + "\\s*(?=[,?.!]|$),?", "gi"), "$1").replace(/,\s*([?.!]|$)/, "$1").trim(); };
   function pickJSON(p, emb) {
-    const q = section(p, "NEW QUESTION FROM THE DETECTIVE", "YOUR JOB"), l = q.toLowerCase();
+    const q = unaddress(section(p, "NEW QUESTION FROM THE DETECTIVE", "YOUR JOB"), p), l = q.toLowerCase();
     const tagv = (section(p, "turn_classification:", "\n") || "").trim();
     const put = section(p, "evidence_put_this_turn:", "\n");
     const lastA = (section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^[A-Z]+: /.test(x) && !/^DETECTIVE: /.test(x)).pop() || "");
@@ -84,6 +88,7 @@
     const clips = section(p, "CLIPS (id [when it plays]: line)", "HOW TO CHOOSE").split("\n").map(x => x.match(/^(\S+)( \(already played\))? \[(.*?)\]: (.*)$/)).filter(Boolean).map(m => ({ id: m[1], played: !!m[2], when: m[3], line: m[4] }));
     const qt = toks(q); if (put && !/^0/.test(put)) qt.push(...toks(put));
     if (/^\s*when\b|what time/.test(l)) qt.push("time"); if (/^\s*where\b/.test(l)) qt.push("place");
+    const detail = /\bwhat (colou?r|size|brand|make|model|number)\b|\bwearing\b|\bhow (many|tall|heavy|big)\b/.test(l);
     // a remark or accusation rather than a question
     const statement = !/\?\s*$/.test(q) && !/^\s*(who|what|where|when|which|why|how|whose|did|do|does|was|were|is|are|have|has|had|can|could|would|will|should|tell|describe|explain|walk|talk|take|run|show|go on|and)\b/.test(l);
     const qset = new Set(qt), again = /again|go over|repeat|from the (start|top)|once more/.test(l);
@@ -118,8 +123,10 @@
         const v = (sc[c.id] || 0) - (c.played && !again ? 0.1 : 0) + (GATE[c.id] && sc[c.id] ? 0.1 : 0); ranked.push([c.id, v]); if (v > bv) { bv = v; bi = c.id; } } // a line whose key words the question uses gets a small lift
       ranked.sort((a, b) => b[1] - a[1]); window.ENQ_LASTPICK = ranked.slice(0, 3).map(([k, v]) => k + " " + v.toFixed(2)).join(", ");
       // a weak match is worse than an honest "I'm not sure": below the bar she gives a stock answer instead
-      const bar = emb ? (statement ? EMB_STATEMENT : EMB_MIN) : 0.42;
-      id = bi && bv >= bar ? bi : null; }
+      if (emb) id = bi && bv >= (statement ? EMB_STATEMENT : EMB_MIN) ? bi : null;
+      else if (bi && bv >= 0.42) id = bi;
+      // a small detail she has no line for (what colour, what he was wearing, how many) gets "I didn't notice", not a nearby line about the same night
+      if (emb && id && detail && bv < 0.9 && (ws[id] || 0) < 0.3) id = (clips.find(c => /_DIDNT_/.test(c.id) && !c.played) || clips.find(c => /_DIDNT_/.test(c.id)) || {}).id || null; }
     // a bare "yes" or "okay" once the small talk is over isn't a question: she just waits for the next one
     if (teaGone && /^\s*(yes|yeah|yep|yup|ok(ay)?|right|sure|cool|mm+|uh[- ]?huh|go on|alright)\W*$/.test(l)) id = "NOD";
     if (/They were cautioned last turn/.test(p) && /understand|go on|carry on|continue|ok to|happy to/.test(l)) id = (clips.find(c => /CAUT_PROC/.test(c.id)) || {}).id || id;
@@ -129,7 +136,6 @@
       const pick = re => (clips.find(c => re.test(c.id) && !c.played) || clips.find(c => re.test(c.id)) || {}).id;
       if (/\b(hiding|holding (something )?back|not telling|haven'?t told|more to (it|this))\b/.test(l)) id = pick(/_ALL_/);
       else if (/\b(don'?t believe|not true|doesn'?t add up|lying|lie|bullshit|rubbish|that'?s not (right|what))\b/.test(l)) id = pick(/_TOLD_/);
-      else id = pick(/_WHAT_/);
     }
     if (!id) {
       if (tagv === "CLOSED_YN" && /bare_yes_no_allowed: true/.test(p)) id = (clips.find(c => /(^|_)NOTSURE/.test(c.id)) || {}).id;
@@ -145,7 +151,7 @@
     return { ids, vague: qt.size < 2 };
   }
   // the meaning model, when it has loaded: scores each line offered by closeness in meaning to the question
-  const EMB_MIN = 0.42, EMB_STATEMENT = 0.6;
+  const EMB_MIN = 0.52, EMB_STATEMENT = 0.6;
   // a few lines only make sense if the question says so in words: a flat denial needs the question to be about
   // killing or hurting him, the tours answer needs tours. Without this a close-sounding question can pull them in.
   const GATE = {
@@ -154,13 +160,13 @@
     T_ABOUT_NADIA: /nadia|winemaker/, T_ABOUT_OWEN: /owen|nephew/, T_ABOUT_JORDY: /jordy|cellar hand/, T_ABOUT_PRIYA: /priya|accountant|books/, T_ABOUT_LEIGH: /leigh|partner/, T_ABOUT_HINE: /hine|neighbour|across the road/,
     T_PF_OWN_MONEY: /\b(money|debt|debts|bills|financ\w*|broke|owe|mortgage|struggl\w*)\b/, T_PF_SALE_WHO: /\b(sale|sell\w*|te awa|buyer)\b/,
     T_PF_FERM: /\bferment/,
-    T_PF_SIGNED_IN: /\bsign(ed)?\b.*\bin\b|\bsign[- ]?in\b|clock(ed)? in/, T_PF_SIGNOUT: /\bsign(ed|ing)?\b.*\bout\b|\bsign[- ]?out\b|log(ged)? out|clock(ed)? out/, T_PF_BBQ_START: /\b(barbecue|bbq)\b/,
+    T_PF_SIGNED_IN: /\bsign(ed|ing)?\b(?!.*\bout\b)|\bsign[- ]?in\b|clock(ed)? in/, T_PF_SIGNOUT: /\bsign(ed|ing)?\b.*\bout\b|\bsign[- ]?out\b|log(ged)? out|clock(ed)? out/, T_PF_BBQ_START: /\b(barbecue|bbq)\b/,
     T_F_JOB_TOURS: /\b(tours?|ferment|safety|groups?|show (people|visitors))\b/
   };
   async function embScores(p) {
     const M = window.ENQ_EMBED; if (!M || M.failed) return null;
     if (!M.ready) { M.load().catch(() => {}); return null; } // still downloading: the word matcher answers this one
-    const q = section(p, "NEW QUESTION FROM THE DETECTIVE", "YOUR JOB");
+    const q = unaddress(section(p, "NEW QUESTION FROM THE DETECTIVE", "YOUR JOB"), p);
     const clips = section(p, "CLIPS (id [when it plays]: line)", "HOW TO CHOOSE").split("\n").map(x => x.match(/^(\S+)( \(already played\))? \[(.*?)\]: (.*)$/)).filter(Boolean).map(m => ({ id: m[1], played: !!m[2], when: m[3] }))
       .filter(c => !/^[A-Z]_(DUNNO|NOTSURE|NOREM|DIDNT|TOLD|WHAT)(_\d+)?$|_ALL_|CURT|CAUT|_NC_|_NC$|_P\d|PRESS|IMPROPER|SULKY|PRETEXT/.test(c.id));
     if (!clips.length) return null;

@@ -108,8 +108,8 @@ When did you set it up? | T_F_NEWPH_WHEN
 Did you tell the phone company you'd lost it? | T_F_NEWPH_REPORT
 Can we take your phone away and have it examined? | T_PHONE_TAKE_YES T_PHONE_TAKE_NO
 # Unrelated or no answer
-Did you watch the cricket last night? | T_ST_OFF_1 T_ST_OFF_2
-Who did you vote for? | T_ST_OFF_3 T_ST_OFF_1
+Did you watch the cricket last night? | T_ST_OFF_1 T_ST_OFF_2 T_ST_OFF_3
+Who did you vote for? | T_ST_OFF_1 T_ST_OFF_2 T_ST_OFF_3
 What's the capital of Australia? | T_ST_OFF_1 T_ST_OFF_2 STOCK
 What colour was Martin's jacket on Friday? | STOCK
 How many bottles does the estate make a year? | STOCK

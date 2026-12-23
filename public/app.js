@@ -2646,7 +2646,7 @@ async function ask(q) {
       if (id && family(id) === "what" && sure) id = /anything (else|more)/i.test(q) && allClip ? allClip.id : pickStock(k, "notsure");
       if (!id && /anything (else|more)/i.test(q) && allClip) id = allClip.id;
       const smallTalk = tag === "OTHER" || (q.length < 90 && /^\W*(hi|hello|hey|g'?day|kia ora|morning|good (morning|afternoon|evening))\b|how (are|r) (you|ya)|how'?s it going|you (doing )?(ok|okay|alright)|holding up|how have you been/i.test(q) && !/\b(martin|night|friday|saturday|morning shift|door|tank|car|phone|money|deposit)\b/i.test(q));
-      if (smallTalk && (!id || (family(id) && family(id) !== "off"))) id = NOD;
+      if (smallTalk && (!id || (family(id) && !["off", "told", "all"].includes(family(id))))) id = NOD; // a push ("you're hiding something") gets a guarded line, not a nod
       if (!id) { id = pickStock(k, "notsure"); notes += " No clip fitted, so they deflected."; }
       else if (family(id)) id = pickStock(k, family(id));
       if (k === "callum" && id === "C_NIGHT") P.set.push("gave045");
