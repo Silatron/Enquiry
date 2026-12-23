@@ -34,7 +34,7 @@ Why is this handset completely wiped from before Saturday morning? | T_PHONE_RES
 !put TPHONE
 If you lost your old phone at the barbecue, how do telco records show the exact same IMEI on both Friday night and Saturday morning? | T_PHONE_IMEI
 You're lying straight to my face, aren't you? | T_P1
-Who else knew you were taking deposits? | GAP
-Why didn't you tell Callum you were going back out to see Martin? | GAP
-Did you shut the back camera down in March so nobody would see you? | GAP
+Who else knew you were taking deposits? | T_F_MONEY_WHO
+Why didn't you tell Callum you were going back out to see Martin? | T_F_RANG_CALLUM
+Did you shut the back camera down in March so nobody would see you? | T_CAMS
 Stop mucking me around, Tess—did you kill Martin? | T_DENY

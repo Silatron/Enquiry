@@ -84,13 +84,15 @@ tess: [
       ["T_F_MONEY_WHEN", "quiet", "when she started taking it", "July. It was only meant to be the once, to tide me over."],
       ["T_F_MONEY_WHY", "guarded", "why she took it or what it was for", "(shakes her head) I don't want to go into why. It was wrong. I know that."],
       ["T_F_MONEY_MARTIN", "quiet", "whether Martin knew or what he said about it", "He texted me on Friday night. He wanted it all out in the open on Monday, with Priya there."],
+      ["T_F_MONEY_WHO", "quiet", "who else knew she was taking the deposits", "Nobody. I do the events banking. Nobody else looks at it."],
       ["T_F_MONEY_BOOK", "guarded", "where the deposit book is", "It should be in Martin's desk drawer. That's where he keeps it.", { notShown: "TCAR" }] ] }
   ] },
   { id: "back", n: "Going back that night", pts: [
     { id: "tf_rang", t: "She rang Martin and he didn't answer", from: ["T_L3"], q: [
       ["T_F_RANG_TIME", "quiet", "what time she rang", "Twenty to twelve, about. It'll be on my phone.", { main: [3, 4] }],
       ["T_F_RANG_WHY", "quiet", "why she went back or rang", "I needed to talk to him about work. It couldn't wait till Monday.", { main: [3, 4] }],
-      ["T_F_RANG_WHERE", "quiet", "where she was when she rang", "Pulled over on the valley road, near the gate.", { main: [3, 4] }] ] },
+      ["T_F_RANG_WHERE", "quiet", "where she was when she rang", "Pulled over on the valley road, near the gate.", { main: [3, 4] }],
+      ["T_F_RANG_CALLUM", "quiet", "why she didn't tell Callum she was going back out", "He'd gone to bed. I thought I'd be back before he noticed.", { main: [3, 4] }] ] },
     { id: "tf_gate", t: "She sat at the gate for a bit", from: ["T_L3"], q: [
       ["T_F_GATE_LONG", "quiet", "how long she sat at the gate", "Ten minutes? I don't know. It felt like ages.", { main: [3, 3] }],
       ["T_F_GATE_SEE", "quiet", "what she could see from the gate", "Not much. It was dark. There was a light on down at the winery.", { main: [3, 4] }],

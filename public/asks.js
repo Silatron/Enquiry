@@ -4,6 +4,8 @@
    Written by hand. Add more wordings here when a test shows a question going to the wrong line. */
 window.ASKS = {
 tess: {
+  T_F_RANG_CALLUM: ["why didnt you tell callum you were going back out", "did callum know you went out", "why didnt you tell your husband", "did you tell callum where you were going", "does callum know you went back"],
+  T_F_MONEY_WHO: ["who else knew you were taking deposits", "who else knew about the money", "did anyone else know", "was anyone else in on it"],
   T_L4: ["the gate logged a car leaving at 00:08", "the gate shows you leaving at eight past twelve", "you went inside didnt you", "you were in there with him"],
   T_L3: ["jordy has his own code", "jordy has his own personal code", "jordy uses his own code", "code 11 is jordys", "why would jordy borrow your code", "jordy doesnt use your code"],
   T_L4_AGAIN: ["how was he fine if he died", "you said he was fine", "how was martin when you left", "was he alright when you left", "how is he fine if he died of co2"],
