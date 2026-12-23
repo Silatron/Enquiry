@@ -1,0 +1,4 @@
+# Steve's own play-test questions (iPhone, 23 Dec). Wrong picks he found, kept so they never come back.
+Did you have a sexual relationship with Martin? | T_PF_AFFAIR
+What's your phone number? | T_PF_CONTACT
+How do you communicate with Martin? | T_TEXT_MARTIN

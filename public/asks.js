@@ -4,6 +4,8 @@
    Written by hand. Add more wordings here when a test shows a question going to the wrong line. */
 window.ASKS = {
 tess: {
+  T_PF_CONTACT: ["whats your phone number", "whats your mobile number", "can i get your number", "whats your email address", "what are your contact details", "how can i contact you"],
+  T_PF_AFFAIR: ["did you have a sexual relationship with martin", "were you sleeping with martin", "were you having an affair with him", "were you and martin together", "was there anything romantic between you", "were you two seeing each other", "were you in a relationship with martin", "did you sleep with him"],
   T_F_ARG_WHAT: ["what were you arguing about", "what were you two arguing about", "what was the argument about", "what did you argue about"],
   T_F_BED_LATER: ["what time did you actually get to bed", "when did you actually go to bed", "what time did you really get to bed once you got home"],
   T_F_RANG_WHY: ["why did you drive back out there", "why did you go back", "why did you go back out to the estate", "why did you drive back that night", "what made you go back"],

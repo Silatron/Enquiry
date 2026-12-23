@@ -1707,7 +1707,8 @@ let queuedQ = null, queuedK = null, micAfter = false, queueT = null, queuedAt = 
 /* How long the line she's saying still has to run, if we can tell (ms), else null. */
 function lineLeft() {
   const m = clipEl; if (!m) return null;
-  if (m._src && m._src.buffer && m._t0) return m._t0 + m._src.buffer.duration * 1000 - Date.now();
+  // on the sound's own clock, which stops if the phone pauses the sound, so a paused line is never counted as over
+  if (m._src && m._src.buffer && m._ac0 != null && actx) return (m._ac0 + m._src.buffer.duration - actx.currentTime) * 1000;
   if (isFinite(m.duration) && m.duration > 0) return (m.duration - (m.currentTime || 0)) * 1000;
   return null;
 }
@@ -1716,8 +1717,16 @@ function lineLeft() {
 function voiceStuck() {
   if (!queuedAt) return false;
   const waited = Date.now() - queuedAt, left = lineLeft();
-  if (left != null) return left < -1500 && waited > 1500;
-  return waited > 15000;
+  if (left != null) {
+    // the sound's clock has run past the end of the line: its end just wasn't reported
+    if (left < -1500) return true;
+    // the phone has held the sound still for a long time and won't let it go on
+    const m = clipEl, held = m && ((m._src && actx && actx.state !== "running") || (!m._src && m.paused && !m.ended));
+    if (held) { m._heldSince = m._heldSince || Date.now(); return Date.now() - m._heldSince > 8000; }
+    if (m) m._heldSince = 0;
+    return false;
+  }
+  return waited > 20000;
 }
 const theirTurn = () => $("voice").value !== "off" && (isTalking || voiceBusy()); // with the voice off there is nothing to cut off
 function drainQueue() {
@@ -1903,7 +1912,7 @@ function playClip(file, fallback, plain) {
       const src = actx.createBufferSource(); src.buffer = buf; src.connect(actx.destination); m._src = src;
       src.onended = () => { if (clipEl === m && m._src === src) { m._src = null; dbg("line ended"); stopClip(); if (stage && stage.v.includes(m)) playIdle(); } };
       const pv = m.play(); if (pv && pv.catch) pv.catch(e => dbg("face refused " + (e && e.name)));
-      src.start(0); m._t0 = Date.now(); talking(true); dbg("line playing " + file.v.split("/").pop());
+      src.start(0); m._ac0 = actx.currentTime; talking(true); dbg("line playing " + file.v.split("/").pop());
     }).catch(e => { clearTimeout(slow); usePlain("decode " + (e && (e.message || e.name))); });
     return;
   }
@@ -1945,6 +1954,7 @@ const spokenPart = t => t.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim()
 let speakTok = 0;
 async function speak(text, id) {
   dbg("say " + (id || "(phone voice)"));
+  if (!/_UM_\d/.test(id || "")) clearTimeout(umT); // her answer is coming: no "um" after it starts
   const v = $("voice").value, p = C.PEOPLE[cur] || {}, tok = ++speakTok;
   stopClip();
   // on iPhones the sound only comes back a moment after the mic closes, so let it close first
@@ -2593,7 +2603,7 @@ async function ask(q) {
   clearTimeout(umT);
   if (hb.ums && $("voice").value !== "off" && Math.random() < ((P.pre >= 1 || (P.lay.main || 1) >= 2) ? hb.umNervous : hb.um)) {
     const u = hb.ums.filter(id => CLIP[k][id] && clipFile(k, id));
-    if (u.length) { const id = u[Math.floor(Math.random() * u.length)]; umT = setTimeout(() => { if (busy && cur === k) speak(CLIP[k][id].line, id); }, 250 + Math.random() * 450); }
+    if (u.length) { const id = u[Math.floor(Math.random() * u.length)]; umT = setTimeout(() => { if (busy && cur === k && !clipEl && !isTalking && !voiceBusy()) speak(CLIP[k][id].line, id); }, 250 + Math.random() * 300); } // never over her answer once it has started
   }
   let said = null, setId = "", goodQ = false, chainIds = [];
   try {

@@ -188,7 +188,7 @@
   // a few lines only make sense if the question says so in words: a flat denial needs the question to be about
   // killing or hurting him, the tours answer needs tours. Without this a close-sounding question can pull them in.
   const GATE = {
-    T_TEXT_MARTIN: /^(?!.*\bwho\b)/, T_ST_JOB: /^(?!.*\b(after|left|did you do)\b)/, T_ST_TEA_YES: /^(?!\s*(no|nah|nope)\b)(?!.*\b(no need|no thanks|no thank you|not for me|without|i'?m (fine|good|right|sweet)))/, T_ST_TEA_NO: /\b(no|nah|nope|not|without|fine|good|right|sweet|ok(ay)?|pass)\b/,
+    T_TEXT_MARTIN: /^(?!.*\b(who|sex\w*|affair|sleep\w*|romantic|seeing each other|together|intimate)\b)/, T_PF_AGE: /\b(how old|age|born|birthday|year)\b/, T_ST_JOB: /^(?!.*\b(after|left|did you do)\b)/, T_ST_TEA_YES: /^(?!\s*(no|nah|nope)\b)(?!.*\b(no need|no thanks|no thank you|not for me|without|i'?m (fine|good|right|sweet)))/, T_ST_TEA_NO: /\b(no|nah|nope|not|without|fine|good|right|sweet|ok(ay)?|pass)\b/,
     T_DENY: /^(?!.*\bwho\b).*\b(kill(ed)?|hurt|harm(ed)?|murder(ed)?|involved|responsible|did (it|this)|do (it|this)|to do with)\b/,
     T_PHONE_WITHDRAW: /(?!)/, // the game plays this itself
     T_ST_WHY: /^(?!\s*(who|what|where|when|which|why|how|did|do|does|was|were|is|are|could|would|can|will|have|has)\b)(?!.*\?\s*$)/,

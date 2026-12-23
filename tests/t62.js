@@ -38,7 +38,7 @@ const sysN=()=>[...doc.querySelectorAll(".sysline,.sys")].filter(x=>/will finish
 const q2=qs();E.talking(true);await E.ask("What time did you leave?");await wait(50);
 check("the waiting note says she's, not they're",sysN().some(x=>/finish what she's saying/.test(x.textContent)));
 await E.ask("Hello?");await wait(50);check("asking again while waiting doesn't add a second note",sysN().length===1);
-await wait(16500);check("if her line never reports its end, the question goes after 15 s anyway",qs()>q2&&!E.queuedQ);
+await wait(21500);check("if her line never reports its end, the question goes after 20 s anyway",qs()>q2&&!E.queuedQ);
 check("no page errors",!errs.length);if(errs.length)console.log(errs);
 console.log("ok",ok,"bad",bad);process.exit(0);
 })();
