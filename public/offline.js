@@ -76,9 +76,13 @@
   }
   // their own name said as a form of address ("How old are you, Tess?") isn't part of the question
   const NAMES = { T: "tess", N: "nadia", O: "owen", J: "jordy", C: "callum", H: "hine", P: "priya", L: "leigh", W: "wade", G: "grant", B: "ben" };
-  const unaddress = (q, p) => { const m = String(p).match(/\n([A-Z])_[A-Z0-9_]+( \(already played\))? \[/), name = m && NAMES[m[1]]; if (!name) return q.replace(LEADIN, "").replace(FULL, (m, ...g) => g.slice(0, 8).find(Boolean)).trim();
+  const unaddress = (q0, p) => { let q = lastAsk(q0); for (const [re, to] of MISHEARD) q = q.replace(re, to); const m = String(p).match(/\n([A-Z])_[A-Z0-9_]+( \(already played\))? \[/), name = m && NAMES[m[1]]; if (!name) return q.replace(LEADIN, "").replace(FULL, (m, ...g) => g.slice(0, 8).find(Boolean)).trim();
     return q.replace(new RegExp("(^|,\\s*)" + name + "\\s*(?=[,?.!]|$),?", "gi"), "$1").replace(/,\s*([?.!]|$)/, "$1").replace(LEADIN, "").replace(FULL, (m, ...g) => g.slice(0, 8).find(Boolean)).trim(); };
   // a lead-in ("Before we get into Friday, ...", "So, ...") isn't part of what's asked
+  // words a phone's speech-to-text often gets wrong for this case
+  const MISHEARD = [[/\bnad(ir|ya|iya|ea)\b/gi, "nadia"], [/\bjord(ie|i|ey|ee)\b/gi, "jordy"], [/\bfermenter\b/gi, "ferment"], [/\bpre[ -]?ya\b/gi, "priya"], [/\bhinny|hene\b/gi, "hine"], [/\bcolumn\b/gi, "callum"], [/\bbarbie\b/gi, "barbecue"]];
+  // a chatty run-up ("Fair enough, vintage sounds flat out. Who's at home?"): the question is the last sentence that asks one
+  const lastAsk = q => { const parts = String(q).split(/(?<=[.!])\s+/).map(x => x.trim()).filter(Boolean); if (parts.length < 2 || !/\?\s*$/.test(q)) return q; const a = parts.filter(x => /\?\s*$/.test(x)); return a.length === 1 && a[0].length > 12 ? a[0] : q; };
   // full names ("Nadia Kerr") read as the first name, the way she'd talk about them
   const FULL = /\b(martin) kale\b|\b(nadia) kerr\b|\b(jordy) mason\b|\b(owen) lisle\b|\b(priya) nair\b|\b(hine) walker\b|\b(leigh) morgan\b|\b(callum) haddon\b/gi;
   const LEADIN = /^\s*(before we (get|go|start|move) (in)?to [^,]*,|(just )?(quickly|briefly),|ok(ay)?,? so,?|so,|right,|now,|and so,?)\s*/i;
@@ -120,7 +124,7 @@
       const ws = askScores(q, extra), sc = emb ? Object.fromEntries(Object.keys(emb).map(k => [k, emb[k] + 0.3 * (ws[k] || 0)])) : ws; let bi = null, bv = 0;
       // "Did Nadia do it?" asks her to point at someone else, the same as a leading question does
       // a line about someone answers a question about them ("what's Nadia like?"), not one that only names them
-      const aboutQ = !/\b(when|what time|where|why|how come|what did|did (she|he|they|nadia|owen|jordy|priya|leigh|hine|callum) \w+|(nadia|owen|jordy|priya|leigh|hine|callum) (rang|called|said|told|left|went|did|was doing|had on)|(were|was) \w+ (and \w+ )?(there|at|around|in)|is \w+ (there|around))\b/.test(l) || /\b(how (well )?do you know|what do you know about|tell (me|us) (a bit |more )?about)\b/.test(l);
+      const aboutQ = !/\b(when|what time|where|why|how come|what did|did (she|he|they|nadia|owen|jordy|priya|leigh|hine|callum) \w+|(nadia|owen|jordy|priya|leigh|hine|callum) (rang|called|said|told|left|went|did|was doing|had on)|(were|was) \w+ (and \w+ )?(there|at|around|in)|is \w+ (there|around))\b/.test(l) || /\b(how well do you know|do you know (her|him|nadia|owen|jordy|priya|leigh|hine|callum)\b|what do you know about|tell (me|us) (a bit |more )?about)\b/.test(l);
       const earlyTalk = section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^DETECTIVE: /.test(x)).length < 3 || /\b(i'?m (a |the )?(detective|det|from the)|my name is)\b/.test(l);
       const pointsAway = /\b(nadia|owen|jordy|someone else|anyone else)\b/.test(l) && /\b(do(ne)? (it|this)|did (it|this)|kill\w*|hurt|responsible|involved|angry enough|behind)\b/.test(l);
       const ranked = [];
@@ -194,7 +198,7 @@
     const all = section(p, "CLIPS (id [when it plays]: line)", "HOW TO CHOOSE").split("\n").map(x => x.match(/^(\S+)( \(already played\))? \[(.*?)\]: (.*)$/)).filter(Boolean);
     const la = norm(lastA), lastId = la ? (all.find(m => m[2] && norm(m[4]) === la) || all.find(m => m[2] && la.length > 20 && norm(m[4]).startsWith(la.slice(0, 40))) || [])[1] : null;
     const after = new Set();
-    const isVague = t => { const x = String(t).toLowerCase(); return /^\s*and\b/.test(x) || (/\b(it|that|this|then|there|he|him|she|her|they|them|back|else)\b/.test(x) && toks(x).length <= 3); };
+    const isVague = t => { const x = String(t).toLowerCase(); return /^\s*and\b/.test(x) || toks(x).length <= 1 || (/\b(it|that|this|then|there|he|him|she|her|they|them|back|else)\b/.test(x) && toks(x).length <= 3); };
     const vague = isVague(q);
     let ctx = lastA;
     if (vague) { const dq = section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^DETECTIVE: /.test(x)).map(x => x.replace(/^DETECTIVE: /, "")).reverse().find(x => !isVague(x)); if (dq) ctx = dq + ". " + lastA; }
