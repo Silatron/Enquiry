@@ -2792,13 +2792,13 @@ async function ask(q) {
     if (k === "tess" && chosen === "T_PHONE_YES" && !(tg && chosen === tg.line)) { const add = /consent form|\bsign\b/i.test(q) ? "T_PHONE_SIGN" : /\b(withdraw|voluntar\w*|any ?time|change your mind|(do not|don't) have to)\b/i.test(q) ? "T_PHONE_CONSENT_OK" : null;
       if (add) { r = r && typeof r === "object" ? r : {}; r.also = [add].concat(Array.isArray(r.also) ? r.also : []); } }
     if (c.then && c.then[chosen] && !P.played.includes(c.then[chosen]) && needMet(k, c.then[chosen])) { r = r && typeof r === "object" ? r : {}; r.also = [c.then[chosen]].concat(Array.isArray(r.also) ? r.also : []); }
-    if (r && Array.isArray(r.also) && !(tg && chosen === tg.line) && !P.over && !P.paused && !/^NOD$|_ST_OFF|DUNNO|NOTSURE|NOREM|DIDNT|TOLD|WHAT_|_ALL_|_NC_|_P\d|IMPROPER|CAUT|CURT|PRETEXT/.test(chosen) && (/_ST_|^T_PHONE_YES$/.test(chosen) || !/_YES|_NO$|_NO_/.test(chosen))) {
+    if (r && Array.isArray(r.also) && !(tg && chosen === tg.line) && !P.over && !P.paused && !/^NOD$|_ST_OFF|DUNNO|NOTSURE|NOREM|DIDNT|TOLD|WHAT_|_ALL_|_NC_|_P\d|IMPROPER|CAUT|CURT|PRETEXT/.test(chosen) && (r.multi || /_ST_|^T_PHONE_YES$/.test(chosen) || !/_YES|_NO$|_NO_/.test(chosen))) {
       for (const a of r.also.slice(0, 6)) {
         const cl = CLIP[k][a]; if (chainIds.length >= 2) break; if (!cl || a === chosen || chainIds.includes(a) || NEVERPICK.test(a) || P.played.includes(a) || !needMet(k, a)) continue;
-        if (family(a) || c.ids.yes.includes(a) || c.ids.no.includes(a) || (c.up && c.up[a])) continue;
+        if (family(a) || (!r.multi && (c.ids.yes.includes(a) || c.ids.no.includes(a))) || (c.up && c.up[a])) continue;
         if (cl.on && !stated(k, cl.on) && !PT[k][cl.on].from.some(f => f === chosen || chainIds.includes(f))) continue;
         // after a full, long answer a tacked-on follow-up doesn't flow; only a plain answer to another part of the question gets its own line
-        if (CLIP[k][chosen].line.length >= 220 && cl.on) continue;
+        if (CLIP[k][chosen].line.length >= 220 && cl.on && !r.multi) continue;
         chainIds.push(a); P.played.push(a); markTwins(k, a); phoneHanded(k, a); if (cl.on) { P.probed = P.probed || []; P.probed.push(cl.on); }
         addPoints(k, a, qn, taint); P.hist.push({ t: "a", x: cl.line, k: a });
       }

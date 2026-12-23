@@ -14,7 +14,7 @@
   function tag(q, putN) {
     const s = q.trim(), l = s.toLowerCase(), qs = (s.match(/\?/g) || []).length;
     if (putN && /\?|what|how|explain|tell/.test(l)) return "EVIDENCE_PUT";
-    if (/\b(liar|lying|bullshit|you did it|you killed|i know you|stop lying|don't lie|we know you|come off it)\b/.test(l)) return "CHALLENGE_NO_EVIDENCE";
+    if (/\b(liar|lying|bullshit|you did it|you did this|you killed|you murdered|murderer|murderess|killer|it was you|you'?re the one who|i know you|stop lying|don't lie|we know you|come off it)\b/.test(l)) return "CHALLENGE_NO_EVIDENCE";
     if (qs >= 2) return "MULTIPLE";
     if (/^(hi|hello|kia ora|morning|good (morning|afternoon|evening))\b|^(i'?m|my name is) (detective|det)\b|^thanks?\b|^thank you\b/.test(l) && qs === 0) return "OTHER";
     if (/^\s*(tell|describe|explain|walk me|talk me|take me|show me|run me)\b|^\s*how\b|what happened|anything (else|more)|is there (anything|something)|^\s*(can|could|may) i\b|would you mind/.test(l)) return "OPEN_TEDS";
@@ -80,7 +80,9 @@
     return q.replace(new RegExp("(^|,\\s*)" + name + "\\s*(?=[,?.!]|$),?", "gi"), "$1").replace(/,\s*([?.!]|$)/, "$1").replace(LEADIN, "").replace(FULL, (m, ...g) => g.slice(0, 8).find(Boolean)).trim(); };
   // a lead-in ("Before we get into Friday, ...", "So, ...") isn't part of what's asked
   // words a phone's speech-to-text often gets wrong for this case
-  const MISHEARD = [[/\bnad(ir|ya|iya|ea)\b/gi, "nadia"], [/\bjord(ie|i|ey|ee)\b/gi, "jordy"], [/\bfermenter\b/gi, "ferment"], [/\bpre[ -]?ya\b/gi, "priya"], [/\bhinny|hene\b/gi, "hine"], [/\bcolumn\b/gi, "callum"], [/\bbarbie\b/gi, "barbecue"]];
+  const MISHEARD = [[/\bnad(ir|ya|iya|ea)\b/gi, "nadia"], [/\bjord(ie|i|ey|ee)\b/gi, "jordy"], [/\bfermenter\b/gi, "ferment"], [/\bpre[ -]?ya\b/gi, "priya"], [/\bhinny|hene\b/gi, "hine"], [/\bcolumn\b/gi, "callum"], [/\bbarbie\b/gi, "barbecue"],
+    // common typing slips (Steve, 23 Dec: "tell me abiout the ferment room")
+    [/\ba(bi|ob|bo|nb|vb)?out\b|\babuot\b|\babotu\b|\babut\b/gi, "about"], [/\bfer(m|n)e(n|m)t\b|\bferemnt\b|\bfermet\b/gi, "ferment"], [/\bmartn\b|\bmatrin\b|\bmarin\b/gi, "martin"], [/\btexted\b/gi, "texted"], [/\b(u)\b/gi, "you"], [/\bur\b/gi, "your"], [/\bwot\b/gi, "what"], [/\bwen\b/gi, "when"]];
   // a chatty run-up ("Fair enough, vintage sounds flat out. Who's at home?"): the question is the last sentence that asks one
   const lastAsk = q => { const parts = String(q).split(/(?<=[.!])\s+/).map(x => x.trim()).filter(Boolean); if (parts.length < 2 || !/\?\s*$/.test(q)) return q; const a = parts.filter(x => /\?\s*$/.test(x)); return a.length === 1 && a[0].length > 12 ? a[0] : q; };
   // full names ("Nadia Kerr") read as the first name, the way she'd talk about them
@@ -92,7 +94,9 @@
     const put = section(p, "evidence_put_this_turn:", "\n");
     const lastA = (section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^[A-Z]+: /.test(x) && !/^DETECTIVE: /.test(x)).pop() || "");
     // the offer of a drink is only answered near the start, and only once: a bare "yes" later is about something else
-    const teaGone = section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^DETECTIVE: /.test(x)).length > 4 || /^\S+_TEA_(YES|NO) \(already played\)/m.test(p);
+    // a short "yes please" or "no thanks" answers whatever she last offered (Steve, 23 Dec: "yes please" to her writing her number down got the tea line)
+    const offerTea = /get you a (tea|cuppa|coffee|drink)|cup of tea\?|tea or (anything|coffee)/i.test(lastA), offerNumber = /write my number/i.test(lastA);
+    const teaGone = section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^DETECTIVE: /.test(x)).length > 4 || /^\S+_TEA_(YES|NO) \(already played\)/m.test(p) || (!!lastA && !offerTea && !/\b(tea|coffee|cuppa|drink|water|milk|sugar|jug)\b/.test(l));
     const clips = section(p, "CLIPS (id [when it plays]: line)", "HOW TO CHOOSE").split("\n").map(x => x.match(/^(\S+)( \(already played\))? \[(.*?)\]: (.*)$/)).filter(Boolean).map(m => ({ id: m[1], played: !!m[2], when: m[3], line: m[4] }));
     const qt = toks(q); if (put && !/^0/.test(put)) qt.push(...toks(put));
     if (/^\s*when\b|what time/.test(l)) qt.push("time"); if (/^\s*where\b/.test(l)) qt.push("place");
@@ -139,7 +143,7 @@
       const putCodes = put && !/^0/.test(put) ? ((put.match(/\(([^)]*)\)/) || [])[1] || "").split(/,\s*/).filter(x => /^[A-Z]{2,}$/.test(x)) : [];
       const putHit = c => putCodes.some(cd => new RegExp("\\b" + cd + "\\b").test(c.when));
       const ranked = [];
-      for (const c of clips) { if (/^A leading question/i.test(c.when) && tagv !== "LEADING" && !(/_HELPS$/.test(c.id) && pointsAway)) continue; if (GATE[c.id] && !GATE[c.id].test(l) && !putHit(c)) continue; { const lb = c.when.match(/layer (\d) breaks/i); if (layNow && lb && +lb[1] !== layNow && !(+lb[1] === layNow + 1 && putHit(c))) continue; } // her story only breaks one step at a time if (/_TEA_(YES|NO)$/.test(c.id) && teaGone) continue;
+      for (const c of clips) { if (/^A leading question/i.test(c.when) && tagv !== "LEADING" && !(/_HELPS$/.test(c.id) && pointsAway)) continue; if (GATE[c.id] && !GATE[c.id].test(l) && !putHit(c)) continue; if (/_TEA_(YES|NO)$/.test(c.id) && teaGone) continue; { const lb = c.when.match(/layer (\d) breaks/i); if (layNow && lb && +lb[1] !== layNow && !(+lb[1] === layNow + 1 && putHit(c))) continue; } // her story only breaks one step at a time if (/_TEA_(YES|NO)$/.test(c.id) && teaGone) continue;
         // a statement ("I think you wiped your phone") doesn't ask a follow-up's question, so follow-ups only answer it on a written wording
         if (statement && /^Follow-up on/.test(c.when) && (ws[c.id] || 0) < 0.6) continue;
         if (pointsAway && /_ABOUT_/.test(c.id)) continue;
@@ -156,10 +160,16 @@
     // things she has no way of knowing (Martin's PIN, the sale price, other people's evenings away from the estate): an honest "I don't know", not a nearby line
     if (id && (OUTSIDE.test(l) || (/\b(leigh|wade|grant|ben)\b/.test(l) && /\b(what time|when|did|was|were|had|has)\b/.test(l))) && !((ws[id] || 0) >= 0.6)) id = (clips.find(c => /_DUNNO_/.test(c.id) && !c.played) || clips.find(c => /_DUNNO_/.test(c.id)) || {}).id || id; }
     // a bare "yes" or "okay" once the small talk is over isn't a question: she just waits for the next one
-    if (teaGone && /^\s*(yes|yeah|yep|yup|ok(ay)?|right|sure|cool|mm+|uh[- ]?huh|go on|alright)\W*$/.test(l)) id = "NOD";
+    const shortYes = /^\s*(yes|yeah|yep|yup|ok(ay)?|right|sure|cool|mm+|uh[- ]?huh|go on|alright|please|cheers|thanks|thank you|if you (could|don'?t mind)|that'?d be (great|good|lovely|handy)|that would be (great|good|lovely|handy))\b[\w\s,'.!]{0,24}$/.test(l) && !/\?\s*$/.test(q) && !/\b(no|nah|nope)\b/.test(l);
+    const shortNo = /^\s*(no|nah|nope|i'?m (good|fine|right|ok(ay)?|sweet))\b[\w\s,'.!]{0,24}$/.test(l) && !/\?\s*$/.test(q);
+    if (offerNumber && shortYes) id = (clips.find(c => /_PF_CONTACT_GIVE$/.test(c.id)) || {}).id || "NOD";
+    else if (offerNumber && shortNo) id = "NOD";
+    else if (teaGone && /^\s*(yes|yeah|yep|yup|ok(ay)?|right|sure|cool|mm+|uh[- ]?huh|go on|alright)\W*$/.test(l)) id = "NOD";
     if (/They were cautioned last turn/.test(p) && /understand|go on|carry on|continue|ok to|happy to/.test(l)) id = (clips.find(c => /CAUT_PROC/.test(c.id)) || {}).id || id;
     const pickU = re => (clips.find(c => re.test(c.id) && !c.played) || clips.find(c => re.test(c.id)) || {}).id;
     if (/\b(catch you (later|soon)|see you (later|soon|round)|give you a (yell|call|ring|bell|buzz)|that'?ll do (us|me)?|that'?s all for (now|today)|we'?ll be in touch|i'?ll be in touch|thanks for your time|cheers for (that|your time))\b/.test(l) && !/\?\s*$/.test(q)) id = pickU(/_ST_THANKS$/) || id;
+    else if (/\b(did|were|was|have|are|do) (you|u|ya) (two )?(ever )?(fuck\w*|shag\w*|bang\w*|screw\w*|root\w*|bonk\w*|sleep\w* with|slept with|hook\w* up with|get it on with|do it with)\b/.test(l) || /\b(fuck\w*|shag\w*|bang\w*|screw\w*|root\w*|bonk\w*) (martin|him|your boss)\b/.test(l)) id = pickU(/_PF_AFFAIR$/) || id; // crude affair question (Steve, 23 Dec: "did you fuck martin")
+    else if (/\b(sorry (to hear|for your loss|about (martin|what happened|everything))|(my|our) condolences|sorry he'?s gone|sorry about your (boss|friend))\b/.test(l) && !/\?\s*$/.test(q)) id = pickU(/_ST_CONDOL$/) || pickU(/_ST_GOON$/) || id; // "I'm sorry to hear about Martin": she takes it, not a fact line
     else if (/\b(rugby|cricket|league|warriors|wahs|all blacks|black caps|silver ferns|netball|footy|super rugby|weather|brisk|chilly|freezing|rain(ing|y)?|sunny|nice day|vote[ds]?|election|holiday plans|christmas plans|church|religio\w*|pray\w*|salary|wages?|(how much|what) do (they|you) (actually )?(pay|earn)\w*|mug|locally made|movies?|films?|tv shows?)\b/.test(l) && !/\b(martin|friday|saturday|night|barbecue|bbq|winery|estate|ferment|phone|car|bed|callum|biscuit|dog|gate|home|tank|co2|police)\b/.test(l) || /\bfavou?rite\b/.test(l) && !/\b(martin|friday|night|ferment|tank|barbecue|bbq)\b/.test(l) && !/evidence_put_this_turn: [1-9]/.test(p)) id = pickU(/_ST_OFF_/) || id;
     if (/anything (else|more)|is there (anything|something)/.test(l) && !/\bif anything\b|\b(need|want|have) anything (else|more)\b/.test(l) && !(best && /^Follow-up on/.test(best.when) && bs >= 2)) id = (clips.find(c => /_ALL_/.test(c.id) && !c.played) || clips.find(c => /_ALL_/.test(c.id)) || {}).id || id;
     if (!id && statement) {
@@ -189,15 +199,15 @@
   // killing or hurting him, the tours answer needs tours. Without this a close-sounding question can pull them in.
   const GATE = {
     T_WHO_ISSUES: /\b(who|anyone|anybody|someone|any ?one|enem\w*|grudge|martin and nadia|nadia and martin|between them|did they get on|get on with each other)\b/,
-    T_TEXT_MARTIN: /^(?!.*\b(who|sex\w*|affair|sleep\w*|romantic|seeing each other|together|intimate)\b)/, T_PF_AGE: /\b(how old|age|born|birthday|year)\b/, T_ST_JOB: /^(?!.*\b(after|left|did you do)\b)/, T_ST_TEA_YES: /^(?!\s*(no|nah|nope)\b)(?!.*\b(no need|no thanks|no thank you|not for me|without|i'?m (fine|good|right|sweet)))/, T_ST_TEA_NO: /\b(no|nah|nope|not|without|fine|good|right|sweet|ok(ay)?|pass)\b/,
+    T_PF_CONTACT_GIVE: /^\b$/, T_PF_PANEL: /^(?!.*\b(what('?s| is| was)|tell me|give me|read me)\b.*\bcode\b)/, T_PF_PANEL_ASK: /\b(what('?s| is| was)|tell me|give me|read me|say)\b.*\bcode\b/, T_PF_AFFAIR: /^(?!.*\bthe fuck\b).*\b(affair|sleep\w*|slept|sex\w*|fuck\w*|shag\w*|bang\w*|screw\w*|root\w*|bonk\w*|romantic\w*|seeing (each other|him)|together|relationship|involved|hook\w*|intimate|feelings|in love|love)\b/, T_PF_GUESTLIST: /\b(list|everyone|everybody|who (was|were)|people|guests?|names|present|there|attend\w*)\b/, T_ST_OTHERQ: /^\b$/, T_TEXT_MARTIN: /^(?!.*\b(who|sex\w*|affair|sleep\w*|romantic|seeing each other|together|intimate|sorry|condolences|when|last)\b)/, T_PF_AGE: /\b(how old|age|born|birthday|year)\b/, T_ST_JOB: /^(?!.*\b(after|left|did you do)\b)/, T_ST_TEA_YES: /^(?!\s*(no|nah|nope)\b)(?!.*\b(no need|no thanks|no thank you|not for me|without|i'?m (fine|good|right|sweet)))/, T_ST_TEA_NO: /\b(no|nah|nope|not|without|fine|good|right|sweet|ok(ay)?|pass)\b/,
     T_DENY: /^(?!.*\bwho\b).*\b(kill(ed)?|hurt|harm(ed)?|murder(ed)?|involved|responsible|did (it|this)|do (it|this)|to do with)\b/,
     T_PHONE_WITHDRAW: /(?!)/, // the game plays this itself
     T_ST_WHY: /^(?!\s*(who|what|where|when|which|why|how|did|do|does|was|were|is|are|could|would|can|will|have|has)\b)(?!.*\?\s*$)/,
     T_ABOUT_NADIA: /nadia|winemaker/, T_ABOUT_OWEN: /owen|nephew/, T_ABOUT_JORDY: /jordy|cellar hand/, T_ABOUT_PRIYA: /priya|accountant|(does|do|keeps?) the books|bookkeep/, T_ABOUT_LEIGH: /leigh|partner/, T_ABOUT_HINE: /hine|neighbour|across the road/,
     T_PF_OWN_MONEY: /\b(money|debt|debts|bills|financ\w*|broke|owe|mortgage|struggl\w*)\b/, T_PF_SALE_WHO: /\b(sale|sell\w*|te awa|buyer)\b/,
-    T_PF_FERM: /\bferment/, T_MONEY_1: /\b(money|account|deposits?|bank\w*|company|ashby events)\b/,
+    T_PF_FERM: /\bferment\b(?=.*\b(go|goes|went|gone|been|were you|was you|in there|enter\w*|inside|step\w*|set foot|near)\b)|\b(go|goes|went|gone|been|were you|was you|in there|enter\w*|inside|step\w*|set foot|near)\b.*\bferment/, T_MONEY_1: /\b(money|account|deposits?|bank\w*|company|ashby events)\b/,
     T_PANEL: /\b(fans?|panel|extract\w*)\b|(turn|switch)(ed|ing)? (it |them |the \w+ )?off/, T_DOG_1: /\b(out|night|late|friday|went|left|wander\w*|walk\w*|let)\b/,
-    T_PF_SIGNED_IN: /\bsign(ed|ing)?\b(?!.*\bout\b)|\bsign[- ]?in\b|clock(ed)? in/, T_PF_SIGNOUT: /\bsign(ed|ing)?\b.*\bout\b|\bsign[- ]?out\b|log(ged)? out|clock(ed)? out/, T_PF_BBQ_START: /^(?!.*\b(walk|talk|take|run) (me|us) through\b)(?=.*\b(what time|when|start\w*|arriv\w*|turn\w* up|kick\w* off|roll\w* in|get there|got there)\b).*\b(everyone|people|roll\w* in|barbecue|bbq|staff do|the do|party|function|turn(ing|ed)? up|arriv\w*|kick(ed)? off)\b/,
+    T_PF_SIGNED_IN: /\bsign(ed|ing)?\b(?!.*\bout\b)|\bsign[- ]?in\b|clock(ed)? in|swipe(d)? in|\bswipe\b/, T_PF_SIGNOUT: /\bsign(ed|ing)?\b.*\bout\b|\bsign[- ]?out\b|log(ged)? out|clock(ed)? out/, T_PF_BBQ_START: /^(?!.*\b((walk|talk|take|run) (me|us) through|swipe\w*|sign(ed)? in|clock(ed)? in)\b)(?=.*\b(what time|when|start\w*|arriv\w*|turn\w* up|kick\w* off|roll\w* in|get there|got there)\b).*\b(everyone|people|roll\w* in|barbecue|bbq|staff do|the do|party|function|turn(ing|ed)? up|arriv\w*|kick(ed)? off)\b/,
     T_F_JOB_TOURS: /\b(tours?|ferment|safety|groups?|show (people|visitors))\b/
   };
   async function embScores(p) {
@@ -227,10 +237,34 @@
       if (sc) for (const k of after) if (k in sc && k !== lastId) sc[k] += vague ? 0.2 : 0.1;
       window.ENQ_LASTEMB = sc; return sc; } catch (e) { return null; }
   }
+  // "what car do you drive? did you swipe in?" or "where were you, and who was with you?" -> two parts; a recap then one question stays whole
+  const QW = "(what|what's|whats|when|where|who|whose|why|how|which|did|do|does|were|was|are|is|have|has|had|can|could|would|will)";
+  const Q1 = new RegExp("^(\\w+,\\s*)?(ok(ay)?,?\\s*|right,?\\s*|and\\s+)?" + QW + "\\b", "i"), Q2 = new RegExp("^(and |also |plus |oh,? )?" + QW + "\\b", "i");
+  function splitTwo(q) {
+    const s = String(q || "").trim(); let m = s.match(/^(.{6,}?\?)\s*(\S.{4,})$/);
+    if (!(m && Q1.test(m[1]) && Q2.test(m[2]))) { m = s.match(new RegExp("^(.{8,}?)(?:,\\s*and\\s+(?:also\\s+)?|\\s+and\\s+(?:also\\s+)?|,\\s+)(" + QW + "\\b.{4,})$", "i")); if (!(m && Q1.test(m[1]) && /\b(you|your|he|she|they|it|martin|there)\b/i.test(m[2]))) return null; }
+    const a = m[1].trim(), b = m[2].trim().replace(/^(and|also|plus|oh,?)\s+/i, "");
+    if (a.split(/\s+/).length < 3 || b.split(/\s+/).length < 2) return null;
+    return [a, b];
+  }
   const sample = { json: async p => {
     p = String(p).replace("\n[[cache]]\n", "\n");
     if (p.indexOf("You tag one detective question") === 0) return tagJSON(p);
-    if (p.indexOf("You choose which pre-recorded clip") === 0) return pickJSON(p, await embScores(p));
+    if (p.indexOf("You choose which pre-recorded clip") === 0) {
+      // two questions in one go (Steve, 23 Dec: "what vehicle do you drive? did you swipe in when you arrived?" only got the car):
+      // pick for each part, play both back to back, or answer the one she can and ask what the other was
+      const parts = splitTwo(section(p, "NEW QUESTION FROM THE DETECTIVE", "YOUR JOB"));
+      if (!parts) return pickJSON(p, await embScores(p));
+      const withQ = q => p.replace(/(NEW QUESTION FROM THE DETECTIVE\n)[\s\S]*?(\n+YOUR JOB)/, (m, a, b) => a + q + b);
+      const p1 = withQ(parts[0]), p2 = withQ(parts[1].split(/\s+/).length < 4 ? parts[0].replace(/\?\s*$/, "") + ", " + parts[1] : parts[1]);
+      const r1 = pickJSON(p1, await embScores(p1)), r2 = pickJSON(p2, await embScores(p2));
+      const real = id => !!id && !/^NOD$|DUNNO|NOTSURE|NOREM|DIDNT|TOLD|WHAT_|_ALL_|_OFF_|_NC_|CURT|_PHONE_(YES|NO|SIGN)|_CONSENT|_TEA_|_ST_(GOON|THANKS|WHY|CONDOL)/.test(id);
+      const other = (section(p, "CLIPS (id [when it plays]: line)", "HOW TO CHOOSE").match(/^(\S+_ST_OTHERQ)\b/m) || [])[1];
+      if (real(r1.set_id) && real(r2.set_id)) { if (r2.set_id !== r1.set_id) { r1.also = [r2.set_id]; r1.multi = true; } return r1; }
+      if (real(r1.set_id)) { if (other) { r1.also = [other]; r1.multi = true; } return r1; }
+      if (real(r2.set_id)) { if (other) { r2.also = [other]; r2.multi = true; } return r2; }
+      return pickJSON(p, await embScores(p));
+    }
     if (p.indexOf("A detective in an investigation game typed a request") === 0) return requestJSON(p);
     throw new Error("offline mode can't answer this prompt");
   } };

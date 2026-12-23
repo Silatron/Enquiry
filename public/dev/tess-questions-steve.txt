@@ -2,3 +2,11 @@
 Did you have a sexual relationship with Martin? | T_PF_AFFAIR
 What's your phone number? | T_PF_CONTACT
 How do you communicate with Martin? | T_TEXT_MARTIN
+no thanks, im sorry to hear about Martin | T_ST_CONDOL
+I'm so sorry for your loss. | T_ST_CONDOL
+tell me abiout the ferment room | T_PF_FERM_ABOUT
+when was the last time you text or called Martin | T_F_DAY_TEXT
+did you fuck martin | T_PF_AFFAIR
+how can i get a full list of who was prersent? | T_PF_GUESTLIST
+what is the code for the alarm? | T_PF_PANEL_ASK
+murderer | T_P1
