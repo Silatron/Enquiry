@@ -76,7 +76,7 @@
   }
   // their own name said as a form of address ("How old are you, Tess?") isn't part of the question
   const NAMES = { T: "tess", N: "nadia", O: "owen", J: "jordy", C: "callum", H: "hine", P: "priya", L: "leigh", W: "wade", G: "grant", B: "ben" };
-  const unaddress = (q0, p) => { let q = lastAsk(q0); for (const [re, to] of MISHEARD) q = q.replace(re, to); const m = String(p).match(/\n([A-Z])_[A-Z0-9_]+( \(already played\))? \[/), name = m && NAMES[m[1]]; if (!name) return q.replace(LEADIN, "").replace(FULL, (m, ...g) => g.slice(0, 8).find(Boolean)).trim();
+  const unaddress = (q0, p) => { let q = /evidence_put_this_turn: [1-9]/.test(String(p)) ? q0 : lastAsk(q0); /* with evidence, the sentences before the question are what is put to her */ for (const [re, to] of MISHEARD) q = q.replace(re, to); const m = String(p).match(/\n([A-Z])_[A-Z0-9_]+( \(already played\))? \[/), name = m && NAMES[m[1]]; if (!name) return q.replace(LEADIN, "").replace(FULL, (m, ...g) => g.slice(0, 8).find(Boolean)).trim();
     return q.replace(new RegExp("(^|,\\s*)" + name + "\\s*(?=[,?.!]|$),?", "gi"), "$1").replace(/,\s*([?.!]|$)/, "$1").replace(LEADIN, "").replace(FULL, (m, ...g) => g.slice(0, 8).find(Boolean)).trim(); };
   // a lead-in ("Before we get into Friday, ...", "So, ...") isn't part of what's asked
   // words a phone's speech-to-text often gets wrong for this case
@@ -137,8 +137,9 @@
         m = w.match(/layers? (\d) (?:to|and) (\d)/i); if (m) return layNow >= +m[1] && layNow <= +m[2];
         m = w.match(/(?:at|before|,) layer (\d)\b/i); if (m) return /before/i.test(m[0]) ? layNow < +m[1] : +m[1] === layNow; return false; };
       const putCodes = put && !/^0/.test(put) ? ((put.match(/\(([^)]*)\)/) || [])[1] || "").split(/,\s*/).filter(x => /^[A-Z]{2,}$/.test(x)) : [];
+      const putHit = c => putCodes.some(cd => new RegExp("\\b" + cd + "\\b").test(c.when));
       const ranked = [];
-      for (const c of clips) { if (/^A leading question/i.test(c.when) && tagv !== "LEADING" && !(/_HELPS$/.test(c.id) && pointsAway)) continue; if (GATE[c.id] && !GATE[c.id].test(l)) continue; if (/_TEA_(YES|NO)$/.test(c.id) && teaGone) continue;
+      for (const c of clips) { if (/^A leading question/i.test(c.when) && tagv !== "LEADING" && !(/_HELPS$/.test(c.id) && pointsAway)) continue; if (GATE[c.id] && !GATE[c.id].test(l) && !putHit(c)) continue; if (/_TEA_(YES|NO)$/.test(c.id) && teaGone) continue;
         // a statement ("I think you wiped your phone") doesn't ask a follow-up's question, so follow-ups only answer it on a written wording
         if (statement && /^Follow-up on/.test(c.when) && (ws[c.id] || 0) < 0.6) continue;
         if (pointsAway && /_ABOUT_/.test(c.id)) continue;
