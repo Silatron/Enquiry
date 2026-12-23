@@ -76,8 +76,10 @@
   }
   // their own name said as a form of address ("How old are you, Tess?") isn't part of the question
   const NAMES = { T: "tess", N: "nadia", O: "owen", J: "jordy", C: "callum", H: "hine", P: "priya", L: "leigh", W: "wade", G: "grant", B: "ben" };
-  const unaddress = (q, p) => { const m = String(p).match(/\n([A-Z])_[A-Z0-9_]+( \(already played\))? \[/), name = m && NAMES[m[1]]; if (!name) return q;
-    return q.replace(new RegExp("(^|,\\s*)" + name + "\\s*(?=[,?.!]|$),?", "gi"), "$1").replace(/,\s*([?.!]|$)/, "$1").trim(); };
+  const unaddress = (q, p) => { const m = String(p).match(/\n([A-Z])_[A-Z0-9_]+( \(already played\))? \[/), name = m && NAMES[m[1]]; if (!name) return q.replace(LEADIN, "").trim();
+    return q.replace(new RegExp("(^|,\\s*)" + name + "\\s*(?=[,?.!]|$),?", "gi"), "$1").replace(/,\s*([?.!]|$)/, "$1").replace(LEADIN, "").trim(); };
+  // a lead-in ("Before we get into Friday, ...", "So, ...") isn't part of what's asked
+  const LEADIN = /^\s*(before we (get|go|start|move) (in)?to [^,]*,|(just )?(quickly|briefly),|ok(ay)?,? so,?|so,|right,|now,|and so,?)\s*/i;
   function pickJSON(p, emb) {
     const q = unaddress(section(p, "NEW QUESTION FROM THE DETECTIVE", "YOUR JOB"), p), l = q.toLowerCase();
     const tagv = (section(p, "turn_classification:", "\n") || "").trim();
@@ -88,7 +90,7 @@
     const clips = section(p, "CLIPS (id [when it plays]: line)", "HOW TO CHOOSE").split("\n").map(x => x.match(/^(\S+)( \(already played\))? \[(.*?)\]: (.*)$/)).filter(Boolean).map(m => ({ id: m[1], played: !!m[2], when: m[3], line: m[4] }));
     const qt = toks(q); if (put && !/^0/.test(put)) qt.push(...toks(put));
     if (/^\s*when\b|what time/.test(l)) qt.push("time"); if (/^\s*where\b/.test(l)) qt.push("place");
-    const detailRe = /\bwhat (colou?r|size|brand|make|model|number)\b|\bwearing\b|\bhow (many|tall|heavy|big)\b/, detail = detailRe.test(l);
+    const detailRe = /\bwhat (colou?r|size|brand|make|model|number|shoes|clothes|shirt)\b|\b(wearing|had on|dressed in)\b|\bhow (many|tall|heavy|big)\b/, detail = detailRe.test(l);
     // a remark or accusation rather than a question
     const statement = !/\?\s*$/.test(q) && !/^\s*(who|what|where|when|which|why|how|whose|did|do|does|was|were|is|are|have|has|had|can|could|would|will|should|tell|describe|explain|walk|talk|take|run|show|go on|and|please|sign|give|hand|let|have a|sit|look|come)\b/.test(l);
     const qset = new Set(qt), again = /again|go over|repeat|from the (start|top)|once more/.test(l);
@@ -115,12 +117,18 @@
       // with the meaning model: its closeness, nudged by the word match so exact wordings still count
       const ws = askScores(q, extra), sc = emb ? Object.fromEntries(Object.keys(emb).map(k => [k, emb[k] + 0.3 * (ws[k] || 0)])) : ws; let bi = null, bv = 0;
       // "Did Nadia do it?" asks her to point at someone else, the same as a leading question does
+      // a line about someone answers a question about them ("what's Nadia like?"), not one that only names them
+      const aboutQ = /\b(who('?s| is| was| does| do)|what do you (think|make) of|what'?s the (deal|go) with|what('?s| is| was) (she|he|\w+) like|like to work with|tell (me|us) (a bit |more )?about|what about|(do|did) you know|know (her|him)|story with|describe|get (on|along)|what (does|did) \w+ do|how (well )?do you know|how long has)\b|^\s*(and )?\w+\??\s*$/.test(l);
+      const earlyTalk = section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^DETECTIVE: /.test(x)).length < 3 || /\b(i'?m (a |the )?(detective|det|from the)|my name is)\b/.test(l);
       const pointsAway = /\b(nadia|owen|jordy|someone else|anyone else)\b/.test(l) && /\b(do(ne)? (it|this)|did (it|this)|kill\w*|hurt|responsible|involved|angry enough|behind)\b/.test(l);
       const ranked = [];
       for (const c of clips) { if (/^A leading question/i.test(c.when) && tagv !== "LEADING" && !(/_HELPS$/.test(c.id) && pointsAway)) continue; if (GATE[c.id] && !GATE[c.id].test(l)) continue; if (/_TEA_(YES|NO)$/.test(c.id) && teaGone) continue;
         // a statement ("I think you wiped your phone") doesn't ask a follow-up's question, so follow-ups only answer it on a written wording
         if (statement && /^Follow-up on/.test(c.when) && (ws[c.id] || 0) < 0.6) continue;
         if (pointsAway && /_ABOUT_/.test(c.id)) continue;
+        if (/_ABOUT_/.test(c.id) && !aboutQ) continue;
+        if (EVID_ONLY.test(c.id) && !(put && !/^0/.test(put))) continue;
+        if (/_ST_THANKS$/.test(c.id) && earlyTalk) continue;
         const v = (sc[c.id] || 0) - (c.played && !again ? 0.1 : 0) + (GATE[c.id] && sc[c.id] ? 0.1 : 0) + (pointsAway && /_HELPS$/.test(c.id) ? 0.15 : 0); ranked.push([c.id, v]); if (v > bv) { bv = v; bi = c.id; } } // a line whose key words the question uses gets a small lift
       ranked.sort((a, b) => b[1] - a[1]); window.ENQ_LASTPICK = ranked.slice(0, 3).map(([k, v]) => k + " " + v.toFixed(2)).join(", ");
       // a weak match is worse than an honest "I'm not sure": below the bar she gives a stock answer instead
@@ -131,7 +139,10 @@
     // a bare "yes" or "okay" once the small talk is over isn't a question: she just waits for the next one
     if (teaGone && /^\s*(yes|yeah|yep|yup|ok(ay)?|right|sure|cool|mm+|uh[- ]?huh|go on|alright)\W*$/.test(l)) id = "NOD";
     if (/They were cautioned last turn/.test(p) && /understand|go on|carry on|continue|ok to|happy to/.test(l)) id = (clips.find(c => /CAUT_PROC/.test(c.id)) || {}).id || id;
-    if (/anything (else|more)|is there (anything|something)/.test(l) && !(best && /^Follow-up on/.test(best.when) && bs >= 2)) id = (clips.find(c => /_ALL_/.test(c.id) && !c.played) || clips.find(c => /_ALL_/.test(c.id)) || {}).id || id;
+    const pickU = re => (clips.find(c => re.test(c.id) && !c.played) || clips.find(c => re.test(c.id)) || {}).id;
+    if (/\b(catch you (later|soon)|see you (later|soon|round)|give you a (yell|call|ring|bell|buzz)|that'?ll do (us|me)?|that'?s all for (now|today)|we'?ll be in touch|i'?ll be in touch|thanks for your time|cheers for (that|your time))\b/.test(l) && !/\?\s*$/.test(q)) id = pickU(/_ST_THANKS$/) || id;
+    else if (/\b(rugby|cricket|league|warriors|wahs|all blacks|black caps|silver ferns|netball|footy|super rugby|weather|brisk|chilly|freezing|raining|sunny|nice day|vote[ds]?|election|holiday plans|christmas plans|favourite (food|movie|band|wine|colour))\b/.test(l) && !/\b(martin|friday|saturday|night|barbecue|bbq|winery|estate|ferment|phone|car)\b/.test(l)) id = pickU(/_ST_OFF_/) || id;
+    if (/anything (else|more)|is there (anything|something)/.test(l) && !/\bif anything\b/.test(l) && !(best && /^Follow-up on/.test(best.when) && bs >= 2)) id = (clips.find(c => /_ALL_/.test(c.id) && !c.played) || clips.find(c => /_ALL_/.test(c.id)) || {}).id || id;
     if (!id && statement) {
       // pushed without a question: a guarded line, or "what do you mean?"
       const pick = re => (clips.find(c => re.test(c.id) && !c.played) || clips.find(c => re.test(c.id)) || {}).id;
@@ -152,17 +163,18 @@
     return { ids, vague: qt.size < 2 };
   }
   // the meaning model, when it has loaded: scores each line offered by closeness in meaning to the question
-  const EMB_MIN = 0.52, EMB_STATEMENT = 0.6;
+  const EMB_MIN = 0.52, EMB_STATEMENT = 0.6, EVID_ONLY = /^[A-Z]_(DOG_1|L2|BOOK_1|PM)$/;
   // a few lines only make sense if the question says so in words: a flat denial needs the question to be about
   // killing or hurting him, the tours answer needs tours. Without this a close-sounding question can pull them in.
   const GATE = {
     T_DENY: /\b(kill(ed)?|hurt|harm(ed)?|murder(ed)?|involved|responsible|did (it|this)|do (it|this)|to do with)\b/,
     T_PHONE_WITHDRAW: /(?!)/, // the game plays this itself
     T_ST_WHY: /^(?!\s*(who|what|where|when|which|why|how|did|do|does|was|were|is|are|could|would|can|will|have|has)\b)(?!.*\?\s*$)/,
-    T_ABOUT_NADIA: /nadia|winemaker/, T_ABOUT_OWEN: /owen|nephew/, T_ABOUT_JORDY: /jordy|cellar hand/, T_ABOUT_PRIYA: /priya|accountant|books/, T_ABOUT_LEIGH: /leigh|partner/, T_ABOUT_HINE: /hine|neighbour|across the road/,
+    T_ABOUT_NADIA: /nadia|winemaker/, T_ABOUT_OWEN: /owen|nephew/, T_ABOUT_JORDY: /jordy|cellar hand/, T_ABOUT_PRIYA: /priya|accountant|(does|do|keeps?) the books|bookkeep/, T_ABOUT_LEIGH: /leigh|partner/, T_ABOUT_HINE: /hine|neighbour|across the road/,
     T_PF_OWN_MONEY: /\b(money|debt|debts|bills|financ\w*|broke|owe|mortgage|struggl\w*)\b/, T_PF_SALE_WHO: /\b(sale|sell\w*|te awa|buyer)\b/,
     T_PF_FERM: /\bferment/,
-    T_PF_SIGNED_IN: /\bsign(ed|ing)?\b(?!.*\bout\b)|\bsign[- ]?in\b|clock(ed)? in/, T_PF_SIGNOUT: /\bsign(ed|ing)?\b.*\bout\b|\bsign[- ]?out\b|log(ged)? out|clock(ed)? out/, T_PF_BBQ_START: /\b(barbecue|bbq)\b/,
+    T_PANEL: /\b(fans?|panel|extract\w*)\b|(turn|switch)(ed|ing)? (it |them |the \w+ )?off/, T_DOG_1: /\b(out|night|late|friday|went|left|wander\w*|walk\w*|let)\b/,
+    T_PF_SIGNED_IN: /\bsign(ed|ing)?\b(?!.*\bout\b)|\bsign[- ]?in\b|clock(ed)? in/, T_PF_SIGNOUT: /\bsign(ed|ing)?\b.*\bout\b|\bsign[- ]?out\b|log(ged)? out|clock(ed)? out/, T_PF_BBQ_START: /\b(barbecue|bbq|staff do|the do|party|function|turn(ing|ed)? up|arriv\w*|kick(ed)? off)\b/,
     T_F_JOB_TOURS: /\b(tours?|ferment|safety|groups?|show (people|visitors))\b/
   };
   async function embScores(p) {
