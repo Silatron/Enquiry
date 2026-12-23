@@ -122,7 +122,7 @@ tess: {
   T_F_BED_TIME: ["what time did you go to bed", "when did you go to sleep", "when did you go to bed"],
   T_F_DOG_TIME: ["when did you let the dog out", "what time did you let biscuit out", "what time did you supposedly let biscuit out"],
   T_F_DOG_WHERE: ["where did you find the dog", "where was biscuit", "where did biscuit go", "where exactly did you find her"],
-  T_CAMS: ["are there cameras at the winery", "does the winery have cctv", "tell me about the cameras", "does the back camera work", "is the camera recording", "where are the cameras"],
+  T_CAMS: ["are there cameras at the winery", "does the winery have cctv", "tell me about the cameras", "does the back camera work", "is the camera recording", "where are the cameras", "did you shut the back camera down", "why is the back camera not working", "the back camera has been out since march", "what happened to the rear camera", "did you turn the camera off"],
   T_STEER_N: ["who might have wanted to hurt martin", "did martin have any enemies", "did anyone have a problem with martin", "who would want to harm him", "has anyone fallen out with martin"],
   T_STEER_O: ["was owen around that night", "does owen have money problems", "is owen short of money", "is owen in any trouble", "did owen owe martin money"],
   T_HELPS: ["was owen there that night", "do you think owen did it", "could it have been owen", "was nadia angry enough to do something", "did nadia do it", "do you think nadia did it", "do you think it was owen", "could owen have done it", "do you reckon owen was hanging around", "was owen hanging around that night"],
