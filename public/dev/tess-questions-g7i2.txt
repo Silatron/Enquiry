@@ -34,5 +34,5 @@ Martin texted you at 21:58 on Friday telling you to bring the deposit book on Mo
 When did you first start moving those deposits across? | T_F_MONEY_WHEN
 How were you moving them from the bookings into your company account? | T_F_MONEY_HOW
 You said earlier you didn't know how the deposit book got in your boot. Want to try again? | T_BOOK_2
-Wait—how about the back camera on the loading door? Why's that been out since March? | GAP
+Wait—how about the back camera on the loading door? Why's that been out since March? | T_CAMS T_F_CAMS_WHEN
 Stop mucking about, Tess—did you kill him? | T_DENY

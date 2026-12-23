@@ -18,6 +18,19 @@ window.PHONES = {
       { id: "camera", n: "Camera", icon: "📷", colour: "#444", stub: ["The camera opens to a dark lens. Nothing to see."] },
       { id: "maps", n: "Maps", icon: "🗺️", colour: "#34a853", stub: ["Recent", "No recent places"] },
       { id: "store", n: "App Market", icon: "🛍️", colour: "#1e88e5", stub: ["Updates", "All apps are up to date"] },
+      { id: "snapz", n: "Snapz", icon: "👻", colour: "#f5c518", tabs: ["Chats"], empty: "No chats", feed: [
+        { who: "Kirsty", t: "Sent you a snap · Opened", at: "Sat 11:06" },
+        { who: "Jordy", t: "Chat · Opened", at: "Sat 09:14" } ],
+        foot: "Snaps and chats disappear once they're opened. Signed in on this phone Saturday at 07:12." },
+      { id: "loopr", n: "Loopr", icon: "🎬", colour: "#111", tabs: ["For you", "Watch history"], empty: "No videos watched", feed: [
+        { who: "Watch history", t: "9 videos: dogs, recipes, a wedding dance", at: "Sat 21:05" } ],
+        foot: "Signed in on this phone Saturday at 07:15. Earlier history is saved to the account, not the phone." },
+      { id: "facepage", n: "Facepage", icon: "👥", colour: "#3b5ccc", tabs: ["Feed", "Notifications", "Market"], empty: "Nothing in your feed yet", feed: [
+        { who: "Ashby Community Noticeboard", t: "Anyone know why there are police cars up at Kale Estate? Hope everyone's ok. · 63 comments", at: "Sat 10:12" },
+        { who: "Notifications", t: "11 friends posted about Martin Kale", at: "Sat 13:40" },
+        { who: "Sophie Henderson", t: "Counting down to the big day! 💍 · tagged Kale Estate", at: "Sat 14:02" },
+        { who: "Market · Saved", t: "Marquee fairy lights, 20 m string · $120 · Ashby", at: "Sat 16:50" } ],
+        foot: "Signed in on this phone Saturday at 07:20. You haven't posted since signing in." },
       { id: "music", n: "Tunes", icon: "🎵", colour: "#e91e63", stub: ["Library", "No music on this phone"] },
       { id: "settings", n: "Settings", icon: "⚙️", colour: "#6b7280" }
     ],
@@ -67,7 +80,8 @@ window.PHONES = {
       ["IMEI", "35 209611 482713 4"],
       ["Last reset", "Erase all content and settings, Saturday 12 December, 06:52"],
       ["Cloud account", "t.haddon (signed in)"],
-      ["Cloud backup", "On. Last backup: Saturday 12 December, 02:00"]
+      ["Cloud backup", "On. Last backup: Saturday 12 December, 02:00"],
+      ["Location history", "Off"]
     ]
   },
 
@@ -86,6 +100,20 @@ window.PHONES = {
       { id: "camera", n: "Camera", icon: "📷", colour: "#444", stub: ["The camera opens to a dark lens. Nothing to see."] },
       { id: "maps", n: "Maps", icon: "🗺️", colour: "#34a853", stub: ["Recent", "Kale Estate", "Ashby supermarket"] },
       { id: "store", n: "App Market", icon: "🛍️", colour: "#1e88e5", stub: ["Updates", "All apps are up to date"] },
+      { id: "snapz", n: "Snapz", icon: "👻", colour: "#f5c518", tabs: ["Chats", "Map"], empty: "No chats", feed: [
+        { who: "Kale Estate crew", t: "You sent a video: Martin's speech 🎤 · Opened by 4", at: "Fri 20:34" },
+        { who: "Kirsty", t: "Sent you a snap · Opened", at: "Fri 18:22" },
+        { who: "Callum", t: "Chat · Opened", at: "Fri 17:05" },
+        { who: "Map", t: "Ghost mode is on. Friends can't see your location.", at: "" } ],
+        foot: "Snaps and chats disappear once they're opened. The backup keeps the list of chats, not what was in them." },
+      { id: "loopr", n: "Loopr", icon: "🎬", colour: "#111", tabs: ["For you", "Watch history"], empty: "No videos watched", feed: [
+        { who: "Watch history", t: "11 videos: dogs, recipes, home renovation", at: "Fri 22:44 to 23:09" },
+        { who: "Watch history", t: "4 videos: wedding table settings", at: "Thu 21:30" } ] },
+      { id: "facepage", n: "Facepage", icon: "👥", colour: "#3b5ccc", tabs: ["Feed", "Your posts", "Market"], empty: "Nothing in your feed yet", feed: [
+        { who: "Your post", t: "Last pick done! 🍇 Team barbecue tonight at the cellar door · 23 likes", at: "Fri 17:48" },
+        { who: "Kale Estate", t: "Vintage is in. Thank you to our amazing crew! 🍷 · 41 likes", at: "Fri 12:30" },
+        { who: "Market · Saved", t: "Marquee fairy lights, 20 m string · $120 · Ashby", at: "Thu 21:52" },
+        { who: "Ashby Events Ltd (page)", t: "Page you manage · No posts yet", at: "" } ] },
       { id: "music", n: "Tunes", icon: "🎵", colour: "#e91e63", stub: ["Library", "Recently played: Summer Mix"] },
       { id: "settings", n: "Settings", icon: "⚙️", colour: "#6b7280" }
     ],
@@ -151,7 +179,8 @@ window.PHONES = {
     settings: [
       ["Phone name", "Tess's phone"],
       ["Restored by", "Digital forensics unit, from the cloud backup of Saturday 12 December, 02:00"],
-      ["Cloud account", "t.haddon"]
+      ["Cloud account", "t.haddon (Nimbus)"],
+      ["Location history", "On. Saved to your Nimbus account"]
     ]
   }
 };

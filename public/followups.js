@@ -21,7 +21,7 @@ tess: [
       ["T_F_JORDY_HOW", "calm", "how she knows he left", "I heard his motorbike go down the drive. You can't miss it."] ] },
     { id: "tf_tidy", t: "She helped tidy up", from: ["T_BBQ", "T_FR_FRIDAY", "T_FR_BBQ", "T_PF_WHO_BBQ", "T_PF_BBQ_START"], q: [
       ["T_F_TIDY", "calm", "what tidying up involved or who helped", "Stacking chairs, bins, putting the leftover food in the chiller. Mostly me by the end."] ] },
-    { id: "tf_left", t: "She left about ten past ten", from: ["T_BBQ", "T_L1", "T_FR_FRIDAY"], q: [
+    { id: "tf_left", t: "She left about ten past ten", from: ["T_BBQ", "T_L1", "T_FR_FRIDAY", "T_FR_BBQ", "T_F_TIDY"], q: [
       ["T_F_LEFT_HOW", "calm", "how she knows it was ten past ten", "I looked at the clock on the dash as I pulled out. Ten past, or just about."],
       ["T_F_LEFT_MARTIN", "guarded", "where Martin was or what he was doing when she left", "He'd gone up to the house by then. I locked the cellar door and went."],
       ["T_F_LEFT_ROUTE", "calm", "which way she drove", "Down the valley road, same as always. Twenty-five minutes or so."],
@@ -59,7 +59,7 @@ tess: [
       ["T_F_ME_DOG", "warm", "about Biscuit the dog", "(small smile) She's a spaniel cross. Sleeps most of the day now. She doesn't go far."] ] },
     { id: "tf_text", t: "Keeps expecting a text from Martin", from: ["T_ST_DAY", "T_TEXT_MARTIN"], q: [
       ["T_F_DAY_TEXT", "guarded", "when Martin last texted her, or what about", "(glances at her phone) Friday night. Just work stuff. I can't believe that's the last one.", { main: [1, 2] }] ] },
-    { id: "tf_wed", t: "Has the Henderson wedding coming up", from: ["T_TAN_WED", "T_SIL_L1", "T_F_LASTWORK_WHAT", "T_FR_JOB"], q: [
+    { id: "tf_wed", t: "Has the Henderson wedding coming up", from: ["T_TAN_WED", "T_SIL_L1", "T_F_LASTWORK_WHAT", "T_FR_JOB", "T_ST_JOB", "T_F_JOB_WHAT"], q: [
       ["T_F_WED_WHAT", "warm", "about the Henderson wedding", "Two hundred guests, a marquee on the top lawn. Biggest one we've ever done. I've been planning it since March."] ] },
     { id: "tf_there", t: "Thinks someone should have been with Martin", from: ["T_ST_WHY"], q: [
       ["T_F_WHY_THERE", "quiet", "why she said someone should have been there", "He was always down there on his own at night in vintage. We used to tell him off about it."] ] }
@@ -92,7 +92,8 @@ tess: [
       ["T_F_RANG_TIME", "quiet", "what time she rang", "Twenty to twelve, about. It'll be on my phone.", { main: [3, 4] }],
       ["T_F_RANG_WHY", "quiet", "why she went back or rang", "I needed to talk to him about work. It couldn't wait till Monday.", { main: [3, 4] }],
       ["T_F_RANG_WHERE", "quiet", "where she was when she rang", "Pulled over on the valley road, near the gate.", { main: [3, 4] }],
-      ["T_F_RANG_CALLUM", "quiet", "why she didn't tell Callum she was going back out", "He'd gone to bed. I thought I'd be back before he noticed.", { main: [3, 4] }] ] },
+      ["T_F_RANG_CALLUM", "quiet", "why she didn't tell Callum she was going back out", "He'd gone to bed. I thought I'd be back before he noticed.", { main: [3, 4] }],
+      ["T_F_RANG_DOGLIE", "quiet", "why she told Callum she'd let Biscuit out", "(looks down) I didn't want him knowing I'd gone back out there.", { main: [3, 4] }] ] },
     { id: "tf_gate", t: "She sat at the gate for a bit", from: ["T_L3"], q: [
       ["T_F_GATE_LONG", "quiet", "how long she sat at the gate", "Ten minutes? I don't know. It felt like ages.", { main: [3, 3] }],
       ["T_F_GATE_SEE", "quiet", "what she could see from the gate", "Not much. It was dark. There was a light on down at the winery.", { main: [3, 4] }],

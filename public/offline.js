@@ -139,7 +139,7 @@
       const putCodes = put && !/^0/.test(put) ? ((put.match(/\(([^)]*)\)/) || [])[1] || "").split(/,\s*/).filter(x => /^[A-Z]{2,}$/.test(x)) : [];
       const putHit = c => putCodes.some(cd => new RegExp("\\b" + cd + "\\b").test(c.when));
       const ranked = [];
-      for (const c of clips) { if (/^A leading question/i.test(c.when) && tagv !== "LEADING" && !(/_HELPS$/.test(c.id) && pointsAway)) continue; if (GATE[c.id] && !GATE[c.id].test(l) && !putHit(c)) continue; if (/_TEA_(YES|NO)$/.test(c.id) && teaGone) continue;
+      for (const c of clips) { if (/^A leading question/i.test(c.when) && tagv !== "LEADING" && !(/_HELPS$/.test(c.id) && pointsAway)) continue; if (GATE[c.id] && !GATE[c.id].test(l) && !putHit(c)) continue; { const lb = c.when.match(/layer (\d) breaks/i); if (layNow && lb && +lb[1] !== layNow) continue; } // her story only breaks one step at a time if (/_TEA_(YES|NO)$/.test(c.id) && teaGone) continue;
         // a statement ("I think you wiped your phone") doesn't ask a follow-up's question, so follow-ups only answer it on a written wording
         if (statement && /^Follow-up on/.test(c.when) && (ws[c.id] || 0) < 0.6) continue;
         if (pointsAway && /_ABOUT_/.test(c.id)) continue;
@@ -161,7 +161,7 @@
     const pickU = re => (clips.find(c => re.test(c.id) && !c.played) || clips.find(c => re.test(c.id)) || {}).id;
     if (/\b(catch you (later|soon)|see you (later|soon|round)|give you a (yell|call|ring|bell|buzz)|that'?ll do (us|me)?|that'?s all for (now|today)|we'?ll be in touch|i'?ll be in touch|thanks for your time|cheers for (that|your time))\b/.test(l) && !/\?\s*$/.test(q)) id = pickU(/_ST_THANKS$/) || id;
     else if (/\b(rugby|cricket|league|warriors|wahs|all blacks|black caps|silver ferns|netball|footy|super rugby|weather|brisk|chilly|freezing|rain(ing|y)?|sunny|nice day|vote[ds]?|election|holiday plans|christmas plans|church|religio\w*|pray\w*|salary|wages?|(how much|what) do (they|you) (actually )?(pay|earn)\w*|mug|locally made|movies?|films?|tv shows?)\b/.test(l) && !/\b(martin|friday|saturday|night|barbecue|bbq|winery|estate|ferment|phone|car|bed|callum|biscuit|dog|gate|home|tank|co2|police)\b/.test(l) || /\bfavou?rite\b/.test(l) && !/\b(martin|friday|night|ferment|tank|barbecue|bbq)\b/.test(l) && !/evidence_put_this_turn: [1-9]/.test(p)) id = pickU(/_ST_OFF_/) || id;
-    if (/anything (else|more)|is there (anything|something)/.test(l) && !/\bif anything\b/.test(l) && !(best && /^Follow-up on/.test(best.when) && bs >= 2)) id = (clips.find(c => /_ALL_/.test(c.id) && !c.played) || clips.find(c => /_ALL_/.test(c.id)) || {}).id || id;
+    if (/anything (else|more)|is there (anything|something)/.test(l) && !/\bif anything\b|\b(need|want|have) anything (else|more)\b/.test(l) && !(best && /^Follow-up on/.test(best.when) && bs >= 2)) id = (clips.find(c => /_ALL_/.test(c.id) && !c.played) || clips.find(c => /_ALL_/.test(c.id)) || {}).id || id;
     if (!id && statement) {
       // pushed without a question: a guarded line, or "what do you mean?"
       const pick = re => (clips.find(c => re.test(c.id) && !c.played) || clips.find(c => re.test(c.id)) || {}).id;
@@ -196,7 +196,7 @@
     T_PF_OWN_MONEY: /\b(money|debt|debts|bills|financ\w*|broke|owe|mortgage|struggl\w*)\b/, T_PF_SALE_WHO: /\b(sale|sell\w*|te awa|buyer)\b/,
     T_PF_FERM: /\bferment/, T_MONEY_1: /\b(money|account|deposits?|bank\w*|company|ashby events)\b/,
     T_PANEL: /\b(fans?|panel|extract\w*)\b|(turn|switch)(ed|ing)? (it |them |the \w+ )?off/, T_DOG_1: /\b(out|night|late|friday|went|left|wander\w*|walk\w*|let)\b/,
-    T_PF_SIGNED_IN: /\bsign(ed|ing)?\b(?!.*\bout\b)|\bsign[- ]?in\b|clock(ed)? in/, T_PF_SIGNOUT: /\bsign(ed|ing)?\b.*\bout\b|\bsign[- ]?out\b|log(ged)? out|clock(ed)? out/, T_PF_BBQ_START: /\b(barbecue|bbq|staff do|the do|party|function|turn(ing|ed)? up|arriv\w*|kick(ed)? off)\b/,
+    T_PF_SIGNED_IN: /\bsign(ed|ing)?\b(?!.*\bout\b)|\bsign[- ]?in\b|clock(ed)? in/, T_PF_SIGNOUT: /\bsign(ed|ing)?\b.*\bout\b|\bsign[- ]?out\b|log(ged)? out|clock(ed)? out/, T_PF_BBQ_START: /^(?!.*\b(walk|talk|take|run) (me|us) through\b).*\b(barbecue|bbq|staff do|the do|party|function|turn(ing|ed)? up|arriv\w*|kick(ed)? off)\b/,
     T_F_JOB_TOURS: /\b(tours?|ferment|safety|groups?|show (people|visitors))\b/
   };
   async function embScores(p) {

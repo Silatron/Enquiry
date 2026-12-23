@@ -144,6 +144,27 @@ KALE ESTATE - TRADING ACCOUNT, money in, July to February (bank statement, other
 MARTIN KALE - PERSONAL ACCOUNTS: nothing unusual. 3 Oct: his NZ$450,000 life policy changed to make Leigh Morgan the only beneficiary.`, brief: "Estate bank and booking records: 22 event bookings since July with the deposit each client was quoted, and the money that came into the estate's trading account over the same months. Martin's personal accounts: on 3 October he made Leigh Morgan the only beneficiary of his NZ$450,000 life policy.", tl: [T("Oct 3", "Martin makes Leigh the only beneficiary of his NZ$450,000 life policy")] },
   TPHONE: { n: "Tess's phone records", src: "Phone company", text: "Tess Haddon's phone, Thursday to Saturday. Handset IMEI 35 209611 482713 4 on every call and data session in that time.\nFri 23:35 to 00:12: on the valley cell tower.\nFri 23:38: outbound call to Martin, not answered.\nSat 08:31: incoming call from Nadia Kerr, 3 minutes (same handset).", brief: "Your phone records: on the valley cell tower 23:35 to 00:12, a call to Martin at 23:38, and the same handset (IMEI 35 209611 482713 4) used from Thursday through to Saturday.", tl: [T("Fri 23:35", "Tess's phone on the valley tower until 00:12"), T("Fri 23:38", "Tess's phone calls Martin")] },
   TNOW: { n: "Tess's phone (handed over in interview)", src: "Looked through in the interview, with her agreement", text: "Tess handed you her phone. Look through it before you give it back.", brief: "Tess let you look through her phone (IMEI 35 209611 482713 4). It was factory reset at 06:52 on Saturday, so it holds nothing from before then; its settings show a cloud backup from Saturday 02:00.", tl: [T("Sat 06:52", "Tess's phone is factory reset")] },
+  TLOC: { n: "Tess's cloud account: location history", src: "Nimbus (cloud account provider), under a production order", text: `NIMBUS ACCOUNT EXPORT - account t.haddon - Location history, Fri 17:00 to Sat 09:00
+Points come from the phone. Accuracy is how far the real spot could be from the point. Gaps are times the phone saved nothing.
+
+Fri 17:00 to 22:04   Work (Kale Estate)                          within 15 m
+Fri 22:05            Leaving Work, driving                       within 40 m
+Fri 22:12            Valley Road, by the service station, driving toward Ashby   within 60 m
+Fri 22:31            Home (Ashby)                                 within 10 m
+Fri 22:31 to 23:14   Home (Ashby)                                 within 10 m
+Fri 23:15            Leaving Home, driving                        within 30 m
+Fri 23:34            Valley Road, by the service station, driving toward Kale Estate   within 60 m
+Fri 23:38            Valley Road, about 400 m before the Kale Estate gate, not moving   within 35 m
+Fri 23:41            Kale Estate gate                             within 30 m
+Fri 23:44            Kale Estate, behind the winery buildings     within 25 m
+Fri 23:47            Kale Estate, winery buildings                within 20 m
+Fri 23:52 to 23:57   No data
+Fri 23:58            Kale Estate, office end of the winery        within 25 m
+Sat 00:06            Kale Estate, behind the winery buildings     within 30 m
+Sat 00:08            Kale Estate gate, driving                    within 40 m
+Sat 00:15            Valley Road, by the service station, driving toward Ashby   within 60 m
+Sat 00:34 to 06:51   Home (Ashby)                                 within 10 m
+Sat 06:52            Last point from this phone. Location history turned off.`, brief: "Your cloud account's location history: home from 22:31, out again at 23:15, past the service station at 23:34, the estate gate at 23:41, at the winery buildings from 23:44 to 00:06, back out the gate at 00:08 and home at 00:34.", tl: [T("Fri 23:15", "Tess's phone leaves home (location history)"), T("Fri 23:44", "Tess's phone at the winery buildings until 00:06 (location history)"), T("Sat 00:34", "Tess's phone back home (location history)")] },
   TDL: { n: "Tess's phone: restored backup", src: "Digital forensics unit, from her phone and its cloud backup", text: `The digital forensics unit restored Tess Haddon's phone from her cloud backup of Saturday 02:00, from before it was factory reset at 06:52. Look through it.`, brief: "Your restored phone backup (wiped Sat 06:52): Martin's 21:58 text about the deposit book and Monday, your 22:03 plea to talk that night, his 22:05 'No. Monday.', your unanswered call to him at 23:38, and a banking app with an Ashby Events Ltd account.", tl: [T("Fri 21:58", "Martin texts Tess: bring the deposit book Monday 8am"), T("Fri 22:03", "Tess texts Martin: please can we talk tonight"), T("Fri 22:05", "Martin: No. Monday.")] },
   OPHONE: { n: "Owen's phone records", src: "Phone company", text: "Owen Lisle's phone: on the Ashby town tower from 22:50 onward.", brief: "Owen's phone on the town tower from 22:50 onward.", tl: [T("Fri 22:50", "Owen's phone on the town tower from now on")] },
   JPHONE: { n: "Jordy's phone", src: "Phone download, with Jordy Mason's signed consent", text: `Texts with Martin, word for word:
@@ -268,6 +289,7 @@ const ENQ = [
   { id: "OPHONE", n: "Phone records: Owen", h: 3, d: 24, ap: "phone", who: "owen" },
   { id: "JPHONE", n: "Jordy's phone download", h: 2, d: 5, who: "jordy" },
   { id: "TDL", n: "Tess's phone: seize it and restore her cloud backup", h: 4, d: 30, ap: "device", who: "tess" },
+  { id: "TLOC", n: "Cloud account export: Tess's location history", h: 2, d: 36, ap: "phone", who: "tess" },
   { id: "NPHONE", n: "Phone records: Nadia", h: 3, d: 24, ap: "phone", who: "nadia" },
   { id: "TCAR", n: "Vehicle exam: Tess's hatchback", h: 2, d: 10, ap: "car", who: "tess" },
   { id: "OCAR", n: "Vehicle exam: Owen's sedan", h: 2, d: 10, ap: "car", who: "owen" },
@@ -295,7 +317,7 @@ const GROUNDS = {
     grant: ["MPHONE"]
   },
   car: {
-    tess: ["GATE", "HINE", "CB_HINE", "CB_OWEN", "OSAW", "CLIGHT", "TL3", "TLIGHT", "TADMIT", "SERVO"],
+    tess: ["GATE", "HINE", "CB_HINE", "CB_OWEN", "OSAW", "CLIGHT", "TL3", "TLIGHT", "TADMIT", "SERVO", "TLOC"],
     owen: ["GATE", "MPHONE", "OTHEFT", "OL2"],
     nadia: ["NLEFT", "NCODES", "CB_NADIA", "PCODES", "PANEL"]
   },
@@ -412,7 +434,7 @@ const TEAMS = [
   { id: "scene", n: "Scene and forensic team", does: "Scene exam, post-mortem, lab tests, vehicle exams", types: ["lab", "forensic", "vehicle"], ids: ["PM"] },
   { id: "area", n: "Area enquiry team", does: "Door-knocks and canvassing", types: ["knock"] },
   { id: "cctv", n: "CCTV team", does: "Finding and viewing camera footage", types: ["cam"] },
-  { id: "phone", n: "Phone and tech team", does: "Phone records, downloads, system logs", types: ["phonerec", "download", "logs"] },
+  { id: "phone", n: "Phone and tech team", does: "Phone records, downloads, online accounts, system logs", types: ["phonerec", "download", "cloud", "logs"] },
   { id: "finance", n: "Financial team", does: "Bank and company records", types: ["finance"] },
   { id: "search", n: "Search team", does: "Search warrants", types: ["search"] },
   { id: "intel", n: "Intel desk", does: "Records checks, Crime Stoppers, calls from the public", types: ["check"] }
@@ -424,7 +446,7 @@ const PARTS = [
   { id: "notacc", n: "How he died", q: "What shows how Martin died, and that it wasn't an accident?", src: [["PM"], ["PANEL"]], fail: "Nothing here proves this wasn't an accident." },
   { id: "time", n: "When it happened", q: "What narrows down when it happened?", src: [["PANEL"], ["TABLET", "MPHONE", "JPHONE", "WCAM"]], fail: "Your time window is only the post-mortem's. Narrow it." },
   { id: "who", n: "How it was done", q: "How was it done, and who had the means to do it that way?", src: [["PANEL"], ["NCODES", "CB_NADIA", "PCODES"]], fail: "You haven't shown how it was done, or who could have done it that way." },
-  { id: "present", acc: 1, n: "{who} had the opportunity", q: "What puts {who} there at the time?", src: [["GATE"], ["MPHONE", "TPHONE", "SERVO", "HINE", "CB_HINE", "TCAR", "OSAW", "CB_OWEN", "CLIGHT", "TLIGHT", "WCAR"]], fail: "Nothing independent puts your suspect there at the time." },
+  { id: "present", acc: 1, n: "{who} had the opportunity", q: "What puts {who} there at the time?", src: [["GATE", "TLOC"], ["MPHONE", "TPHONE", "SERVO", "HINE", "CB_HINE", "TCAR", "OSAW", "CB_OWEN", "CLIGHT", "TLIGHT", "WCAR", "TLOC"]], fail: "Nothing independent puts your suspect there at the time." },
   { id: "inside", acc: 1, n: "{who} linked to the act", q: "What links {who} to the act itself, not just the place?", src: [["PRINT", "TCAR+TADMIT"], ["THOME", "TCAR", "TADMIT"]], fail: "Being on the property isn't the same as doing it." },
   { id: "motive", acc: 1, n: "Motive", q: "Why would {who} do it?", src: [["COMPANY", "TMONEY", "CLIENTS"], ["MPHONE", "TCAR", "MCAR"]], fail: "Why would they?" },
   { id: "intent", acc: 1, opt: "Optional, needed for murder.", n: "Intent", q: "What shows {who} meant Martin to die, or knew he would?", src: [["PEG", "CB_JORDY", "THOME+PANEL"]], fail: "" },
@@ -671,7 +693,7 @@ Nobody saw the shove, the panel or the peg. Characters know only their own brief
 // Real contradictions, checked only at the debrief. Never shown during play.
 const CLASHES = [
   { a: ["TMKNEW"], b: ["MPHONE", "MCAR", "CLIENTS", "COMPANY", "PRIYA", "CB_PRIYA"], n: "Tess said Martin knew about the events account, but on Friday night he told her to bring the deposit book to a meeting with the accountant, and the clients' money went to her own company." },
-  { a: ["TL1"], b: ["GATE", "HINE", "CB_HINE", "SERVO", "CALLUM", "TPHONE", "MPHONE"], n: "Tess said she drove home and went to bed, but the gate, the cameras, the phones, Hine and Callum put her back at the estate around midnight." },
+  { a: ["TL1"], b: ["GATE", "HINE", "CB_HINE", "SERVO", "CALLUM", "TPHONE", "MPHONE", "TLOC"], n: "Tess said she drove home and went to bed, but the gate, the cameras, the phones, Hine and Callum put her back at the estate around midnight." },
   { a: ["TNEWPH"], b: ["TPHONE"], n: "Tess said she lost her old phone at the barbecue and set up a new one on Saturday, but the phone records show the same handset (same IMEI) on Friday night and Saturday morning." },
   { a: ["TL2"], b: ["BARS"], n: "Tess said Jordy used her gate code, but the bar cameras have Jordy in town all night." },
   { a: ["OL1"], b: ["GATE", "SERVO", "SHED", "OCAR", "OTHEFT"], n: "Owen said he was home gaming all night, but his code opened the gate at 22:10 and the Reserve turned up in his boot." },

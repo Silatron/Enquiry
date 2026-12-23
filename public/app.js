@@ -681,6 +681,13 @@ function openPhone(id) {
         for (const ac of ph.bank.accounts) { const r = el("button", "ph-row"); r.type = "button"; r.append(el("strong", null, ac.n), el("span", "ph-at", ac.bal));
           r.onclick = () => { seen("bank:" + ac.n); scr.replaceChildren(); scr.append(top(ac.n, () => openApp(a))); scr.append(el("div", "ph-bal", ac.bal));
             const l2 = el("div", "ph-list"); for (const [d, t, amt] of ac.tx) { const x = el("div", "ph-row"); x.append(el("span", null, t), el("span", "ph-at" + (amt[0] === "+" ? " ph-in" : ""), amt), el("span", "ph-sub", d)); l2.append(x); } scr.append(l2); }; list.append(r); }
+      } else if (a.feed) {
+        // social apps: a list of posts, chats or videos, each with who, what and when
+        if (a.tabs) { const tb = el("div", "ph-tabs"); for (const t of a.tabs) tb.append(el("span", "ph-tab", t)); list.append(tb); }
+        const fs = a.feed.filter(x => !ph.live || !x.at || phoneShows(x.at));
+        if (!fs.length) list.append(el("p", "ph-empty", a.empty || "Nothing here yet"));
+        for (const f of fs) { const r = el("div", "ph-row"); r.append(el("strong", null, f.who), el("span", "ph-sub", f.t), el("span", "ph-at", f.at || "")); list.append(r); }
+        if (a.foot) list.append(el("p", "ph-empty", a.foot));
       } else if (a.stub) {
         for (const t of a.stub) list.append(el("div", "ph-row", t));
       } else if (a.id === "settings") {
@@ -1121,6 +1128,7 @@ const RTYPES = [
   { id: "logs", n: "System or device logs", h: 1, d: 6, ph: "Which system or device, and what period?", c: ["GATE", "PANEL", "PCODES"] },
   { id: "phonerec", n: "Phone records", h: 3, d: 24, ap: "phone", ph: "Whose phone, and why? The duty boss applies to the court for a production order.", c: ["TPHONE", "OPHONE", "NPHONE", "LPHONE", "GPHONE"] },
   { id: "download", n: "Phone download", h: 4, d: 30, ph: "Whose phone, and what are you looking for?", c: ["MPHONE", "JPHONE", "TDL"] },
+  { id: "cloud", n: "Online account data", h: 2, d: 36, ap: "phone", ph: "Whose account, with which company, and what data? The duty boss applies to the court for a production order.", c: ["TLOC"] },
   { id: "lab", n: "Lab test on an exhibit", h: 2, d: 30, ph: "Which exhibit, and what should the lab test it for?", c: ["GLASS"] },
   { id: "forensic", n: "Forensic examination", h: 6, d: 24, ph: "What should the scene examiner look at?", c: ["PRINT"] },
   { id: "vehicle", n: "Vehicle examination", h: 2, d: 10, ap: "car", ph: "Which vehicle, and why?", c: ["TCAR", "OCAR", "NCAR"] },
@@ -1129,7 +1137,7 @@ const RTYPES = [
   { id: "knock", n: "Area enquiries (door-knock)", h: 4, d: 8, ph: "Where, and what should the team ask?", c: ["DOORKNOCK"] },
   { id: "check", n: "Records check", h: 0, d: 0, ph: "Who or what should be checked?", c: ["LICENCE", "GTRAVEL", "HUNT", "COMPANY", "STAFF"] }
 ];
-const RDESC = { TDL: "seizing Tess Haddon's own phone (she let them look at it, and it had been factory reset) and having the digital forensics unit restore it from her cloud backup", STAFF: "the estate's staff list and the staff sign-in book from the office, showing who works there and who was working on Friday", WCAM: "the estate's own cameras at the winery (front yard and rear loading door), on the recorder in Martin's office", SERVO: "the camera at the valley service station, on the road between the estate and Ashby town", BARS: "cameras at the bars in Ashby town, including The Oak Room and The Settler's Arms", GATE: "the estate gate keypad entry log", PANEL: "the gas panel log for the ferment room (fan and alarm)", PCODES: "the gas panel installer's records of which codes exist on the ferment room panel and who holds them", TPHONE: "Tess Haddon's phone records", OPHONE: "Owen Lisle's phone records", NPHONE: "Nadia Kerr's phone records", MPHONE: "Martin Kale's own phone", JPHONE: "Jordy Mason's own phone, by his consent", PRINT: "a forensic examination of the ferment room scene", GLASS: "a lab test of the wine glass from the bench (poison, drugs, prints)", TCAR: "Tess Haddon's red hatchback", OCAR: "Owen Lisle's silver sedan", NCAR: "Nadia Kerr's white ute", THOME: "a search of Tess Haddon's home", OHOME: "a search of Owen Lisle's home", NHOME: "a search of Nadia Kerr's home", MONEY: "the estate's bank statements and its event bookings list", CLIENTS: "asking the event clients how and where they paid their deposits", COMPANY: "a Companies Office search of a company and its directors", DOORKNOCK: "door-knocking houses along the valley road near the estate gate", LICENCE: "driver licence checks on the people involved", LCAM: "the cameras at Leigh Morgan's apartment building in the city", LPHONE: "Leigh Morgan's phone records", GPHONE: "Grant Whitfield's phone records (the buyer from Te Awa Wine Group)", GTRAVEL: "airline and hotel records for Grant Whitfield", HUNT: "council permit records for night shooting or spotlighting near the estate" };
+const RDESC = { TLOC: "an export of Tess Haddon's cloud account data from the provider, such as her saved location history", TDL: "seizing Tess Haddon's own phone (she let them look at it, and it had been factory reset) and having the digital forensics unit restore it from her cloud backup", STAFF: "the estate's staff list and the staff sign-in book from the office, showing who works there and who was working on Friday", WCAM: "the estate's own cameras at the winery (front yard and rear loading door), on the recorder in Martin's office", SERVO: "the camera at the valley service station, on the road between the estate and Ashby town", BARS: "cameras at the bars in Ashby town, including The Oak Room and The Settler's Arms", GATE: "the estate gate keypad entry log", PANEL: "the gas panel log for the ferment room (fan and alarm)", PCODES: "the gas panel installer's records of which codes exist on the ferment room panel and who holds them", TPHONE: "Tess Haddon's phone records", OPHONE: "Owen Lisle's phone records", NPHONE: "Nadia Kerr's phone records", MPHONE: "Martin Kale's own phone", JPHONE: "Jordy Mason's own phone, by his consent", PRINT: "a forensic examination of the ferment room scene", GLASS: "a lab test of the wine glass from the bench (poison, drugs, prints)", TCAR: "Tess Haddon's red hatchback", OCAR: "Owen Lisle's silver sedan", NCAR: "Nadia Kerr's white ute", THOME: "a search of Tess Haddon's home", OHOME: "a search of Owen Lisle's home", NHOME: "a search of Nadia Kerr's home", MONEY: "the estate's bank statements and its event bookings list", CLIENTS: "asking the event clients how and where they paid their deposits", COMPANY: "a Companies Office search of a company and its directors", DOORKNOCK: "door-knocking houses along the valley road near the estate gate", LICENCE: "driver licence checks on the people involved", LCAM: "the cameras at Leigh Morgan's apartment building in the city", LPHONE: "Leigh Morgan's phone records", GPHONE: "Grant Whitfield's phone records (the buyer from Te Awa Wine Group)", GTRAVEL: "airline and hotel records for Grant Whitfield", HUNT: "council permit records for night shooting or spotlighting near the estate" };
 const WHO = { tess: /\btess|haddon/i, owen: /\bowen|lisle/i, nadia: /\bnadia|\bkerr\b/i, martin: /\bmartin|victim|deceased|\bkale\b/i, jordy: /\bjordy|\bmason\b/i, callum: /\bcallum/i, hine: /\bhine\b|walker/i, priya: /\bpriya|\bnair\b|accountant/i, leigh: /\bleigh|\bmorgan\b|partner|girlfriend/i, grant: /\bgrant\b|whitfield|te awa|\bbuyer/i };
 const STAFF_ASK = /sign.?in|sign.?out|staff (list|records?|book|register|roster|details)|employees?|employment|who (was |were )?(working|on shift|rostered|employed)|who works|work(ing)? roster|staff roster|timesheets?|time ?sheets?|wage|payroll|\brota\b|shifts? (list|roster)|list of (staff|workers|employees)|workers/i;
 function localMatch(type, txt) {
@@ -1157,6 +1165,13 @@ function localMatch(type, txt) {
       if (has(/tablet|plunge|roster/i)) return { redirect: "That's at the scene. Have a look at it when you walk the winery." };
       if (has(/phone|call|text/i)) return { redirect: "For phones, ask for phone records or a phone download." };
       return { vague: "Which system or device? Name it, so the team knows where to go." };
+    }
+    case "cloud": {
+      // her cloud account and that it saved her location only show on her restored phone (Steve, 23 Dec)
+      const tessAsk = who.includes("tess") || has(/t\.?haddon|nimbus/i);
+      if (!tessAsk) return who.length ? { nil: "The team checked. They can't find an online account for that person that would help." } : { vague: "Whose account, and what are you after?" };
+      if (!S.orders.some(o => o.id === "TDL" && o.landedAt != null)) return { redirect: "The team needs to know which account Tess uses, and that it saves anything worth asking for. Her phone, restored from its backup, would show both." };
+      return { ids: ["TLOC"] };
     }
     case "phonerec":
       if (who.length === 1 && who[0] === "martin") return { redirect: "Martin's phone is at the scene. Seize it and ask for a phone download instead." };
@@ -2372,8 +2387,8 @@ const has = (P, ...cs) => cs.some(x => P.shown.includes(x));
 const OGAP = /\b(21|twenty[- ]?one) ?min|22[:.]?(10|31)\b|\b10[:.]?(10|31)\b|ten (past|after) ten|ten[- ]thirty[- ]?one|half (past )?ten|twenty (minutes|odd)|in and out|went in .*came out|drove (in|back) .*(left|out)/i;
 const TRIG = {
   T_L2: P => has(P, "GATE"),
-  T_L3: (P, q) => has(P, "MPHONE", "TPHONE") || /own code|code 11|code eleven|jordy'?s (own )?code/i.test(q),
-  T_L4: (P, q) => has(P, "TCAR") || (has(P, "PRINT") && has(P, "THOME")) || (has(P, "GATE") && /23[:.]?41|11[:.]?41|00[:.]?08|12[:.]?08|eleven[- ]?forty|twenty (to|till) twelve|twelve (oh|o) ?eight|eight (minutes )?past (twelve|midnight)|eight past/i.test(q)),
+  T_L3: (P, q) => has(P, "MPHONE", "TPHONE", "TLOC") || /own code|code 11|code eleven|jordy'?s (own )?code/i.test(q),
+  T_L4: (P, q) => has(P, "TCAR", "TLOC") || (has(P, "PRINT") && has(P, "THOME")) || (has(P, "GATE") && /23[:.]?41|11[:.]?41|00[:.]?08|12[:.]?08|eleven[- ]?forty|twenty (to|till) twelve|twelve (oh|o) ?eight|eight (minutes )?past (twelve|midnight)|eight past/i.test(q)),
   N_L2: P => has(P, "BARS") || P.rap >= 3,
   O_L2: P => has(P, "GATE", "MPHONE"),
   O_L3: (P, q) => has(P, "MPHONE", "OCAR") || (has(P, "SHED") && has(P, "GATE")) || (P.rap >= 2 && has(P, "GATE") && OGAP.test(q)),

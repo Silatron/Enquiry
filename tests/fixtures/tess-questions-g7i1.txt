@@ -1,8 +1,8 @@
 # Gemini round 5, interview 1 (Steve pasted 23 Dec 08:46). One flowing conversation, kept in order. !put shows evidence with the next question.
 Oh yes please, milk and one if it's no trouble—how've you been holding up since yesterday? | T_ST_TEA_YES T_ST_DAY
-You said you keep expecting a text from him—when did you last get a message off Martin? | T_F_DAY_TEXT
+You said you keep expecting a text from him—when did you last get a message off Martin? | T_F_DAY_TEXT T_TEXT_MARTIN
 Still pretty rough for you today then, I imagine? | T_ST_DAY_2
-That's alright, take your time—just talk me through your role out at the estate. | T_ST_GOON T_FR_JOB
+That's alright, take your time—just talk me through your role out at the estate. | T_ST_GOON T_FR_JOB T_ST_JOB
 You mentioned those evening tours through the ferment room—what actually happens on them? | T_F_JOB_TOURS
 And who runs the show out there when you're doing events? | T_F_WORK_TEAM
 Right, so you've got the Henderson wedding coming up—how big is that one? | T_F_WED_WHAT
