@@ -1,0 +1,39 @@
+# Gemini round 4, detective 1 (Steve pasted 23 Dec 07:13). Expected ids as Gemini wrote them; !put shows evidence with the next question.
+Morning Tess, I'm just here to go over Friday night with you—no need for a cuppa, thanks. | T_ST_TEA_NO T_ST_WHY
+Could you talk me through your Friday from when you got in? | T_FR_FRIDAY
+What did you do after you left the estate? | T_AFTER
+Would you mind if I had a quick look at your phone? | T_PHONE_YES
+Just so you know, letting me check it is voluntary and you can stop me at any time—all good? | T_PHONE_CONSENT_OK
+Why's there nothing on this mobile from before Saturday? | T_PHONE_RESET
+Where did you grab a replacement handset so early in the morning? | T_F_NEWPH_GOT
+Did you ring your provider to report the old one lost? | T_F_NEWPH_REPORT
+Could we hang onto this phone for a few days to examine it? | T_PHONE_TAKE_NO
+!put GATE
+Tess, the gate keypad log shows your personal code was used at 23:41 on Friday night. What do you say to that? | T_L2
+!put MPHONE
+Martin's phone shows a missed call from you at 23:38, and texts at 21:58 telling you to bring the deposit book on Monday. Care to explain? | T_L3
+What time did you ring him? | T_F_RANG_TIME
+Where were you parked when you tried calling him? | T_F_RANG_WHERE
+How long did you sit outside the gate for? | T_F_GATE_LONG
+Could you see any lights on inside from the road? | T_F_GATE_SEE
+!put TPHONE
+Your telco records say the exact same IMEI handset was active on Friday night and Saturday morning. You never lost your phone, did you? | T_PHONE_IMEI
+!put SERVO
+The service station camera on the valley road caught a red hatchback with its left headlight out heading toward the estate at 23:34. That was you, wasn't it? | T_LIGHT_2
+How long has that bulb been blown? | T_F_LIGHT_LONG
+Where were you driving back out to? | T_F_LIGHT_WHERE
+!put TCAR
+We examined your car and found grape lees on the driver's mat and the dark-green deposit book hidden in the spare wheel well. | T_L4 T_BOOK_1
+Wait—if he tripped and hit his head on the platform, why didn't you ring an ambulance? | T_F_NOHELP
+Whereabouts in the ferment room were you two standing? | T_F_ARG_WHERE
+What did he actually say to you before he fell? | T_F_ARG_SAID
+How did he end up hitting his head? | T_F_ARG_FALL
+What did you do right after he went down? | T_F_ARG_AFTER
+!put PM
+The post-mortem found fresh grip bruises on both of Martin's upper arms. How did those get there? | T_PM
+!put PANEL
+The gas panel log shows the alarm was muted at 23:50 and the extraction fan switched off at 23:51 using the manager code. | T_PANEL_L4
+!put MONEY
+We've got the bank and booking records showing fourteen deposits since July went into Ashby Events Ltd instead of the estate. | T_MONEY_2
+When did you first start moving those deposits across? | T_F_MONEY_WHEN
+How did you move the money from the bookings? | T_F_MONEY_HOW

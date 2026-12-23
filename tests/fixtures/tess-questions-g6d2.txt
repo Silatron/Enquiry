@@ -1,0 +1,40 @@
+# Gemini round 4, detective 2 (Steve pasted 23 Dec 07:13). Expected ids as Gemini wrote them; !put shows evidence with the next question.
+No thanks, I'm fine without a drink. Let's get straight into Friday night—what happened? | T_ST_TEA_NO T_FR_FRIDAY
+You said you left about ten past ten and went straight home, right? | T_L1
+And you're certain you never went back out after you got to Ashby? | T_AFTER
+!put CALLUM
+You just told me you went straight to bed, but Callum says you didn't get into bed until quarter to one, freezing cold. How do you explain that? | T_DOG_1
+What time did you supposedly let Biscuit out? | T_F_DOG_TIME
+Biscuit is fourteen, stone deaf, and Callum says she never leaves the porch. How did she suddenly wander off down the road? | T_DOG_2
+Right, where exactly did you find her? | T_F_DOG_WHERE
+You also told me you drove home at ten past ten. Did you have any trouble with your headlights? | T_PF_LIGHT
+!put HINE
+Hine Walker across the road saw a car with one headlight turn into the estate gate at 23:44. Bit of a coincidence, isn't it? | T_LIGHT_1
+!put GATE
+The gate keypad log puts your personal code 07 entering the estate at 23:41 on Friday night. Who else could have used it? | T_L2
+Hold on—Jordy Mason has his own personal code, code 11, and he uses it every single weekday morning. Why would he borrow yours? | T_L3
+Wait a minute, you claim you only sat at the gate and went home, but the gate sensor logged a car leaving at 00:08. You went inside, didn't you? | T_L4
+You said Martin was fine and swearing at you when you left—how is he fine if he died of CO2? | T_L4_AGAIN
+Why didn't you call 111 if he hit his head on a steel platform? | T_F_NOHELP
+What did you do with the ferment room door when you walked out? | T_F_ARG_DOOR
+!put PANEL
+You told me you weren't in the ferment room, yet now you admit you were—and the manager code muted the alarm at 23:50 and killed the fan at 23:51. | T_PANEL_L4
+!put PM
+You said he just tripped over the plunging tool, so why does the post-mortem show fresh grip bruises on both his arms? | T_PM
+!put MONEY
+Earlier you said everything was above board—so why haven't fourteen wedding deposits since July reached the estate's trading account? | T_MONEY_1
+!put MPHONE
+Martin texted you at 21:58 on Friday telling you to bring the deposit book Monday morning with Priya there. That doesn't sound like he knew all about it, does it? | T_MONEY_2
+So he told you Monday, and you texted back begging to talk that night. What did you actually do with the deposit book? | T_F_MONEY_BOOK
+!put TCAR
+You said it should be in Martin's desk drawer, yet our exam found it hidden in your car's spare wheel well. Explain that. | T_BOOK_1
+Seriously, Tess, you expect me to believe you don't know how a stolen ledger got into your boot? | T_BOOK_2
+Have you got a phone I can look at? | T_PHONE_YES
+Why is this handset completely wiped from before Saturday morning? | T_PHONE_RESET
+!put TPHONE
+If you lost your old phone at the barbecue, how do telco records show the exact same IMEI on both Friday night and Saturday morning? | T_PHONE_IMEI
+You're lying straight to my face, aren't you? | T_P1
+Who else knew you were taking deposits? | GAP
+Why didn't you tell Callum you were going back out to see Martin? | GAP
+Did you shut the back camera down in March so nobody would see you? | GAP
+Stop mucking me around, Tess—did you kill Martin? | T_DENY

@@ -1,0 +1,31 @@
+# Gemini round 4, detective 4 (Steve pasted 23 Dec 07:13). Expected ids as Gemini wrote them; !put shows evidence with the next question.
+No thank you for tea, I sit here okay? | T_ST_TEA_NO
+How you are feeling today after Martin died? | T_ST_DAY
+What is your job at Kale Estate? | T_ST_JOB
+You like working at winery? | T_ST_WORK
+Who work with you there? | T_F_WORK_TEAM
+You live where, and how far to drive? | T_PF_HOME
+You have husband or children at home? | T_ST_ME T_PF_KIDS
+What kind car you drive? | T_PF_CAR
+Friday morning, what time you start work? | T_PF_FRISTART
+You sign the book when you come in? | T_PF_SIGNED_IN
+What time barbecue start on Friday? | T_PF_BBQ_START
+Who come to barbecue? | T_PF_WHO_BBQ
+Martin he was angry with somebody at party? | T_F_SHOUT_WHAT T_F_SHOUT_REACT
+What time Nadia shout at Martin? | T_F_SHOUT_TIME
+What time Jordy go home? | T_F_JORDY_TIME
+Who clean up chairs and food after party? | T_F_TIDY
+What time you leave the party? | T_L1
+How you know it is ten past ten? | T_F_LEFT_HOW
+Martin he was where when you go? | T_F_LEFT_MARTIN
+What road you drive to go home? | T_F_LEFT_ROUTE
+What time you arrive your house? | T_F_HOME_TIME
+What you do when you get home? | T_F_HOME_DID
+What time you go to sleep? | T_F_BED_TIME
+Saturday morning, who phone you to tell about Martin? | T_FR_SAT
+You know code for gas panel in ferment room? | T_PF_PANEL
+Who else know that manager code? | T_PF_PANEL_WHO
+Winery have camera? Back camera work? | T_CAMS
+You think who want to hurt Martin? | T_WHO_ISSUES
+Can I look your phone please? | T_PHONE_YES
+Why your phone empty before Saturday? | T_PHONE_RESET

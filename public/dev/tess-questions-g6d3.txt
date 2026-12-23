@@ -1,0 +1,31 @@
+# Gemini round 4, detective 3 (Steve pasted 23 Dec 07:13). Expected ids as Gemini wrote them; !put shows evidence with the next question.
+Kia ora Tess, lovely mug that—is it locally made? | T_ST_OFF_1
+Do you reckon the Black Caps have any chance in the test next week? | T_ST_OFF_2
+What's your favourite drop out of the Kale Estate cellar? | T_ST_OFF_1
+Who did you vote for in the last general election? | T_ST_OFF_3
+Do you go to church on Sundays or anything? | T_ST_OFF_3
+What's Callum's favourite band? | STOCK
+Is it supposed to rain over the weekend? | T_ST_OFF_1
+Wait, why are we even talking about wine—what do you do at the estate again? | T_ST_JOB
+And how much do they actually pay you for that? | T_ST_OFF_3
+Have you ever been to Auckland? | T_ST_OFF_2
+What breed of cat does Hine Walker have across the road? | STOCK
+How much is Te Awa offering to buy the estate for? | STOCK
+Do you know what brand of boots Nadia wears to work? | STOCK
+What's Martin's phone PIN number? | STOCK
+Did Grant Whitfield actually fly to Auckland on Friday? | STOCK
+What time did Wade Corrigan start shooting rabbits on the Tuck farm? | STOCK
+Was Nadia actually at The Oak Room on Friday night? | STOCK
+Did Owen steal wine from the bond shed? | STOCK
+What time did Leigh Morgan get her takeaway delivered? | STOCK
+How many cases of 2019 Reserve Syrah were missing from the stack? | STOCK
+Did Martin change his life insurance policy in October? | STOCK
+Wait, what was the exact Brix reading on tank 6 on Friday night? | STOCK
+What was Martin wearing when he died? | STOCK
+Okay, fair enough, back to the case—what was the barbecue like on Friday? | T_FR_BBQ
+Did you drink much at the barbecue? | T_PF_DRINK
+What time did people start turning up for the BBQ? | T_PF_BBQ_START
+Who is Priya Nair again? | T_ABOUT_PRIYA
+How old are you, Tess? | T_PF_AGE
+Have you seen any decent movies lately? | T_ST_OFF_1
+Reckon you've got anything else I haven't asked about? | T_ALL_1
