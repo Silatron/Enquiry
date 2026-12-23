@@ -128,6 +128,14 @@
       const earlyTalk = section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^DETECTIVE: /.test(x)).length < 3 || /\b(i'?m (a |the )?(detective|det|from the)|my name is)\b/.test(l);
       const pointsAway = /\b(nadia|owen|jordy|someone else|anyone else)\b/.test(l) && /\b(do(ne)? (it|this)|did (it|this)|kill\w*|hurt|responsible|involved|angry enough|behind)\b/.test(l);
       // evidence put with this question: her line for that evidence is the designed answer
+      const layNow = +((section(p, "story_layers:", "\n") || "").match(/layer (\d)/) || [])[1] || 0;
+      const shownCodes = (section(p, "evidence_shown_so_far:", "\n\n") || "").split("\n").map(x => x.split(":")[0].trim());
+      // "MONEY before MPHONE" / "with MPHONE": the line written for what has already been shown
+      const evFits = w => { let v = 0; const b = w.match(/\bbefore ([A-Z]{3,})\b/); if (b && shownCodes.includes(b[1])) v -= 0.3; const m = w.match(/\bwith ([A-Z]{3,})\b/); if (m && shownCodes.includes(m[1])) v += 0.2; return v; };
+      // among lines for that evidence, the one written for the layer she's at now
+      const layFits = w => { if (!layNow) return false; let m = w.match(/layer (\d) breaks/i); if (m) return +m[1] === layNow;
+        m = w.match(/layers? (\d) (?:to|and) (\d)/i); if (m) return layNow >= +m[1] && layNow <= +m[2];
+        m = w.match(/(?:at|before|,) layer (\d)\b/i); if (m) return /before/i.test(m[0]) ? layNow < +m[1] : +m[1] === layNow; return false; };
       const putCodes = put && !/^0/.test(put) ? ((put.match(/\(([^)]*)\)/) || [])[1] || "").split(/,\s*/).filter(x => /^[A-Z]{2,}$/.test(x)) : [];
       const ranked = [];
       for (const c of clips) { if (/^A leading question/i.test(c.when) && tagv !== "LEADING" && !(/_HELPS$/.test(c.id) && pointsAway)) continue; if (GATE[c.id] && !GATE[c.id].test(l)) continue; if (/_TEA_(YES|NO)$/.test(c.id) && teaGone) continue;
@@ -137,7 +145,7 @@
         if (/_ABOUT_/.test(c.id) && !aboutQ) continue;
         if (EVID_ONLY.test(c.id) && !(put && !/^0/.test(put))) continue;
         if (/_ST_THANKS$/.test(c.id) && earlyTalk) continue;
-        const v = (sc[c.id] || 0) - (c.played && !again ? 0.1 : 0) + (GATE[c.id] && sc[c.id] ? 0.1 : 0) + (pointsAway && /_HELPS$/.test(c.id) ? 0.15 : 0) + (putCodes.length && putCodes.some(cd => new RegExp("\\b" + cd + "\\b").test(c.when)) ? 0.6 : 0); ranked.push([c.id, v]); if (v > bv) { bv = v; bi = c.id; } } // a line whose key words the question uses gets a small lift
+        const v = (sc[c.id] || 0) - (c.played && !again ? 0.1 : 0) + (GATE[c.id] && sc[c.id] ? 0.1 : 0) + (pointsAway && /_HELPS$/.test(c.id) ? 0.15 : 0) + (putCodes.length && putCodes.some(cd => new RegExp("\\b" + cd + "\\b").test(c.when)) ? 0.6 + (layFits(c.when) ? 0.2 : 0) + evFits(c.when) : 0); ranked.push([c.id, v]); if (v > bv) { bv = v; bi = c.id; } } // a line whose key words the question uses gets a small lift
       ranked.sort((a, b) => b[1] - a[1]); window.ENQ_LASTPICK = ranked.slice(0, 3).map(([k, v]) => k + " " + v.toFixed(2)).join(", ");
       // a weak match is worse than an honest "I'm not sure": below the bar she gives a stock answer instead
       if (emb) id = bi && bv >= (statement ? EMB_STATEMENT : EMB_MIN) ? bi : null;

@@ -4,6 +4,14 @@
    Written by hand. Add more wordings here when a test shows a question going to the wrong line. */
 window.ASKS = {
 tess: {
+  T_F_MONEY_HOW: ["how did you move the money", "how did you take the money", "how did you get the deposits into your account"],
+  T_F_MONEY_WHEN: ["when did you start taking the money", "when did you first start moving the deposits", "how long has this been going on"],
+  T_F_ARG_AFTER: ["what did you do after he fell", "what did you do when he went down", "what did you do right after he fell", "what happened after he fell"],
+  T_F_ARG_FALL: ["how did he hit his head", "how did he fall", "what did he hit his head on", "how did he end up hitting his head", "what made him fall"],
+  T_F_ARG_SAID: ["what did he say to you", "what did he actually say", "what did martin say to you before he fell", "what was he saying"],
+  T_F_ARG_WHERE: ["whereabouts in the ferment room were you", "where were you standing", "where in the room were you", "where were you two standing", "which tank were you by"],
+  T_F_GATE_SEE: ["could you see any lights on", "what could you see from the gate", "could you see the winery from the road", "were there any lights on inside", "what could you see from where you were parked"],
+  T_F_RANG_WHERE: ["where were you parked when you rang him", "where were you when you tried calling him", "where were you when you rang", "where did you ring him from", "where were you parked when you called"],
   T_F_CAMS_WHO: ["whos supposed to fix the back camera", "who looks after the cameras", "who was meant to ring the installer"],
   T_F_WHY_THERE: ["why do you think someone should have been there with him", "why did you say someone should have been there", "what did you mean someone should have been there"],
   T_F_ME_DOG: ["tell us a bit about your dog", "tell me about biscuit", "what sort of dog is she"],
@@ -71,7 +79,7 @@ tess: {
   T_PF_WHO_BBQ: ["who was at the barbecue", "who went to the barbecue", "who was there on friday night", "who came to the barbecue", "who was at the work do", "how many people were at the barbecue", "how many were there", "who rocked up for the barbecue", "who came to the end of vintage feed", "were owen and priya there too", "was everyone there"],
   T_PF_OWN_MONEY: ["are you having money trouble", "are you in debt", "how are your finances", "are you short of money", "do you owe anyone money", "are you struggling financially", "how are you off for money"],
   T_PF_SALE_WHO: ["who knew about the sale", "who knew martin was selling", "who else knew about te awa", "did everyone know about the sale", "who knew he was thinking of selling", "who else knew martin was thinking of selling the estate", "who knew he was flicking the estate", "who else knew he was flicking it", "who knew he was selling"],
-  T_F_NOHELP: ["why didn't you call an ambulance", "why didn't you get help", "why did you leave him", "why didn't you ring anyone", "why didn't you call 111"],
+  T_F_NOHELP: ["why didn't you call an ambulance", "why didn't you get help", "why did you leave him", "why didn't you ring anyone", "why didn't you call 111", "why didnt you ring an ambulance", "why didnt you call for help", "why didnt you call 911", "why didnt you call 999", "why didnt you call 000", "why did you just leave him there"],
   T_PF_FERM: ["did you go into the ferment room on friday", "were you in the ferment room that night", "did you go in the ferment room", "were you ever in the ferment room on friday"],
   T_DENY: ["did you kill him", "did you kill martin", "did you hurt martin", "did you have anything to do with his death", "were you involved in martin's death"],
   T_HOW_DIED: ["how do you think martin died", "what do you think happened to martin", "how did martin die", "what happened to him"],
@@ -94,7 +102,7 @@ tess: {
   T_F_JORDY_HOW: ["how do you know jordy left", "how do you know he went", "did you see jordy leave", "jordy left how", "how did jordy leave", "how do you know he left on his bike"],
   T_F_TIDY: ["who did the tidying up", "what did tidying up involve", "who helped clean up", "who stayed to pack up", "did you lend a hand packing down", "who helped pack down", "who stuck around to help clean up", "who stayed back to pack down", "who stayed to help clean up"],
   T_L1: ["what time did you leave", "when did you leave", "when did you head off", "where did you go after the barbecue", "what time did you go home", "when did you leave the winery", "what did you do on friday night after the barbecue", "what time did you head home", "when did you head off", "what time did you leave the winery", "when did you take off", "when did you leave the estate", "what time did you leave the estate", "when did you go home", "what time did you head off for the night", "when did you knock off", "what time did you leave the barbecue", "what time did you shoot through", "when did you shoot through", "when did you head away", "left when", "when did you leave"],
-  T_AFTER: ["what did you do after you left", "tell me about after you left", "what happened after you left the barbecue", "walk me through the rest of your night", "tell me what you did for the rest of the night", "did you go out again that night", "did you go anywhere after you got home", "did you stay home all night"],
+  T_AFTER: ["what did you do after you left", "tell me about after you left", "what happened after you left the barbecue", "walk me through the rest of your night", "tell me what you did for the rest of the night", "did you go out again that night", "did you go anywhere after you got home", "did you stay home all night", "what did you do after you left the estate", "what did you do once you left the winery"],
   T_F_LEFT_HOW: ["how do you know it was ten past ten", "how are you sure of the time you left", "how do you know what time you left"],
   T_F_LEFT_MARTIN: ["where was martin when you left", "what was martin doing when you left", "did you see martin before you left", "where was he when you went"],
   T_F_LEFT_ROUTE: ["which way did you drive", "what route did you take home", "which way did you go home", "what road did you take"],
