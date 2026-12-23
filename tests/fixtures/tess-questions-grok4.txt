@@ -1,0 +1,125 @@
+# Grok's round-2 list (Steve pasted 23 Dec 06:06). Real questions only, shorter rewordings of its round 1; its echoes of her own lines ("Half ten?") left out. Expectations widened where her line also fits.
+Kia ora Tess, rough day for you? | T_ST_DAY
+Want me to put the jug on? | T_ST_TEA_YES T_ST_TEA_NO NOD
+I'm fine, thanks. | T_ST_TEA_NO NOD
+Detective here, looking into what happened to Martin at the winery. | T_ST_WHY
+Happy to keep going? | T_ST_GOON
+What's your job title at the estate? | T_ST_JOB
+How long have you been at Kale Estate? | T_MARTIN
+Do you like the work? | T_ST_WORK
+Bit about your home life? | T_ST_ME
+Any children? | T_PF_KIDS
+Where do you live? | T_PF_HOME
+What car have you got? | T_PF_CAR
+How old are you? | T_PF_AGE
+What days are you on? | T_PF_DAYS
+Working this weekend? | T_PF_SAT
+How did you find out about Martin? | T_FR_SAT
+Who rang you? | T_FR_SAT
+What time was the call? | STOCK T_FR_SAT
+Tell me about Friday night. | T_FR_FRIDAY T_BBQ T_AFTER
+What was the barbecue like? | T_FR_BBQ T_BBQ
+Any trouble at the barbecue? | T_BBQ T_FR_BBQ
+Who was at the work do? | T_PF_WHO_BBQ
+How many showed up? | T_PF_WHO_BBQ
+When did the barbecue start? | T_PF_BBQ_START
+When did you get to work Friday? | T_PF_FRISTART
+Did you sign the book Friday? | T_PF_SIGNED_IN
+What time did you sign in? | T_PF_SIGNED_IN
+Do staff sign out? | T_PF_SIGNOUT
+Where did you park Friday? | T_PF_PARK
+Got a gate code? | T_PF_CODE
+How do you get in the gate? | T_PF_CODE
+Did you go in the ferment room Friday? | T_PF_FERM
+Were you in the ferment room that night? | T_PF_FERM
+When did Nadia shout at Martin? | T_F_SHOUT_TIME
+What was Nadia angry about? | T_F_SHOUT_WHAT
+What did Martin do after that? | T_F_SHOUT_REACT T_F_AFTER_MOOD
+Who else heard Nadia? | T_F_SHOUT_WHO
+What did Martin say in his speech? | T_F_SPEECH
+When did Jordy leave? | T_F_JORDY_TIME
+How do you know Jordy left? | T_F_JORDY_HOW
+What did the clean-up involve? | T_F_TIDY
+Who helped tidy up? | T_F_TIDY
+When did you leave? | T_L1
+How do you know the time you left? | T_F_LEFT_HOW
+Where was Martin when you left? | T_F_LEFT_MARTIN
+Which way did you drive home? | T_F_LEFT_ROUTE
+Did you see any cars on the way home? | T_F_LEFT_PASS
+When did you get home? | T_F_HOME_TIME
+How do you know when you got home? | T_F_HOME_HOW
+What was Callum doing? | T_F_HOME_CALLUM
+What did you do at home? | T_F_HOME_DID
+What show were you watching? | T_F_HOME_WATCH
+When did you go to bed? | T_F_BED_TIME
+Did you go out again Friday night? | T_AFTER T_L1
+What did you do after you left? | T_AFTER T_L1 T_F_HOME_DID
+Tell me about Martin. | T_FR_MARTIN
+What was he like as a boss? | T_FR_MARTIN T_MARTIN T_F_JOB_REL
+Was Martin good to work for? | T_MARTIN T_F_JOB_REL
+How long did you work for him? | T_MARTIN
+How had Martin been recently? | T_F_JOB_MOOD
+Was he stressed? | T_F_JOB_MOOD
+Did Martin stay late often? | T_PF_LATE
+Who is Nadia? | T_ABOUT_NADIA
+What does Nadia do? | T_ABOUT_NADIA
+How do you get on with her? | T_ABOUT_NADIA
+Who is Jordy? | T_ABOUT_JORDY
+What does Jordy do? | T_ABOUT_JORDY
+Who is Owen? | T_ABOUT_OWEN
+What does Owen do? | T_ABOUT_OWEN
+Who is Priya? | T_ABOUT_PRIYA
+Who does the books? | T_ABOUT_PRIYA
+Who is Leigh? | T_ABOUT_LEIGH
+Who is Hine? | T_ABOUT_HINE
+Do you know Hine? | T_ABOUT_HINE
+How do you contact Martin? | T_TEXT_MARTIN
+Do you text Martin much? | T_TEXT_MARTIN
+When did you last speak to Martin? | T_F_JOB_LAST
+What did you talk about at the barbecue? | T_F_LASTWORK_WHAT
+How was he when you last spoke? | T_F_LASTWORK_HOW
+Tell me about your job. | T_FR_JOB
+What does your job involve? | T_F_JOB_WHAT T_FR_JOB T_ST_JOB
+Do you do the after-hours tours? | T_F_JOB_TOURS
+Do you do the gas safety talk? | T_F_JOB_TOURS
+Do you have the panel code? | T_PF_PANEL
+Who has the panel code? | T_PF_PANEL_WHO
+Can you turn the fans off? | T_PF_PANEL
+Who is in charge now? | T_PF_INCHARGE
+Is there a sign-in book? | T_PF_SIGNIN
+Where is the sign-in book? | T_PF_SIGNIN
+Did you drink at the barbecue? | T_PF_DRINK
+How much did you drink? | T_PF_DRINK
+Are you in debt? | T_PF_OWN_MONEY
+Are you short of money? | T_PF_OWN_MONEY
+Who knew about the sale? | T_PF_SALE_WHO
+Is your headlight out? | T_PF_LIGHT
+Does your car have a headlight out? | T_PF_LIGHT
+Can I look at your phone? | T_PHONE_YES
+You're not telling me everything. | STOCK T_ALL_1
+I think you're hiding something. | STOCK T_ALL_1
+Something's off with your story. | STOCK T_TOLD_1 T_TOLD_2
+You wiped your phone. | GAP T_PHONE_RESET
+When did people arrive? | T_PF_BBQ_START
+How far is home? | T_PF_HOME T_F_LEFT_ROUTE
+Watch the rugby? | T_ST_OFF_1 T_ST_OFF_2 T_ST_OFF_3
+How's the weather? | T_ST_OFF_1 T_ST_OFF_2 T_ST_OFF_3
+Happy in your marriage? | T_ST_OFF_1 T_ST_OFF_2 T_ST_OFF_3
+Anything else? | T_ALL_1
+Thanks, that's all. | T_ST_THANKS
+Need a minute? | T_ST_GOON
+What is it like working there? | T_ST_WORK
+Tell me about yourself. | T_ST_ME
+What's your husband's name? | T_ST_ME T_F_ME_CALLUM
+How are you? | T_ST_DAY T_ST_DAY_2
+Still rough? | T_ST_DAY_2 T_ST_DAY
+I want to ask you about Martin. | T_ST_WHY NOD
+Describe the barbecue. | T_FR_BBQ T_BBQ
+How was he after the argument? | T_F_AFTER_MOOD
+Did you stay home? | T_AFTER
+Who else works there? | T_F_WORK_TEAM
+What does Callum do? | T_F_ME_CALLUM
+Tell me about Biscuit. | T_F_ME_DOG
+When was his last text? | T_F_DAY_TEXT
+What is the Henderson wedding? | T_F_WED_WHAT STOCK
+Why did you say someone should have been there? | T_F_WHY_THERE
