@@ -41,7 +41,7 @@ tess: [
       ["T_F_DOG_WHERE", "evasive", "where she found the dog", "(looks at the mug) Down the road a bit. It took a while.", { main: [1, 4] }] ] }
   ] },
   { id: "job", n: "Martin and her job", pts: [
-    { id: "tf_job", t: "Four years working for Martin, running events", from: ["T_MARTIN", "T_FR_MARTIN", "T_FR_JOB"], q: [
+    { id: "tf_job", t: "Four years working for Martin, running events", from: ["T_MARTIN", "T_FR_MARTIN", "T_FR_JOB", "T_ST_JOB"], q: [
       ["T_F_JOB_WHAT", "warm", "what her job involves", "Weddings, functions, the cellar door, bookings and deposits. The after-hours tours too."],
       ["T_F_JOB_REL", "warm", "how she got on with Martin or what their relationship was like", "Really well. He was more a mate than a boss most days. He always backed me with the clients."],
       ["T_F_JOB_TOURS", "calm", "the after-hours tours", "Small groups after hours. I take them through the ferment room and do the gas safety talk. CO2 and all that."],

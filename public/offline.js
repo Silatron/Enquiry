@@ -90,7 +90,7 @@
     const clips = section(p, "CLIPS (id [when it plays]: line)", "HOW TO CHOOSE").split("\n").map(x => x.match(/^(\S+)( \(already played\))? \[(.*?)\]: (.*)$/)).filter(Boolean).map(m => ({ id: m[1], played: !!m[2], when: m[3], line: m[4] }));
     const qt = toks(q); if (put && !/^0/.test(put)) qt.push(...toks(put));
     if (/^\s*when\b|what time/.test(l)) qt.push("time"); if (/^\s*where\b/.test(l)) qt.push("place");
-    const detailRe = /\bwhat (colou?r|size|brand|make|model|number|shoes|clothes|shirt)\b|\b(wearing|had on|dressed in)\b|\bhow (many|tall|heavy|big)\b/, detail = detailRe.test(l);
+    const detailRe = /\bwhat (colou?r|size|brand|make|model|number|shoes|clothes|shirt)\b|\b(wearing|had on|dressed in)\b|\bhow (many|tall|heavy|big)\b/, detail = detailRe.test(l), detailW = detail ? l.match(detailRe)[0] : "";
     // a remark or accusation rather than a question
     const statement = !/\?\s*$/.test(q) && !/^\s*(who|what|where|when|which|why|how|whose|did|do|does|was|were|is|are|have|has|had|can|could|would|will|should|tell|describe|explain|walk|talk|take|run|show|go on|and|please|sign|give|hand|let|have a|sit|look|come)\b/.test(l);
     const qset = new Set(qt), again = /again|go over|repeat|from the (start|top)|once more/.test(l);
@@ -118,7 +118,7 @@
       const ws = askScores(q, extra), sc = emb ? Object.fromEntries(Object.keys(emb).map(k => [k, emb[k] + 0.3 * (ws[k] || 0)])) : ws; let bi = null, bv = 0;
       // "Did Nadia do it?" asks her to point at someone else, the same as a leading question does
       // a line about someone answers a question about them ("what's Nadia like?"), not one that only names them
-      const aboutQ = /\b(who('?s| is| was| does| do)|what do you (think|make) of|what'?s the (deal|go) with|what('?s| is| was) (she|he|\w+) like|like to work with|tell (me|us) (a bit |more )?about|what about|(do|did) you know|know (her|him)|story with|describe|get (on|along)|what (does|did) \w+ do|how (well )?do you know|how long has)\b|^\s*(and )?\w+\??\s*$/.test(l);
+      const aboutQ = /\b(who('?s| is| was| does| do)|what do you (think|make) of|what'?s the (deal|go) with|what('?s| is| was) (she|he|\w+) like|like to work with|tell (me|us) (a bit |more )?about|what about|(do|did) you know|know (her|him)|story with|describe|get (on|along)|what (does|did) (?!you\b)\w+ do|how (well )?do you know|how long has)\b|^\s*(and )?\w+\??\s*$/.test(l);
       const earlyTalk = section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^DETECTIVE: /.test(x)).length < 3 || /\b(i'?m (a |the )?(detective|det|from the)|my name is)\b/.test(l);
       const pointsAway = /\b(nadia|owen|jordy|someone else|anyone else)\b/.test(l) && /\b(do(ne)? (it|this)|did (it|this)|kill\w*|hurt|responsible|involved|angry enough|behind)\b/.test(l);
       const ranked = [];
@@ -135,7 +135,7 @@
       if (emb) id = bi && bv >= (statement ? EMB_STATEMENT : EMB_MIN) ? bi : null;
       else if (bi && bv >= 0.42) id = bi;
       // a small detail she has no line for (what colour, what he was wearing, how many) gets "I didn't notice", not a nearby line about the same night
-      if (emb && id && detail && !Object.values(window.ASKS || {}).some(x => (x[id] || []).some(a => detailRe.test(a)))) id = (clips.find(c => /_DIDNT_/.test(c.id) && !c.played) || clips.find(c => /_DIDNT_/.test(c.id)) || {}).id || null; }
+      if (emb && id && detail && !Object.values(window.ASKS || {}).some(x => (x[id] || []).some(a => a.includes(detailW)))) id = (clips.find(c => /_DIDNT_/.test(c.id) && !c.played) || clips.find(c => /_DIDNT_/.test(c.id)) || {}).id || null; }
     // a bare "yes" or "okay" once the small talk is over isn't a question: she just waits for the next one
     if (teaGone && /^\s*(yes|yeah|yep|yup|ok(ay)?|right|sure|cool|mm+|uh[- ]?huh|go on|alright)\W*$/.test(l)) id = "NOD";
     if (/They were cautioned last turn/.test(p) && /understand|go on|carry on|continue|ok to|happy to/.test(l)) id = (clips.find(c => /CAUT_PROC/.test(c.id)) || {}).id || id;
