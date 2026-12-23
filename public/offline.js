@@ -76,9 +76,11 @@
   }
   // their own name said as a form of address ("How old are you, Tess?") isn't part of the question
   const NAMES = { T: "tess", N: "nadia", O: "owen", J: "jordy", C: "callum", H: "hine", P: "priya", L: "leigh", W: "wade", G: "grant", B: "ben" };
-  const unaddress = (q, p) => { const m = String(p).match(/\n([A-Z])_[A-Z0-9_]+( \(already played\))? \[/), name = m && NAMES[m[1]]; if (!name) return q.replace(LEADIN, "").trim();
-    return q.replace(new RegExp("(^|,\\s*)" + name + "\\s*(?=[,?.!]|$),?", "gi"), "$1").replace(/,\s*([?.!]|$)/, "$1").replace(LEADIN, "").trim(); };
+  const unaddress = (q, p) => { const m = String(p).match(/\n([A-Z])_[A-Z0-9_]+( \(already played\))? \[/), name = m && NAMES[m[1]]; if (!name) return q.replace(LEADIN, "").replace(FULL, (m, ...g) => g.slice(0, 8).find(Boolean)).trim();
+    return q.replace(new RegExp("(^|,\\s*)" + name + "\\s*(?=[,?.!]|$),?", "gi"), "$1").replace(/,\s*([?.!]|$)/, "$1").replace(LEADIN, "").replace(FULL, (m, ...g) => g.slice(0, 8).find(Boolean)).trim(); };
   // a lead-in ("Before we get into Friday, ...", "So, ...") isn't part of what's asked
+  // full names ("Nadia Kerr") read as the first name, the way she'd talk about them
+  const FULL = /\b(martin) kale\b|\b(nadia) kerr\b|\b(jordy) mason\b|\b(owen) lisle\b|\b(priya) nair\b|\b(hine) walker\b|\b(leigh) morgan\b|\b(callum) haddon\b/gi;
   const LEADIN = /^\s*(before we (get|go|start|move) (in)?to [^,]*,|(just )?(quickly|briefly),|ok(ay)?,? so,?|so,|right,|now,|and so,?)\s*/i;
   function pickJSON(p, emb) {
     const q = unaddress(section(p, "NEW QUESTION FROM THE DETECTIVE", "YOUR JOB"), p), l = q.toLowerCase();
@@ -118,7 +120,7 @@
       const ws = askScores(q, extra), sc = emb ? Object.fromEntries(Object.keys(emb).map(k => [k, emb[k] + 0.3 * (ws[k] || 0)])) : ws; let bi = null, bv = 0;
       // "Did Nadia do it?" asks her to point at someone else, the same as a leading question does
       // a line about someone answers a question about them ("what's Nadia like?"), not one that only names them
-      const aboutQ = /\b(who('?s| is| was| does| do)|what do you (think|make) of|what'?s the (deal|go) with|what('?s| is| was) (she|he|\w+) like|like to work with|tell (me|us) (a bit |more )?about|what about|(do|did) you know|know (her|him)|story with|describe|get (on|along)|what (does|did) (?!you\b)\w+ do|how (well )?do you know|how long has)\b|^\s*(and )?\w+\??\s*$/.test(l);
+      const aboutQ = !/\b(when|what time|where|why|how come|what did|did (she|he|they|nadia|owen|jordy|priya|leigh|hine|callum) \w+|(nadia|owen|jordy|priya|leigh|hine|callum) (rang|called|said|told|left|went|did|was doing|had on)|were \w+ (and \w+ )?there)\b/.test(l) || /\b(how (well )?do you know|what do you know about|tell (me|us) (a bit |more )?about)\b/.test(l);
       const earlyTalk = section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^DETECTIVE: /.test(x)).length < 3 || /\b(i'?m (a |the )?(detective|det|from the)|my name is)\b/.test(l);
       const pointsAway = /\b(nadia|owen|jordy|someone else|anyone else)\b/.test(l) && /\b(do(ne)? (it|this)|did (it|this)|kill\w*|hurt|responsible|involved|angry enough|behind)\b/.test(l);
       const ranked = [];
@@ -148,6 +150,7 @@
       const pick = re => (clips.find(c => re.test(c.id) && !c.played) || clips.find(c => re.test(c.id)) || {}).id;
       if (/\b(hiding|holding (something )?back|not telling|haven'?t told|more to (it|this))\b/.test(l)) id = pick(/_ALL_/);
       else if (/\b(don'?t believe|not true|doesn'?t add up|lying|lie|bullshit|rubbish|that'?s not (right|what))\b/.test(l)) id = pick(/_TOLD_/);
+      else if (/^\s*(you('?ve| have| had| were| was| went| drove| took| stole| wiped| deleted| reset| lied| know| killed| did| must)|\w+ (told|said to) us you|i (think|know|reckon) you)\b/.test(l)) id = pick(/_TOLD_/);
     }
     if (!id) {
       if (tagv === "CLOSED_YN" && /bare_yes_no_allowed: true/.test(p)) id = (clips.find(c => /(^|_)NOTSURE/.test(c.id)) || {}).id;
@@ -172,7 +175,7 @@
     T_ST_WHY: /^(?!\s*(who|what|where|when|which|why|how|did|do|does|was|were|is|are|could|would|can|will|have|has)\b)(?!.*\?\s*$)/,
     T_ABOUT_NADIA: /nadia|winemaker/, T_ABOUT_OWEN: /owen|nephew/, T_ABOUT_JORDY: /jordy|cellar hand/, T_ABOUT_PRIYA: /priya|accountant|(does|do|keeps?) the books|bookkeep/, T_ABOUT_LEIGH: /leigh|partner/, T_ABOUT_HINE: /hine|neighbour|across the road/,
     T_PF_OWN_MONEY: /\b(money|debt|debts|bills|financ\w*|broke|owe|mortgage|struggl\w*)\b/, T_PF_SALE_WHO: /\b(sale|sell\w*|te awa|buyer)\b/,
-    T_PF_FERM: /\bferment/,
+    T_PF_FERM: /\bferment/, T_MONEY_1: /\b(money|account|deposits?|bank\w*|company|ashby events)\b/,
     T_PANEL: /\b(fans?|panel|extract\w*)\b|(turn|switch)(ed|ing)? (it |them |the \w+ )?off/, T_DOG_1: /\b(out|night|late|friday|went|left|wander\w*|walk\w*|let)\b/,
     T_PF_SIGNED_IN: /\bsign(ed|ing)?\b(?!.*\bout\b)|\bsign[- ]?in\b|clock(ed)? in/, T_PF_SIGNOUT: /\bsign(ed|ing)?\b.*\bout\b|\bsign[- ]?out\b|log(ged)? out|clock(ed)? out/, T_PF_BBQ_START: /\b(barbecue|bbq|staff do|the do|party|function|turn(ing|ed)? up|arriv\w*|kick(ed)? off)\b/,
     T_F_JOB_TOURS: /\b(tours?|ferment|safety|groups?|show (people|visitors))\b/
