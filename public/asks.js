@@ -4,6 +4,8 @@
    Written by hand. Add more wordings here when a test shows a question going to the wrong line. */
 window.ASKS = {
 tess: {
+  T_PF_MARTIN_MOOD: ["how did martin seem that night", "did martin seem off on friday", "what was martin like on friday night", "was martin acting strange", "what was his mood like", "did he seem ok", "did he seem off or what", "was he in a good mood"],
+  T_PF_LASTSAW: ["when did you last see martin", "when was the last time you saw martin", "when did you last see him", "last time you saw him", "what time did you last see martin"],
   T_PF_NEWNUM: ["whats your new number", "what is your new mobile number", "whats the number for your new phone", "can i get your new number", "what number is on the new phone"],
   T_PF_PANEL_ASK: ["what is the code for the alarm", "whats the code for the gas panel", "what is the panel code", "tell me the alarm code", "can you give me the code for the gas panel", "whats the code"],
   T_PF_GUESTLIST: ["how can i get a full list of who was present", "how can i get a list of everyone who was there", "is there a list of who was at the barbecue", "who could tell me everyone who was there", "is there a guest list", "how do i find out who was at the barbecue"],
@@ -56,7 +58,7 @@ tess: {
   T_FR_SAT: ["how did you find out", "how did you hear about martin", "who told you", "tell me about saturday", "tell me about saturday morning", "how did you hear martin had died", "how did you find out he was dead", "who told you he had died", "how did you hear the news", "what time did nadia ring you", "who told you", "who rang you", "who let you know", "when nadia rang you what did she say", "what did nadia say when she rang", "who phoned you saturday morning", "who rang you about martin", "who told you about martin", "who phone you to tell about martin", "how did you find out about martin"],
   T_PF_SAT: ["were you rostered on saturday", "were you working on saturday", "were you working this weekend", "were you meant to be at work on saturday"],
   T_PF_DAYS: ["what days do you work", "what hours do you work", "what's your roster", "when do you work", "what days are you rostered on", "what days do you work", "which days are you on", "whats your roster"],
-  T_PF_CAR: ["what do you drive", "what car do you drive", "what vehicle do you drive", "what car have you got", "what colour is your car", "what make is your car", "what model is your car"],
+  T_PF_CAR: ["what do you drive", "what car do you drive", "what vehicle do you drive", "what car have you got", "what colour is your car", "what make is your car", "what model is your car", "tell me about your car", "what is your car like", "describe your car", "whats your car", "what kind of car is it"],
   T_PF_CODE: ["do you have a gate code", "how do you get in the gate", "how do staff get through the gate"],
   T_PF_SIGNIN: ["is there a sign in book", "do you log your hours", "how do staff record when they get in", "where is the sign in book"],
   T_PF_SIGNED_IN: ["did you sign in on friday", "did you sign in", "what time did you sign in", "did you sign the book on friday", "did you sign in when you got to work", "did you sign the book when you arrived", "did you sign in when you got there", "did you sign in on friday", "did you write your name in the book", "did you jot your name in the office book", "did you put your name in the book", "did you swipe in when you arrived", "did you swipe in", "did you sign in when you got there", "did you clock in on friday"],

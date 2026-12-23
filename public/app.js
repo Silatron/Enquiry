@@ -553,6 +553,12 @@ async function playRadio(mode) {
   RADIO.mode = "done"; renderAll();
 }
 function endRadio() { RADIO.tok++; try { if (RADIO.audio) RADIO.audio.pause(); } catch (e) {} try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {} S.radio = 1; save(); renderAll(); }
+// plain meanings of police terms, for players anywhere in the world. Only opened when the player chooses to.
+const GLOSS = [["HBI01", "The call sign of the detectives' car"], ["Comms", "The police control room"], ["1S", "A sudden death"], ["10-2", "On my way"], ["7, or 10/7", "At the scene"], ["Sitrep", "A situation report"],
+  ["CIB", "Criminal Investigation Branch: the detectives"], ["Caution", "Telling someone their rights before you question them as a suspect (the Miranda warning in the US)"], ["Bill of Rights", "New Zealand's law on a suspect's rights, which the caution comes from"],
+  ["Production order", "A court order that makes a company, like a phone company or bank, hand over records"], ["Search warrant", "A judge's permission to search a place or a device"], ["Warrantless power", "A search the law allows without a warrant, in set urgent situations"],
+  ["Post-mortem", "The examination of the body that finds the cause of death"], ["Scene examiner", "The forensic specialist who examines and records the scene"]];
+function glossList(rows) { const dl = el("dl", "gloss"); for (const [t, d] of rows) dl.append(el("dt", null, t), el("dd", null, d)); return dl; }
 function viewRadio(v) {
   v.append(el("h2", null, "Saturday morning, on the radio"));
   v.append(el("p", "muted", "You're on call. The police radio is on in the car. Listen to the job come in."));
@@ -568,7 +574,7 @@ function viewRadio(v) {
   if (RADIO.mode === "done") { const c = el("button", "btn", "Continue"); c.onclick = endRadio; r.append(c); }
   else { const k = el("button", "btn3", "Skip the radio"); k.onclick = endRadio; r.append(k); }
   v.append(r);
-  v.append(el("p", "muted", "Radio codes: 1S is a sudden death. 7 is short for 10/7, at the scene. A sitrep is a situation report."));
+  { const g = el("details", "glossary"); g.append(el("summary", null, "Radio codes"), glossList(GLOSS.slice(0, 6))); v.append(g); }
 }
 function viewIntro(v) {
   if (!S.me && !S.scene.walks) return viewSetup(v);
@@ -585,7 +591,7 @@ function viewIntro(v) {
   } else {
     const seen = C.SCENE.filter(it => S.scene.seen.includes(it.id));
     v.append(el("h3", null, "What you saw at the scene"));
-    if (!seen.length) v.append(el("p", "muted", "You didn't look closely at anything."));
+    if (!seen.length) v.append(el("p", "muted", S.scene.looks || (S.scene.photos || []).length ? "Nothing you looked at closely stood out." : "You didn't look closely at anything."));
     const ul = el("ul", "list"); for (const it of seen) ul.append(el("li", null, it.n + ": " + it.x + (it.id === "body" && S.scene.head ? " " + it.head : "") + (photoOf(it.id) ? " (photographed)" : "") + ((S.scene.bagged || []).includes(it.id) ? (it.seize ? " (seized as an exhibit)" : " (bagged as an exhibit)") : ""))); v.append(ul);
     const r0 = el("div", "row");
     const back = el("button", "btn2", S.scene.walking ? "Back into the scene" : "Look again"); back.onclick = () => { S.scene.walking = true; save(); openScene(); }; r0.append(back);
@@ -707,7 +713,8 @@ function openPhone(id) {
       const list = el("div", "ph-list"); scr.append(list);
       if (a.id === "messages") {
         if (!ph.messages.length) list.append(el("p", "ph-empty", "No messages"));
-        for (const th of ph.messages) { const last = th.msgs[th.msgs.length - 1]; const r = el("button", "ph-row"); r.type = "button";
+        const tAt = at => { const m = /^(Sat|Sun|Mon|Tue|Wed|Thu|Fri) (\d\d):(\d\d)/.exec(at || ""); return m ? (DAYS.indexOf(m[1]) || 7) * 1440 + (+m[2]) * 60 + (+m[3]) : -1; };
+        for (const th of [...ph.messages].sort((x, y) => tAt(y.msgs[y.msgs.length - 1].at) - tAt(x.msgs[x.msgs.length - 1].at))) { const last = th.msgs[th.msgs.length - 1]; const r = el("button", "ph-row"); r.type = "button";
           r.append(el("strong", null, th.with), el("span", "ph-sub", last.t.slice(0, 48) + (last.t.length > 48 ? "..." : "")), el("span", "ph-at", last.at)); r.onclick = () => thread(th, a); list.append(r); }
       } else if (a.id === "calls") {
         if (!ph.calls.length) list.append(el("p", "ph-empty", "No recent calls"));
@@ -1064,15 +1071,17 @@ function svMove(e) {
 function svUp(e) {
   SV.pts.delete(e.pointerId);
   if (SV.pinch) { if (!SV.pts.size) SV.pinch = null; SV.drag = null; return; }
-  const d = SV.drag; SV.drag = null; if (!d || d.moved > 10 || e.type === "pointercancel") return;
+  const d = SV.drag; SV.drag = null; if (!d || d.moved > 18 || e.type === "pointercancel") return;
   let t = null; try { SV.els.stage.releasePointerCapture(e.pointerId); } catch (er) {}
   const hit = document.elementFromPoint(e.clientX, e.clientY); if (hit) t = hit.closest(".svspot");
+  // a tap that lands just off a spot, or under something laid over it, still counts: take the nearest spot within a finger's width
+  if (!t) { let best = null, bd = 1e9; for (const b of SV.els.track.querySelectorAll(".svspot")) { const r = b.getBoundingClientRect(); const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right), dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom), dd = Math.hypot(dx, dy); if (dd < bd) { bd = dd; best = b; } } if (best && bd <= 14) t = best; }
   if (t) svTap(+t.dataset.spot, t);
 }
 function svTap(i, btn) {
   const p = SV.place, s = p.spots[i]; if (!s) return;
   if (s.go) return goPlace(s.go);
-  SV.looked.add(p.id + ":" + i);
+  SV.looked.add(p.id + ":" + i); S.scene.looks = (S.scene.looks || 0) + 1;
   for (const b of SV.els.track.querySelectorAll('.svspot[data-spot="' + i + '"]')) b.classList.add("looked");
   if (SV.cam) return takePhoto(p, s, i);
   if (s.dud) return toast(s.dud);
@@ -1520,7 +1529,8 @@ window.addEventListener("popstate", () => {
 });
 function personAvail(k) {
   const P = S.P[k], c = C.PEOPLE[k];
-  if (LATER[k] && !LATER[k].ok()) return { ok: false, unknown: true, why: "Not known yet." };
+  // someone stays off the list until you find them, but once found (or already interviewed) they stay on it
+  if (LATER[k] && !LATER[k].ok() && !(S.known || []).includes(k) && !P.sessions) return { ok: false, unknown: true, why: "Not known yet." };
   if (P.unavail > now()) return { ok: false, why: "Not available until " + fmt(P.unavail) + "." };
   if (S.closedAcc && k !== "jordy") return { ok: false, why: "You've treated this as an accident, so there's no reason to see " + c.short + " yet." };
   return { ok: true };
@@ -1723,6 +1733,7 @@ function openMenu() {
     if (S.pace === "real" && S.phase !== "intro") { const qp = el("button", "btn3", "Switch to quick play"); qp.onclick = () => { S.pace = "quick"; save(); closeSheet(); renderAll(); toast("Quick play: you can now skip ahead to the next result. This can't be switched back."); }; box.append(el("div", "row")); box.lastChild.append(qp); }
     const rs = el("button", "btn2", "Start the case again"); rs.onclick = () => { if (rs.dataset.sure) { closeSheet(); restart(); } else { rs.dataset.sure = 1; rs.textContent = "Tap again to wipe this case and start over"; } };
     const cl = el("button", "btn", "Close"); cl.onclick = closeSheet;
+    { const g = el("details", "glossary"); g.append(el("summary", null, "Police terms"), glossList(GLOSS)); box.append(g); }
     const rl = el("label", "row"); rl.append(el("span", null, "Interview rules: ")); const sel = el("select"); for (const [v, n] of Object.entries(RULES_NAME)) { const o = el("option", null, n + " (" + CAUTION_NAME[v] + ")"); o.value = v; if ((S.rules || "nz") === v) o.selected = true; sel.append(o); }
     sel.onchange = () => { S.rules = sel.value; save(); legalBtns(); }; rl.append(sel); box.append(rl);
     const r = el("div", "row"); r.append(al, rs, cl); box.append(r);

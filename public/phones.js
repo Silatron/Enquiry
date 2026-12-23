@@ -34,6 +34,14 @@ window.PHONES = {
       { id: "settings", n: "Settings", icon: "⚙️", colour: "#6b7280" }
     ],
     messages: [
+      { with: "Kiwa Mobile", msgs: [
+        { at: "Sat 07:01", from: "them", t: "Kia ora! Your SIM is active and ready to go. Reply BAL for your balance or visit the Kiwa app." } ] },
+      { with: "Nimbus", msgs: [
+        { at: "Sat 06:58", from: "them", t: "Nimbus: your sign-in code is 381 204. Don't share this code with anyone." } ] },
+      { with: "Snapz", msgs: [
+        { at: "Sat 07:11", from: "them", t: "Snapz code: 557 019. Happy snapping!" } ] },
+      { with: "Facepage", msgs: [
+        { at: "Sat 07:19", from: "them", t: "702 488 is your Facepage confirmation code." } ] },
       { with: "Nadia", msgs: [
         { at: "Sat 08:24", from: "them", t: "Tess are you up? Call me. It's about Martin." },
         { at: "Sat 08:40", from: "them", t: "I'm so sorry. Don't come in. The police have closed the estate." } ] },
