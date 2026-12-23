@@ -28,7 +28,7 @@ tess: [
       ["T_F_LEFT_PASS", "guarded", "whether she passed anyone or saw anyone on the road", "Not that I noticed. A car or two, maybe. It was dark."] ] }
   ] },
   { id: "home", n: "Getting home", pts: [
-    { id: "tf_home", t: "Got home and Callum was heading to bed", from: ["T_AFTER", "T_L1", "T_FR_FRIDAY"], q: [
+    { id: "tf_home", t: "Got home and Callum was heading to bed", from: ["T_AFTER", "T_L1", "T_FR_FRIDAY", "T_F_LEFT_ROUTE", "T_F_LEFT_PASS", "T_F_LEFT_HOW"], q: [
       ["T_F_HOME_TIME", "calm", "what time she got home", "Half ten, roughly."],
       ["T_F_HOME_HOW", "calm", "how she knows what time she got home", "Callum was just going up. He always goes up about half ten."],
       ["T_F_HOME_DID", "evasive", "what she did after getting home", "Watched a bit of telly. Then bed.", { main: [1, 2] }],
@@ -54,7 +54,7 @@ tess: [
       ["T_F_WORK_TEAM", "warm", "who else works there or who is on the team", "Nadia's the winemaker, Jordy's our cellar hand, Owen helps in the vineyard. Priya does the books from town."] ] }
   ] },
   { id: "life", n: "Tess herself", pts: [
-    { id: "tf_me", t: "Lives with her husband Callum and old dog Biscuit", from: ["T_ST_ME", "T_GREET"], q: [
+    { id: "tf_me", t: "Lives with her husband Callum and old dog Biscuit", from: ["T_ST_ME", "T_GREET", "T_F_HOME_CALLUM", "T_AFTER", "T_F_HOME_DID"], q: [
       ["T_F_ME_CALLUM", "warm", "who Callum is or what he does", "My husband. He teaches at the primary school in Ashby. He's been amazing this weekend."],
       ["T_F_ME_DOG", "warm", "about Biscuit the dog", "(small smile) She's a spaniel cross. Sleeps most of the day now. She doesn't go far."] ] },
     { id: "tf_text", t: "Keeps expecting a text from Martin", from: ["T_ST_DAY", "T_TEXT_MARTIN"], q: [
