@@ -124,7 +124,7 @@
       const raw = section(p, "NEW QUESTION FROM THE DETECTIVE", "YOUR JOB"), ws = askScores(q, extra); if (raw.length > q.length + 15) { const wf = askScores(raw, extra); for (const k in wf) if (wf[k] > (ws[k] || 0)) ws[k] = wf[k]; } const sc = emb ? Object.fromEntries(Object.keys(emb).map(k => [k, emb[k] + 0.3 * (ws[k] || 0)])) : ws; let bi = null, bv = 0;
       // "Did Nadia do it?" asks her to point at someone else, the same as a leading question does
       // a line about someone answers a question about them ("what's Nadia like?"), not one that only names them
-      const aboutQ = !/\b(when|what time|where|why|how come|what did|did (she|he|they|nadia|owen|jordy|priya|leigh|hine|callum) \w+|(nadia|owen|jordy|priya|leigh|hine|callum) (rang|called|said|told|left|went|did|was doing|had on)|(were|was) \w+ (and \w+ )?(there|at|around|in)|is \w+ (there|around))\b/.test(l) || /\b(how well do you know|do you know (her|him|nadia|owen|jordy|priya|leigh|hine|callum)\b|what do you know about|tell (me|us) (a bit |more )?about)\b/.test(l);
+      const aboutQ = !/\b(when|what time|where|why|how come|what did|did (she|he|they|nadia|owen|jordy|priya|leigh|hine|callum) \w+|(nadia|owen|jordy|priya|leigh|hine|callum) (rang|called|said|told|left|went|did|was doing|had on)|(were|was) \w+ (actually |really )?(and \w+ )?(there|at|around|in)|is \w+ (there|around))\b/.test(l) || /\b(how well do you know|do you know (her|him|nadia|owen|jordy|priya|leigh|hine|callum)\b|what do you know about|tell (me|us) (a bit |more )?about)\b/.test(l);
       const earlyTalk = section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^DETECTIVE: /.test(x)).length < 3 || /\b(i'?m (a |the )?(detective|det|from the)|my name is)\b/.test(l);
       const pointsAway = /\b(nadia|owen|jordy|someone else|anyone else)\b/.test(l) && /\b(do(ne)? (it|this)|did (it|this)|kill\w*|hurt|responsible|involved|angry enough|behind)\b/.test(l);
       // evidence put with this question: her line for that evidence is the designed answer
@@ -152,13 +152,15 @@
       if (emb) id = bi && bv >= (statement ? EMB_STATEMENT : EMB_MIN) ? bi : null;
       else if (bi && bv >= 0.42) id = bi;
       // a small detail she has no line for (what colour, what he was wearing, how many) gets "I didn't notice", not a nearby line about the same night
-      if (emb && id && detail && !Object.values(window.ASKS || {}).some(x => (x[id] || []).some(a => a.includes(detailW)))) id = (clips.find(c => /_DIDNT_/.test(c.id) && !c.played) || clips.find(c => /_DIDNT_/.test(c.id)) || {}).id || null; }
+      if (emb && id && detail && !Object.values(window.ASKS || {}).some(x => (x[id] || []).some(a => a.includes(detailW)))) id = (clips.find(c => /_DIDNT_/.test(c.id) && !c.played) || clips.find(c => /_DIDNT_/.test(c.id)) || {}).id || null;
+    // things she has no way of knowing (Martin's PIN, the sale price, other people's evenings away from the estate): an honest "I don't know", not a nearby line
+    if (id && (OUTSIDE.test(l) || (/\b(leigh|wade|grant|ben)\b/.test(l) && /\b(what time|when|did|was|were|had|has)\b/.test(l))) && !((ws[id] || 0) >= 0.6)) id = (clips.find(c => /_DUNNO_/.test(c.id) && !c.played) || clips.find(c => /_DUNNO_/.test(c.id)) || {}).id || id; }
     // a bare "yes" or "okay" once the small talk is over isn't a question: she just waits for the next one
     if (teaGone && /^\s*(yes|yeah|yep|yup|ok(ay)?|right|sure|cool|mm+|uh[- ]?huh|go on|alright)\W*$/.test(l)) id = "NOD";
     if (/They were cautioned last turn/.test(p) && /understand|go on|carry on|continue|ok to|happy to/.test(l)) id = (clips.find(c => /CAUT_PROC/.test(c.id)) || {}).id || id;
     const pickU = re => (clips.find(c => re.test(c.id) && !c.played) || clips.find(c => re.test(c.id)) || {}).id;
     if (/\b(catch you (later|soon)|see you (later|soon|round)|give you a (yell|call|ring|bell|buzz)|that'?ll do (us|me)?|that'?s all for (now|today)|we'?ll be in touch|i'?ll be in touch|thanks for your time|cheers for (that|your time))\b/.test(l) && !/\?\s*$/.test(q)) id = pickU(/_ST_THANKS$/) || id;
-    else if (/\b(rugby|cricket|league|warriors|wahs|all blacks|black caps|silver ferns|netball|footy|super rugby|weather|brisk|chilly|freezing|raining|sunny|nice day|vote[ds]?|election|holiday plans|christmas plans|favourite (food|movie|band|wine|colour))\b/.test(l) && !/\b(martin|friday|saturday|night|barbecue|bbq|winery|estate|ferment|phone|car|bed|callum|biscuit|dog|gate|home|tank|co2|police)\b/.test(l) && !/evidence_put_this_turn: [1-9]/.test(p)) id = pickU(/_ST_OFF_/) || id;
+    else if (/\b(rugby|cricket|league|warriors|wahs|all blacks|black caps|silver ferns|netball|footy|super rugby|weather|brisk|chilly|freezing|rain(ing|y)?|sunny|nice day|vote[ds]?|election|holiday plans|christmas plans|church|religio\w*|pray\w*|mug|locally made|movies?|films?|tv shows?)\b/.test(l) && !/\b(martin|friday|saturday|night|barbecue|bbq|winery|estate|ferment|phone|car|bed|callum|biscuit|dog|gate|home|tank|co2|police)\b/.test(l) || /\bfavou?rite\b/.test(l) && !/\b(martin|friday|night|ferment|tank|barbecue|bbq)\b/.test(l) && !/evidence_put_this_turn: [1-9]/.test(p)) id = pickU(/_ST_OFF_/) || id;
     if (/anything (else|more)|is there (anything|something)/.test(l) && !/\bif anything\b/.test(l) && !(best && /^Follow-up on/.test(best.when) && bs >= 2)) id = (clips.find(c => /_ALL_/.test(c.id) && !c.played) || clips.find(c => /_ALL_/.test(c.id)) || {}).id || id;
     if (!id && statement) {
       // pushed without a question: a guarded line, or "what do you mean?"
@@ -181,6 +183,7 @@
     return { ids, vague: qt.size < 2 };
   }
   // the meaning model, when it has loaded: scores each line offered by closeness in meaning to the question
+  const OUTSIDE = /\b(pin( number)?|passcode|what breed|how much (is|are|was|were) \w+ (offering|paying|worth)|offer(ing|ed)? to buy|insurance|life policy|beneficiar\w*|brix|oak room|takeaway)\b/;
   const EMB_MIN = 0.52, EMB_STATEMENT = 0.6, EVID_ONLY = /^[A-Z]_(DOG_1|L2|BOOK_1|PM)$/;
   // a few lines only make sense if the question says so in words: a flat denial needs the question to be about
   // killing or hurting him, the tours answer needs tours. Without this a close-sounding question can pull them in.
