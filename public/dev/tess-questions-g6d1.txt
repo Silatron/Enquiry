@@ -1,7 +1,7 @@
 # Gemini round 4, detective 1 (Steve pasted 23 Dec 07:13). Expected ids as Gemini wrote them; !put shows evidence with the next question.
 Morning Tess, I'm just here to go over Friday night with you—no need for a cuppa, thanks. | T_ST_TEA_NO T_ST_WHY
 Could you talk me through your Friday from when you got in? | T_FR_FRIDAY
-What did you do after you left the estate? | T_AFTER
+What did you do after you left the estate? | T_AFTER T_L1
 Would you mind if I had a quick look at your phone? | T_PHONE_YES
 Just so you know, letting me check it is voluntary and you can stop me at any time—all good? | T_PHONE_CONSENT_OK
 Why's there nothing on this mobile from before Saturday? | T_PHONE_RESET
