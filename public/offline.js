@@ -188,7 +188,8 @@
   // a few lines only make sense if the question says so in words: a flat denial needs the question to be about
   // killing or hurting him, the tours answer needs tours. Without this a close-sounding question can pull them in.
   const GATE = {
-    T_DENY: /\b(kill(ed)?|hurt|harm(ed)?|murder(ed)?|involved|responsible|did (it|this)|do (it|this)|to do with)\b/,
+    T_ST_TEA_YES: /^(?!\s*(no|nah|nope)\b)/, T_ST_TEA_NO: /^\s*(no|nah|nope)\b|\b(no thanks|no thank you|not for me|i'?m (fine|good|right|sweet|ok(ay)?)|without)\b/,
+    T_DENY: /^(?!.*\bwho\b).*\b(kill(ed)?|hurt|harm(ed)?|murder(ed)?|involved|responsible|did (it|this)|do (it|this)|to do with)\b/,
     T_PHONE_WITHDRAW: /(?!)/, // the game plays this itself
     T_ST_WHY: /^(?!\s*(who|what|where|when|which|why|how|did|do|does|was|were|is|are|could|would|can|will|have|has)\b)(?!.*\?\s*$)/,
     T_ABOUT_NADIA: /nadia|winemaker/, T_ABOUT_OWEN: /owen|nephew/, T_ABOUT_JORDY: /jordy|cellar hand/, T_ABOUT_PRIYA: /priya|accountant|(does|do|keeps?) the books|bookkeep/, T_ABOUT_LEIGH: /leigh|partner/, T_ABOUT_HINE: /hine|neighbour|across the road/,
