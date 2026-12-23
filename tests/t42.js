@@ -19,7 +19,7 @@ check("it only counts once, on the first thing said",P.rap===r1+1&&P.set.filter(
 delta=1;E.startIV("owen","");P=E.S.P.owen;const r2=P.rap;
 await E.ask("Hi Owen, I'm Detective Doyle. I'm here because we're looking into Martin's death.");
 check("an opening with a part missing earns no bonus and the picker can't add one on that turn",P.rap===r2);
-check("the coach line names what was missing",/ask how they're doing/.test(P.hist.filter(h=>h.t==="a").pop().c||""));
+check("no hint about what a fuller opening would earn (Steve, 23 Dec)",!/ask how they're doing|fuller opening/.test(P.hist.filter(h=>h.t==="a").pop().c||""));
 delta=0;E.startIV("tess","");P=E.S.P.tess;const r3=P.rap;
 await E.ask("Where were you on Friday night?");
 check("jumping straight in gets nothing",P.rap===r3&&!P.set.includes("goodOpening"));

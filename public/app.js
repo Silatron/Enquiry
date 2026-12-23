@@ -2563,7 +2563,7 @@ function fillSilence() {
   if (ramble) {
     const r = rambles[Math.floor(Math.random() * rambles.length)], l = CLIP[k][r];
     P.usedExt.push(r); P.mood = moodOf(l.mood);
-    P.hist.push({ t: "a", x: l.line, k: r, c: "You let the silence run. This time she just rambled, but holding it again might bring more." });
+    P.hist.push({ t: "a", x: l.line, k: r, c: "You let the silence run. This time she just rambled." });
     save(); renderIV(); speak(l.line, r);
     // the valuable bit can still come if the player holds the silence again
     if (f.value) { silFor = { value: f.value, n: 1 }; afterLine(l.line, () => holdFor(SIL_AGAIN)); } else silFor = null;
@@ -2576,7 +2576,7 @@ function playExt(ext) {
   const k = cur; if (!k || busy) return; const l = CLIP[k][ext], P = S.P[k];
   const qn = P.hist.filter(h => h.t === "q").length;
   const tg = (C.PEOPLE[k].habits || {}).tangent;
-  if (tg && ext === tg.left) { P.usedExt.push(ext); P.mood = moodOf(l.mood); P.hist.push({ t: "a", x: l.line, k: ext, c: "They drifted off topic and nobody stopped them. Next time, cut in and bring them back." }); save(); renderIV(); speak(l.line, ext); return; }
+  if (tg && ext === tg.left) { P.usedExt.push(ext); P.mood = moodOf(l.mood); P.hist.push({ t: "a", x: l.line, k: ext, c: "They drifted off topic and nobody stopped them." }); save(); renderIV(); speak(l.line, ext); return; }
   P.usedExt.push(ext); P.mood = moodOf(l.mood); S.craft += 1; S.craftLog.push([C.PEOPLE[k].short, "Silence held", 1]); addPoints(k, ext, qn, "");
   P.hist.push({ t: "a", x: l.line, k: ext, p: "Silence held: +1 craft.", c: "You let the silence run, so they added something on their own." });
   save(); renderIV(); speak(l.line, ext);
@@ -2653,7 +2653,7 @@ async function ask(q) {
     if (qn === 1 && !P.mode) {
       const op = openingParts(q, t);
       if (op.intro && op.welfare && op.why) { P.rap = Math.min(3, P.rap + 1); P.set.push("goodOpening"); notes += " Good opening: you said who you are, asked how they're doing and why you're here. +1 rapport."; }
-      else if (op.intro || op.welfare || op.why) { const miss = [!op.intro && "say who you are", !op.welfare && "ask how they're doing", !op.why && "say why you're here"].filter(Boolean); notes += " A fuller opening earns a rapport point: also " + miss.join(" and ") + "."; }
+      /* no hint about what a fuller opening would have earned (Steve, 23 Dec: "we dont need hints like that") */
     }
 
     // a partial caution can be completed by giving the missing part next
@@ -2758,7 +2758,7 @@ async function ask(q) {
     if (k === "priya" && P.pre >= 1 && !P.set.includes("delay")) { P.set.push("delay"); const o = S.orders.find(x => x.id === "MONEY" && x.status === "running"); if (o) o.due = night(o.at + 36 * 60); notes += " Under pressure she's gone cautious: the financial records will take 36 hours, not 12."; }
     // their habit of drifting off topic: the first time, they wander off instead of answering
     const tg = hb.tangent;
-    if (tg && chosen === tg.on && !P.set.includes("tangent") && CLIP[k][tg.line] && (!hasVideo(k) || clipFile(k, tg.line))) { P.set.push("tangent"); chosen = tg.line; notes += " " + c.short + " drifted off the subject. Cut in (tap their face, or just start talking once they pause) and bring them back."; }
+    if (tg && chosen === tg.on && !P.set.includes("tangent") && CLIP[k][tg.line] && (!hasVideo(k) || clipFile(k, tg.line))) { P.set.push("tangent"); chosen = tg.line; notes += " " + c.short + " drifted off the subject."; }
     goodQ = (tag === "OPEN_TEDS" || tag === "PROBING_WH") && !fl.has("LED") && !fl.has("IMPROPER") && !/^NOD$|_ST_|_NOD|DUNNO|NOTSURE|NOREM|DIDNT|TOLD|WHAT_|_ALL_|_YES|_NO$|_NO_|_OFF_/.test(chosen);
     const l = CLIP[k][chosen]; said = l.line; setId = chosen; P.mood = moodOf(l.mood); if (!(tg && chosen === tg.line)) { P.played.push(chosen); markTwins(k, chosen); phoneHanded(k, chosen); }
     if (l.on) { P.probed = P.probed || []; P.probed.push(l.on); }
@@ -2767,7 +2767,7 @@ async function ask(q) {
     // caution needed but not given
     let ex = "";
     if (wasReq && !P.cautionGiven && P.mode !== "pretext") { P.uncaut++; ex = P.uncaut > 2 ? "serious" : "minor"; if (P.uncaut === 1) { S.craft -= 2; S.craftLog.push([c.short, "No caution when needed", -2]); } fl.add("IMPROPER_NO_CAUTION"); }
-    if (!wasReq && needCaution(k) && P.status !== "SUSPECT") { P.status = "SUSPECT"; if (!P.cautionGiven) notes += " What they've just admitted gives you a reason to suspect them. Caution them before you go on."; }
+    if (!wasReq && needCaution(k) && P.status !== "SUSPECT") { P.status = "SUSPECT"; /* no prompt to caution: knowing when is the player's job */ }
     const taint = fl.has("LED") ? "came from a leading question" : fl.has("IMPROPER") ? "after a threat or promise" : ex === "serious" || P.mode === "pretext" ? "no caution" : "";
     if (k === "jordy" && P.lay.disc === 3 && layB.disc < 3 && !S.pegSet) { S.pegSet = taint ? "tainted" : "clean"; notes += taint ? " The peg came out in a way the reviewer won't use. The case is still winnable." : " Peg told cleanly: it counts toward a strong file."; }
     addPoints(k, chosen, qn, taint);
