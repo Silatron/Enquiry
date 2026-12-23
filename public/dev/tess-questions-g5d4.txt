@@ -1,0 +1,31 @@
+# Gemini round 3, detective 4 (Steve pasted 23 Dec 06:23). Expected ids as Gemini wrote them.
+yeah nah im good for a cuppa thanks | T_ST_TEA_NO
+so tell me about working at the estate what does your day to day look like | T_FR_JOB T_F_JOB_WHAT
+and how do you find working with the team there | T_ST_WORK
+who else is on the books out there | T_F_WORK_TEAM
+what time did nadir ring you on saturday morning | T_FR_SAT
+ok got it | NOD
+tell me what happened at the staff bbq on friday arvo | T_FR_BBQ T_BBQ
+and what time did the bbq kick off | T_PF_BBQ_START
+did you drink much at the do | T_PF_DRINK
+what was martins speech all about | T_F_SPEECH
+how was martin after nadir had a go at him | T_F_AFTER_MOOD
+when did jordy nip out | T_F_JORDY_TIME
+how do you know he left on his bike | T_F_JORDY_HOW
+and who packed down the chairs and bins | T_F_TIDY
+so what time did you shoot through | T_L1
+where did you go after you left the winery | T_AFTER
+did you go in the fermenter room on friday night | T_PF_FERM
+are you allowed to turn off the fermenter room fans | T_PF_PANEL
+who else knows that manager code | T_PF_PANEL_WHO
+does the servo or the winery have cameras | T_CAMS
+whos supposed to fix the back camera | T_F_CAMS_WHO
+how long has that camera been crook | T_F_CAMS_WHEN
+did martin normally work late at night in vintage | T_PF_LATE
+who had a beef with martin before friday | T_WHO_ISSUES
+do you reckon owen was hanging around | T_HELPS
+can i check your phone please | T_PHONE_YES
+why is there nothing on your phone before saturday | T_PHONE_RESET
+what time did you set this old phone up | T_F_NEWPH_WHEN
+did you see the weather out there today | T_ST_OFF_1
+anything else you reckon i should know | STOCK T_ALL_1

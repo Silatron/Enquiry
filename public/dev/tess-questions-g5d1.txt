@@ -1,0 +1,31 @@
+# Gemini round 3, detective 1 (Steve pasted 23 Dec 06:23). Expected ids as Gemini wrote them.
+No thanks, sit down. | T_ST_TEA_NO
+Your age? | T_PF_AGE
+Role here? | T_ST_JOB
+Hours? | T_PF_DAYS
+Rostered Saturday? | T_PF_SAT
+Friday start? | T_PF_FRISTART
+Sign the book? | T_PF_SIGNED_IN
+Sign out? | T_PF_SIGNOUT
+BBQ kickoff? | T_PF_BBQ_START
+Who rocked up? | T_PF_WHO_BBQ
+You drink much, ma'am? | T_PF_DRINK
+What kicked off? | T_FR_BBQ T_BBQ
+When? | T_F_SHOUT_TIME
+What about? | T_F_SHOUT_WHAT
+Who else knew he was flicking it? | T_PF_SALE_WHO
+Martin's reaction? | T_F_SHOUT_REACT
+Who heard it? | T_F_SHOUT_WHO
+Then what? | T_F_JORDY_TIME T_F_TIDY
+Jordy left how? | T_F_JORDY_HOW
+Your turn—left when? | T_L1
+Sure of the clock? | T_F_LEFT_HOW
+Martin where? | T_F_LEFT_MARTIN
+Took the freeway home? | T_F_LEFT_ROUTE
+Pass anyone? | T_F_LEFT_PASS
+Home when? | T_F_HOME_TIME
+What'd you do? | T_F_HOME_DID
+Watch what? | T_F_HOME_WATCH
+Bed when? | T_F_BED_TIME
+In the ferment room? | T_PF_FERM
+Cheers, mate. | T_ST_THANKS

@@ -1,0 +1,31 @@
+# Gemini round 3, detective 2 (Steve pasted 23 Dec 06:23). Expected ids as Gemini wrote them.
+Oh bless, no, I'm right for a cuppa thanks love, just got a quick morning ahead. How've you been holding up since Saturday? | T_ST_TEA_NO T_ST_DAY
+Ah I can only imagine, it's never easy losing someone you've worked with so closely. I'm here about Martin Kale's death, just hoping to get a clear picture. | T_ST_WHY
+Yeah, I always think nobody should be down in a shed like that by themselves. Why did you reckon someone should've been with him? | T_F_WHY_THERE
+Fair enough, vintage sounds flat out. Tell me a bit about yourself outside of work, who's at home waiting for you? | T_ST_ME
+Oh lovely, a primary teacher! What's Callum like, must be a rock for you right now? | T_F_ME_CALLUM
+And fourteen is a grand age for a dog—what breed is old Biscuit? | T_F_ME_DOG
+Aw, sweet girl. No little ones running about the place then? | T_PF_KIDS
+Fair enough, pets are plenty of work on their own. So listen, do you actually enjoy your time out at Kale Estate? | T_ST_WORK
+Sounds like a tight-knit bunch. Who else is on the crew out there with you? | T_F_WORK_TEAM
+Right, and what's Nadia Kerr like to work alongside, honestly? | T_ABOUT_NADIA
+Gotcha, nine years is a long stretch. What about young Jordy Mason? | T_ABOUT_JORDY
+Sounds like a good sort. And Owen Lisle, Martin's nephew—what's his story? | T_ABOUT_OWEN
+Okay, and Priya Nair who does the books—do you deal with her much? | T_ABOUT_PRIYA
+Right, and what about Martin's partner, Leigh Morgan? | T_ABOUT_LEIGH
+And lastly, do you know Hine Walker who lives just over the road? | T_ABOUT_HINE
+Good to know. Now take your time, I know it's raw, but could you walk me through what Martin was like as a boss? | T_FR_MARTIN T_MARTIN
+He sounds like a really decent bloke. How had his mood been over the last few weeks before all this? | T_F_JOB_MOOD
+Yeah, sale talk will do that to you. Listen, between you and me, how did y'all find out he'd passed? | T_FR_SAT
+Oh, that must've been awful waking up to that. Just out of interest, what sort of car do you drive out to the estate? | T_PF_CAR
+Nice little runner. Is it true your left headlight's been giving you grief? | T_PF_LIGHT
+Ah yeah, easy to put off. Where did you end up parking at the do on Friday arvo? | T_PF_PARK
+Right by the front, handy. Say, did you catch the footy on the weekend? | T_ST_OFF_1
+Ha, fair call, sorry mate. Anyway, how's your own wallet holding up with the mortgage and all these days? | T_PF_OWN_MONEY
+Oh we're all feeling the pinch right now. Who's going to be running the show out at the estate without Martin? | T_PF_INCHARGE
+Tough spot for everyone. Hey, you alright to press on for a few more minutes? | T_ST_GOON
+Lovely. How do you usually get in touch with Martin when it's work stuff—text, email, or a bell? | T_TEXT_MARTIN
+Right, and when was the very last text he flicked through to you? | T_F_DAY_TEXT
+Okay, and what about your actual phone—would you mind if I had a quick squiz at it? | T_PHONE_YES
+Thanks for that, I'll just note you know you can withdraw that consent whenever you like—happy with that? | T_PHONE_CONSENT_OK
+Brill, appreciate your time today, Tess, that's plenty for me right now. | T_ST_THANKS
