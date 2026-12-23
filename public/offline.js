@@ -120,7 +120,7 @@
       const ws = askScores(q, extra), sc = emb ? Object.fromEntries(Object.keys(emb).map(k => [k, emb[k] + 0.3 * (ws[k] || 0)])) : ws; let bi = null, bv = 0;
       // "Did Nadia do it?" asks her to point at someone else, the same as a leading question does
       // a line about someone answers a question about them ("what's Nadia like?"), not one that only names them
-      const aboutQ = !/\b(when|what time|where|why|how come|what did|did (she|he|they|nadia|owen|jordy|priya|leigh|hine|callum) \w+|(nadia|owen|jordy|priya|leigh|hine|callum) (rang|called|said|told|left|went|did|was doing|had on)|were \w+ (and \w+ )?there)\b/.test(l) || /\b(how (well )?do you know|what do you know about|tell (me|us) (a bit |more )?about)\b/.test(l);
+      const aboutQ = !/\b(when|what time|where|why|how come|what did|did (she|he|they|nadia|owen|jordy|priya|leigh|hine|callum) \w+|(nadia|owen|jordy|priya|leigh|hine|callum) (rang|called|said|told|left|went|did|was doing|had on)|(were|was) \w+ (and \w+ )?(there|at|around|in)|is \w+ (there|around))\b/.test(l) || /\b(how (well )?do you know|what do you know about|tell (me|us) (a bit |more )?about)\b/.test(l);
       const earlyTalk = section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^DETECTIVE: /.test(x)).length < 3 || /\b(i'?m (a |the )?(detective|det|from the)|my name is)\b/.test(l);
       const pointsAway = /\b(nadia|owen|jordy|someone else|anyone else)\b/.test(l) && /\b(do(ne)? (it|this)|did (it|this)|kill\w*|hurt|responsible|involved|angry enough|behind)\b/.test(l);
       const ranked = [];
