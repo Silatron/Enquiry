@@ -4,7 +4,7 @@
    Written by hand. Add more wordings here when a test shows a question going to the wrong line. */
 window.ASKS = {
 tess: {
-  T_L4: ["the gate logged a car leaving at 00:08", "the gate shows you leaving at eight past twelve", "you went inside didnt you", "you were in there with him", "you didnt just sit at the gate"],
+  T_L4: ["the gate logged a car leaving at 00:08", "the gate shows you leaving at eight past twelve", "you went inside didnt you", "you were in there with him"],
   T_L3: ["jordy has his own code", "jordy has his own personal code", "jordy uses his own code", "code 11 is jordys", "why would jordy borrow your code", "jordy doesnt use your code"],
   T_L4_AGAIN: ["how was he fine if he died", "you said he was fine", "how was martin when you left", "was he alright when you left", "how is he fine if he died of co2"],
   T_DOG_2: ["biscuit is old and deaf", "biscuit never leaves the porch", "how did a deaf old dog wander off", "your dog is fourteen and deaf", "callum says she never leaves the porch", "how did she wander off down the road", "how did biscuit wander off", "how did the dog get out", "how did a dog that never leaves the porch wander off"],
