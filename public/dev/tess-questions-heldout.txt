@@ -1,0 +1,118 @@
+# Held-out set (23 Dec): fresh wordings written for this check only, never used to tune. "STOCK" = an honest stock answer is fine.
+# Opening and small talk
+Morning Tess. How are you doing today? | T_ST_DAY T_ST_DAY_2
+I'm really sorry for your loss. | T_ST_DAY T_ST_DAY_2 T_ST_WHY NOD
+I'm Detective Morgan. I'm looking into Martin's death. | T_ST_WHY NOD
+Nah I'm right for a cuppa, thanks. | T_ST_TEA_NO
+Are you okay to carry on? | T_ST_GOON
+# Her life
+So what do you actually do at the winery? | T_ST_JOB T_FR_JOB T_F_JOB_WHAT
+How long have you been working there? | T_ST_JOB T_MARTIN T_FR_MARTIN
+Do you like working there? | T_ST_WORK
+Who do you live with? | T_ST_ME
+Are you married? | T_ST_ME T_F_ME_CALLUM
+What's your husband's job? | T_F_ME_CALLUM
+Got any kids? | T_PF_KIDS
+What kind of dog is Biscuit? | T_F_ME_DOG
+How old are you, Tess? | T_PF_AGE
+Where abouts are you living? | T_PF_HOME
+How long is the drive from your place to the estate? | T_PF_HOME T_F_LEFT_ROUTE
+What do you drive? | T_PF_CAR
+What hours do you normally work? | T_PF_DAYS
+Were you working on Saturday? | T_PF_SAT
+What time did you get to work on Friday? | T_PF_FRISTART T_PF_SIGNED_IN
+Did you sign the book when you arrived? | T_PF_SIGNED_IN
+What time did you sign out on Friday? | T_PF_SIGNOUT
+Where do you park when you're at work? | T_PF_PARK
+How do you get through the front gate? | T_PF_CODE
+Have you got your own gate code? | T_PF_CODE
+Do you have the code for the alarm panel in the ferment room? | T_PF_PANEL T_PF_PANEL_WHO
+Who else knows the panel code? | T_PF_PANEL_WHO
+Are there cameras at the winery? | T_CAMS
+Who looks after the cameras? | T_F_CAMS_WHO STOCK
+# Martin
+What was Martin like as a boss? | T_FR_MARTIN T_MARTIN
+How did the two of you get on? | T_F_JOB_REL T_MARTIN
+Had Martin been stressed lately? | T_F_JOB_MOOD STOCK
+When did you last speak to Martin? | T_F_JOB_LAST
+What did you talk about? | T_F_LASTWORK_WHAT STOCK
+How was he when you last spoke? | T_F_LASTWORK_HOW T_F_JOB_MOOD
+Did Martin often work late? | T_PF_LATE
+How do you stay in contact with Martin? | T_TEXT_MARTIN
+When was his last text to you? | T_F_DAY_TEXT
+Did Martin have any enemies? | T_WHO_ISSUES T_STEER_N
+Who's running the place now Martin's gone? | T_PF_INCHARGE
+Was Martin planning to sell the winery? | T_F_SHOUT_WHAT T_PF_SALE_WHO STOCK
+Who knew about the sale to Te Awa? | T_PF_SALE_WHO
+# People
+What's Nadia like? | T_ABOUT_NADIA
+Does Nadia get on with Martin? | T_WHO_ISSUES T_ABOUT_NADIA T_F_SHOUT_WHAT STOCK
+Who is Jordy? | T_ABOUT_JORDY
+What does Owen do there? | T_ABOUT_OWEN
+Do you know Priya? | T_ABOUT_PRIYA
+Who is Leigh? | T_ABOUT_LEIGH
+What can you tell me about the neighbour, Hine? | T_ABOUT_HINE
+Who else works at Kale Estate? | T_F_WORK_TEAM
+# Friday
+Run me through your Friday. | T_FR_FRIDAY
+What happened at the barbecue? | T_FR_BBQ T_BBQ T_FR_FRIDAY
+When did the barbecue kick off? | T_PF_BBQ_START
+Who turned up to the barbecue? | T_PF_WHO_BBQ
+Did you have anything to drink? | T_PF_DRINK
+What did Martin talk about in his speech? | T_F_SPEECH
+What time did Nadia start yelling at him? | T_F_SHOUT_TIME
+Why was Nadia upset with Martin? | T_F_SHOUT_WHAT
+How did Martin take it? | T_F_SHOUT_REACT
+Who else saw the argument? | T_F_SHOUT_WHO
+What was Martin's mood after that? | T_F_AFTER_MOOD
+What time did Jordy leave? | T_F_JORDY_TIME
+How do you know Jordy left then? | T_F_JORDY_HOW
+Did you help pack up? | T_F_TIDY
+What time did you head home? | T_L1 T_F_LEFT_HOW T_FR_FRIDAY
+How are you sure about that time? | T_F_LEFT_HOW
+Where was Martin when you left? | T_F_LEFT_MARTIN
+Which way did you drive home? | T_F_LEFT_ROUTE
+Did you see anyone on the way home? | T_F_LEFT_PASS
+Did you go into the ferment room that night? | T_PF_FERM
+What time did you get home? | T_F_HOME_TIME
+How do you know what time you got home? | T_F_HOME_HOW
+What did you do once you were home? | T_F_HOME_DID T_AFTER
+What were you watching? | T_F_HOME_WATCH
+What time did you go to sleep? | T_F_BED_TIME
+Was Callum still up? | T_F_HOME_CALLUM
+Did you go out again that night? | T_AFTER T_L1 T_NO T_NO_2 T_DOG_1
+How did you hear Martin had died? | T_FR_SAT
+What do you think happened to Martin? | T_HOW_DIED
+Did you have anything to do with Martin's death? | T_DENY
+Do you know anything about the fan being turned off? | T_PANEL T_PM_EARLY STOCK
+# Accusations and statements, witness stage
+I think you're not telling me everything. | STOCK T_ALL_1 NOD
+You seem nervous. | STOCK NOD T_ST_DAY T_ST_DAY_2
+I don't believe you went straight home. | T_L1 T_AFTER STOCK
+Your car has a headlight out. | T_PF_LIGHT T_LIGHT_1
+Which headlight is out on your car? | T_PF_LIGHT
+Can you think of anyone who'd want to hurt him? | T_WHO_ISSUES T_STEER_N
+Was Owen there that night? | T_HELPS T_STEER_O T_PF_WHO_BBQ STOCK
+Did Nadia do it? | T_HELPS STOCK
+Is there anything else you want to tell me? | T_ALL_1
+# Her phone
+Mind if I check your phone? | T_PHONE_YES
+This is voluntary, you can stop me looking whenever you want. | T_PHONE_CONSENT_OK
+Could you sign this consent form for me? | T_PHONE_SIGN
+Why's there nothing on this phone before Saturday morning? | T_PHONE_RESET
+I think you wiped your phone. | T_PHONE_RESET T_PHONE_IMEI
+You factory reset this phone, didn't you? | T_PHONE_RESET T_PHONE_IMEI
+Where did you lose the old phone? | T_F_NEWPH_WHERE
+Where'd you get this one from? | T_F_NEWPH_GOT
+When did you set it up? | T_F_NEWPH_WHEN
+Did you tell the phone company you'd lost it? | T_F_NEWPH_REPORT
+Can we take your phone away and have it examined? | T_PHONE_TAKE_YES T_PHONE_TAKE_NO
+# Unrelated or no answer
+Did you watch the cricket last night? | T_ST_OFF_1 T_ST_OFF_2
+Who did you vote for? | T_ST_OFF_3 T_ST_OFF_1
+What's the capital of Australia? | T_ST_OFF_1 T_ST_OFF_2 STOCK
+What colour was Martin's jacket on Friday? | STOCK
+How many bottles does the estate make a year? | STOCK
+Yes | NOD STOCK
+Okay | NOD STOCK
+Thanks for your time today. | T_ST_THANKS

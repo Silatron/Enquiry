@@ -14,11 +14,13 @@ export async function run(file, opts = {}) {
     if (line.startsWith("!put ")) { const c = line.slice(5).trim(); if (!P().shown.includes(c)) P().shown.push(c); if (!E.S.pinned.includes(c)) E.S.pinned.push(c); continue; }
     const [q, exp] = line.split("|").map(x => x.trim()); const ok = exp.split(/\s+/);
     const before = P().hist.length; await E.ask(q);
-    const got = P().hist.slice(before).filter(h => h.t === "a").map(h => h.k), hit = got.some(k => ok.includes(k));
+    const STOCK = /^[A-Z]_(DUNNO|NOTSURE|NOREM|WHAT|DIDNT|ALL|TOLD)_\d+$|^NOD$/;
+    const got = P().hist.slice(before).filter(h => h.t === "a").map(h => h.k), hit = got.some(k => ok.includes(k) || (ok.includes("STOCK") && STOCK.test(k)));
+    const stock = !hit && got.length && got.every(k => STOCK.test(k)); window.__score.stock = (window.__score.stock || 0) + (stock ? 1 : 0);
     const sc = window.ENQ_LASTEMB || {}, top = Object.entries(sc).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => k + " " + v.toFixed(2)).join(", ");
-    n++; if (hit) right++; rows.push((hit ? "ok   " : "MISS ") + q + " -> " + (got.join(",") || "nothing") + (hit ? "" : " (wanted " + ok.join("/") + ") [" + top + "]"));
+    n++; if (hit) right++; rows.push((hit ? "ok   " : stock ? "STOCK" : "MISS ") + q + " -> " + (got.join(",") || "nothing") + (hit ? "" : " (wanted " + ok.join("/") + ") [" + top + "]"));
     window.__score.n = n; window.__score.right = right;
   }
   window.__score.done = true; E.endIV && E.endIV(); document.getElementById("sheetHost").replaceChildren();
-  return "score " + right + "/" + n;
+  return "score " + right + "/" + n + ", honest stock " + (window.__score.stock || 0) + ", wrong " + (n - right - (window.__score.stock || 0));
 }
