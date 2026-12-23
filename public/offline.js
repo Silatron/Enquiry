@@ -131,7 +131,7 @@
       const layNow = +((section(p, "story_layers:", "\n") || "").match(/layer (\d)/) || [])[1] || 0;
       const shownCodes = (section(p, "evidence_shown_so_far:", "\n\n") || "").split("\n").map(x => x.split(":")[0].trim());
       // "MONEY before MPHONE" / "with MPHONE": the line written for what has already been shown
-      const evFits = w => { let v = 0; const b = w.match(/\bbefore ([A-Z]{3,})\b/); if (b && shownCodes.includes(b[1])) v -= 0.3; const m = w.match(/\bwith ([A-Z]{3,})\b/); if (m && shownCodes.includes(m[1])) v += 0.2; return v; };
+      const evFits = w => { let v = 0; const shownCodes2 = shownCodes.concat(putCodes); const b = w.match(/\bbefore ([A-Z]{3,})\b/); if (b && shownCodes2.includes(b[1])) v -= 0.3; const m = w.match(/\bwith ([A-Z]{3,})\b/); if (m && shownCodes2.includes(m[1])) v += 0.2; return v; };
       // among lines for that evidence, the one written for the layer she's at now
       const layFits = w => { if (!layNow) return false; let m = w.match(/layer (\d) breaks/i); if (m) return +m[1] === layNow;
         m = w.match(/layers? (\d) (?:to|and) (\d)/i); if (m) return layNow >= +m[1] && layNow <= +m[2];
