@@ -18,19 +18,17 @@ window.PHONES = {
       { id: "camera", n: "Camera", icon: "📷", colour: "#444", stub: ["The camera opens to a dark lens. Nothing to see."] },
       { id: "maps", n: "Maps", icon: "🗺️", colour: "#34a853", stub: ["Recent", "No recent places"] },
       { id: "store", n: "App Market", icon: "🛍️", colour: "#1e88e5", stub: ["Updates", "All apps are up to date"] },
-      { id: "snapz", n: "Snapz", icon: "👻", colour: "#f5c518", tabs: ["Chats"], empty: "No chats", feed: [
+      { id: "snapz", acct: { user: "tessh_88", email: "t\u2022\u2022\u2022\u2022@nimbus.mail", mobile: "Verified", since: "March 2016", signedIn: "Saturday 07:12", privacy: [["Who can contact me", "Friends"], ["See my location", "Ghost mode"], ["Who can view my story", "Friends"]] }, n: "Snapz", icon: "👻", colour: "#f5c518", badge: "1", tabs: ["Chats"], empty: "No chats", feed: [
+        { who: "Kirsty", t: "New snap", at: "Sat 18:40", snap: "thinking of you babe xx 🤍 here if you need anything" },
         { who: "Kirsty", t: "Sent you a snap · Opened", at: "Sat 11:06" },
-        { who: "Jordy", t: "Chat · Opened", at: "Sat 09:14" } ],
-        foot: "Snaps and chats disappear once they're opened. Signed in on this phone Saturday at 07:12." },
-      { id: "loopr", n: "Loopr", icon: "🎬", colour: "#111", tabs: ["For you", "Watch history"], empty: "No videos watched", feed: [
-        { who: "Watch history", t: "9 videos: dogs, recipes, a wedding dance", at: "Sat 21:05" } ],
-        foot: "Signed in on this phone Saturday at 07:15. Earlier history is saved to the account, not the phone." },
-      { id: "facepage", n: "Facepage", icon: "👥", colour: "#3b5ccc", tabs: ["Feed", "Notifications", "Market"], empty: "Nothing in your feed yet", feed: [
+        { who: "Jordy", t: "Chat · Opened", at: "Sat 09:14" } ] },
+      { id: "loopr", acct: { user: "@tesshaddon", email: "t\u2022\u2022\u2022\u2022@nimbus.mail", since: "July 2020", signedIn: "Saturday 07:15", privacy: [["Private account", "Off"], ["Watch history", "On"], ["Liked videos", "Only me"]] }, n: "Loopr", icon: "🎬", colour: "#111", tabs: ["For you", "Watch history"], empty: "No videos watched", feed: [
+        { who: "Watch history", t: "9 videos: dogs, recipes, a wedding dance", at: "Sat 21:05" } ] },
+      { id: "facepage", acct: { user: "Tess Haddon", email: "t\u2022\u2022\u2022\u2022@nimbus.mail", mobile: "Verified", since: "May 2009", signedIn: "Saturday 07:20", privacy: [["Who can see your posts", "Friends"], ["Location history", "Off"], ["Face recognition", "Off"]] }, n: "Facepage", icon: "👥", colour: "#3b5ccc", tabs: ["Feed", "Notifications", "Market"], empty: "Nothing in your feed yet", feed: [
         { who: "Ashby Community Noticeboard", t: "Anyone know why there are police cars up at Kale Estate? Hope everyone's ok. · 63 comments", at: "Sat 10:12" },
         { who: "Notifications", t: "11 friends posted about Martin Kale", at: "Sat 13:40" },
         { who: "Sophie Henderson", t: "Counting down to the big day! 💍 · tagged Kale Estate", at: "Sat 14:02" },
-        { who: "Market · Saved", t: "Marquee fairy lights, 20 m string · $120 · Ashby", at: "Sat 16:50" } ],
-        foot: "Signed in on this phone Saturday at 07:20. You haven't posted since signing in." },
+        { who: "Market · Saved", t: "Marquee fairy lights, 20 m string · $120 · Ashby", at: "Sat 16:50" } ] },
       { id: "puzzle", n: "Wordgrid", icon: "🧩", colour: "#7b5ea7", stub: ["Daily puzzle", "Sign in to bring back your progress"] },
       { id: "music", n: "Tunes", icon: "🎵", colour: "#e91e63", stub: ["Library", "No music on this phone"] },
       { id: "settings", n: "Settings", icon: "⚙️", colour: "#6b7280" }
@@ -82,7 +80,7 @@ window.PHONES = {
       { n: "Mobile network", rows: [["Network", "4G"], ["My number", "Unknown"], ["SIM", "Inserted"], ["Roaming", "Off"]] },
       { n: "Battery", rows: [["Battery", "41%"], ["Power saving", "On below 50%. Screen dims after 30 seconds"]] },
       { n: "Screen lock", rows: [["Lock type", "Pattern"], ["Make pattern visible", "On"]] },
-      { n: "About phone", rows: [["Phone name", "Tess's phone"], ["Model", "NV-7"], ["Software", "Up to date"], ["IMEI", "35 209611 482713 4"], ["Last reset", "Erase all content and settings, Saturday 12 December, 06:52"]] }
+      { n: "About phone", rows: [["Phone name", "Tess's phone"], ["Model", "NV-7"], ["Software", "Up to date"], ["IMEI", "35 209611 482713 4"]] }
     ],
     settings: [
       ["Phone name", "Tess's phone"],
@@ -110,17 +108,16 @@ window.PHONES = {
       { id: "camera", n: "Camera", icon: "📷", colour: "#444", stub: ["The camera opens to a dark lens. Nothing to see."] },
       { id: "maps", n: "Maps", icon: "🗺️", colour: "#34a853", stub: ["Recent", "Kale Estate", "Ashby supermarket"] },
       { id: "store", n: "App Market", icon: "🛍️", colour: "#1e88e5", stub: ["Updates", "All apps are up to date"] },
-      { id: "snapz", n: "Snapz", icon: "👻", colour: "#f5c518", tabs: ["Chats", "Map"], empty: "No chats", feed: [
+      { id: "snapz", acct: { user: "tessh_88", email: "t\u2022\u2022\u2022\u2022@nimbus.mail", mobile: "Verified", since: "March 2016", signedIn: "Since August", privacy: [["Who can contact me", "Friends"], ["See my location", "Ghost mode"], ["Who can view my story", "Friends"]] }, n: "Snapz", icon: "👻", colour: "#f5c518", tabs: ["Chats", "Map"], empty: "No chats", feed: [
         { who: "Kale Estate crew", t: "You sent a video: Martin's speech 🎤 · Opened by 4", at: "Fri 20:34" },
         { who: "Kirsty", t: "Sent you a snap · Opened", at: "Fri 18:22" },
         { who: "Callum", t: "Chat · Opened", at: "Fri 17:05" },
-        { who: "Map", t: "Ghost mode is on. Friends can't see your location.", at: "" } ],
-        foot: "Snaps and chats disappear once they're opened. The backup keeps the list of chats, not what was in them." },
-      { id: "loopr", n: "Loopr", icon: "🎬", colour: "#111", tabs: ["For you", "Watch history"], empty: "No videos watched", feed: [
+        { who: "Map", t: "Ghost mode is on. Friends can't see your location.", at: "" } ] },
+      { id: "loopr", acct: { user: "@tesshaddon", email: "t\u2022\u2022\u2022\u2022@nimbus.mail", since: "July 2020", signedIn: "Since August", privacy: [["Private account", "Off"], ["Watch history", "On"], ["Liked videos", "Only me"]] }, n: "Loopr", icon: "🎬", colour: "#111", tabs: ["For you", "Watch history"], empty: "No videos watched", feed: [
         { who: "Watch history", t: "11 videos: dogs, recipes, home renovation", at: "Fri 22:44 to 23:09" },
         { who: "Watch history", t: "4 videos: wedding table settings", at: "Thu 21:30" },
         { who: "Watch history", t: "Car show highlights: a tan '68 Beetle, full restore", at: "Wed 20:12" } ] },
-      { id: "facepage", n: "Facepage", icon: "👥", colour: "#3b5ccc", tabs: ["Feed", "Your posts", "Market"], empty: "Nothing in your feed yet", feed: [
+      { id: "facepage", acct: { user: "Tess Haddon", email: "t\u2022\u2022\u2022\u2022@nimbus.mail", mobile: "Verified", since: "May 2009", signedIn: "Since August", privacy: [["Who can see your posts", "Friends"], ["Location history", "Off"], ["Face recognition", "Off"]] }, n: "Facepage", icon: "👥", colour: "#3b5ccc", tabs: ["Feed", "Your posts", "Market"], empty: "Nothing in your feed yet", feed: [
         { who: "Your post", t: "Last pick done! 🍇 Team barbecue tonight at the cellar door · 23 likes", at: "Fri 17:48" },
         { who: "Kale Estate", t: "Vintage is in. Thank you to our amazing crew! 🍷 · 41 likes", at: "Fri 12:30" },
         { who: "Market · Saved", t: "Marquee fairy lights, 20 m string · $120 · Ashby", at: "Thu 21:52" },

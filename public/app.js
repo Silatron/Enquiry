@@ -647,16 +647,31 @@ function openPhone(id) {
     const tp = S.tphone = S.tphone || {};
     // looking at the handset itself: the back, the screen when it dims, the SIM (only while she's letting you look, in the interview)
     if (id === "tess_now") { const ex = el("div", "row ph-exam");
-      const back = el("button", "btn2", "Turn it over"); back.onclick = () => showBack(); ex.append(back);
-      const dim = el("button", "btn2", "Leave it on the table"); dim.onclick = () => showDim(); ex.append(dim);
+      const look = el("button", "btn2", "Examine the phone"); look.onclick = () => examine("front"); ex.append(look);
       if (cur === "tess" && S.P.tess.inSession) { const sim = el("button", "btn2", "Ask to check the SIM"); sim.onclick = () => showSim(); ex.append(sim); }
       box.insertBefore(ex, close); }
-    const showBack = () => { scr.replaceChildren(); scr.className = "ph-screen ph-back-side"; scr.style.backgroundImage = "";
-      scr.append(top("Back of the phone", home)); const b = el("div", "ph-backplate"); b.append(el("div", "ph-cam"), el("div", "ph-label", "Model NV-7  \u00b7  A2219\nIMEI 35 209611 482713 4\nDesigned in Auckland. Assembled in Vietnam."));
-      scr.append(b); const r = el("div", "row"); const pb = el("button", "btn3", S.pinned.includes("TBACK") ? "Photographed" : "Photograph it"); pb.disabled = S.pinned.includes("TBACK"); pb.onclick = () => { pin("TBACK"); pb.textContent = "Photographed"; pb.disabled = true; }; r.append(pb); scr.append(r); };
-    const showDim = () => { scr.replaceChildren(); scr.className = "ph-screen ph-dim"; scr.style.backgroundImage = "";
-      const g = el("div", "ph-glass"); g.append(patternSvg(TESS_PATTERN, "ph-smudge")); scr.append(g);
-      const w = el("button", "ph-wake", "Tap to wake"); w.type = "button"; w.onclick = home; scr.append(w); };
+    // looking the handset over: front, back and edges. The side button locks it; the dark glass holds whatever her fingers left.
+    let dark = false;
+    const examine = view => { scr.replaceChildren(); scr.className = "ph-screen ph-exam-view"; scr.style.backgroundImage = "";
+      scr.append(top("Examining the phone", home));
+      const vs = el("div", "ph-views"); for (const [v, n] of [["front", "Front"], ["back", "Back"], ["edges", "Edges"]]) { const b = el("button", "ph-tab" + (v === view ? " on" : ""), n); b.type = "button"; b.onclick = () => examine(v); vs.append(b); } scr.append(vs);
+      const stage = el("div", "ph-stage"); scr.append(stage);
+      if (view === "front") { const body = el("div", "ph-body"); const glass = el("button", "ph-glassbtn" + (dark ? " dark" : "")); glass.type = "button"; glass.setAttribute("aria-label", dark ? "The phone's screen, dark" : "The phone's screen");
+        if (dark) { glass.append(prints()); glass.onclick = () => { dark = false; examine("front"); }; }
+        else { glass.append(el("span", "ph-glasstime", ph.time || ""), el("span", "ph-glassdate", "Saturday")); glass.onclick = home; }
+        body.append(el("span", "ph-speaker"), glass); stage.append(body); }
+      else if (view === "back") { const b = el("div", "ph-backplate"); b.append(el("div", "ph-cam"), el("div", "ph-label", "Model NV-7  \u00b7  A2219\nIMEI 35 209611 482713 4\nDesigned in Auckland. Assembled in Vietnam.")); stage.append(b);
+        const r = el("div", "row"); const pb = el("button", "btn3", S.pinned.includes("TBACK") ? "Photographed" : "Photograph it"); pb.disabled = S.pinned.includes("TBACK"); pb.onclick = () => { pin("TBACK"); pb.textContent = "Photographed"; pb.disabled = true; }; r.append(pb); scr.append(r); }
+      else { const side = el("div", "ph-side"); side.append(el("span", "ph-vol up"), el("span", "ph-vol down"), el("span", "ph-tray"));
+        const pw = el("button", "ph-power"); pw.type = "button"; pw.setAttribute("aria-label", "Button on the right edge"); pw.onclick = () => { dark = true; examine("front"); };
+        side.append(pw); stage.append(side); } };
+    // faint prints and a swipe smudge, as you'd see on a dark screen: not obvious, and nothing labels it
+    const prints = () => { const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", "0 0 120 220"); svg.setAttribute("class", "ph-prints");
+      const add = (tag, at) => { const e = document.createElementNS(ns, tag); for (const k2 in at) e.setAttribute(k2, at[k2]); svg.append(e); return e; };
+      for (const [x, y, r] of [[30, 190, 9], [88, 178, 8], [62, 40, 7], [96, 120, 6]]) for (let i = 0; i < 4; i++) add("ellipse", { cx: x, cy: y, rx: r - i * 2, ry: r * 1.3 - i * 2.4, class: "fp" });
+      const pt = n => [30 + ((n - 1) % 3) * 30, 110 + Math.floor((n - 1) / 3) * 30];
+      add("polyline", { points: TESS_PATTERN.split("").map(n => pt(+n).join(",")).join(" "), class: "sm" });
+      add("path", { d: "M10 60 Q60 30 110 70", class: "wipe" }); return svg; };
     const showSim = () => { tp.simAsked = 1; save(); scr.replaceChildren(); scr.className = "ph-screen ph-app-screen"; scr.style.backgroundImage = "";
       scr.append(top("SIM tray", home)); scr.append(el("p", "ph-sub", "She shrugs and pops the tray out with an earring.")); const c = el("div", "ph-simcard"); c.append(el("div", "ph-chip"), el("div", "ph-iccid", "89 64 01 0123 4567 8901 2")); scr.append(c);
       const r = el("div", "row"); const pb = el("button", "btn3", S.pinned.includes("TSIM") ? "Photographed" : "Photograph it"); pb.disabled = S.pinned.includes("TSIM"); pb.onclick = () => { pin("TSIM"); pb.textContent = "Photographed"; pb.disabled = true; }; r.append(pb); scr.append(r); };
@@ -678,13 +693,17 @@ function openPhone(id) {
     const home = () => {
       scr.replaceChildren(); scr.className = "ph-screen ph-home";
       scr.style.backgroundImage = ph.photo ? `linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.5)), url("${ph.photo}"), linear-gradient(160deg,var(--wp),#111)` : "";
-      const g = el("div", "ph-grid");
-      for (const a of ph.apps) { const b = el("button", "ph-app"); b.type = "button"; b.setAttribute("aria-label", a.n);
-        const ic = el("span", "ph-icon", a.icon); ic.style.background = a.colour; b.append(ic, el("span", "ph-name", a.n)); b.onclick = () => openApp(a); g.append(b); }
-      scr.append(g);
+      // a home screen like a real one: a clock widget, the apps, and a dock along the bottom
+      const wg = el("div", "ph-widget"); wg.append(el("div", "ph-wtime", ph.time || ""), el("div", "ph-wdate", ph.live ? fmt(now(), 1).slice(0, 3) === "Sat" ? "Saturday" : fmt(now(), 1).slice(0, 3) : "Saturday"), el("div", "ph-wweather", "Ashby  \u2601 14\u00b0")); scr.append(wg);
+      const DOCK = ["calls", "messages", "camera", "photos"], appBtn = a => { const b = el("button", "ph-app"); b.type = "button"; b.setAttribute("aria-label", a.n);
+        const ic = el("span", "ph-icon", a.icon); ic.style.background = a.colour; b.append(ic, el("span", "ph-name", a.n)); if (a.badge) b.append(el("span", "ph-badge", a.badge)); b.onclick = () => openApp(a); return b; };
+      const g = el("div", "ph-grid"); for (const a of ph.apps) if (!DOCK.includes(a.id)) g.append(appBtn(a)); scr.append(g);
+      scr.append(el("div", "ph-pagedots", "\u25cf \u25cb"));
+      const dk = el("div", "ph-dock"); for (const a of ph.apps) if (DOCK.includes(a.id)) dk.append(appBtn(a)); scr.append(dk);
     };
     const openApp = a => {
-      seen(a.id); scr.replaceChildren(); scr.className = "ph-screen ph-app-screen"; scr.style.backgroundImage = ""; scr.append(top(a.n, home));
+      seen(a.id); scr.replaceChildren(); scr.className = "ph-screen ph-app-screen ph-in-" + a.id; scr.style.backgroundImage = ""; scr.append(top(a.n, home));
+      if (a.acct) { const gear = el("button", "ph-gear", "\u2699"); gear.type = "button"; gear.setAttribute("aria-label", a.n + " settings"); gear.onclick = () => appSettings(a); scr.firstChild.append(gear); }
       const list = el("div", "ph-list"); scr.append(list);
       if (a.id === "messages") {
         if (!ph.messages.length) list.append(el("p", "ph-empty", "No messages"));
@@ -715,15 +734,43 @@ function openPhone(id) {
         if (a.tabs) { const tb = el("div", "ph-tabs"); for (const t of a.tabs) tb.append(el("span", "ph-tab", t)); list.append(tb); }
         const fs = a.feed.filter(x => !ph.live || !x.at || phoneShows(x.at));
         if (!fs.length) list.append(el("p", "ph-empty", a.empty || "Nothing here yet"));
-        for (const f of fs) { const r = el("div", "ph-row"); r.append(el("strong", null, f.who), el("span", "ph-sub", f.t), el("span", "ph-at", f.at || "")); list.append(r); }
+        const kind = a.id === "facepage" ? "social" : a.id === "loopr" ? "video" : a.id === "snapz" ? "snap" : "";
+        const initials = n => n.split(/\s+/).filter(w => /^[A-Z]/.test(w)).slice(0, 2).map(w => w[0]).join("") || n[0];
+        for (const f of fs) {
+          if (kind === "social") { const card = el("div", "ph-post"); const hd2 = el("div", "ph-posthead"); const av = el("span", "ph-av", initials(f.who)); av.style.background = "hsl(" + ([...f.who].reduce((x, ch) => x + ch.charCodeAt(0), 0) % 360) + ",45%,55%)";
+            const nm = el("div"); nm.append(el("strong", null, f.who), el("div", "ph-at", f.at || "")); hd2.append(av, nm); card.append(hd2, el("div", "ph-posttext", f.t.replace(/ \u00b7 \d+ (likes|comments)$/, "")));
+            const m = f.t.match(/(\d+) (likes|comments)$/); card.append(el("div", "ph-postfoot", (m ? m[1] + " " + m[2] + "  \u00b7  " : "") + "Like   Comment   Share")); list.append(card); }
+          else if (kind === "video") { const v = el("div", "ph-vid"); const th = el("div", "ph-thumb2"); th.style.background = "linear-gradient(135deg,hsl(" + ([...f.t].reduce((x, ch) => x + ch.charCodeAt(0), 0) % 360) + ",40%,35%),#111)"; th.append(el("span", "ph-play", "\u25b6"));
+            v.append(th, el("div", "ph-vidtitle", f.t), el("div", "ph-at", (f.who === "Watch history" ? "Watched " : f.who + " \u00b7 ") + (f.at || ""))); list.append(v); }
+          else if (kind === "snap") { const r = el("button", "ph-row ph-snaprow"); r.type = "button"; const isNew = /New snap/i.test(f.t) && !tp["snap:" + f.who + f.at];
+            const sq = el("span", "ph-snapsq" + (isNew ? " new" : "")); r.append(sq, el("strong", null, f.who), el("span", "ph-sub", isNew ? "New snap \u00b7 tap to view" : f.t), el("span", "ph-at", f.at || ""));
+            r.onclick = ev => { ev.stopPropagation(); if (!isNew) { toast(f.who === "Map" ? f.t : "Opened snaps can't be viewed again."); return; } tp["snap:" + f.who + f.at] = 1; save(); openSnap(f, a); }; list.append(r); }
+          else { const r = el("div", "ph-row"); r.append(el("strong", null, f.who), el("span", "ph-sub", f.t), el("span", "ph-at", f.at || "")); list.append(r); }
+        }
         if (a.foot) list.append(el("p", "ph-empty", a.foot));
       } else if (a.stub) {
         for (const t of a.stub) list.append(el("div", "ph-row", t));
       } else if (a.id === "settings") {
         const pages = ph.pages || [{ n: "General", rows: ph.settings }];
-        for (const pg of pages) { const r = el("button", "ph-row"); r.type = "button"; r.append(el("strong", null, pg.n), el("span", "ph-at", "\u203a")); r.onclick = () => settingsPage(pg, a); list.append(r); }
+        const SICON = { "Nimbus account": ["\u2601", "#3b82f6"], "Backup": ["\u21bb", "#0ea5e9"], "Wi-Fi": ["\u25cd", "#2563eb"], "Mobile network": ["\u2759", "#16a34a"], "Battery": ["\u25ae", "#22c55e"], "Screen lock": ["\u25a3", "#6b7280"], "About phone": ["i", "#6b7280"] };
+        for (const pg of pages) { const r = el("button", "ph-row ph-setrow"); r.type = "button"; const [ic, col] = SICON[pg.n] || ["\u2022", "#888"]; const i2 = el("span", "ph-sicon", ic); i2.style.background = col;
+          r.append(i2, el("span", null, pg.n), el("span", "ph-at", "\u203a")); r.onclick = () => settingsPage(pg, a); list.append(r); }
       }
     };
+    const openSnap = (f, a) => { scr.replaceChildren(); scr.className = "ph-screen ph-snapview"; scr.style.backgroundImage = f.img ? 'url("' + f.img + '")' : "linear-gradient(160deg,#3a4a5a,#111)";
+      const bar = el("div", "ph-snapbar"); const fill = el("span"); bar.append(fill); scr.append(bar, el("div", "ph-snapfrom", f.who + " \u00b7 " + (f.at || "")), el("div", "ph-snapcap", f.snap || ""));
+      requestAnimationFrame(() => { fill.style.width = "100%"; }); const back = () => { clearTimeout(t); scr.onclick = null; if (scr.classList.contains("ph-snapview") && scr.isConnected) openApp(a); }; const t = setTimeout(back, 8000); scr.onclick = back; };
+    // each app's own settings: the account, privacy, and a download of the account's data (sent to the account's email, like the real ones)
+    const appSettings = a => { seen("appset:" + a.id); scr.replaceChildren(); scr.className = "ph-screen ph-app-screen"; scr.append(top(a.n + " settings", () => openApp(a)));
+      const l = el("div", "ph-list"); scr.append(l); const ac = a.acct;
+      const sec = t => l.append(el("div", "ph-sec", t)), row = (k2, v) => { const r = el("div", "ph-row"); r.append(el("span", null, k2), el("span", "ph-sub", v)); l.append(r); };
+      sec("Account"); row("Username", ac.user); row("Email", ac.email); row("Mobile", ac.mobile || "Not added"); row("Joined", ac.since); row("Signed in on this phone", ac.signedIn || "");
+      sec("Privacy"); for (const [k2, v] of (ac.privacy || [])) row(k2, v);
+      sec("Notifications"); row("Push notifications", "On");
+      sec("Your data"); const key = "takeout:" + a.id, done = tp[key];
+      const dl = el("button", "ph-row ph-dl"); dl.type = "button"; dl.append(el("strong", null, "Download your data"), el("span", "ph-sub", done ? "Requested " + fmt(done) + ". We'll email a link to " + ac.email + " when it's ready, usually within 48 hours." : "Get a copy of your " + a.n + " data: posts, messages, logins, location, more."));
+      dl.onclick = () => { if (tp[key]) return; tp[key] = outerNow(); save(); appSettings(a); }; l.append(dl);
+      sec(""); row("Log out", ""); };
     const settingsPage = (pg, a) => { seen("settings:" + pg.n); scr.replaceChildren(); scr.append(top(pg.n, () => openApp(a))); const l = el("div", "ph-list"); scr.append(l);
       const open = !pg.locked || tp.pwReset;
       for (const [k2, v] of pg.rows) { const r = el("div", "ph-row"); r.append(el("span", null, k2), el("span", "ph-sub" + (open ? "" : " ph-hidden"), open ? v : "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022")); l.append(r); }
