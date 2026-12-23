@@ -1373,7 +1373,7 @@ function defenceNotes() {
   out.push("Everything you gathered goes to the defence, including the Crime Stoppers tips, the call-backs and anything that pointed at someone else.");
   return out;
 }
-function sheet(fill) { const h = $("sheetHost"); h.replaceChildren(); const s = el("div", "sheet"); const b = el("div"); b.setAttribute("role", "dialog"); b.setAttribute("aria-modal", "true"); s.append(b); s.onclick = e => { if (e.target === s) closeSheet(); }; fill(b); h.append(s); holdScroll(s, b); }
+function sheet(fill) { const h = $("sheetHost"); h.replaceChildren(); const s = el("div", "sheet"); const b = el("div"); b.setAttribute("role", "dialog"); b.setAttribute("aria-modal", "true"); s.append(b); s.onclick = e => { if (e.target === s) closeSheet(); }; fill(b); h.append(s); holdScroll(s, b); holdBack("sheet"); }
 // On a phone, a drag that reaches the top or bottom of a sheet must not carry on to the page behind it:
 // in an app's built-in browser that drag can pull the whole browser down and close the game.
 function holdScroll(s, b) {
@@ -1387,7 +1387,18 @@ function holdScroll(s, b) {
     if ((dy > 0 && b.scrollTop <= 0) || (dy < 0 && b.scrollTop + b.clientHeight >= b.scrollHeight - 1)) e.preventDefault();
   }, { passive: false });
 }
-function closeSheet() { $("sheetHost").replaceChildren(); }
+function closeSheet() { $("sheetHost").replaceChildren(); if (backHeld.sheet) { backHeld.sheet = false; try { history.back(); } catch (e) {} } }
+/* Back (a swipe from the edge, or the browser's back) closes what's open in the game instead of leaving
+   the page: an open sheet such as her phone first, then a warning in an interview. In an app's built-in
+   browser, back with nothing to go back to closes the whole browser. */
+const backHeld = { sheet: false, iv: false, spare: false };
+// an entry left over from an interview that ended is reused by the next sheet, so no stray back is needed
+function holdBack(kind) { if (backHeld[kind]) return; try { if (backHeld.spare) { backHeld.spare = false; history.replaceState({ enquiry: kind }, ""); } else history.pushState({ enquiry: kind }, ""); backHeld[kind] = true; } catch (e) {} }
+window.addEventListener("popstate", () => {
+  if (backHeld.spare && !backHeld.sheet && !backHeld.iv) { backHeld.spare = false; return; }
+  if (backHeld.sheet) { backHeld.sheet = false; $("sheetHost").replaceChildren(); return; }
+  if (backHeld.iv) { backHeld.iv = false; if (cur) { holdBack("iv"); toast("To leave the interview, use End interview."); } }
+});
 function personAvail(k) {
   const P = S.P[k], c = C.PEOPLE[k];
   if (LATER[k] && !LATER[k].ok()) return { ok: false, unknown: true, why: "Not known yet." };
@@ -2010,7 +2021,7 @@ function startIV(k, mode, opts) {
   if (mode === "arrest") { P.cautionGiven = true; P.status = "SUSPECT"; S.craft += 2; S.craftLog.push([c.short, "Caution given on arrest", 2]); first = CLIP[k][c.ids.caut[0]]; }
   else first = CLIP[k][P.lawyer && c.ids.greetLaw ? c.ids.greetLaw : c.ids.greet];
   if (first) { P.hist.push({ t: "a", x: first.line, k: first.id }); P.mood = moodOf(first.mood); addPoints(k, first.id, 0, false); }
-  $("iv").hidden = false; buildFace(k);
+  $("iv").hidden = false; buildFace(k); holdBack("iv");
   save(); renderIV();
   // in-app browsers (inside another app) often can't listen: say so plainly, once
   if (!SR && !dict) { sys("This browser can't listen to you. To just speak, open this page in Safari or Chrome. You can still type here."); }
@@ -2031,6 +2042,7 @@ function endIV() {
   if (listening) { listening = false; try { dict ? dict.stop() : rec && rec.abort(); } catch (e) {} }
   const P = S.P[cur], k = cur; if (P) { P.inSession = false; P.paused = false; }
   cur = null; $("iv").hidden = true; save(); renderAll();
+  if (backHeld.iv) { backHeld.iv = false; if (!backHeld.sheet) backHeld.spare = true; }
   if (P && sessionHist(P, P.sessions).some(h => h.t === "q")) showTranscript(k, P.sessions);
 }
 /* The interview transcript: shown when an interview ends, and any time from the person's card.

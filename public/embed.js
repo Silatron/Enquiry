@@ -10,17 +10,35 @@
   const MODEL = "Xenova/all-MiniLM-L6-v2";
   let ex = null, loading = null, failed = false;
   const vecs = new Map();
+  // The model runs in a background worker where the browser allows it, so the page stays responsive
+  // (on a phone, working on the page itself froze taps like Start interview for many seconds).
+  let worker = null, seq = 0; const waiting = new Map();
+  function viaWorker(texts) { return new Promise((res, rej) => { const id = ++seq; waiting.set(id, { res, rej }); worker.postMessage({ id, texts }); }); }
+  function startWorker() {
+    if (typeof Worker === "undefined" || !document.querySelector('script[src*="embed.js"]')) return false;
+    try {
+      worker = new Worker("embed-worker.js", { type: "module" });
+      worker.onmessage = e => { const { id, out, err } = e.data || {}, w = waiting.get(id); if (!w) return; waiting.delete(id); err ? w.rej(new Error(err)) : w.res(out); };
+      worker.onerror = () => { for (const w of waiting.values()) w.rej(new Error("worker failed")); waiting.clear(); };
+      return true;
+    } catch (e) { worker = null; return false; }
+  }
   async function load() {
     if (ex) return ex; if (failed) throw new Error("model unavailable");
-    if (!loading) loading = (async () => { const T = await import(LIB); ex = await T.pipeline("feature-extraction", MODEL, { dtype: "q8" }); return ex; })()
-      .catch(e => { failed = true; loading = null; throw e; });
+    if (!loading) loading = (async () => {
+      if (startWorker()) { await viaWorker([]); ex = texts => viaWorker(texts); return ex; }
+      const T = await import(LIB), p = await T.pipeline("feature-extraction", MODEL, { dtype: "q8" });
+      ex = async texts => (await p(texts, { pooling: "mean", normalize: true })).tolist(); return ex;
+    })().catch(e => { failed = true; loading = null; if (worker) { try { worker.terminate(); } catch (x) {} worker = null; } throw e; });
     return loading;
   }
+  // small batches, with a breather between them, so nothing else waits long
   async function embed(texts) {
     const need = [...new Set(texts.filter(t => !vecs.has(t)))];
-    for (let i = 0; i < need.length; i += 48) {
-      const chunk = need.slice(i, i + 48), out = (await ex(chunk, { pooling: "mean", normalize: true })).tolist();
+    for (let i = 0; i < need.length; i += 16) {
+      const chunk = need.slice(i, i + 16), out = await ex(chunk);
       chunk.forEach((t, j) => vecs.set(t, out[j]));
+      if (!worker) await new Promise(r => setTimeout(r, 0));
     }
     return texts.map(t => vecs.get(t));
   }
