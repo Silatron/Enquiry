@@ -26,8 +26,8 @@
   }
   function caution(l) {
     const a = /(don'?t|do not|not) (have|need|required) to (say|answer|talk|make (a|any) statement)|right to (remain silent|say nothing|silence|refuse)|remain silent|(say|answer) nothing|no obligation to (say|answer|speak)/.test(l);
-    const b = /(record|written down|used in evidence|used as evidence|may be used|can be used|given in evidence)/.test(l);
-    const c = /(lawyer|solicitor|legal advice|legal adviser|counsel)/.test(l);
+    const b = /(record|written down|used in evidence|used as evidence|may be used|can be used|will be used|used against you|given in evidence)/.test(l);
+    const c = /(lawyer|solicitor|legal advice|legal adviser|counsel|attorney)/.test(l);
     const n = [a, b, c].filter(Boolean).length;
     return { caution: n === 3 ? "full" : n ? "partial" : "none", caution_missing: [a, b, c].map((x, i) => x ? 0 : i + 1).filter(Boolean) };
   }
@@ -95,7 +95,7 @@
     const lastA = (section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^[A-Z]+: /.test(x) && !/^DETECTIVE: /.test(x)).pop() || "");
     // the offer of a drink is only answered near the start, and only once: a bare "yes" later is about something else
     // a short "yes please" or "no thanks" answers whatever she last offered (Steve, 23 Dec: "yes please" to her writing her number down got the tea line)
-    const offerTea = /get you a (tea|cuppa|coffee|drink)|cup of tea\?|tea or (anything|coffee)/i.test(lastA), offerNumber = /write my number/i.test(lastA);
+    const offerTea = /get you a (tea|cuppa|coffee|drink)|cup of tea\?|tea or (anything|coffee)/i.test(lastA), offerNumber = /write my (number|email)/i.test(lastA);
     const teaGone = section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^DETECTIVE: /.test(x)).length > 4 || /^\S+_TEA_(YES|NO) \(already played\)/m.test(p) || (!!lastA && !offerTea && !/\b(tea|coffee|cuppa|drink|water|milk|sugar|jug)\b/.test(l));
     const clips = section(p, "CLIPS (id [when it plays]: line)", "HOW TO CHOOSE").split("\n").map(x => x.match(/^(\S+)( \(already played\))? \[(.*?)\]: (.*)$/)).filter(Boolean).map(m => ({ id: m[1], played: !!m[2], when: m[3], line: m[4] }));
     const qt = toks(q); if (put && !/^0/.test(put)) qt.push(...toks(put));
@@ -199,7 +199,7 @@
   // killing or hurting him, the tours answer needs tours. Without this a close-sounding question can pull them in.
   const GATE = {
     T_WHO_ISSUES: /\b(who|anyone|anybody|someone|any ?one|enem\w*|grudge|martin and nadia|nadia and martin|between them|did they get on|get on with each other)\b/,
-    T_PF_CONTACT_GIVE: /^\b$/, T_PF_PANEL: /^(?!.*\b(what('?s| is| was)|tell me|give me|read me)\b.*\bcode\b)/, T_PF_PANEL_ASK: /\b(what('?s| is| was)|tell me|give me|read me|say)\b.*\bcode\b/, T_PF_AFFAIR: /^(?!.*\bthe fuck\b).*\b(affair|sleep\w*|slept|sex\w*|fuck\w*|shag\w*|bang\w*|screw\w*|root\w*|bonk\w*|romantic\w*|seeing (each other|him)|together|relationship|involved|hook\w*|intimate|feelings|in love|love)\b/, T_PF_GUESTLIST: /\b(list|everyone|everybody|who (was|were)|people|guests?|names|present|there|attend\w*)\b/, T_ST_OTHERQ: /^\b$/, T_TEXT_MARTIN: /^(?!.*\b(who|sex\w*|affair|sleep\w*|romantic|seeing each other|together|intimate|sorry|condolences|when|last)\b)/, T_PF_AGE: /\b(how old|age|born|birthday|year)\b/, T_ST_JOB: /^(?!.*\b(after|left|did you do)\b)/, T_ST_TEA_YES: /^(?!\s*(no|nah|nope)\b)(?!.*\b(no need|no thanks|no thank you|not for me|without|i'?m (fine|good|right|sweet)))/, T_ST_TEA_NO: /\b(no|nah|nope|not|without|fine|good|right|sweet|ok(ay)?|pass)\b/,
+    T_PF_CONTACT_GIVE: /^\b$/, T_PF_NEWNUM: /\bnew\b/, T_PF_CONTACT: /^(?!.*\bnew (mobile|cell|phone|number)\b)/, T_PF_PANEL: /^(?!.*\b(what('?s| is| was)|tell me|give me|read me)\b.*\bcode\b)/, T_PF_PANEL_ASK: /\b(what('?s| is| was)|tell me|give me|read me|say)\b.*\bcode\b/, T_PF_AFFAIR: /^(?!.*\bthe fuck\b).*\b(affair|sleep\w*|slept|sex\w*|fuck\w*|shag\w*|bang\w*|screw\w*|root\w*|bonk\w*|romantic\w*|seeing (each other|him)|together|relationship|involved|hook\w*|intimate|feelings|in love|love)\b/, T_PF_GUESTLIST: /\b(list|everyone|everybody|who (was|were)|people|guests?|names|present|there|attend\w*)\b/, T_ST_OTHERQ: /^\b$/, T_TEXT_MARTIN: /^(?!.*\b(who|sex\w*|affair|sleep\w*|romantic|seeing each other|together|intimate|sorry|condolences|when|last)\b)/, T_PF_AGE: /\b(how old|age|born|birthday|year)\b/, T_ST_JOB: /^(?!.*\b(after|left|did you do)\b)/, T_ST_TEA_YES: /^(?!\s*(no|nah|nope)\b)(?!.*\b(no need|no thanks|no thank you|not for me|without|i'?m (fine|good|right|sweet)))/, T_ST_TEA_NO: /\b(no|nah|nope|not|without|fine|good|right|sweet|ok(ay)?|pass)\b/,
     T_DENY: /^(?!.*\bwho\b).*\b(kill(ed)?|hurt|harm(ed)?|murder(ed)?|involved|responsible|did (it|this)|do (it|this)|to do with)\b/,
     T_PHONE_WITHDRAW: /(?!)/, // the game plays this itself
     T_ST_WHY: /^(?!\s*(who|what|where|when|which|why|how|did|do|does|was|were|is|are|could|would|can|will|have|has)\b)(?!.*\?\s*$)/,

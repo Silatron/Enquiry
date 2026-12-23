@@ -4,6 +4,7 @@
    Written by hand. Add more wordings here when a test shows a question going to the wrong line. */
 window.ASKS = {
 tess: {
+  T_PF_NEWNUM: ["whats your new number", "what is your new mobile number", "whats the number for your new phone", "can i get your new number", "what number is on the new phone"],
   T_PF_PANEL_ASK: ["what is the code for the alarm", "whats the code for the gas panel", "what is the panel code", "tell me the alarm code", "can you give me the code for the gas panel", "whats the code"],
   T_PF_GUESTLIST: ["how can i get a full list of who was present", "how can i get a list of everyone who was there", "is there a list of who was at the barbecue", "who could tell me everyone who was there", "is there a guest list", "how do i find out who was at the barbecue"],
   T_PF_FERM_ABOUT: ["tell me about the ferment room", "what is the ferment room", "describe the ferment room", "whats in the ferment room", "what goes on in the ferment room", "what happens in the ferment room", "whats the ferment room like", "what is the ferment room like", "what do you do in the ferment room", "tell me abiout the ferment room"],

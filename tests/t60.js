@@ -13,7 +13,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));const said=id=>E.S.P.tess.hist.s
 (async()=>{
 await wait(5400);doc.getElementById("voice").value="off";E.openEnquiry();E.startIV("tess","");await wait(30);
 const S=()=>E.S;
-check("no consent button or prompt in the interview to lead you",![...doc.querySelectorAll("button")].some(b=>/consent/i.test(b.textContent)));
+check("only a plain Consent button (Steve, 23 Dec), nothing that says what to ask consent for",[...doc.querySelectorAll("button")].filter(b=>/consent/i.test(b.textContent)).every(b=>b.textContent==="Consent"));
 pick="T_PHONE_YES";await E.ask("Can I have a look at your phone? It's voluntary and you can withdraw your consent any time.");
 check("asking for her phone and telling her she can withdraw, in one go, gets both lines",said("T_PHONE_YES")&&said("T_PHONE_CONSENT_OK"));
 check("that counts as told consent",S().tphone.consent==="verbal");

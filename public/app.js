@@ -644,6 +644,35 @@ function openPhone(id) {
     const bar = el("div", "ph-bar"); bar.append(el("span", null, ph.time || ""), el("span", null, "●●● 4G ▮"));
     const scr = el("div", "ph-screen"); fr.append(bar, scr); box.append(fr);
     const close = el("div", "row"); const cb = el("button", "btn2", "Put the phone down"); cb.onclick = closeSheet; close.append(cb); box.append(close);
+    const tp = S.tphone = S.tphone || {};
+    // looking at the handset itself: the back, the screen when it dims, the SIM (only while she's letting you look, in the interview)
+    if (id === "tess_now") { const ex = el("div", "row ph-exam");
+      const back = el("button", "btn2", "Turn it over"); back.onclick = () => showBack(); ex.append(back);
+      const dim = el("button", "btn2", "Leave it on the table"); dim.onclick = () => showDim(); ex.append(dim);
+      if (cur === "tess" && S.P.tess.inSession) { const sim = el("button", "btn2", "Ask to check the SIM"); sim.onclick = () => showSim(); ex.append(sim); }
+      box.insertBefore(ex, close); }
+    const showBack = () => { scr.replaceChildren(); scr.className = "ph-screen ph-back-side"; scr.style.backgroundImage = "";
+      scr.append(top("Back of the phone", home)); const b = el("div", "ph-backplate"); b.append(el("div", "ph-cam"), el("div", "ph-label", "Model NV-7  \u00b7  A2219\nIMEI 35 209611 482713 4\nDesigned in Auckland. Assembled in Vietnam."));
+      scr.append(b); const r = el("div", "row"); const pb = el("button", "btn3", S.pinned.includes("TBACK") ? "Photographed" : "Photograph it"); pb.disabled = S.pinned.includes("TBACK"); pb.onclick = () => { pin("TBACK"); pb.textContent = "Photographed"; pb.disabled = true; }; r.append(pb); scr.append(r); };
+    const showDim = () => { scr.replaceChildren(); scr.className = "ph-screen ph-dim"; scr.style.backgroundImage = "";
+      const g = el("div", "ph-glass"); g.append(patternSvg(TESS_PATTERN, "ph-smudge")); scr.append(g);
+      const w = el("button", "ph-wake", "Tap to wake"); w.type = "button"; w.onclick = home; scr.append(w); };
+    const showSim = () => { tp.simAsked = 1; save(); scr.replaceChildren(); scr.className = "ph-screen ph-app-screen"; scr.style.backgroundImage = "";
+      scr.append(top("SIM tray", home)); scr.append(el("p", "ph-sub", "She shrugs and pops the tray out with an earring.")); const c = el("div", "ph-simcard"); c.append(el("div", "ph-chip"), el("div", "ph-iccid", "89 64 01 0123 4567 8901 2")); scr.append(c);
+      const r = el("div", "row"); const pb = el("button", "btn3", S.pinned.includes("TSIM") ? "Photographed" : "Photograph it"); pb.disabled = S.pinned.includes("TSIM"); pb.onclick = () => { pin("TSIM"); pb.textContent = "Photographed"; pb.disabled = true; }; r.append(pb); scr.append(r); };
+    // the seized phone is locked: her pattern opens it, or the forensics unit breaks in, which takes a day
+    const unlocked = () => tp.unlocked || (tp.bruteAt && outerNow() >= tp.bruteAt);
+    const lockScreen = () => { scr.replaceChildren(); scr.className = "ph-screen ph-lock"; scr.style.backgroundImage = "";
+      scr.append(el("div", "ph-locktime", ph.time || ""), el("p", "ph-sub", tp.bruteAt ? "With the forensics unit. They expect to be in by " + fmt(tp.bruteAt) + "." : "Draw pattern to unlock"));
+      const grid = el("div", "ph-dots"); let seq = "";
+      const line = patternSvg("", "ph-drawn"); grid.append(line);
+      for (let n = 1; n <= 9; n++) { const d = el("button", "ph-dot"); d.type = "button"; d.setAttribute("aria-label", "Dot " + n); d.onclick = () => { if (seq.includes(String(n))) return; seq += n; d.classList.add("on"); line.replaceWith(patternSvg(seq, "ph-drawn")); }; grid.append(d); }
+      scr.append(grid);
+      const r = el("div", "row"); const go = el("button", "btn", "Unlock"); go.onclick = () => { tp.tries = (tp.tries || 0) + 1;
+        if (seq === TESS_PATTERN) { tp.unlocked = outerNow(); save(); toast("It opened."); home(); } else { save(); toast(tp.tries >= 5 ? "Wrong pattern. Too many tries: the phone has locked for a while." : "Wrong pattern."); lockScreen(); } };
+      go.disabled = (tp.tries || 0) >= 5 && !tp.unlocked; const clr = el("button", "btn2", "Clear"); clr.onclick = lockScreen; r.append(go, clr);
+      if (!tp.bruteAt) { const fu = el("button", "btn2", "Send it to the forensics unit to get in"); fu.onclick = () => { tp.bruteAt = outerNow() + 1440; save(); toast("The forensics unit has it. They expect to be in by " + fmt(tp.bruteAt) + "."); lockScreen(); }; r.append(fu); }
+      scr.append(r); };
     const seen = k => { if (!S.phoneSeen[id].includes(k)) { S.phoneSeen[id].push(k); save(); } };
     const top = (title, back) => { const h = el("div", "ph-top"); if (back) { const b = el("button", "ph-back", "‹ Back"); b.type = "button"; b.onclick = back; h.append(b); } h.append(el("strong", null, title)); return h; };
     const home = () => {
@@ -691,18 +720,45 @@ function openPhone(id) {
       } else if (a.stub) {
         for (const t of a.stub) list.append(el("div", "ph-row", t));
       } else if (a.id === "settings") {
-        for (const [k, v] of ph.settings) { const r = el("div", "ph-row"); r.append(el("span", null, k), el("span", "ph-sub", v)); list.append(r); }
+        const pages = ph.pages || [{ n: "General", rows: ph.settings }];
+        for (const pg of pages) { const r = el("button", "ph-row"); r.type = "button"; r.append(el("strong", null, pg.n), el("span", "ph-at", "\u203a")); r.onclick = () => settingsPage(pg, a); list.append(r); }
       }
     };
+    const settingsPage = (pg, a) => { seen("settings:" + pg.n); scr.replaceChildren(); scr.append(top(pg.n, () => openApp(a))); const l = el("div", "ph-list"); scr.append(l);
+      const open = !pg.locked || tp.pwReset;
+      for (const [k2, v] of pg.rows) { const r = el("div", "ph-row"); r.append(el("span", null, k2), el("span", "ph-sub" + (open ? "" : " ph-hidden"), open ? v : "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022")); l.append(r); }
+      if (open) return;
+      // her account: she won't give the password. Reset it with the code the account texts to this phone
+      const f = el("div", "ph-signin"); const pw = el("input"); pw.type = "password"; pw.placeholder = "Password"; pw.setAttribute("aria-label", "Account password");
+      const sg = el("button", "btn2", "Sign in"); sg.onclick = () => toast("Incorrect password.");
+      const fg = el("button", "ph-link", "Forgot password?"); fg.type = "button";
+      fg.onclick = () => { const code = String(100000 + Math.floor(Math.random() * 900000)); tp.code = code; save();
+        f.replaceChildren(el("div", "ph-banner", "Messages \u00b7 now\nNimbus: your reset code is " + code.slice(0, 3) + " " + code.slice(3) + ". Don't share this code."));
+        const ci = el("input"); ci.inputMode = "numeric"; ci.placeholder = "Code"; ci.setAttribute("aria-label", "Reset code"); const ok = el("button", "btn2", "Reset password");
+        ok.onclick = () => { if (ci.value.replace(/\D/g, "") !== tp.code) { toast("That code isn't right."); return; }
+          tp.pwReset = { at: outerNow(), lawful: phoneAuthOK(), inInterview: cur === "tess" && S.P.tess.inSession }; save(); settingsPage(pg, a); };
+        f.append(ci, ok); };
+      f.append(pw, sg, fg); scr.append(f); };
     const thread = (th, a) => {
       seen("msg:" + th.with); scr.replaceChildren(); scr.append(top(th.with, () => openApp(a)));
       const l = el("div", "ph-thread");
       for (const m of th.msgs) { const w = el("div", "ph-msg " + (m.from === "me" ? "ph-me" : "ph-them")); if (m.from !== "me" && m.from !== "them") w.append(el("span", "ph-from", m.from)); w.append(el("span", "ph-bubble", m.t), el("span", "ph-time", m.at)); l.append(w); }
       scr.append(l);
     };
-    home();
+    if (id === "tess_restored" && !unlocked()) lockScreen(); else home();
   });
 }
+
+/* ---------- her phone, examined by hand ---------- */
+// the card Tess writes on when she gives her details
+function tessCard() { const d = el("div", "tcard"); d.setAttribute("role", "img"); d.setAttribute("aria-label", "A tasting card with Tess's handwriting: her email and the cellar door number");
+  d.append(el("div", "tcard-head", "KALE ESTATE  \u00b7  TASTING NOTES"), el("div", "tcard-hand", "Tess Haddon"), el("div", "tcard-hand", "t.haddon@nimbus.mail"), el("div", "tcard-hand", "Cellar door 06 555 0172")); return d; }
+// her swipe pattern, as dots 1 to 9 on a 3 by 3 grid
+const TESS_PATTERN = "1235789";
+function patternSvg(seq, cls) { const pt = n => [20 + ((n - 1) % 3) * 40, 20 + Math.floor((n - 1) / 3) * 40];
+  const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", "0 0 120 120"); svg.setAttribute("class", cls || "");
+  const pl = document.createElementNS(ns, "polyline"); pl.setAttribute("points", seq.split("").map(n => pt(+n).join(",")).join(" ")); pl.setAttribute("fill", "none"); svg.append(pl); return svg; }
+function phoneAuthOK() { const td = S.orders.find(o => o.id === "TDL" && o.status !== "refused"); const tl = S.orders.find(o => o.id === "TLOC" && o.status !== "refused"); const ok = o => o && !["asking", "refused"].includes(o.status); return !!((ok(td) && (td.auth === "warrant" || td.auth === "wpower")) || (ok(tl) && tl.ap)); }
 
 function markSeen(code) { if (!S.seenDocs.includes(code)) { S.seenDocs.push(code); if (code === "DOORKNOCK") { toast("Hine Walker can now be interviewed."); } save(); renderTabs(); } }
 function pin(code) { if (!S.pinned.includes(code)) S.pinned.push(code); markSeen(code); for (const a of S.alerts) if (a.doc === code) a.read = true; save(); renderAll(); }
@@ -1382,6 +1438,7 @@ function defenceNotes() {
   }
   const po = phoneOrder();
   if (po && po.status !== "asking" && po.status !== "refused") { if (po.auth === "power") out.push("Martin's phone was searched with no consent or warrant. Expect a challenge to everything from the download."); else if (po.reAuth) out.push("Martin's phone was first looked through with no consent or warrant. It was re-examined lawfully, but the first look still has to be disclosed."); }
+  { const pr = (S.tphone || {}).pwReset; if (pr && !pr.lawful) out.push("Tess's cloud account password was reset with no warrant or power to do it. Expect a challenge to anything taken from her account."); }
   if (contam()) out.push("The scene wasn't shut down straight away. Expect questions about who walked through it.");
   { const st = {}, att = S.file.att || {}, clean = cleanCodes(); for (const p of C.PARTS) st[p.id] = partStatus(p, new Set((att[p.id] || []).filter(c => clean.has(c))));
     for (const id of openHerrings(st)) { const p = C.PARTS.find(x => x.id === id); out.push("They'll point at " + (p.rn ? p.rn.replace(/^The /, "the ") : C.PEOPLE[id].short) + ": " + p.fail.replace(/ (Where was (she|he)|Who, and could they have got in)\?$/, "") + " Nothing in your file rules that out."); } }
@@ -1619,6 +1676,8 @@ function openMenu() {
     if (S.pace === "real" && S.phase !== "intro") { const qp = el("button", "btn3", "Switch to quick play"); qp.onclick = () => { S.pace = "quick"; save(); closeSheet(); renderAll(); toast("Quick play: you can now skip ahead to the next result. This can't be switched back."); }; box.append(el("div", "row")); box.lastChild.append(qp); }
     const rs = el("button", "btn2", "Start the case again"); rs.onclick = () => { if (rs.dataset.sure) { closeSheet(); restart(); } else { rs.dataset.sure = 1; rs.textContent = "Tap again to wipe this case and start over"; } };
     const cl = el("button", "btn", "Close"); cl.onclick = closeSheet;
+    const rl = el("label", "row"); rl.append(el("span", null, "Interview rules: ")); const sel = el("select"); for (const [v, n] of Object.entries(RULES_NAME)) { const o = el("option", null, n + " (" + CAUTION_NAME[v] + ")"); o.value = v; if ((S.rules || "nz") === v) o.selected = true; sel.append(o); }
+    sel.onchange = () => { S.rules = sel.value; save(); legalBtns(); }; rl.append(sel); box.append(rl);
     const r = el("div", "row"); r.append(al, rs, cl); box.append(r);
     box.append(el("p", "muted", "Demo notes: real phone alerts aren't possible from a web page, so alerts show here while the page is open. Faces are placeholders until the AI-face clips are made; the words are the recorded-clip scripts."));
   });
@@ -2170,6 +2229,29 @@ const IV_PHONE = { tess: [
   { btn: "ivPhone2", code: "TDL", phone: "tess_restored", have: () => S.orders.some(o => o.id === "TDL" && o.landedAt != null) } ] };
 function ivPhones(k) { for (const ph of [].concat(...Object.values(IV_PHONE))) $(ph.btn).hidden = !((IV_PHONE[k] || []).includes(ph) && ph.have()); }
 for (const ph of [].concat(...Object.values(IV_PHONE))) $(ph.btn).onclick = () => { cancelSilence(false); markSeen(ph.code); openPhone(ph.phone); };
+// the legal steps, as buttons: nothing says when to use them (Steve, 23 Dec). Wording follows the rules the player picks.
+const CAUTION_TEXT = {
+  nz: "You have the right to remain silent. You don't have to make any statement. Anything you say will be recorded and may be given in evidence in court. You have the right to speak with a lawyer without delay and in private before deciding whether to answer any questions.",
+  uk: "You do not have to say anything. But it may harm your defence if you do not mention when questioned something which you later rely on in court. Anything you do say may be given in evidence. You're entitled to free legal advice from a solicitor.",
+  us: "You have the right to remain silent. Anything you say can and will be used against you in a court of law. You have the right to an attorney, and if you cannot afford one, one will be provided for you." };
+const RULES_NAME = { nz: "New Zealand", uk: "UK", us: "US" };
+const CAUTION_NAME = { nz: "Caution (Bill of Rights)", uk: "Caution", us: "Miranda warning" };
+function legalBtns() { const r = S.rules || "nz"; $("ivCaution").textContent = r === "us" ? "Miranda" : "Caution"; }
+$("ivCaution").onclick = () => { const k = cur; if (!k || S.P[k].over || S.P[k].paused) return; legalBtns(); ask(CAUTION_TEXT[S.rules || "nz"]); };
+$("ivConsent").onclick = () => { const k = cur; if (!k) return; const c = C.PEOPLE[k];
+  sheet(box => { box.append(el("h2", null, "Ask for consent"));
+    const f = el("textarea"); f.rows = 2; f.placeholder = "What are you asking to do?"; f.setAttribute("aria-label", "What you want consent for"); box.append(f);
+    const r = el("div", "row"); const go = el("button", "btn", "Ask"); go.onclick = () => { const what = f.value.trim(); if (!what) return; closeSheet();
+      ask("Would you be willing to let me " + what.replace(/^(to |let me |can i |could i )/i, "").replace(/[?.]+$/, "") + "? You don't have to agree, it's your choice, and you can change your mind at any time."); };
+    const cl = el("button", "btn2", "Cancel"); cl.onclick = closeSheet; r.append(go, cl); box.append(r); f.focus(); }); };
+$("ivBreak").onclick = () => { const k = cur; if (!k) return; cancelSilence(false); stopVoice();
+  sheet(box => { box.append(el("h2", null, "Take a break"));
+    const r = el("div", "row"); const tr = el("button", "btn2", "Read the transcript"); tr.onclick = () => { closeSheet(); showTranscript(k); };
+    const bd = el("button", "btn2", "Look over your board"); bd.onclick = () => { const items = boardItems(); box.replaceChildren(el("h2", null, "Your board"));
+      if (!items.length) box.append(el("p", "muted", "Nothing on your board yet."));
+      const ul = el("ul", "list"); for (const it of items) { const li = el("li"); li.append(el("strong", null, it.n)); if (it.brief || it.text) li.append(el("div", "meta", it.brief || it.text)); ul.append(li); } box.append(ul);
+      const b2 = el("button", "btn", "Back to the interview"); b2.onclick = closeSheet; box.append(el("div", "row")); box.lastChild.append(b2); };
+    const back = el("button", "btn", "Back to the interview"); back.onclick = closeSheet; r.append(tr, bd, back); box.append(r); }); };
 $("coachBtn").onclick = () => { coach = !coach; $("coachBtn").textContent = coach ? "Coach on" : "Coach off"; $("coachBtn").setAttribute("aria-pressed", coach); renderIV(); };
 function logLine(cls, text, who) { const d = el("div", cls); if (who) d.append(el("div", "who2", who)); d.append(el("div", null, text)); $("log").append(d); }
 function split(t) { const acts = (t.match(/\([^)]*\)/g) || []).map(a => a.slice(1, -1)).join(". "); return { act: acts, say: spokenPart(t) }; }
@@ -2196,7 +2278,7 @@ function renderIV() {
   for (const h of P.hist) {
     if (h.t === "q") { logLine("msg me", h.x, h.g ? "You \u00b7 " + TAGNAME[h.g] : "You"); lastQ = h; }
     else if (h.t === "e") logLine("ev", "You put to " + c.short + ": " + h.x);
-    else if (h.t === "a") { logLine("msg him", h.x, c.short + " \u00b7 clip " + h.k + (h.taint ? " \u00b7 " + h.taint : "")); markRow(k, h.k, false); if (coach && (h.c || h.p)) logLine("coach", (h.p || "") + (h.c ? (h.p ? " " : "") + h.c : "")); lastA = h; }
+    else if (h.t === "a") { logLine("msg him", h.x, c.short + " \u00b7 clip " + h.k + (h.taint ? " \u00b7 " + h.taint : "")); markRow(k, h.k, false); if (h.k === "T_PF_CONTACT_GIVE") $("log").append(tessCard()); if (coach && (h.c || h.p)) logLine("coach", (h.p || "") + (h.c ? (h.p ? " " : "") + h.c : "")); lastA = h; }
     else if (h.t === "s") { if (!h.coach || coach) logLine("sys", h.x); }
   }
   $("replayBtn").hidden = !lastA;
@@ -2839,13 +2921,13 @@ function start(data) {
   if (tryK) { S = fresh(); S.me = { first: "Test", last: "Run", look: "a" }; S.pace = "quick"; openEnquiry(); S.known = S.known || []; if (!S.known.includes(tryK)) S.known.push(tryK); S.tab = "people"; save(); }
   $("bellBtn").onclick = openAlerts; $("menuBtn").onclick = openMenu;
   $("skip1").onclick = () => { if (S.pace === "real") return; skip(60); }; $("skipNext").onclick = () => { if (S.pace === "real") return; skipNext(); };
-  tick(true); renderAll();
+  tick(true); renderAll(); legalBtns();
   setInterval(() => tick(false), 5000);
   setInterval(renderClock, 1000);
   connectClaude();
   if (tryK) { startIV(tryK, "", { wait: true }); toast("Test link: a fresh practice game, straight into this interview. Your real game is kept separately."); }
 }
-window.__enquiry = { get S() { return S; }, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
+window.__enquiry = { get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) try { hot.snapshot(() => S); } catch (e) {}
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
