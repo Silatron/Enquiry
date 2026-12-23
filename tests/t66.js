@@ -11,7 +11,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   check("no script tags left to load",!/<script src=/.test(html));
   check("offline stand-in is in place",w.claude&&w.claude.offline===true);
   const E=w.__enquiry;E.openEnquiry();
-  const tries=[["Did you have a sexual relationship with Martin?",/^T_PF_AFFAIR$/],["Were you sleeping with him?",/^T_PF_AFFAIR$/],["What's your phone number?",/^T_PF_CONTACT$/],["What's your email?",/^T_PF_CONTACT$/],["How old are you?",/^T_PF_AGE$/],["How do you usually get hold of Martin?",/^T_TEXT_MARTIN$/]];
+  const tries=[["Did you have a sexual relationship with Martin?",/^T_PF_AFFAIR$/],["Were you sleeping with him?",/^T_PF_AFFAIR$/],["What's your phone number?",/^T_PF_CONTACT$/],["What's your email?",/^T_PF_CONTACT$/],["How old are you?",/^T_PF_AGE$/],["How do you usually get hold of Martin?",/^T_TEXT_MARTIN$/],["Did you have any issues with Martin?",/^T_FR_MARTIN$/],["Tell me about Martin and Nadia",/^T_WHO_ISSUES$/]];
   for(const [q,re] of tries){E.startIV("tess","");await E.ask(q);await sleep(1100);const a=E.S.P.tess.hist.filter(h=>h.t==="a").pop();check("\""+q+"\" -> "+(a?a.k:"nothing"),a&&re.test(a.k));}
   check("no page errors",!errs.length);if(errs.length)console.log(errs);
   console.log("ok",ok,"bad",bad);fs.unlinkSync(out);process.exit(0);

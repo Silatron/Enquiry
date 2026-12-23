@@ -126,6 +126,8 @@ select.full{width:100%;background:var(--panel);border:1px solid var(--line);font
 .thinking .stage:not(.live)>img.still,.thinking .stage>video.held{animation-duration:2.8s;filter:brightness(.96)}
 .face.stage.talking{box-shadow:0 0 0 4px rgba(255,255,255,.55),0 6px 24px rgba(0,0,0,.25)}
 #faceBox{position:relative}
+/* her face stays in view while you scroll back through what she said, so a phone never pauses her (Steve, 23 Dec) */
+#iv #faceBox{position:sticky;top:0;z-index:4;width:100%;display:flex;justify-content:center;padding:4px 0 6px;background:var(--bg)}
 .startbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;font-size:1.05rem;padding:.8em 1.3em;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 @keyframes breathe{from{transform:scale(1)}to{transform:scale(1.014) translateY(-1px)}}
 @media (prefers-reduced-motion:reduce){.stage>img.still,.stage>video.held{animation:none}.stage>video{transition:none}}

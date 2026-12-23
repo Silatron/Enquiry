@@ -1709,7 +1709,8 @@ function lineLeft() {
   const m = clipEl; if (!m) return null;
   // on the sound's own clock, which stops if the phone pauses the sound, so a paused line is never counted as over
   if (m._src && m._src.buffer && m._ac0 != null && actx) return (m._ac0 + m._src.buffer.duration - actx.currentTime) * 1000;
-  if (isFinite(m.duration) && m.duration > 0) return (m.duration - (m.currentTime || 0)) * 1000;
+  const v = m._voice || m;
+  if (isFinite(v.duration) && v.duration > 0) return (v.duration - (v.currentTime || 0)) * 1000;
   return null;
 }
 /* The queue must never hang: on some phones the end of a line is never reported (the sound gets paused
@@ -1721,7 +1722,7 @@ function voiceStuck() {
     // the sound's clock has run past the end of the line: its end just wasn't reported
     if (left < -1500) return true;
     // the phone has held the sound still for a long time and won't let it go on
-    const m = clipEl, held = m && ((m._src && actx && actx.state !== "running") || (!m._src && m.paused && !m.ended));
+    const m = clipEl, v = m && (m._voice || m), held = m && ((m._src && actx && actx.state !== "running") || (!m._src && v.paused && !v.ended));
     if (held) { m._heldSince = m._heldSince || Date.now(); return Date.now() - m._heldSince > 8000; }
     if (m) m._heldSince = 0;
     return false;
@@ -1892,7 +1893,7 @@ function voiceBuffer(url) {
 function videoReady(m) {
   return new Promise(ok => { if (m.readyState >= 2) return ok(); const done = () => { m.removeEventListener("loadeddata", done); ok(); }; m.addEventListener("loadeddata", done); setTimeout(done, 1500); });
 }
-function playClip(file, fallback, plain) {
+function playClip(file, fallback, plain, plain2) {
   stopClip(); idleEl = null; let m;
   if (file.v && stage && actx && !plain) {
     const i = stage.front === 0 ? 1 : 0; m = stage.v[i];
@@ -1914,6 +1915,26 @@ function playClip(file, fallback, plain) {
       const pv = m.play(); if (pv && pv.catch) pv.catch(e => dbg("face refused " + (e && e.name)));
       src.start(0); m._ac0 = actx.currentTime; talking(true); dbg("line playing " + file.v.split("/").pop());
     }).catch(e => { clearTimeout(slow); usePlain("decode " + (e && (e.message || e.name))); });
+    return;
+  }
+  if (file.v && stage && clipAudio && !plain2) {
+    /* Her voice on its own sound player and her face as a muted video beside it. A phone pauses a video
+       once it scrolls out of view, and that used to stop her voice mid-line (Steve, 23 Dec); a sound
+       player keeps going whatever is on screen, and its end, not the video's, ends the line. */
+    const i = stage.front === 0 ? 1 : 0; m = stage.v[i];
+    m.classList.remove("shown", "held"); m.style.zIndex = "3"; m.muted = true; m._src = null; m.src = file.v;
+    m.onplaying = () => showWhenPainted(m);
+    const a = clipAudio; a.src = file.a || file.v; m._voice = a; clipEl = m;
+    m.onended = () => { if (clipEl === m && m.classList.contains("shown")) m.classList.add("held"); };
+    m.onerror = null; m.onplay = null; m._resumes = 0;
+    m.onpause = () => { if (clipEl !== m || m.ended || m._resumes >= 3) return; m._resumes++; setTimeout(() => { if (clipEl === m && m.paused && !m.ended) { const p2 = m.play(); if (p2 && p2.catch) p2.catch(() => {}); } }, 250); };
+    a.onplay = () => { if (clipEl === m) talking(true); };
+    a.onended = () => { if (clipEl === m) { stopClip(); if (stage && stage.v.includes(m)) playIdle(); } };
+    a.onerror = () => { if (clipEl === m) { dbg("voice player error, using the video's sound"); stopClip(); playClip(file, fallback, true, true); } };
+    a._resumes = 0;
+    a.onpause = () => { if (clipEl !== m || a.ended || a._resumes >= 5) return; a._resumes++; setTimeout(() => { if (clipEl === m && a.paused && !a.ended) { const p2 = a.play(); if (p2 && p2.catch) p2.catch(() => {}); } }, 300); };
+    const pv = m.play(); if (pv && pv.catch) pv.catch(() => {});
+    const pa = a.play(); if (pa && pa.catch) pa.catch(() => { if (clipEl === m) { dbg("voice player refused, using the video's sound"); stopClip(); playClip(file, fallback, true, true); } });
     return;
   }
   if (file.v && stage) {
@@ -1993,7 +2014,7 @@ function micUI() {
   m.classList.toggle("on", listening); m.setAttribute("aria-pressed", listening);
   m.textContent = listening ? "Done" : "Talk"; m.disabled = blocked;
   const who = cur ? C.PEOPLE[cur].short : "them";
-  $("hint").textContent = listening && canHandsFree() ? "Listening. Just speak to " + who + ". Tap their face to cut in while they talk, or type." : listening ? "Listening. Speak to " + who + ", then tap Done." : canHandsFree() && cur && !blocked ? "Tap Talk when you're ready, or type. Once you've started, just speak." : (dict || (SR && !srBroken)) ? "Tap Talk and speak to " + who + ", or type. Tap evidence to put it first." : "Tap Talk, then the microphone on your keyboard and speak. Tap Ask when you've finished.";
+  const g = cur && C.PEOPLE[cur] ? C.PEOPLE[cur].g : ""; $("hint").textContent = listening && canHandsFree() ? "Listening. Just speak to " + who + ". Tap " + (g === "f" ? "her face to cut in while she talks" : g === "m" ? "his face to cut in while he talks" : "their face to cut in while they talk") + ", or type." : listening ? "Listening. Speak to " + who + ", then tap Done." : canHandsFree() && cur && !blocked ? "Tap Talk when you're ready, or type. Once you've started, just speak." : (dict || (SR && !srBroken)) ? "Tap Talk and speak to " + who + ", or type. Tap evidence to put it first." : "Tap Talk, then the microphone on your keyboard and speak. Tap Ask when you've finished.";
 }
 function finishTalk() { const q = $("q").value.trim(); const P = cur && S.P[cur]; if (q && !busy && P && !P.over && !P.paused) { $("q").value = ""; heard = ""; partial = ""; ask(q); } }
 $("mic").addEventListener("click", () => {
