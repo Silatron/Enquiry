@@ -84,6 +84,8 @@
     const clips = section(p, "CLIPS (id [when it plays]: line)", "HOW TO CHOOSE").split("\n").map(x => x.match(/^(\S+)( \(already played\))? \[(.*?)\]: (.*)$/)).filter(Boolean).map(m => ({ id: m[1], played: !!m[2], when: m[3], line: m[4] }));
     const qt = toks(q); if (put && !/^0/.test(put)) qt.push(...toks(put));
     if (/^\s*when\b|what time/.test(l)) qt.push("time"); if (/^\s*where\b/.test(l)) qt.push("place");
+    // a remark or accusation rather than a question
+    const statement = !/\?\s*$/.test(q) && !/^\s*(who|what|where|when|which|why|how|whose|did|do|does|was|were|is|are|have|has|had|can|could|would|will|should|tell|describe|explain|walk|talk|take|run|show|go on|and)\b/.test(l);
     const qset = new Set(qt), again = /again|go over|repeat|from the (start|top)|once more/.test(l);
     const stockRe = /^[A-Z]_(DUNNO|NOTSURE|NOREM|DIDNT|TOLD|WHAT)(_\d+)?$|^(DUNNO|NOTSURE|NOREMEMBER|TOLD|WHATMEAN)$/;
     let best = null, bs = 0;
@@ -94,7 +96,7 @@
       if (/CAUT|_NC_|_NC$|_P\d|PRESS|IMPROPER|SULKY|PRETEXT/.test(c.id)) continue;
       let s = 0; for (const w of qset) { const f = w === "martin" ? 0.5 : 1, nw = wt.filter(x => x === w).length; s += f * (2 * Math.min(nw, w === "martin" ? 1 : 2) + (lt.includes(w) ? 0.4 : 0)); }
       s = 3 * s / (2 * Math.max(qset.size, 1)) - 0.02 * wt.length;
-      if (/^Follow-up on/.test(c.when) && s > 0) s += 0.6;
+      if (/^Follow-up on/.test(c.when) && s > 0) s += statement ? -9 : 0.6;
       if (/\b(tell me about|describe|explain|walk me|talk me|take me)\b/.test(l) && /Open question/.test(c.when) && s > 0) s += 1;
       if (/Open question|Asked about|Asked when|Asked if|Asked to|Asked how|Asked what|Asked who|Asked where|Asked for/.test(c.when) && s > 0) s += 0.3;
       if (put && !/^0/.test(put) && /Shown|shown|put|evidence/.test(c.when) && s > 0) s += 0.8;
@@ -107,13 +109,28 @@
       const extra = clips.filter(c => !have(c.id) && !stockRe.test(c.id)).map(c => [c.id, c.when.replace(/^Follow-up on [^:]*:\s*/, "")]);
       // with the meaning model: its closeness, nudged by the word match so exact wordings still count
       const ws = askScores(q, extra), sc = emb ? Object.fromEntries(Object.keys(emb).map(k => [k, emb[k] + 0.3 * (ws[k] || 0)])) : ws; let bi = null, bv = 0;
-      for (const c of clips) { if (/^A leading question/i.test(c.when) && tagv !== "LEADING") continue; if (GATE[c.id] && !GATE[c.id].test(l)) continue; if (/_TEA_(YES|NO)$/.test(c.id) && teaGone) continue; const v = (sc[c.id] || 0) - (c.played && !again ? 0.1 : 0) + (GATE[c.id] && sc[c.id] ? 0.1 : 0); if (v > bv) { bv = v; bi = c.id; } } // a line whose key words the question uses gets a small lift
-      if (emb) { id = bi && bv >= EMB_MIN ? bi : null; } else if (bi && bv >= 0.42) id = bi; }
+      // "Did Nadia do it?" asks her to point at someone else, the same as a leading question does
+      const pointsAway = /\b(nadia|owen|jordy|someone else|anyone else)\b/.test(l) && /\b(do(ne)? (it|this)|did (it|this)|kill\w*|hurt|responsible|involved|angry enough|behind)\b/.test(l);
+      const ranked = [];
+      for (const c of clips) { if (/^A leading question/i.test(c.when) && tagv !== "LEADING" && !(/_HELPS$/.test(c.id) && pointsAway)) continue; if (GATE[c.id] && !GATE[c.id].test(l)) continue; if (/_TEA_(YES|NO)$/.test(c.id) && teaGone) continue;
+        // a statement ("I think you wiped your phone") doesn't ask a follow-up's question, so follow-ups only answer it on a written wording
+        if (statement && /^Follow-up on/.test(c.when) && (ws[c.id] || 0) < 0.6) continue;
+        const v = (sc[c.id] || 0) - (c.played && !again ? 0.1 : 0) + (GATE[c.id] && sc[c.id] ? 0.1 : 0); ranked.push([c.id, v]); if (v > bv) { bv = v; bi = c.id; } } // a line whose key words the question uses gets a small lift
+      ranked.sort((a, b) => b[1] - a[1]); window.ENQ_LASTPICK = ranked.slice(0, 3).map(([k, v]) => k + " " + v.toFixed(2)).join(", ");
+      // a weak match is worse than an honest "I'm not sure": below the bar she gives a stock answer instead
+      const bar = emb ? (statement ? EMB_STATEMENT : EMB_MIN) : 0.42;
+      id = bi && bv >= bar ? bi : null; }
     // a bare "yes" or "okay" once the small talk is over isn't a question: she just waits for the next one
     if (teaGone && /^\s*(yes|yeah|yep|yup|ok(ay)?|right|sure|cool|mm+|uh[- ]?huh|go on|alright)\W*$/.test(l)) id = "NOD";
     if (/They were cautioned last turn/.test(p) && /understand|go on|carry on|continue|ok to|happy to/.test(l)) id = (clips.find(c => /CAUT_PROC/.test(c.id)) || {}).id || id;
     if (/anything (else|more)|is there (anything|something)/.test(l) && !(best && /^Follow-up on/.test(best.when) && bs >= 2)) id = (clips.find(c => /_ALL_/.test(c.id) && !c.played) || clips.find(c => /_ALL_/.test(c.id)) || {}).id || id;
-    if (!id && /\b(martin|him|he)\b/.test(l)) id = (clips.find(c => /about Martin/i.test(c.when) && !c.played) || {}).id;
+    if (!id && statement) {
+      // pushed without a question: a guarded line, or "what do you mean?"
+      const pick = re => (clips.find(c => re.test(c.id) && !c.played) || clips.find(c => re.test(c.id)) || {}).id;
+      if (/\b(hiding|holding (something )?back|not telling|haven'?t told|more to (it|this))\b/.test(l)) id = pick(/_ALL_/);
+      else if (/\b(don'?t believe|not true|doesn'?t add up|lying|lie|bullshit|rubbish|that'?s not (right|what))\b/.test(l)) id = pick(/_TOLD_/);
+      else id = pick(/_WHAT_/);
+    }
     if (!id) {
       if (tagv === "CLOSED_YN" && /bare_yes_no_allowed: true/.test(p)) id = (clips.find(c => /(^|_)NOTSURE/.test(c.id)) || {}).id;
       id = id || (clips.find(c => /(^|_)DUNNO/.test(c.id)) || clips.find(c => /(^|_)NOTSURE/.test(c.id)) || clips[0] || {}).id;
@@ -128,11 +145,11 @@
     return { ids, vague: qt.size < 2 };
   }
   // the meaning model, when it has loaded: scores each line offered by closeness in meaning to the question
-  const EMB_MIN = 0.42;
+  const EMB_MIN = 0.42, EMB_STATEMENT = 0.6;
   // a few lines only make sense if the question says so in words: a flat denial needs the question to be about
   // killing or hurting him, the tours answer needs tours. Without this a close-sounding question can pull them in.
   const GATE = {
-    T_DENY: /\b(kill(ed)?|hurt|harm(ed)?|murder(ed)?|death|died|dead|involved|responsible|did (it|this)|do (it|this))\b/,
+    T_DENY: /\b(kill(ed)?|hurt|harm(ed)?|murder(ed)?|involved|responsible|did (it|this)|do (it|this)|to do with)\b/,
     T_PHONE_WITHDRAW: /(?!)/, // the game plays this itself
     T_ABOUT_NADIA: /nadia|winemaker/, T_ABOUT_OWEN: /owen|nephew/, T_ABOUT_JORDY: /jordy|cellar hand/, T_ABOUT_PRIYA: /priya|accountant|books/, T_ABOUT_LEIGH: /leigh|partner/, T_ABOUT_HINE: /hine|neighbour|across the road/,
     T_PF_OWN_MONEY: /\b(money|debt|debts|bills|financ\w*|broke|owe|mortgage|struggl\w*)\b/, T_PF_SALE_WHO: /\b(sale|sell\w*|te awa|buyer)\b/,

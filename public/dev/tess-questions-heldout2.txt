@@ -1,0 +1,91 @@
+# Second held-out set (23 Dec): written before any fixes from set 1, run only after them, to check fixes generalise.
+Hi Tess, thanks for seeing me. | T_GREET T_ST_DAY T_ST_DAY_2 NOD T_ST_THANKS
+How have you been holding up? | T_ST_DAY T_ST_DAY_2
+I'll grab a coffee if that's okay. | T_ST_TEA_YES
+I'm here about what happened to Martin on Friday night. | T_ST_WHY NOD T_HOW_DIED
+What's your role at Kale Estate? | T_ST_JOB T_FR_JOB T_F_JOB_WHAT
+What does a cellar door manager do? | T_ST_JOB T_FR_JOB T_F_JOB_WHAT
+Is it a good place to work? | T_ST_WORK
+Tell me a bit about yourself. | T_ST_ME
+What's Callum do for work? | T_F_ME_CALLUM
+Is Biscuit your dog? | T_F_ME_DOG T_ST_ME T_YES
+Do you have children? | T_PF_KIDS
+Which town do you live in? | T_PF_HOME
+What car have you got? | T_PF_CAR
+What days are you rostered on? | T_PF_DAYS
+Did you work the weekend? | T_PF_SAT
+When did you start work Friday? | T_PF_FRISTART T_PF_SIGNED_IN
+Is there a book you sign when you come in? | T_PF_SIGNIN T_PF_SIGNED_IN
+Do people sign out when they leave? | T_PF_SIGNOUT
+Where did you park on Friday? | T_PF_PARK
+How does the gate work? | T_PF_CODE
+Do you know the code for the ferment room fans? | T_PF_PANEL T_PF_PANEL_WHO
+Is there CCTV at the estate? | T_CAMS
+How long had you worked for Martin? | T_MARTIN T_FR_MARTIN
+What sort of boss was he? | T_FR_MARTIN T_MARTIN T_F_JOB_REL
+Were you two close? | T_F_JOB_REL T_MARTIN
+How did he seem lately? | T_F_JOB_MOOD T_F_LASTWORK_HOW
+Last time you talked to him, when was that? | T_F_JOB_LAST
+What was that conversation about? | T_F_LASTWORK_WHAT STOCK
+Was it normal for him to be at the winery late? | T_PF_LATE
+How often did you two text? | T_TEXT_MARTIN
+Did anyone have a problem with Martin? | T_WHO_ISSUES T_STEER_N
+Who'll take over the business? | T_PF_INCHARGE
+Tell me about the sale. | T_F_SHOUT_WHAT T_PF_SALE_WHO
+Did you know Martin was selling up? | T_PF_SALE_WHO T_F_SHOUT_WHAT STOCK
+Tell me about Nadia. | T_ABOUT_NADIA
+And Jordy? | T_ABOUT_JORDY
+How well do you know Owen? | T_ABOUT_OWEN
+Who's Priya? | T_ABOUT_PRIYA
+Was Leigh at the barbecue? | T_ABOUT_LEIGH STOCK T_PF_WHO_BBQ
+Who's on the staff? | T_F_WORK_TEAM
+Take me through Friday from the start. | T_FR_FRIDAY
+How was the barbecue? | T_FR_BBQ T_BBQ
+What time did it start? | T_PF_BBQ_START
+Who was at the do? | T_PF_WHO_BBQ
+How much did you drink? | T_PF_DRINK
+What did Martin say in his speech? | T_F_SPEECH
+Tell me about the argument with Nadia. | T_F_SHOUT_WHAT T_BBQ T_F_SHOUT_TIME
+What time was that? | T_F_SHOUT_TIME
+What was it about? | T_F_SHOUT_WHAT
+What did Martin say back? | T_F_SHOUT_REACT
+Was anyone else around? | T_F_SHOUT_WHO
+How was he for the rest of the night? | T_F_AFTER_MOOD
+When did Jordy go? | T_F_JORDY_TIME
+Who cleaned up? | T_F_TIDY
+When did you leave the estate? | T_L1 T_F_LEFT_HOW
+What makes you sure it was ten past? | T_F_LEFT_HOW
+Did you see Martin before you left? | T_F_LEFT_MARTIN
+What road did you take? | T_F_LEFT_ROUTE
+Pass any cars? | T_F_LEFT_PASS
+Were you in the ferment room on Friday? | T_PF_FERM
+When did you get in the door at home? | T_F_HOME_TIME
+What did you do when you got home? | T_F_HOME_DID T_AFTER
+What time did you get to bed? | T_F_BED_TIME
+What was Callum doing when you got in? | T_F_HOME_CALLUM
+Did you leave the house again? | T_AFTER T_L1 T_NO T_NO_2 T_DOG_1
+Who told you about Martin? | T_FR_SAT
+How do you think he died? | T_HOW_DIED
+Did you kill Martin? | T_DENY
+You're hiding something. | STOCK T_ALL_1
+You don't seem very upset. | STOCK T_ST_DAY T_ST_DAY_2
+That doesn't add up. | STOCK
+Your headlight's broken. | T_PF_LIGHT T_LIGHT_1
+Who would want Martin dead? | T_WHO_ISSUES T_STEER_N
+Could Jordy have done this? | T_HELPS STOCK
+Anything else I should know? | T_ALL_1
+Can I have a look through your phone? | T_PHONE_YES
+You're free to stop me looking at any time, okay? | T_PHONE_CONSENT_OK
+Please sign here to say you agree. | T_PHONE_SIGN
+This phone has no messages before Saturday. Why's that? | T_PHONE_RESET
+You deleted everything off this phone. | T_PHONE_RESET T_PHONE_IMEI
+How did you lose your other phone? | T_F_NEWPH_WHERE
+When did you get this phone? | T_F_NEWPH_WHEN T_F_NEWPH_GOT
+Did you report the old phone stolen? | T_F_NEWPH_REPORT
+Could we hold onto your phone for a few days? | T_PHONE_TAKE_YES T_PHONE_TAKE_NO
+What's your favourite wine? | T_ST_OFF_1 T_ST_OFF_2 T_ST_OFF_3 STOCK
+Are you religious? | T_ST_OFF_3 T_ST_OFF_1 T_ST_OFF_2
+What was Martin wearing on Friday? | STOCK
+How many staff does the estate employ? | T_F_WORK_TEAM STOCK
+Right | NOD STOCK
+Cheers for that. | T_ST_THANKS NOD
