@@ -32,6 +32,13 @@ const q1=qs();await E.ask("What do you drive?");check("asked when she's quiet: g
 // a question queued in one interview isn't asked in the next
 E.talking(true);await E.ask("Where do you live?");E.talking(false);E.endIV();await wait(1200);
 check("a waiting question is dropped if the interview ends",!E.queuedQ);
+// iPhone (Steve, 23 Dec, stuck on "will finish what they're saying"): if the end of her line is never reported, the queue still lets go
+E.startIV("tess","");await wait(60);E.hush();
+const sysN=()=>[...doc.querySelectorAll(".sysline,.sys")].filter(x=>/will finish what/.test(x.textContent));
+const q2=qs();E.talking(true);await E.ask("What time did you leave?");await wait(50);
+check("the waiting note says she's, not they're",sysN().some(x=>/finish what she's saying/.test(x.textContent)));
+await E.ask("Hello?");await wait(50);check("asking again while waiting doesn't add a second note",sysN().length===1);
+await wait(16500);check("if her line never reports its end, the question goes after 15 s anyway",qs()>q2&&!E.queuedQ);
 check("no page errors",!errs.length);if(errs.length)console.log(errs);
 console.log("ok",ok,"bad",bad);process.exit(0);
 })();

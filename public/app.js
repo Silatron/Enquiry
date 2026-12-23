@@ -1703,13 +1703,30 @@ function talking(on) { const was = isTalking; isTalking = !!on; if (on) sawTalk 
 /* Talking over them never cuts them off: a question asked, or Talk tapped, while they're still speaking
    waits until they've finished (all of a several-part answer), then goes. The mic stays shut while they talk,
    so it can't hear their own voice from the speaker. Tapping the face is the one way to cut in. */
-let queuedQ = null, queuedK = null, micAfter = false, queueT = null;
+let queuedQ = null, queuedK = null, micAfter = false, queueT = null, queuedAt = 0;
+/* How long the line she's saying still has to run, if we can tell (ms), else null. */
+function lineLeft() {
+  const m = clipEl; if (!m) return null;
+  if (m._src && m._src.buffer && m._t0) return m._t0 + m._src.buffer.duration * 1000 - Date.now();
+  if (isFinite(m.duration) && m.duration > 0) return (m.duration - (m.currentTime || 0)) * 1000;
+  return null;
+}
+/* The queue must never hang: on some phones the end of a line is never reported (the sound gets paused
+   by the system, say). Once the line should have finished, or 15 s at most with nothing to go by, she's done. */
+function voiceStuck() {
+  if (!queuedAt) return false;
+  const waited = Date.now() - queuedAt, left = lineLeft();
+  if (left != null) return left < -1500 && waited > 1500;
+  return waited > 15000;
+}
 const theirTurn = () => $("voice").value !== "off" && (isTalking || voiceBusy()); // with the voice off there is nothing to cut off
 function drainQueue() {
   clearTimeout(queueT);
   queueT = setTimeout(() => {
     if (!queuedQ && !micAfter) return;
+    if (theirTurn() && voiceStuck()) { dbg("her line never reported its end; moving on"); stopChain(); stopVoice(); }
     if (theirTurn() || busy) { drainQueue(); return; }
+    queuedAt = 0;
     const P = cur && S.P[cur];
     if (!P || P.over || P.paused || $("iv").hidden || (queuedQ && queuedK !== cur)) { queuedQ = null; micAfter = false; return; }
     if (queuedQ) { const q = queuedQ; queuedQ = null; micAfter = false; ask(q); return; }
@@ -1850,7 +1867,7 @@ function wakeAudio() {
   try {
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     if (!actx) actx = new AC();
-    if (!actx.onstatechange) actx.onstatechange = () => dbg("sound " + actx.state);
+    if (!actx.onstatechange) actx.onstatechange = () => { dbg("sound " + actx.state); if (actx.state !== "running" && actx.state !== "closed" && clipEl && clipEl._src) { const p = actx.resume(); if (p && p.catch) p.catch(() => {}); } };
     if (actx.state !== "running") { const p = actx.resume(); if (p && p.catch) p.catch(() => {}); }
     const b = actx.createBuffer(1, 1, 22050), src = actx.createBufferSource(); src.buffer = b; src.connect(actx.destination); src.start(0);
   } catch (e) { dbg("sound wake failed " + e); }
@@ -1886,7 +1903,7 @@ function playClip(file, fallback, plain) {
       const src = actx.createBufferSource(); src.buffer = buf; src.connect(actx.destination); m._src = src;
       src.onended = () => { if (clipEl === m && m._src === src) { m._src = null; dbg("line ended"); stopClip(); if (stage && stage.v.includes(m)) playIdle(); } };
       const pv = m.play(); if (pv && pv.catch) pv.catch(e => dbg("face refused " + (e && e.name)));
-      src.start(0); talking(true); dbg("line playing " + file.v.split("/").pop());
+      src.start(0); m._t0 = Date.now(); talking(true); dbg("line playing " + file.v.split("/").pop());
     }).catch(e => { clearTimeout(slow); usePlain("decode " + (e && (e.message || e.name))); });
     return;
   }
@@ -1973,7 +1990,7 @@ $("mic").addEventListener("click", () => {
   const P = cur && S.P[cur]; if (busy || !P || P.over || P.paused) return; cancelSilence(true);
   if (listening) { listening = false; micUI(); if (dict) { dict.stop().then(finishTalk).catch(finishTalk); return; } if (rec) { try { rec.stop(); } catch (e) { finishTalk(); } setTimeout(() => { if ($("q").value.trim() && !busy) finishTalk(); }, 1500); } return; }
   heard = ""; partial = ""; $("q").value = "";
-  if (theirTurn()) { micAfter = true; sys("The mic opens as soon as " + C.PEOPLE[cur].short + " finishes."); drainQueue(); return; }
+  if (theirTurn()) { if (!micAfter) sys("The mic opens as soon as " + C.PEOPLE[cur].short + " finishes."); micAfter = true; queuedAt = queuedAt || Date.now(); drainQueue(); return; }
   if (dict) { stopVoice(); dict.start().catch(e => { listening = false; micUI(); if (e && e.code === "not_granted") { dict = null; micUI(); sys("The microphone wasn't allowed. You can still type, or use your keyboard's microphone."); } }); listening = true; micUI(); return; }
   if (SR && !srBroken) { stopVoice(); unlockPhoneVoice(); quietSince = Date.now(); if (startListen()) return; }
   unlockPhoneVoice(); micUI(); $("q").focus();
@@ -2566,7 +2583,7 @@ function openingParts(q, t) {
 async function ask(q) {
   const k = cur, P = S.P[k], c = C.PEOPLE[k];
   if (!sample) { sys("This page can't reach Claude in this view, so " + c.short + " can't answer here."); return; }
-  if (theirTurn()) { queuedQ = q; queuedK = k; sys(c.short + " will finish what they're saying, then answer that."); drainQueue(); return; }
+  if (theirTurn()) { if (!queuedQ) sys(c.short + " will finish what " + (c.g === "f" ? "she's" : c.g === "m" ? "he's" : "they're") + " saying, then answer that."); queuedQ = q; queuedK = k; queuedAt = queuedAt || Date.now(); drainQueue(); return; }
   stopChain(); cancelSilence(true); $("sysbox").replaceChildren(); stopVoice();
   const hb = c.habits || {}, pz = hb.pause || [500, 1000];
   const putNow = P.pending.slice(), snap = JSON.stringify(S), t0 = Date.now(), minWait = pz[0] + Math.random() * (pz[1] - pz[0]);
