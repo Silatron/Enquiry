@@ -16,7 +16,7 @@ Tell me about your job. | T_FR_JOB
 What's it like working there? | T_ST_WORK
 What days and hours do you usually work? | T_PF_DAYS
 Were you rostered on Saturday? | T_PF_SAT
-Do staff sign in and out? | T_PF_SIGNIN
+Do staff sign in and out? | T_PF_SIGNIN T_PF_SIGNOUT
 Who else works at the winery? | T_F_WORK_TEAM
 Tell me about the after-hours tours. | T_F_JOB_TOURS
 Do you do the gas safety talk? | T_F_JOB_TOURS

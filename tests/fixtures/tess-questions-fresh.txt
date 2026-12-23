@@ -12,6 +12,8 @@ Do you enjoy it there? | T_ST_WORK
 Which days are you normally working? | T_PF_DAYS
 Were you meant to be working this weekend? | T_PF_SAT
 Is there a sign in book for staff? | T_PF_SIGNIN
+Did you sign in on Friday? | T_PF_SIGNED_IN
+Did you sign out? | T_PF_SIGNOUT
 Who are the other staff? | T_F_WORK_TEAM
 Tell me about Nadia. | T_ABOUT_NADIA
 What is Jordy like? | T_ABOUT_JORDY
@@ -52,3 +54,4 @@ Who had issues with Martin? | T_WHO_ISSUES T_STEER_N
 Who is in charge without Martin? | T_PF_INCHARGE
 Did you kill him? | T_DENY
 Tell me about the speech. | T_F_SPEECH
+What time did the barbecue start? | T_PF_BBQ_START
