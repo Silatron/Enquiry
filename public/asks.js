@@ -125,7 +125,7 @@ tess: {
   T_F_HOME_HOW: ["how do you know what time you got home", "how are you sure when you got home", "how do you know it was half ten", "how are you sure about half ten", "what makes you say half ten"],
   T_F_HOME_DID: ["what did you do when you got home", "what did you do at home", "what happened when you got home", "what did you get up to after you said goodnight", "what did you do after you said goodnight to him", "what did you get up to once you were home"],
   T_F_HOME_WATCH: ["what did you watch", "what was on tv", "what show were you watching"],
-  T_F_BED_TIME: ["what time did you go to bed", "when did you go to sleep", "when did you go to bed"],
+  T_F_BED_TIME: ["what time did you go to bed", "when did you go to sleep", "when did you go to bed", "what time did you actually turn in", "what time did you turn in", "when did you hit the sack", "what time did you go to bed after the telly"],
   T_F_DOG_TIME: ["when did you let the dog out", "what time did you let biscuit out", "what time did you supposedly let biscuit out"],
   T_F_DOG_WHERE: ["where did you find the dog", "where was biscuit", "where did biscuit go", "where exactly did you find her"],
   T_CAMS: ["are there cameras at the winery", "does the winery have cctv", "tell me about the cameras", "does the back camera work", "is the camera recording", "where are the cameras", "did you shut the back camera down", "why is the back camera not working", "the back camera has been out since march", "what happened to the rear camera", "did you turn the camera off"],
