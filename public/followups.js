@@ -6,20 +6,20 @@
 window.FOLLOW = {
 tess: [
   { id: "bbq", n: "The barbecue", pts: [
-    { id: "tf_shout", t: "Nadia had a go at Martin about nine", from: ["T_BBQ", "T_FR_FRIDAY", "T_FR_BBQ"], q: [
+    { id: "tf_shout", t: "Nadia had a go at Martin about nine", from: ["T_BBQ", "T_FR_FRIDAY", "T_FR_BBQ", "T_PF_WHO_BBQ", "T_PF_BBQ_START"], q: [
       ["T_F_SHOUT_TIME", "calm", "how she knows it was about nine", "(thinks) Martin did his speech about half eight, and it kicked off not long after. So about nine. I wasn't looking at a clock."],
       ["T_F_SHOUT_WHO", "calm", "who else heard it", "Everyone who was still there. We were all round the tables."],
       ["T_F_SHOUT_REACT", "warm", "how Martin reacted", "He just said \"Noted,\" and went and got another beer. That was Martin."],
       ["T_F_SHOUT_WHAT", "calm", "what Nadia was angry about or what the argument was about", "The sale. Martin's been talking to Te Awa about buying the place. Nadia's put nine years into those vines."] ] },
-    { id: "tf_mood", t: "Martin was in good spirits until Nadia's outburst", from: ["T_AFTER", "T_SIL_BBQ", "T_FR_FRIDAY", "T_FR_BBQ"], q: [
+    { id: "tf_mood", t: "Martin was in good spirits until Nadia's outburst", from: ["T_AFTER", "T_SIL_BBQ", "T_FR_FRIDAY", "T_FR_BBQ", "T_PF_WHO_BBQ", "T_PF_BBQ_START"], q: [
       ["T_F_AFTER_MOOD", "warm", "why she said Martin was in a good mood, or what changed his mood", "Before Nadia went off at him he was in great form. After that he went quiet. Kept to himself."] ] },
     // a plain fact she'd just answer, even if she hasn't mentioned the speech yet (T_GREET is always said first)
-    { id: "tf_speech", t: "Martin gave a speech at the barbecue", from: ["T_GREET", "T_AFTER", "T_SIL_BBQ", "T_FR_FRIDAY", "T_FR_BBQ"], q: [
+    { id: "tf_speech", t: "Martin gave a speech at the barbecue", from: ["T_GREET", "T_AFTER", "T_SIL_BBQ", "T_FR_FRIDAY", "T_FR_BBQ", "T_PF_WHO_BBQ", "T_PF_BBQ_START"], q: [
       ["T_F_SPEECH", "warm", "what Martin's speech was about", "Thanking everyone for vintage. He got a bit choked up, actually. Said we were like family."] ] },
-    { id: "tf_jordy", t: "Jordy slipped off early", from: ["T_BBQ", "T_FR_FRIDAY"], q: [
+    { id: "tf_jordy", t: "Jordy slipped off early", from: ["T_BBQ", "T_FR_FRIDAY", "T_PF_WHO_BBQ", "T_PF_BBQ_START"], q: [
       ["T_F_JORDY_TIME", "calm", "when Jordy left", "Before ten. I noticed because he hadn't helped stack the chairs."],
       ["T_F_JORDY_HOW", "calm", "how she knows he left", "I heard his motorbike go down the drive. You can't miss it."] ] },
-    { id: "tf_tidy", t: "She helped tidy up", from: ["T_BBQ", "T_FR_FRIDAY", "T_FR_BBQ"], q: [
+    { id: "tf_tidy", t: "She helped tidy up", from: ["T_BBQ", "T_FR_FRIDAY", "T_FR_BBQ", "T_PF_WHO_BBQ", "T_PF_BBQ_START"], q: [
       ["T_F_TIDY", "calm", "what tidying up involved or who helped", "Stacking chairs, bins, putting the leftover food in the chiller. Mostly me by the end."] ] },
     { id: "tf_left", t: "She left about ten past ten", from: ["T_BBQ", "T_L1", "T_FR_FRIDAY"], q: [
       ["T_F_LEFT_HOW", "calm", "how she knows it was ten past ten", "I looked at the clock on the dash as I pulled out. Ten past, or just about."],
