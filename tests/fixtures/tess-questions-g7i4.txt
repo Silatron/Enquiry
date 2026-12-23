@@ -1,0 +1,35 @@
+# Gemini round 5, interview 4 (Steve pasted 23 Dec 08:46). One flowing conversation, kept in order. !put shows evidence with the next question.
+Kia ora, I'll pass on the tea thanks. Mind telling me what you know about Martin? | T_ST_TEA_NO T_FR_MARTIN
+You said he'd been stressed with the sale talk—who else knew he was thinking of flicking the place to Te Awa? | T_PF_SALE_WHO
+And what do you make of Nadia? How do you two get on? | T_ABOUT_NADIA
+What about Owen, Martin's nephew? | T_ABOUT_OWEN
+And who's Leigh again? | T_ABOUT_LEIGH
+Reckon anyone had a grudge against Martin, or wanted to hurt him? | T_WHO_ISSUES
+What do you reckon actually happened to him? | T_HOW_DIED
+Were you in the ferment room at all on Friday night? | T_PF_FERM
+So talk me through your Friday from when you started. | T_FR_FRIDAY
+You said Nadia yelled at him about the sale—what was the argument actually about? | T_F_SHOUT_WHAT
+And earlier you mentioned Martin's speech—what did he say in that? | T_F_SPEECH
+Where was Martin when you left at ten past ten? | T_F_LEFT_MARTIN
+You said you went straight home and watched telly—what time did you actually turn in? | T_F_BED_TIME
+Were you drinking much at the barbecue before you drove? | T_PF_DRINK
+And were you rostered on for the Saturday shift? | T_PF_SAT
+How did you find out he'd died on Saturday morning? | T_FR_SAT
+!put HINE
+Hine Walker across the road says a small car with one headlight turned into the estate gate at 23:44 on Friday. That sound familiar? | T_LIGHT_1
+Oh, and do you know Hine? | T_ABOUT_HINE
+!put PM
+The post-mortem found fresh grip bruises on Martin's arms and a blow to his forehead. What do you know about that? | T_PM_EARLY
+Wait—what about the night after you left? Did you go back out? | T_AFTER
+!put GATE
+The gate log puts your personal code 07 entering the estate at 23:41 on Friday. Who else uses your code? | T_L2
+Hold on—Jordy Mason uses his own code 11 every weekday morning. Why would he touch yours? | T_L3
+Why did you even drive back out there that night? | T_F_RANG_WHY
+!put GATE
+Actually, the gate sensor also logs a car leaving at 00:08. You didn't just sit at the gate—you went inside, didn't you? | T_L4
+What did you do with the ferment room door when you walked out? | T_F_ARG_DOOR
+You said Martin was fine and swearing at you when you left—how is he fine if he died of CO2? | T_L4_AGAIN
+So what time did you actually get to bed once you got home? | T_F_BED_LATER
+Earlier you wouldn't talk about why you went in—what were you two actually arguing about? | T_F_ARG_WHAT
+And why did you tell Callum you'd let Biscuit out? | GAP
+Is there anything else you haven't told me, Tess? | T_ALL_1

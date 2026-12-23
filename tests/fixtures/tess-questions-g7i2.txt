@@ -1,0 +1,38 @@
+# Gemini round 5, interview 2 (Steve pasted 23 Dec 08:46). One flowing conversation, kept in order. !put shows evidence with the next question.
+No thanks, I'm sweet for a drink. We're looking into Martin Kale's death and need to go over Friday night. | T_ST_TEA_NO T_ST_WHY
+You said someone should have been there with him—why do you say that? | T_F_WHY_THERE
+Let's go straight to Friday. What time did you punch in at the office? | T_PF_FRISTART
+Did you write your name in the sign-in book when you got there? | T_PF_SIGNED_IN
+And do you lot clock out when you finish up? | T_PF_SIGNOUT
+Right, what time did you knock off from the barbecue? | T_L1
+How are you so sure it was ten past ten? | T_F_LEFT_HOW
+!put GATE
+The gate keypad log shows your personal code, code 07, coming back in at twenty to twelve on Friday night. Explain that. | T_L2
+Hold on—Jordy Mason doesn't need to borrow your code, he has his own code 11 and uses it every weekday morning. Why's your code on the log? | T_L3
+You say you rang him and he didn't answer. What time did you try calling him? | T_F_RANG_TIME
+And where were you parked when you made that call? | T_F_RANG_WHERE
+Could you see anything down at the winery from the road? | T_F_GATE_SEE
+!put SERVO
+The service station camera on the valley road caught a red hatchback with its left headlight out heading toward the estate at 23:34. That's your car, isn't it? | T_LIGHT_2
+How long's that left bulb been blown? | T_F_LIGHT_LONG
+Where were you headed back out to? | T_F_LIGHT_WHERE
+!put TCAR
+We examined your red hatchback. There's grape lees from tank 6 on the driver's mat and the dark-green deposit book hidden in the spare wheel well. | T_L4 T_BOOK_1
+Hang on—you said he tripped and was swearing at you when you left. If he hit his head on a steel platform, why didn't you call 111? | T_F_NOHELP
+Whereabouts in the ferment room were you two standing? | T_F_ARG_WHERE
+What did he actually say to you before he fell? | T_F_ARG_SAID
+How did he end up hitting his head? | T_F_ARG_FALL
+What did you do right after he hit the deck? | T_F_ARG_AFTER
+!put PM
+The post-mortem shows fresh grip bruises on both of Martin's upper arms. How did he get those? | T_PM
+!put PANEL
+The gas panel log shows the alarm was muted at 23:50 and the extraction fan switched off at 23:51 using the manager code. You were in there at that time. | T_PANEL_L4
+!put MONEY
+Earlier you haven't mentioned any issues with money—we've got bank and booking records showing fourteen event deposits since July never hit the estate's account. | T_MONEY_1
+!put MPHONE
+Martin texted you at 21:58 on Friday telling you to bring the deposit book on Monday with Priya there, and you texted back begging to talk that night. He didn't know about Ashby Events Ltd, did he? | T_MONEY_2
+When did you first start moving those deposits across? | T_F_MONEY_WHEN
+How were you moving them from the bookings into your company account? | T_F_MONEY_HOW
+You said earlier you didn't know how the deposit book got in your boot. Want to try again? | T_BOOK_2
+Wait—how about the back camera on the loading door? Why's that been out since March? | GAP
+Stop mucking about, Tess—did you kill him? | T_DENY

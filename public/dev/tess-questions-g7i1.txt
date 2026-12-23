@@ -1,0 +1,33 @@
+# Gemini round 5, interview 1 (Steve pasted 23 Dec 08:46). One flowing conversation, kept in order. !put shows evidence with the next question.
+Oh yes please, milk and one if it's no trouble—how've you been holding up since yesterday? | T_ST_TEA_YES T_ST_DAY
+You said you keep expecting a text from him—when did you last get a message off Martin? | T_F_DAY_TEXT
+Still pretty rough for you today then, I imagine? | T_ST_DAY_2
+That's alright, take your time—just talk me through your role out at the estate. | T_ST_GOON T_FR_JOB
+You mentioned those evening tours through the ferment room—what actually happens on them? | T_F_JOB_TOURS
+And who runs the show out there when you're doing events? | T_F_WORK_TEAM
+Right, so you've got the Henderson wedding coming up—how big is that one? | T_F_WED_WHAT
+You said you're flat out with vintage too. How long had you worked for Martin? | T_MARTIN
+What sort of relationship did you two have? | T_F_JOB_REL
+And when did you last have a proper yarn with him? | T_F_JOB_LAST
+What kind of work stuff were you talking about? | T_F_LASTWORK_WHAT
+How did he seem when you spoke to him then? | T_F_LASTWORK_HOW
+Just back to your Friday—could you walk me through the barbecue from when people arrived? | T_FR_BBQ
+You mentioned Nadia having a go at him about the sale—who else was round the tables and heard that? | T_F_SHOUT_WHO
+What made you put it at about nine? | T_F_SHOUT_TIME
+And how did Martin take it when she yelled at him? | T_F_SHOUT_REACT
+What was he like for the rest of the night after that? | T_F_AFTER_MOOD
+You said everyone left and you tidied up—who actually helped pack the chairs and food away? | T_F_TIDY
+Once you locked up and headed home, which way did you drive? | T_F_LEFT_ROUTE
+Did you pass anybody else on the valley road on your way back? | T_F_LEFT_PASS
+And how did you know it was half ten when you pulled into your place? | T_F_HOME_HOW
+Was Callum still up when you walked in? | T_F_HOME_CALLUM
+What did you get up to after you said goodnight to him? | T_F_HOME_DID
+What show was on the telly? | T_F_HOME_WATCH
+Who's going to be running things at Kale Estate now? | T_PF_INCHARGE
+You mentioned you and Callum live out in Ashby—what does he do for a crust? | T_F_ME_CALLUM
+And tell us a bit about your old dog, Biscuit? | T_F_ME_DOG
+!put CALLUM
+It's just that Callum mentioned you didn't climb into bed until about quarter to one, freezing cold, saying you'd let Biscuit out. What happened there? | T_DOG_1
+Wait—you just told me she sleeps most of the day and doesn't go far, and she's fourteen and deaf. How'd she end up wandering off down the road? | T_DOG_2
+Right, where'd you end up finding her? | T_F_DOG_WHERE
+Thanks for sitting down with me, Tess. I'll give you a bell if we need anything else. | T_ST_THANKS

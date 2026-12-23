@@ -1,0 +1,35 @@
+# Gemini round 5, interview 3 (Steve pasted 23 Dec 08:46). One flowing conversation, kept in order. !put shows evidence with the next question.
+G'day Tess, I'm fine thanks—just checking how you're coping today? | T_ST_TEA_NO T_ST_DAY
+Do you mind if I take a look at your mobile? | T_PHONE_YES
+Just so you know, this is voluntary and you can take it back whenever you like—all good? | T_PHONE_CONSENT_OK
+Wait a second, there's nothing on here from before Saturday morning. Why's it completely cleared? | T_PHONE_RESET
+Whereabouts at the barbecue do you reckon you lost the old one? | T_F_NEWPH_WHERE
+And where'd you get a replacement handset so early on a Saturday? | T_F_NEWPH_GOT
+What time did you set this old drawer phone up? | T_F_NEWPH_WHEN
+Did you bother ringing your phone company to cancel the old one? | T_F_NEWPH_REPORT
+Could we hold onto this handset for a few days so the tech team can check it? | T_PHONE_TAKE_NO
+!put TPHONE
+Your telco records show the exact same IMEI handset was active on Friday night and Saturday morning. You never lost your phone, did you? | T_PHONE_IMEI
+Right, leaving the phone aside—how do you normally keep in touch with Martin? | T_TEXT_MARTIN
+What about the staff do on Friday, how'd that go? | T_BBQ
+What time did everyone start rolling in for it? | T_PF_BBQ_START
+You said Jordy slipped off early—what time did he take off? | T_F_JORDY_TIME
+How'd you know he left before ten? | T_F_JORDY_HOW
+Who else was actually at the barbecue? | T_PF_WHO_BBQ
+What's your car like? What do you drive? | T_PF_CAR
+Are both your headlights working at the moment? | T_PF_LIGHT
+And how about the winery cameras—are they all working? | T_CAMS
+Who's supposed to ring the installer about that back camera? | T_F_CAMS_WHO
+How long's it been playing up for? | T_F_CAMS_WHEN
+Do you know the code for the gas panel in the ferment room? | T_PF_PANEL
+Who else holds that manager code? | T_PF_PANEL_WHO
+!put PANEL
+The gas panel log says the manager code muted the alarm at 23:50 and turned the fan off at 23:51. What do you say to that? | T_PANEL
+What about the deposits—have you got any money trouble yourself at the moment? | T_PF_OWN_MONEY
+!put MPHONE
+Martin's phone shows a text to you at 21:58 on Friday telling you to bring the deposit book on Monday morning with Priya. Why did you text back begging to talk that night? | T_L3
+You're saying you sat at the gate for a bit—how long were you sitting there? | T_F_GATE_LONG
+Did you punch your code in and go inside? | T_F_GATE_IN
+Wait, if you didn't go in, where did you leave the deposit book? | T_F_MONEY_BOOK
+!put MONEY
+We've got the estate's bank and booking records showing fourteen deposits since July went missing. What do you have to say? | T_MONEY_2
