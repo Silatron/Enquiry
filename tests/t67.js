@@ -41,7 +41,7 @@ tap("Photograph it");check("the SIM photo goes on the board",S.pinned.includes("
 // the apps look like real apps
 S.skip=(S.skip||0)+20*60-E.now();E.openPhone("tess_now");tap("Facepage");check("Facepage shows posts as cards with a name, picture and Like",doc.querySelectorAll(".ph-post .ph-av").length>=3&&/Like/.test(txt()));
 tap("Back");tap("Snapz");check("Snapz has a new snap you can open",doc.querySelectorAll(".ph-snapsq.new").length>=2);
-doc.querySelector(".ph-snaprow").click();check("a new chat opens",/thinking of you/.test(txt()));tap("Back");
+doc.querySelector(".ph-snaprow").click();check("Kirsty's snap opens with her photo",/thinking of you/.test(txt())&&/kirsty-candle\.jpg/.test(doc.querySelector(".ph-snapview").style.backgroundImage));doc.querySelector(".ph-snapview").click();
 [...doc.querySelectorAll(".ph-snaprow")].find(r=>/Callum/.test(r.textContent)).click();const sv=doc.querySelector(".ph-snapview");check("a new snap opens full screen with a real photo",!!sv&&/biscuit\.jpg/.test(sv.style.backgroundImage)&&/out cold/.test(txt()));
 doc.querySelector(".ph-snapview").click();doc.querySelector(".ph-gear").click();check("each app has its own settings with the account and a data download",/Username/.test(txt())&&/Download your data/.test(txt()));
 [...doc.querySelectorAll("#sheetHost .ph-dl")][0].click();check("asking for a download says it goes to her email, like a real app",/email a link to/.test(txt())&&!!S.tphone["takeout:snapz"]);
