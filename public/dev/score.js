@@ -11,7 +11,7 @@ export async function run(file, opts = {}) {
   window.__score = { done: false, rows, n: 0, right: 0 };
   for (const raw of txt.split("\n")) {
     const line = raw.trim(); if (!line || line.startsWith("#")) continue;
-    if (line.startsWith("!put ")) { const c = line.slice(5).trim(); if (!P().shown.includes(c)) P().shown.push(c); if (!E.S.pinned.includes(c)) E.S.pinned.push(c); continue; }
+    if (line.startsWith("!put ")) { const c = line.slice(5).trim(); if (!E.S.pinned.includes(c)) E.S.pinned.push(c); if (!P().pending.includes(c)) P().pending.push(c); continue; } // put to her with the next question
     const [q, exp] = line.split("|").map(x => x.trim()); const ok = exp.split(/\s+/);
     const before = P().hist.length; await E.ask(q);
     const STOCK = /^[A-Z]_(DUNNO|NOTSURE|NOREM|WHAT|DIDNT|ALL|TOLD)_\d+$|^NOD$|_CURT$/;
