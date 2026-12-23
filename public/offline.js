@@ -121,7 +121,7 @@
     { const A = (window.ASKS || {}), have = id => Object.values(A).some(x => x[id]);
       const extra = clips.filter(c => !have(c.id) && !stockRe.test(c.id)).map(c => [c.id, c.when.replace(/^Follow-up on [^:]*:\s*/, "")]);
       // with the meaning model: its closeness, nudged by the word match so exact wordings still count
-      const ws = askScores(q, extra), sc = emb ? Object.fromEntries(Object.keys(emb).map(k => [k, emb[k] + 0.3 * (ws[k] || 0)])) : ws; let bi = null, bv = 0;
+      const raw = section(p, "NEW QUESTION FROM THE DETECTIVE", "YOUR JOB"), ws = askScores(q, extra); if (raw.length > q.length + 15) { const wf = askScores(raw, extra); for (const k in wf) if (wf[k] > (ws[k] || 0)) ws[k] = wf[k]; } const sc = emb ? Object.fromEntries(Object.keys(emb).map(k => [k, emb[k] + 0.3 * (ws[k] || 0)])) : ws; let bi = null, bv = 0;
       // "Did Nadia do it?" asks her to point at someone else, the same as a leading question does
       // a line about someone answers a question about them ("what's Nadia like?"), not one that only names them
       const aboutQ = !/\b(when|what time|where|why|how come|what did|did (she|he|they|nadia|owen|jordy|priya|leigh|hine|callum) \w+|(nadia|owen|jordy|priya|leigh|hine|callum) (rang|called|said|told|left|went|did|was doing|had on)|(were|was) \w+ (and \w+ )?(there|at|around|in)|is \w+ (there|around))\b/.test(l) || /\b(how well do you know|do you know (her|him|nadia|owen|jordy|priya|leigh|hine|callum)\b|what do you know about|tell (me|us) (a bit |more )?about)\b/.test(l);
