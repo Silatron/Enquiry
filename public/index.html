@@ -6,7 +6,8 @@
 <title>The Enquiry: Case 1 demo</title>
 <meta name="claude:search" content="A playable phone demo of an original detective game, The Enquiry, Case 1 The Last Pour: a death at a winery. The player walks the scene, spends 42 team hours on enquiries whose results arrive hours later, interviews seven people who answer out loud with illustrated faces and captions, builds a timeline and case board, and submits a case file to a strict reviewer who grades it. Dark wine-coloured look with tabs along the bottom.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- the font loads without holding up the page: if it is slow, the page shows straight away in the phone's own font -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6efe8,#24101a);--panel:light-dark(#fff,#33182a);--ink:light-dark(#2a0f1d,#f5e9ef);--soft:light-dark(#6d5462,#c7aebb);--line:light-dark(#e3d3da,#4a2a3c);--wine:light-dark(#6e1638,#8d2350);--acc:light-dark(#0f7d72,#7fd1c7);--warn:light-dark(#b3261e,#ff8a80);--good:light-dark(#1d6b2f,#8fd19e)}
 *{box-sizing:border-box;min-width:0}
