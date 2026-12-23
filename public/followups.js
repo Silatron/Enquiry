@@ -84,7 +84,8 @@ tess: [
       ["T_F_MONEY_WHEN", "quiet", "when she started taking it", "July. It was only meant to be the once, to tide me over."],
       ["T_F_MONEY_WHY", "guarded", "why she took it or what it was for", "(shakes her head) I don't want to go into why. It was wrong. I know that."],
       ["T_F_MONEY_MARTIN", "quiet", "whether Martin knew or what he said about it", "He texted me on Friday night. He wanted it all out in the open on Monday, with Priya there."],
-      ["T_F_MONEY_WHO", "quiet", "who else knew she was taking the deposits", "Nobody. I do the events banking. Nobody else looks at it."],
+      ["T_F_MONEY_WHO", "quiet", "who else knew she was taking the deposits", "Nobody. I do the events banking. Nobody else looks at it."] ] },
+    { id: "tf_book", t: "The deposit book has come up", from: ["T_MONEY_1", "T_MONEY_2", "T_F_DAY_TEXT", "T_L3"], q: [
       ["T_F_MONEY_BOOK", "guarded", "where the deposit book is", "It should be in Martin's desk drawer. That's where he keeps it.", { notShown: "TCAR" }] ] }
   ] },
   { id: "back", n: "Going back that night", pts: [

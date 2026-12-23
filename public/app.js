@@ -2671,7 +2671,7 @@ async function ask(q) {
         const trig = TRIG[id] ? TRIG[id](P, q) : true;
         const walk = id === "J_MORN_FULL" && P.rap >= 2;
         if (curL >= v) { }
-        else if ((v - curL === 1 || walk) && trig) { P.lay[n] = v; if (k === "jordy" && n === "disc" && v === 3) P.lay[n] = 3; }
+        else if ((v - curL === 1 || walk || (id === "T_L3" && v - curL === 2 && has(P, "MPHONE", "TPHONE", "TLOC"))) && trig) { P.lay[n] = v; if (k === "jordy" && n === "disc" && v === 3) P.lay[n] = 3; }
         else { const dn = c.down && c.down[id]; id = dn && needMet(k, dn) ? dn : curClip(k); notes += ""; }
       }
       if (id && CLIP[k][id].on && !stated(k, CLIP[k][id].on)) id = null;
