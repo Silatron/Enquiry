@@ -40,10 +40,14 @@ E.openPhone("tess_now");check("in the interview you can ask to check the SIM",ta
 tap("Photograph it");check("the SIM photo goes on the board",S.pinned.includes("TSIM"));
 // the apps look like real apps
 S.skip=(S.skip||0)+20*60-E.now();E.openPhone("tess_now");tap("Facepage");check("Facepage shows posts as cards with a name, picture and Like",doc.querySelectorAll(".ph-post .ph-av").length>=3&&/Like/.test(txt()));
-tap("Back");tap("Snapz");check("Snapz has a new snap you can open",doc.querySelectorAll(".ph-snapsq.new").length===1);
+tap("Back");tap("Snapz");check("Snapz has a new snap you can open",doc.querySelectorAll(".ph-snapsq.new").length>=2);
 doc.querySelector(".ph-snaprow").click();check("opening it shows the snap",/thinking of you/.test(txt()));
 doc.querySelector(".ph-snapview").click();doc.querySelector(".ph-gear").click();check("each app has its own settings with the account and a data download",/Username/.test(txt())&&/Download your data/.test(txt()));
 [...doc.querySelectorAll("#sheetHost .ph-dl")][0].click();check("asking for a download says it goes to her email, like a real app",/email a link to/.test(txt())&&!!S.tphone["takeout:snapz"]);
+E.openPhone("tess_now");tap("Mailbox");check("a mail app with an inbox, newest first",/Search mail/.test(txt())&&doc.querySelectorAll(".ph-mailrow").length>=5&&/Tasting Room Supplies/.test(doc.querySelector(".ph-mailrow").textContent));
+[...doc.querySelectorAll(".ph-mailrow")].find(r=>/New sign-in/.test(r.textContent)).click();check("an email opens with sender, address and body",/no-reply@nimbus\.mail/.test(txt())&&/signed in to on a new device/.test(txt()));
+E.openPhone("tess_now");tap("Maps");check("a maps app: the map, search, saved places, recents and the timeline setting",!!doc.querySelector(".ph-map svg")&&/Search here/.test(txt())&&/Set location/.test(txt())&&/Location history is off/.test(txt()));
+S.tphone.unlocked=1;E.openPhone("tess_restored");tap("Maps");check("her restored phone's maps has recents, and points to the account for the timeline",/Ashby supermarket/.test(txt())&&/Sign in on the web/.test(txt()));
 check("the home screen has a clock widget and a dock",(()=>{E.openPhone("tess_now");return !!doc.querySelector(".ph-widget")&&doc.querySelectorAll(".ph-dock .ph-app").length>=3;})());
 // her card, and her new number
 const cl=D.clips.tess;check("she writes her email and the work number, and doesn't know her new mobile",/don't know my new mobile/.test(cl.find(c=>c.id==="T_PF_CONTACT_GIVE").line)&&!!cl.find(c=>c.id==="T_PF_NEWNUM"));

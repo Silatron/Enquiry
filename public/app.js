@@ -732,6 +732,27 @@ function openPhone(id) {
           b.onclick = () => { seen("photo:" + x.src); scr.replaceChildren(); scr.append(top(x.at, () => openApp(a))); const im = el("img", "ph-big"); im.src = x.src; im.alt = "Photo, " + x.at; scr.append(im); if (x.cap) scr.append(el("p", "ph-sub", x.cap)); };
           grid.append(b); }
         list.append(grid);
+      } else if (a.id === "mail") {
+        // an inbox like a real one: newest first, unread in bold, tap to read
+        const tAt2 = at => { const m = /^(Sat|Sun|Mon|Tue|Wed|Thu|Fri) (\d\d):(\d\d)/.exec(at || ""); return m ? (DAYS.indexOf(m[1]) || 7) * 1440 + (+m[2]) * 60 + (+m[3]) : -1; };
+        const ms = (ph.mail || []).filter(x => !ph.live || phoneShows(x.at)).sort((x, y) => tAt2(y.at) - tAt2(x.at));
+        list.append(el("div", "ph-search", "\u2315  Search mail"));
+        if (!ms.length) list.append(el("p", "ph-empty", "No mail"));
+        for (const m of ms) { const r = el("button", "ph-row ph-mailrow" + (m.unread && !tp["mail:" + m.at] ? " unread" : "")); r.type = "button";
+          r.append(el("strong", null, m.from), el("span", "ph-at", m.at.replace(/^Sat /, ph.live ? "" : "Sat ")), el("span", "ph-subj", m.sub), el("span", "ph-sub", m.body.replace(/\s+/g, " ").slice(0, 70) + "\u2026"));
+          r.onclick = () => { tp["mail:" + m.at] = 1; save(); seen("mail:" + m.at); scr.replaceChildren(); scr.append(top("Inbox", () => openApp(a)));
+            const v = el("div", "ph-mail"); v.append(el("h3", null, m.sub)); const hd3 = el("div", "ph-mailhead"); const av = el("span", "ph-av", m.from[0]); av.style.background = "#64748b";
+            const who = el("div"); who.append(el("strong", null, m.from), el("div", "ph-sub", m.addr), el("div", "ph-sub", "to me \u00b7 " + m.at)); hd3.append(av, who); v.append(hd3, el("div", "ph-mailbody", m.body)); scr.append(v); };
+          list.append(r); }
+      } else if (a.id === "maps") {
+        // a map of the valley, a search box, saved places, recents and the timeline setting
+        const mp = a.maps || {}; const map = el("div", "ph-map"); map.innerHTML = '<svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#e8efe3"/><path d="M0 150 C60 140 90 160 150 120 S240 60 300 70" stroke="#9ec5e8" stroke-width="8" fill="none"/><path d="M10 40 L120 90 L180 100 L290 160" stroke="#fff" stroke-width="7" fill="none"/><path d="M10 40 L120 90 L180 100 L290 160" stroke="#f5c542" stroke-width="3" fill="none"/><path d="M120 90 L110 190" stroke="#fff" stroke-width="5" fill="none"/><rect x="200" y="20" width="60" height="40" fill="#cfe3c3"/><rect x="30" y="120" width="50" height="30" fill="#d9d4cc"/><circle cx="150" cy="105" r="6" fill="#2563eb" stroke="#fff" stroke-width="2"/></svg>';
+        map.append(el("span", "ph-maplbl l1", "Ashby"), el("span", "ph-maplbl l2", "Ashby Valley Rd"), el("span", "ph-maplbl l3", "Ashby River")); list.append(map);
+        list.append(el("div", "ph-search", "\u2315  Search here"));
+        const sec2 = t => list.append(el("div", "ph-sec", t)), r2 = (k2, v) => { const r = el("div", "ph-row"); r.append(el("span", null, k2), el("span", "ph-sub", v)); list.append(r); };
+        sec2("Saved"); r2("\u2302 Home", mp.home ? "Saved" : "Set location"); r2("\u25a3 Work", mp.work || "Set location");
+        sec2("Recent"); if (!(mp.recent || []).length) list.append(el("p", "ph-empty", "No recent places")); for (const [n2, d] of (mp.recent || [])) r2(n2, d);
+        sec2("Your timeline"); list.append(el("p", "ph-empty", mp.timeline || ""));
       } else if (a.id === "bank") {
         for (const ac of ph.bank.accounts) { const r = el("button", "ph-row"); r.type = "button"; r.append(el("strong", null, ac.n), el("span", "ph-at", ac.bal));
           r.onclick = () => { seen("bank:" + ac.n); scr.replaceChildren(); scr.append(top(ac.n, () => openApp(a))); scr.append(el("div", "ph-bal", ac.bal));
@@ -765,7 +786,7 @@ function openPhone(id) {
       }
     };
     const openSnap = (f, a) => { scr.replaceChildren(); scr.className = "ph-screen ph-snapview"; scr.style.backgroundImage = f.img ? 'url("' + f.img + '")' : "linear-gradient(160deg,#3a4a5a,#111)";
-      const bar = el("div", "ph-snapbar"); const fill = el("span"); bar.append(fill); scr.append(bar, el("div", "ph-snapfrom", f.who + " \u00b7 " + (f.at || "")), el("div", "ph-snapcap", f.snap || ""));
+      const bar = el("div", "ph-snapbar"); const fill = el("span"); bar.append(fill); scr.append(bar, el("div", "ph-snapfrom", f.who + " \u00b7 " + (f.at || "")), el("div", "ph-snappic", f.pic || ""), el("div", "ph-snapcap", f.snap || ""), el("div", "ph-snapreply", "Send a chat"));
       requestAnimationFrame(() => { fill.style.width = "100%"; }); const back = () => { clearTimeout(t); scr.onclick = null; if (scr.classList.contains("ph-snapview") && scr.isConnected) openApp(a); }; const t = setTimeout(back, 8000); scr.onclick = back; };
     // each app's own settings: the account, privacy, and a download of the account's data (sent to the account's email, like the real ones)
     const appSettings = a => { seen("appset:" + a.id); scr.replaceChildren(); scr.className = "ph-screen ph-app-screen"; scr.append(top(a.n + " settings", () => openApp(a)));

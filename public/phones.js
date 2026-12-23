@@ -16,10 +16,13 @@ window.PHONES = {
       { id: "calc", n: "Calculator", icon: "🧮", colour: "#ff9500", stub: ["0"] },
       { id: "weather", n: "Weather", icon: "⛅", colour: "#3a8dde", stub: ["Ashby", "19°  Partly cloudy", "High 23°  Low 11°"] },
       { id: "camera", n: "Camera", icon: "📷", colour: "#444", stub: ["The camera opens to a dark lens. Nothing to see."] },
-      { id: "maps", n: "Maps", icon: "🗺️", colour: "#34a853", stub: ["Recent", "No recent places"] },
+      { id: "maps", n: "Maps", icon: "🗺️", colour: "#34a853", acct: { user: "t.haddon", email: "t\u2022\u2022\u2022\u2022@nimbus.mail", since: "2014", signedIn: "Saturday 07:05", privacy: [["Location history", "Off"], ["Web and app activity", "Off"]] },
+        maps: { home: "", work: "", recent: [], timeline: "Location history is off. Places you go aren't being saved." } },
+      { id: "mail", n: "Mailbox", icon: "✉️", colour: "#2563eb", badge: "3", acct: { user: "Tess Haddon", email: "t.haddon@nimbus.mail", since: "2011", signedIn: "Saturday 07:05", privacy: [["Load remote images", "On"], ["Read receipts", "Off"]] } },
       { id: "store", n: "App Market", icon: "🛍️", colour: "#1e88e5", stub: ["Updates", "All apps are up to date"] },
       { id: "snapz", acct: { user: "tessh_88", email: "t\u2022\u2022\u2022\u2022@nimbus.mail", mobile: "Verified", since: "March 2016", signedIn: "Saturday 07:12", privacy: [["Who can contact me", "Friends"], ["See my location", "Ghost mode"], ["Who can view my story", "Friends"]] }, n: "Snapz", icon: "👻", colour: "#f5c518", badge: "1", tabs: ["Chats"], empty: "No chats", feed: [
-        { who: "Kirsty", t: "New snap", at: "Sat 18:40", snap: "thinking of you babe xx 🤍 here if you need anything" },
+        { who: "Kirsty", t: "New snap", at: "Sat 18:40", snap: "thinking of you babe xx 🤍 here if you need anything", pic: "🕯️" },
+        { who: "Mia (Kirsty's sister)", t: "New snap", at: "Sat 09:52", snap: "first swim of the season!! 🥶🌊", pic: "🌊" },
         { who: "Kirsty", t: "Sent you a snap · Opened", at: "Sat 11:06" },
         { who: "Jordy", t: "Chat · Opened", at: "Sat 09:14" } ] },
       { id: "loopr", acct: { user: "@tesshaddon", email: "t\u2022\u2022\u2022\u2022@nimbus.mail", since: "July 2020", signedIn: "Saturday 07:15", privacy: [["Private account", "Off"], ["Watch history", "On"], ["Liked videos", "Only me"]] }, n: "Loopr", icon: "🎬", colour: "#111", tabs: ["For you", "Watch history"], empty: "No videos watched", feed: [
@@ -32,6 +35,14 @@ window.PHONES = {
       { id: "puzzle", n: "Wordgrid", icon: "🧩", colour: "#7b5ea7", stub: ["Daily puzzle", "Sign in to bring back your progress"] },
       { id: "music", n: "Tunes", icon: "🎵", colour: "#e91e63", stub: ["Library", "No music on this phone"] },
       { id: "settings", n: "Settings", icon: "⚙️", colour: "#6b7280" }
+    ],
+    mail: [
+      { from: "Nimbus", addr: "no-reply@nimbus.mail", at: "Sat 07:05", sub: "New sign-in to your Nimbus account", body: "Hi Tess,\n\nYour Nimbus account was just signed in to on a new device.\n\nDevice: NV-7\nWhen: Saturday 12 December, 07:05\nWhere: near Ashby\n\nIf this was you, you don't need to do anything. If it wasn't, secure your account now.\n\nThe Nimbus Accounts team" },
+      { from: "Kiwa Mobile", addr: "hello@kiwa.mobile", at: "Sat 07:02", sub: "Welcome to Kiwa: your SIM is ready", body: "Kia ora Tess,\n\nThanks for choosing Kiwa. Your new SIM is active. Your first bill will arrive on the 1st.\n\nNeed a hand? Reply to this email or call 0800 KIWA.\n\nNga mihi,\nThe Kiwa team" },
+      { from: "Facepage", addr: "security@facepage.example", at: "Sat 07:20", sub: "A new device logged in", unread: 1, body: "Hi Tess,\n\nWe noticed a login from a new device: NV-7, Saturday 07:20.\n\nIf this was you, you can ignore this email." },
+      { from: "Sophie Henderson", addr: "sophie.h@nimbus.mail", at: "Sat 13:20", sub: "Re: Seating plan v3", unread: 1, body: "Hi Tess,\n\nSo sorry to bother you today of all days, I just heard about Martin. Please don't worry about any of this until you're ready.\n\nWhenever you get a chance: Mum wants Uncle Dave moved away from the speakers, that's all.\n\nThinking of you all.\nSophie x" },
+      { from: "Ashby Weekly", addr: "news@ashbyweekly.example", at: "Sat 06:30", sub: "This week in the valley: market day, road works on Ashby Valley Rd", body: "Saturday market is on at the domain, 8am to 1pm.\n\nRoad works on Ashby Valley Road from Monday, expect short delays near the service station.\n\nLost something? Our noticeboard is free for readers." },
+      { from: "Tasting Room Supplies", addr: "orders@trsupplies.example", at: "Sat 15:41", sub: "Your quote for 48 tasting glasses", unread: 1, body: "Hi Tess,\n\nThanks for your enquiry. Please find our quote for 48 stemmed tasting glasses below. Valid for 30 days.\n\n48 x tasting glass, 215 ml: $182.40 + GST\n\nCheers,\nRaewyn" }
     ],
     messages: [
       { with: "Kiwa Mobile", msgs: [
@@ -114,7 +125,9 @@ window.PHONES = {
       { id: "calc", n: "Calculator", icon: "🧮", colour: "#ff9500", stub: ["0"] },
       { id: "weather", n: "Weather", icon: "⛅", colour: "#3a8dde", stub: ["Ashby", "14°  Clear", "High 24°  Low 9°"] },
       { id: "camera", n: "Camera", icon: "📷", colour: "#444", stub: ["The camera opens to a dark lens. Nothing to see."] },
-      { id: "maps", n: "Maps", icon: "🗺️", colour: "#34a853", stub: ["Recent", "Kale Estate", "Ashby supermarket"] },
+      { id: "maps", n: "Maps", icon: "🗺️", colour: "#34a853", acct: { user: "t.haddon", email: "t\u2022\u2022\u2022\u2022@nimbus.mail", since: "2014", signedIn: "Since August", privacy: [["Location history", "On"], ["Web and app activity", "On"]] },
+        maps: { home: "Home", work: "Kale Estate", recent: [["Ashby supermarket", "Thu"], ["Kale Estate", "Wed"], ["Ashby Party Hire", "Tue"], ["Henderson farm, Ridge Road", "Mon"]], timeline: "Location history is on. Your timeline is saved to your Nimbus account. Sign in on the web to see it." } },
+      { id: "mail", n: "Mailbox", icon: "✉️", colour: "#2563eb", acct: { user: "Tess Haddon", email: "t.haddon@nimbus.mail", since: "2011", signedIn: "Since August", privacy: [["Load remote images", "On"], ["Read receipts", "Off"]] } },
       { id: "store", n: "App Market", icon: "🛍️", colour: "#1e88e5", stub: ["Updates", "All apps are up to date"] },
       { id: "snapz", acct: { user: "tessh_88", email: "t\u2022\u2022\u2022\u2022@nimbus.mail", mobile: "Verified", since: "March 2016", signedIn: "Since August", privacy: [["Who can contact me", "Friends"], ["See my location", "Ghost mode"], ["Who can view my story", "Friends"]] }, n: "Snapz", icon: "👻", colour: "#f5c518", tabs: ["Chats", "Map"], empty: "No chats", feed: [
         { who: "Kale Estate crew", t: "You sent a video: Martin's speech 🎤 · Opened by 4", at: "Fri 20:34" },
@@ -135,6 +148,13 @@ window.PHONES = {
       { id: "puzzle", n: "Wordgrid", icon: "🧩", colour: "#7b5ea7", stub: ["Daily puzzle · solved Friday", "Streak 46 days", "Best score 340"] },
       { id: "music", n: "Tunes", icon: "🎵", colour: "#e91e63", stub: ["Library", "Recently played: Summer Mix"] },
       { id: "settings", n: "Settings", icon: "⚙️", colour: "#6b7280" }
+    ],
+    mail: [
+      { from: "Nimbus", addr: "no-reply@nimbus.mail", at: "Sat 02:00", sub: "Your backup is complete", body: "Your phone was backed up to Nimbus at 02:00.\n\nPhotos, messages, notes and settings are included." },
+      { from: "Sophie Henderson", addr: "sophie.h@nimbus.mail", at: "Fri 16:12", sub: "Seating plan v3", body: "Hi Tess,\n\nHere's v3! Long tables like we talked about. Can you check it fits the marquee?\n\nSophie x" },
+      { from: "Ashby Party Hire", addr: "bookings@ashbypartyhire.example", at: "Thu 11:05", sub: "Marquee booking confirmed: Tues 8th", body: "Hi Tess,\n\nConfirming the 12 x 24 m marquee for delivery Tuesday 8th, set-up by 2pm.\n\nThanks,\nGav" },
+      { from: "Kale Estate (shared calendar)", addr: "calendar@nimbus.mail", at: "Wed 09:00", sub: "Reminder: end-of-vintage barbecue, Fri 5.30pm", body: "Staff barbecue at the cellar door, Friday 5.30pm. All welcome!" },
+      { from: "Wordgrid", addr: "hello@wordgrid.example", at: "Tue 08:00", sub: "46 days in a row! 🔥", body: "Keep your streak going: today's puzzle is ready." }
     ],
     messages: [
       { with: "Martin", msgs: [
