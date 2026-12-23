@@ -127,6 +127,8 @@
       const aboutQ = !/\b(when|what time|where|why|how come|what did|did (she|he|they|nadia|owen|jordy|priya|leigh|hine|callum) \w+|(nadia|owen|jordy|priya|leigh|hine|callum) (rang|called|said|told|left|went|did|was doing|had on)|(were|was) \w+ (and \w+ )?(there|at|around|in)|is \w+ (there|around))\b/.test(l) || /\b(how well do you know|do you know (her|him|nadia|owen|jordy|priya|leigh|hine|callum)\b|what do you know about|tell (me|us) (a bit |more )?about)\b/.test(l);
       const earlyTalk = section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^DETECTIVE: /.test(x)).length < 3 || /\b(i'?m (a |the )?(detective|det|from the)|my name is)\b/.test(l);
       const pointsAway = /\b(nadia|owen|jordy|someone else|anyone else)\b/.test(l) && /\b(do(ne)? (it|this)|did (it|this)|kill\w*|hurt|responsible|involved|angry enough|behind)\b/.test(l);
+      // evidence put with this question: her line for that evidence is the designed answer
+      const putCodes = put && !/^0/.test(put) ? ((put.match(/\(([^)]*)\)/) || [])[1] || "").split(/,\s*/).filter(x => /^[A-Z]{2,}$/.test(x)) : [];
       const ranked = [];
       for (const c of clips) { if (/^A leading question/i.test(c.when) && tagv !== "LEADING" && !(/_HELPS$/.test(c.id) && pointsAway)) continue; if (GATE[c.id] && !GATE[c.id].test(l)) continue; if (/_TEA_(YES|NO)$/.test(c.id) && teaGone) continue;
         // a statement ("I think you wiped your phone") doesn't ask a follow-up's question, so follow-ups only answer it on a written wording
@@ -135,7 +137,7 @@
         if (/_ABOUT_/.test(c.id) && !aboutQ) continue;
         if (EVID_ONLY.test(c.id) && !(put && !/^0/.test(put))) continue;
         if (/_ST_THANKS$/.test(c.id) && earlyTalk) continue;
-        const v = (sc[c.id] || 0) - (c.played && !again ? 0.1 : 0) + (GATE[c.id] && sc[c.id] ? 0.1 : 0) + (pointsAway && /_HELPS$/.test(c.id) ? 0.15 : 0); ranked.push([c.id, v]); if (v > bv) { bv = v; bi = c.id; } } // a line whose key words the question uses gets a small lift
+        const v = (sc[c.id] || 0) - (c.played && !again ? 0.1 : 0) + (GATE[c.id] && sc[c.id] ? 0.1 : 0) + (pointsAway && /_HELPS$/.test(c.id) ? 0.15 : 0) + (putCodes.length && putCodes.some(cd => new RegExp("\\b" + cd + "\\b").test(c.when)) ? 0.6 : 0); ranked.push([c.id, v]); if (v > bv) { bv = v; bi = c.id; } } // a line whose key words the question uses gets a small lift
       ranked.sort((a, b) => b[1] - a[1]); window.ENQ_LASTPICK = ranked.slice(0, 3).map(([k, v]) => k + " " + v.toFixed(2)).join(", ");
       // a weak match is worse than an honest "I'm not sure": below the bar she gives a stock answer instead
       if (emb) id = bi && bv >= (statement ? EMB_STATEMENT : EMB_MIN) ? bi : null;
