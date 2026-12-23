@@ -1836,7 +1836,8 @@ function playIdle() {
   m.classList.remove("shown", "held"); m.style.zIndex = "3"; m.muted = true; m.src = clipFile(cur, id).v; idleEl = m;
   m.onplaying = () => showWhenPainted(m);
   m.onplay = null; m.onerror = () => { if (idleEl === m) idleEl = null; };
-  m.onended = () => { if (idleEl === m) { if (m.classList.contains("shown")) m.classList.add("held"); idleEl = null; } };
+  // keep her face living for as long as the player takes: idle clips start and end on her resting face, so it loops without a jump (Steve, 23 Dec: the animation never stops between questions)
+  m.onended = () => { if (idleEl !== m) return; if (clipEl || isTalking || !stage || !cur) { if (m.classList.contains("shown")) m.classList.add("held"); idleEl = null; return; } m.currentTime = 0; const pl = m.play(); if (pl && pl.catch) pl.catch(() => { if (m.classList.contains("shown")) m.classList.add("held"); if (idleEl === m) idleEl = null; }); };
   m._resumes = 0; m.onpause = () => { if (idleEl !== m || m.ended || m._resumes >= 2) return; m._resumes++; dbg("idle paused by the phone, restarting"); setTimeout(() => { if (idleEl === m && m.paused && !m.ended) { const p2 = m.play(); if (p2 && p2.catch) p2.catch(() => {}); } }, 150); };
   const pr = m.play(); if (pr && pr.catch) pr.catch(() => { if (idleEl === m) idleEl = null; });
 }
@@ -1915,6 +1916,14 @@ function playClip(file, fallback, plain) {
     stopClip(); fallback();
   });
 }
+/* While she talks, fetch the lines that follow on from this one, so her next answer starts without a wait. */
+function prefetchAfter(k, id) {
+  try {
+    if (!actx || !k || !id || !D.clips[k]) return;
+    const P = S.P[k], next = D.clips[k].filter(l => l.on === id && !(P.played || []).includes(l.id)).slice(0, 6);
+    for (const l of next) { const f = clipFile(k, l.id); if (f && f.v) voiceBuffer(f.v).catch(() => {}); }
+  } catch (e) {}
+}
 const spokenPart = t => t.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
 let speakTok = 0;
 async function speak(text, id) {
@@ -1924,7 +1933,7 @@ async function speak(text, id) {
   // on iPhones the sound only comes back a moment after the mic closes, so let it close first
   if (listening) { stopListen(); await sleep(350); if (tok !== speakTok) return; }
   const words = spokenPart(text); if (!words || v === "off") return;
-  const file = clipFile(cur, id); if (file) return playClip(file, () => speak(text));
+  const file = clipFile(cur, id); if (file) { const who = cur; setTimeout(() => prefetchAfter(who, id), 1200); return playClip(file, () => speak(text)); }
   if ((v === "claude" || v === "clips") && tts) {
     try { await tts.speak(words.slice(0, 2000), { voice: p.voice || "rounded", language: "en" }); }
     catch (e) { if (e && e.code === "not_granted") { tts = null; fillVoices(); sys("Claude's voice was turned off for this page, so your phone's voice will be used."); speak(text); } }

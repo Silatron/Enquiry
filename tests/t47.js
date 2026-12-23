@@ -27,7 +27,7 @@ const mv=vid(/T_MARTIN\.mp4/);mv.dispatchEvent(new w.Event("playing"));await wai
 const idle=vid(/T_IDLE_\d\.mp4/);
 check("after her line, a silent idle clip takes over so she keeps moving",!!idle&&idle.muted);
 idle.dispatchEvent(new w.Event("playing"));await wait(90);idle.dispatchEvent(new w.Event("ended"));await wait(20);
-check("when the idle clip ends, she holds still for your next question",idle.classList.contains("held")&&idle.classList.contains("shown"));
+check("when the idle clip ends, it loops so her face never freezes while you think (Steve, 23 Dec)",!idle.classList.contains("held")&&idle.classList.contains("shown")&&idle.currentTime===0);
 E.S.P.tess.usedExt=[];E.startSilence("T_MARTIN","Short.",false);await wait(5600);
 check("after a closed or poor question, waiting doesn't draw anything more",w.document.getElementById("silence").hidden);
 E.startSilence("T_MARTIN","Short.",true);await wait(5600);
