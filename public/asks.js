@@ -4,6 +4,13 @@
    Written by hand. Add more wordings here when a test shows a question going to the wrong line. */
 window.ASKS = {
 tess: {
+  T_L4: ["the gate logged a car leaving at 00:08", "the gate shows you leaving at eight past twelve", "you went inside didnt you", "you were in there with him", "you didnt just sit at the gate"],
+  T_L3: ["jordy has his own code", "jordy has his own personal code", "jordy uses his own code", "code 11 is jordys", "why would jordy borrow your code", "jordy doesnt use your code"],
+  T_L4_AGAIN: ["how was he fine if he died", "you said he was fine", "how was martin when you left", "was he alright when you left", "how is he fine if he died of co2"],
+  T_DOG_2: ["biscuit is old and deaf", "biscuit never leaves the porch", "how did a deaf old dog wander off", "your dog is fourteen and deaf", "callum says she never leaves the porch"],
+  T_BOOK_2: ["you expect me to believe you dont know how the book got there", "how did the book get in your car", "how did the deposit book get in your boot", "explain the book in your car"],
+  T_F_MONEY_BOOK: ["what did you do with the deposit book", "where is the deposit book", "wheres the deposit book now", "where did you put the deposit book", "where is the book"],
+  T_F_ARG_DOOR: ["what did you do with the ferment room door", "did you shut the door", "did you close the door behind you", "what about the door when you left", "did you lock the door"],
   T_F_RANG_TIME: ["what time did you ring him", "what time did you call him", "when did you ring him", "what time was that call", "when did you try calling him"],
   T_F_MONEY_HOW: ["how did you move the money", "how did you take the money", "how did you get the deposits into your account"],
   T_F_MONEY_WHEN: ["when did you start taking the money", "when did you first start moving the deposits", "how long has this been going on"],
@@ -113,8 +120,8 @@ tess: {
   T_F_HOME_DID: ["what did you do when you got home", "what did you do at home", "what happened when you got home"],
   T_F_HOME_WATCH: ["what did you watch", "what was on tv", "what show were you watching"],
   T_F_BED_TIME: ["what time did you go to bed", "when did you go to sleep", "when did you go to bed"],
-  T_F_DOG_TIME: ["when did you let the dog out", "what time did you let biscuit out"],
-  T_F_DOG_WHERE: ["where did you find the dog", "where was biscuit", "where did biscuit go"],
+  T_F_DOG_TIME: ["when did you let the dog out", "what time did you let biscuit out", "what time did you supposedly let biscuit out"],
+  T_F_DOG_WHERE: ["where did you find the dog", "where was biscuit", "where did biscuit go", "where exactly did you find her"],
   T_CAMS: ["are there cameras at the winery", "does the winery have cctv", "tell me about the cameras", "does the back camera work", "is the camera recording", "where are the cameras"],
   T_STEER_N: ["who might have wanted to hurt martin", "did martin have any enemies", "did anyone have a problem with martin", "who would want to harm him", "has anyone fallen out with martin"],
   T_STEER_O: ["was owen around that night", "does owen have money problems", "is owen short of money", "is owen in any trouble", "did owen owe martin money"],
