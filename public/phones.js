@@ -29,9 +29,7 @@ window.PHONES = {
         { who: "Ashby Community Noticeboard", t: "Anyone know why there are police cars up at Kale Estate? Hope everyone's ok. · 63 comments", at: "Sat 10:12" },
         { who: "Notifications", t: "11 friends posted about Martin Kale", at: "Sat 13:40" },
         { who: "Sophie Henderson", t: "Counting down to the big day! 💍 · tagged Kale Estate", at: "Sat 14:02" },
-        { who: "Ashby Lost and Found", t: "LOST: black lab, answers to Harvey. Friendly, a bit deaf. Last seen near the river track · 12 comments", at: "Sat 15:31" },
-        { who: "Market · Saved", t: "Marquee fairy lights, 20 m string · $120 · Ashby", at: "Sat 16:50" },
-        { who: "Market", t: "WW2 RAF gas mask and haversack, service number still inside · $45 · Ashby", at: "Sat 17:12" } ],
+        { who: "Market · Saved", t: "Marquee fairy lights, 20 m string · $120 · Ashby", at: "Sat 16:50" } ],
         foot: "Signed in on this phone Saturday at 07:20. You haven't posted since signing in." },
       { id: "puzzle", n: "Wordgrid", icon: "🧩", colour: "#7b5ea7", stub: ["Daily puzzle", "Sign in to bring back your progress"] },
       { id: "music", n: "Tunes", icon: "🎵", colour: "#e91e63", stub: ["Library", "No music on this phone"] },
@@ -121,15 +119,13 @@ window.PHONES = {
       { id: "loopr", n: "Loopr", icon: "🎬", colour: "#111", tabs: ["For you", "Watch history"], empty: "No videos watched", feed: [
         { who: "Watch history", t: "11 videos: dogs, recipes, home renovation", at: "Fri 22:44 to 23:09" },
         { who: "Watch history", t: "4 videos: wedding table settings", at: "Thu 21:30" },
-        { who: "Watch history", t: "Car show highlights: a tan '68 Beetle, full restore", at: "Wed 20:12" },
-        { who: "Watch history", t: "Saturday market buskers, fur hats and all", at: "Tue 19:40" } ] },
+        { who: "Watch history", t: "Car show highlights: a tan '68 Beetle, full restore", at: "Wed 20:12" } ] },
       { id: "facepage", n: "Facepage", icon: "👥", colour: "#3b5ccc", tabs: ["Feed", "Your posts", "Market"], empty: "Nothing in your feed yet", feed: [
         { who: "Your post", t: "Last pick done! 🍇 Team barbecue tonight at the cellar door · 23 likes", at: "Fri 17:48" },
         { who: "Kale Estate", t: "Vintage is in. Thank you to our amazing crew! 🍷 · 41 likes", at: "Fri 12:30" },
         { who: "Market · Saved", t: "Marquee fairy lights, 20 m string · $120 · Ashby", at: "Thu 21:52" },
         { who: "Sponsored", t: "Find relatives you never knew you had. Family-tree DNA kit, 40% off this week", at: "Thu 08:15" },
         { who: "Ashby Times", t: "Colt pistol once owned by a US president to go under the hammer", at: "Wed 07:30" },
-        { who: "Market", t: "Room to rent in a quiet house. Would suit a churchgoing person · $220 a week · Ashby", at: "Tue 18:03" },
         { who: "Ashby Events Ltd (page)", t: "Page you manage · No posts yet", at: "" } ] },
       { id: "puzzle", n: "Wordgrid", icon: "🧩", colour: "#7b5ea7", stub: ["Daily puzzle · solved Friday", "Streak 46 days", "Best score 340"] },
       { id: "music", n: "Tunes", icon: "🎵", colour: "#e91e63", stub: ["Library", "Recently played: Summer Mix"] },
@@ -192,8 +188,7 @@ window.PHONES = {
     notes: [
       { title: "Henderson wedding", at: "Wed", t: "200 guests. Marquee Tues 8th. Ring caterer re numbers!! Sophie wants the long tables." },
       { title: "To do", at: "Mon", t: "Ring installer about back camera (still down since March)\nOrder more tasting glasses\nRoster for New Year weekend" },
-      { title: "", at: "Thu", t: "pay back by Xmas\n38.4" },
-      { title: "Garage", at: "Sun", t: "Paint tins to the tip\nCallum's old golf clubs\nBox of old floppy disks\nSpare tiles, keep" }
+      { title: "", at: "Thu", t: "pay back by Xmas\n38.4" }
     ],
     settings: [
       ["Phone name", "Tess's phone"],
