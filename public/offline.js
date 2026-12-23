@@ -145,7 +145,7 @@
         if (/_ABOUT_/.test(c.id) && !aboutQ) continue;
         if (EVID_ONLY.test(c.id) && !(put && !/^0/.test(put))) continue;
         if (/_ST_THANKS$/.test(c.id) && earlyTalk) continue;
-        const v = (sc[c.id] || 0) - (c.played && !again ? 0.1 : 0) + (GATE[c.id] && sc[c.id] ? 0.1 : 0) + (pointsAway && /_HELPS$/.test(c.id) ? 0.15 : 0) + (putCodes.length && putCodes.some(cd => new RegExp("\\b" + cd + "\\b").test(c.when)) ? 0.6 + (layFits(c.when) ? 0.2 : 0) + evFits(c.when) : 0); ranked.push([c.id, v]); if (v > bv) { bv = v; bi = c.id; } } // a line whose key words the question uses gets a small lift
+        const v = (sc[c.id] || 0) - (c.played && !again ? 0.1 : 0) + (GATE[c.id] && sc[c.id] ? 0.1 : 0) + (pointsAway && /_HELPS$/.test(c.id) ? 0.15 : 0) + (putCodes.length && putCodes.some(cd => new RegExp("\\b" + cd + "\\b").test(c.when)) ? 0.6 + (layFits(c.when) ? (/layer \d breaks/i.test(c.when) ? 0.4 : 0.2) : 0) + evFits(c.when) : 0); ranked.push([c.id, v]); if (v > bv) { bv = v; bi = c.id; } } // a line whose key words the question uses gets a small lift
       ranked.sort((a, b) => b[1] - a[1]); window.ENQ_LASTPICK = ranked.slice(0, 3).map(([k, v]) => k + " " + v.toFixed(2)).join(", ");
       // a weak match is worse than an honest "I'm not sure": below the bar she gives a stock answer instead
       if (emb) id = bi && bv >= (statement ? EMB_STATEMENT : EMB_MIN) ? bi : null;

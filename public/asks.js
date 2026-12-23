@@ -4,6 +4,7 @@
    Written by hand. Add more wordings here when a test shows a question going to the wrong line. */
 window.ASKS = {
 tess: {
+  T_F_RANG_TIME: ["what time did you ring him", "what time did you call him", "when did you ring him", "what time was that call", "when did you try calling him"],
   T_F_MONEY_HOW: ["how did you move the money", "how did you take the money", "how did you get the deposits into your account"],
   T_F_MONEY_WHEN: ["when did you start taking the money", "when did you first start moving the deposits", "how long has this been going on"],
   T_F_ARG_AFTER: ["what did you do after he fell", "what did you do when he went down", "what did you do right after he fell", "what happened after he fell"],
@@ -11,7 +12,7 @@ tess: {
   T_F_ARG_SAID: ["what did he say to you", "what did he actually say", "what did martin say to you before he fell", "what was he saying"],
   T_F_ARG_WHERE: ["whereabouts in the ferment room were you", "where were you standing", "where in the room were you", "where were you two standing", "which tank were you by"],
   T_F_GATE_SEE: ["could you see any lights on", "what could you see from the gate", "could you see the winery from the road", "were there any lights on inside", "what could you see from where you were parked"],
-  T_F_RANG_WHERE: ["where were you parked when you rang him", "where were you when you tried calling him", "where were you when you rang", "where did you ring him from", "where were you parked when you called"],
+  T_F_RANG_WHERE: ["where were you parked when you rang him", "where were you when you tried calling him", "where did you ring him from", "where were you parked when you called"],
   T_F_CAMS_WHO: ["whos supposed to fix the back camera", "who looks after the cameras", "who was meant to ring the installer"],
   T_F_WHY_THERE: ["why do you think someone should have been there with him", "why did you say someone should have been there", "what did you mean someone should have been there"],
   T_F_ME_DOG: ["tell us a bit about your dog", "tell me about biscuit", "what sort of dog is she"],
