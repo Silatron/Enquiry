@@ -16,7 +16,7 @@ export async function run(file, opts = {}) {
     const before = P().hist.length; await E.ask(q);
     const STOCK = /^[A-Z]_(DUNNO|NOTSURE|NOREM|WHAT|DIDNT|ALL|TOLD)_\d+$|^NOD$|_CURT$/;
     const tg = ((window.CASE.PEOPLE.tess || {}).habits || {}).tangent || {};
-    const got = P().hist.slice(before).filter(h => h.t === "a").map(h => h.k === tg.line ? tg.on : h.k), hit = got.some(k => ok.includes(k) || (ok.includes("STOCK") && STOCK.test(k)));
+    const got = P().hist.slice(before).filter(h => h.t === "a").map(h => h.k === tg.line ? tg.on : h.k), hit = got.some(k => ok.includes(k) || ((ok.includes("STOCK") || ok.includes("GAP")) && STOCK.test(k)));
     const stock = !hit && got.length && got.every(k => STOCK.test(k)); window.__score.stock = (window.__score.stock || 0) + (stock ? 1 : 0);
     const top = window.ENQ_LASTPICK || ""; window.ENQ_LASTPICK = "";
     n++; if (hit) right++; rows.push((hit ? "ok   " : stock ? "STOCK" : "MISS ") + q + " -> " + (got.join(",") || "nothing") + (hit ? "" : " (wanted " + ok.join("/") + ")") + " [" + top + "]");
