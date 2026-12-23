@@ -666,7 +666,7 @@ function openPhone(id) {
         if (dark) { glass.append(prints()); glass.onclick = () => { dark = false; examine("front"); }; }
         else { glass.append(el("span", "ph-glasstime", ph.time || ""), el("span", "ph-glassdate", "Saturday")); glass.onclick = home; }
         body.append(el("span", "ph-speaker"), glass); stage.append(body); }
-      else if (view === "back") { const b = el("div", "ph-backplate"); b.append(el("div", "ph-cam"), el("div", "ph-label", "Model NV-7  \u00b7  A2219\nIMEI 35 209611 482713 4\nDesigned in Auckland. Assembled in Vietnam.")); stage.append(b);
+      else if (view === "back") { const b = el("div", "ph-backplate"); b.append(el("div", "ph-cam"), el("div", "ph-label", "NV-7  A2219\nIMEI 35 209611 482713 4")); stage.append(b);
         const r = el("div", "row"); const pb = el("button", "btn3", S.pinned.includes("TBACK") ? "Photographed" : "Photograph it"); pb.disabled = S.pinned.includes("TBACK"); pb.onclick = () => { pin("TBACK"); pb.textContent = "Photographed"; pb.disabled = true; }; r.append(pb); scr.append(r); }
       else { const side = el("div", "ph-side"); side.append(el("span", "ph-vol up"), el("span", "ph-vol down"), el("span", "ph-tray"));
         const pw = el("button", "ph-power"); pw.type = "button"; pw.setAttribute("aria-label", "Button on the right edge"); pw.onclick = () => { dark = true; examine("front"); };
@@ -676,8 +676,15 @@ function openPhone(id) {
       const add = (tag, at) => { const e = document.createElementNS(ns, tag); for (const k2 in at) e.setAttribute(k2, at[k2]); svg.append(e); return e; };
       for (const [x, y, r] of [[30, 190, 9], [88, 178, 8], [62, 40, 7], [96, 120, 6]]) for (let i = 0; i < 4; i++) add("ellipse", { cx: x, cy: y, rx: r - i * 2, ry: r * 1.3 - i * 2.4, class: "fp" });
       const pt = n => [30 + ((n - 1) % 3) * 30, 110 + Math.floor((n - 1) / 3) * 30];
-      add("polyline", { points: TESS_PATTERN.split("").map(n => pt(+n).join(",")).join(" "), class: "sm" });
-      add("path", { d: "M10 60 Q60 30 110 70", class: "wipe" }); return svg; };
+      // the pattern as a real greasy trace: wobbly, broken in places, heavier where the finger pressed, mixed in with other smears
+      let seed = 7; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+      const pts = TESS_PATTERN.split("").map(n => pt(+n));
+      for (let pass = 0; pass < 3; pass++) { let d = ""; for (let i = 0; i < pts.length - 1; i++) { const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+          if (rnd() < 0.25 && pass) continue; const mx = (x1 + x2) / 2 + (rnd() - 0.5) * 7, my = (y1 + y2) / 2 + (rnd() - 0.5) * 7;
+          d += "M" + (x1 + (rnd() - 0.5) * 4).toFixed(1) + " " + (y1 + (rnd() - 0.5) * 4).toFixed(1) + " Q" + mx.toFixed(1) + " " + my.toFixed(1) + " " + (x2 + (rnd() - 0.5) * 4).toFixed(1) + " " + (y2 + (rnd() - 0.5) * 4).toFixed(1) + " "; }
+        add("path", { d, class: "sm s" + pass }); }
+      for (let i = 0; i < 9; i++) { const x = 10 + rnd() * 100, y = 20 + rnd() * 190; add("path", { d: "M" + x.toFixed(0) + " " + y.toFixed(0) + " q" + ((rnd() - 0.5) * 30).toFixed(0) + " " + ((rnd() - 0.5) * 20).toFixed(0) + " " + ((rnd() - 0.5) * 40).toFixed(0) + " " + ((rnd() - 0.5) * 10).toFixed(0), class: "wipe" }); }
+      return svg; };
     const showSim = () => { tp.simAsked = 1; save(); scr.replaceChildren(); scr.className = "ph-screen ph-app-screen"; scr.style.backgroundImage = "";
       scr.append(top("SIM tray", home)); scr.append(el("p", "ph-sub", "She shrugs and pops the tray out with an earring.")); const c = el("div", "ph-simcard"); c.append(el("div", "ph-chip"), el("div", "ph-iccid", "89 64 01 0123 4567 8901 2")); scr.append(c);
       const r = el("div", "row"); const pb = el("button", "btn3", S.pinned.includes("TSIM") ? "Photographed" : "Photograph it"); pb.disabled = S.pinned.includes("TSIM"); pb.onclick = () => { pin("TSIM"); pb.textContent = "Photographed"; pb.disabled = true; }; r.append(pb); scr.append(r); };
@@ -770,8 +777,8 @@ function openPhone(id) {
             const m = f.t.match(/(\d+) (likes|comments)$/); card.append(el("div", "ph-postfoot", (m ? m[1] + " " + m[2] + "  \u00b7  " : "") + "Like   Comment   Share")); list.append(card); }
           else if (kind === "video") { const v = el("div", "ph-vid"); const th = el("div", "ph-thumb2"); th.style.background = "linear-gradient(135deg,hsl(" + ([...f.t].reduce((x, ch) => x + ch.charCodeAt(0), 0) % 360) + ",40%,35%),#111)"; th.append(el("span", "ph-play", "\u25b6"));
             v.append(th, el("div", "ph-vidtitle", f.t), el("div", "ph-at", (f.who === "Watch history" ? "Watched " : f.who + " \u00b7 ") + (f.at || ""))); list.append(v); }
-          else if (kind === "snap") { const r = el("button", "ph-row ph-snaprow"); r.type = "button"; const isNew = /New snap/i.test(f.t) && !tp["snap:" + f.who + f.at];
-            const sq = el("span", "ph-snapsq" + (isNew ? " new" : "")); r.append(sq, el("strong", null, f.who), el("span", "ph-sub", isNew ? "New snap \u00b7 tap to view" : f.t), el("span", "ph-at", f.at || ""));
+          else if (kind === "snap") { const r = el("button", "ph-row ph-snaprow"); r.type = "button"; const isNew = /New (snap|chat)/i.test(f.t) && !tp["snap:" + f.who + f.at];
+            const sq = el("span", "ph-snapsq" + (isNew ? " new" : "")); r.append(sq, el("strong", null, f.who), el("span", "ph-sub", isNew ? (f.chat ? "New chat \u00b7 tap to view" : "New snap \u00b7 tap to view") : (/New (snap|chat)/.test(f.t) ? (f.chat ? "Chat \u00b7 Opened" : "Sent you a snap \u00b7 Opened") : f.t)), el("span", "ph-at", f.at || ""));
             r.onclick = ev => { ev.stopPropagation(); if (!isNew) { toast(f.who === "Map" ? f.t : "Opened snaps can't be viewed again."); return; } tp["snap:" + f.who + f.at] = 1; save(); openSnap(f, a); }; list.append(r); }
           else { const r = el("div", "ph-row"); r.append(el("strong", null, f.who), el("span", "ph-sub", f.t), el("span", "ph-at", f.at || "")); list.append(r); }
         }
@@ -785,7 +792,8 @@ function openPhone(id) {
           r.append(i2, el("span", null, pg.n), el("span", "ph-at", "\u203a")); r.onclick = () => settingsPage(pg, a); list.append(r); }
       }
     };
-    const openSnap = (f, a) => { scr.replaceChildren(); scr.className = "ph-screen ph-snapview"; scr.style.backgroundImage = f.img ? 'url("' + f.img + '")' : "linear-gradient(160deg,#3a4a5a,#111)";
+    const openSnap = (f, a) => { if (f.chat) { scr.replaceChildren(); scr.className = "ph-screen ph-app-screen ph-in-snapz"; scr.append(top(f.who, () => openApp(a))); const l = el("div", "ph-thread"); const w = el("div", "ph-msg ph-them"); w.append(el("span", "ph-bubble", f.chat), el("span", "ph-time", f.at)); l.append(w); scr.append(l, el("div", "ph-snapreply ph-dark", "Send a chat")); return; }
+      scr.replaceChildren(); scr.className = "ph-screen ph-snapview"; scr.style.backgroundImage = f.img ? 'url("' + f.img + '")' : "linear-gradient(160deg,#3a4a5a,#111)";
       const bar = el("div", "ph-snapbar"); const fill = el("span"); bar.append(fill); scr.append(bar, el("div", "ph-snapfrom", f.who + " \u00b7 " + (f.at || "")), el("div", "ph-snappic", f.pic || ""), el("div", "ph-snapcap", f.snap || ""), el("div", "ph-snapreply", "Send a chat"));
       requestAnimationFrame(() => { fill.style.width = "100%"; }); const back = () => { clearTimeout(t); scr.onclick = null; if (scr.classList.contains("ph-snapview") && scr.isConnected) openApp(a); }; const t = setTimeout(back, 8000); scr.onclick = back; };
     // each app's own settings: the account, privacy, and a download of the account's data (sent to the account's email, like the real ones)

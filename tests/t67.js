@@ -10,13 +10,13 @@ const tap=t=>{sh=doc.getElementById("sheetHost");const bs=[...sh.querySelectorAl
 const txt=()=>doc.getElementById("sheetHost").textContent;
 // the phone in her hand, outside an interview
 E.openPhone("tess_now");
-tap("Examine the phone");tap("Back");check("examining the phone, the back shows the IMEI",/IMEI 35 209611 482713 4/.test(txt()));
+tap("Examine the phone");tap("Back");check("examining the phone, the back shows the IMEI and no made-in place",/IMEI 35 209611 482713 4/.test(txt())&&!/Auckland|Vietnam|made in|assembled/i.test(txt()));
 check("there's no SIM button outside an interview",![...doc.getElementById("sheetHost").querySelectorAll("button")].some(b=>/check the SIM/.test(b.textContent)));
 tap("Photograph it");check("photographing the back puts it on the board",S.pinned.includes("TBACK")&&!!C.DOCS.TBACK.brief);
 check("no 'leave it on the table' button any more",![...doc.querySelectorAll("#sheetHost button")].some(b=>/table/.test(b.textContent)));
 tap("Edges");const pw=doc.querySelector(".ph-power");check("the edges show a side button with no label on it",!!pw&&!pw.textContent);
 pw.click();const sm=doc.querySelector(".ph-prints .sm"),fp=doc.querySelectorAll(".ph-prints .fp");
-check("pressing it darkens the screen, which shows faint prints and a smudge of her pattern, with no words about it",!!sm&&fp.length>=8&&sm.getAttribute("points").split(" ").length===7&&!/pattern|smudge|print/i.test(txt()));
+check("pressing it darkens the screen, which shows faint prints and a smudge of her pattern, with no words about it",!!sm&&fp.length>=8&&doc.querySelectorAll(".ph-prints .sm").length===3&&!/pattern|smudge|print/i.test(txt()));
 doc.querySelector(".ph-glassbtn").click();doc.querySelector(".ph-glassbtn").click();
 tap("Settings");
 check("settings has real pages",["Nimbus account","Wi-Fi","Mobile network","Battery","Screen lock","About phone"].every(n=>txt().includes(n)));
@@ -41,7 +41,8 @@ tap("Photograph it");check("the SIM photo goes on the board",S.pinned.includes("
 // the apps look like real apps
 S.skip=(S.skip||0)+20*60-E.now();E.openPhone("tess_now");tap("Facepage");check("Facepage shows posts as cards with a name, picture and Like",doc.querySelectorAll(".ph-post .ph-av").length>=3&&/Like/.test(txt()));
 tap("Back");tap("Snapz");check("Snapz has a new snap you can open",doc.querySelectorAll(".ph-snapsq.new").length>=2);
-doc.querySelector(".ph-snaprow").click();check("opening it shows the snap",/thinking of you/.test(txt()));
+doc.querySelector(".ph-snaprow").click();check("a new chat opens",/thinking of you/.test(txt()));tap("Back");
+[...doc.querySelectorAll(".ph-snaprow")].find(r=>/Callum/.test(r.textContent)).click();const sv=doc.querySelector(".ph-snapview");check("a new snap opens full screen with a real photo",!!sv&&/biscuit\.jpg/.test(sv.style.backgroundImage)&&/out cold/.test(txt()));
 doc.querySelector(".ph-snapview").click();doc.querySelector(".ph-gear").click();check("each app has its own settings with the account and a data download",/Username/.test(txt())&&/Download your data/.test(txt()));
 [...doc.querySelectorAll("#sheetHost .ph-dl")][0].click();check("asking for a download says it goes to her email, like a real app",/email a link to/.test(txt())&&!!S.tphone["takeout:snapz"]);
 E.openPhone("tess_now");tap("Mailbox");check("a mail app with an inbox, newest first",/Search mail/.test(txt())&&doc.querySelectorAll(".ph-mailrow").length>=5&&/Tasting Room Supplies/.test(doc.querySelector(".ph-mailrow").textContent));

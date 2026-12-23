@@ -21,8 +21,8 @@ window.PHONES = {
       { id: "mail", n: "Mailbox", icon: "✉️", colour: "#2563eb", badge: "3", acct: { user: "Tess Haddon", email: "t.haddon@nimbus.mail", since: "2011", signedIn: "Saturday 07:05", privacy: [["Load remote images", "On"], ["Read receipts", "Off"]] } },
       { id: "store", n: "App Market", icon: "🛍️", colour: "#1e88e5", stub: ["Updates", "All apps are up to date"] },
       { id: "snapz", acct: { user: "tessh_88", email: "t\u2022\u2022\u2022\u2022@nimbus.mail", mobile: "Verified", since: "March 2016", signedIn: "Saturday 07:12", privacy: [["Who can contact me", "Friends"], ["See my location", "Ghost mode"], ["Who can view my story", "Friends"]] }, n: "Snapz", icon: "👻", colour: "#f5c518", badge: "1", tabs: ["Chats"], empty: "No chats", feed: [
-        { who: "Kirsty", t: "New snap", at: "Sat 18:40", snap: "thinking of you babe xx 🤍 here if you need anything", pic: "🕯️" },
-        { who: "Mia (Kirsty's sister)", t: "New snap", at: "Sat 09:52", snap: "first swim of the season!! 🥶🌊", pic: "🌊" },
+        { who: "Kirsty", t: "New chat", at: "Sat 18:40", chat: "thinking of you babe xx 🤍 here if you need anything" },
+        { who: "Callum", t: "New snap", at: "Sat 16:22", snap: "out cold 😂", img: "photos/phone/biscuit.jpg" },
         { who: "Kirsty", t: "Sent you a snap · Opened", at: "Sat 11:06" },
         { who: "Jordy", t: "Chat · Opened", at: "Sat 09:14" } ] },
       { id: "loopr", acct: { user: "@tesshaddon", email: "t\u2022\u2022\u2022\u2022@nimbus.mail", since: "July 2020", signedIn: "Saturday 07:15", privacy: [["Private account", "Off"], ["Watch history", "On"], ["Liked videos", "Only me"]] }, n: "Loopr", icon: "🎬", colour: "#111", tabs: ["For you", "Watch history"], empty: "No videos watched", feed: [
