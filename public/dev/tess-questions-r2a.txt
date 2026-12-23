@@ -1,0 +1,124 @@
+# Round-2 outside set A (Steve pasted 23 Dec 05:54; model not yet named). Expected ids as written.
+Kia ora Tess, rough morning for you? | T_ST_DAY
+Yeah nah, I'm sweet for a cuppa, thanks Tess. | T_ST_TEA_NO
+Go on then, flat white if you've got it, Tess. | T_ST_TEA_YES
+Reckon the Chiefs are going to take it out this year, Tess? | T_ST_OFF_1 T_ST_OFF_2
+What's your take on the council rates out in Ashby? | T_ST_OFF_1 T_ST_OFF_2
+Do you get paid decent coin running the cellar door? | T_ST_OFF_3
+We're just here to get a handle on what happened to Martin on Friday. | T_ST_WHY
+Why's that? | T_F_WHY_THERE
+You alright to press on for a bit, Tess? | T_ST_GOON
+Tell us a bit about your setup at home with Callum. | T_ST_ME
+What's Callum do for a crust? | T_F_ME_CALLUM
+And Biscuit, she's a bit of a character? | T_F_ME_DOG
+Any little ones running around? | T_PF_KIDS
+Whereabouts in Ashby do you live, Tess? | T_PF_HOME
+And how many years under the belt now? | T_PF_AGE
+Take me through your role at Kale Estate, Tess. | T_FR_JOB
+What's the crew like to work with day to day? | T_ST_WORK
+Who's all on the books out there? | T_F_WORK_TEAM
+And what's your actual day-to-day grind? | T_F_JOB_WHAT
+What days are you usually on the clock? | T_PF_DAYS
+Were you meant to be in on Saturday at all? | T_PF_SAT
+Tell us about those evening tours you take punters on. | T_F_JOB_TOURS
+Do you have to punch in a code for the gas panel on those? | T_PF_PANEL
+Who else knows that manager code? | T_PF_PANEL_WHO
+What sort of thing happens if you mute the alarm on that panel? | GAP
+What's this big Henderson gig you've got coming up? | T_F_WED_WHAT
+You've been flat tack getting ready for that, eh? | T_F_WED_WHAT
+How did you hear the news on Saturday morning, Tess? | T_FR_SAT
+When Nadia rang you, what did she say? | T_FR_SAT
+What time was that? | T_FR_SAT
+How did you reckon Martin passed away? | T_HOW_DIED
+What kind of guy was Martin Kale to work for? | T_FR_MARTIN
+Were you two pretty tight? | T_F_JOB_REL
+Had he been carrying much stress over the last few weeks? | T_F_JOB_MOOD
+Did he normally stay back late during vintage? | T_PF_LATE
+How would you normally flick Martin a message if you needed him? | T_TEXT_MARTIN
+When was the last message he sent you? | T_F_DAY_TEXT
+And what was that about? | T_F_DAY_TEXT
+When did you last have a proper yarn with Martin? | T_F_JOB_LAST
+What sort of work stuff were you two going over? | T_F_LASTWORK_WHAT
+How did he seem when you were talking to him? | T_F_LASTWORK_HOW
+Was anyone out there butting heads with Martin? | T_WHO_ISSUES
+Walk me through Friday from the morning right through to the night. | T_FR_FRIDAY
+What time did you rock up on Friday morning? | T_PF_FRISTART
+Did you remember to jot your name in the office book? | T_PF_SIGNED_IN
+What's the system with the book in the office? | T_PF_SIGNIN
+Does anyone bother clocking out when they knock off? | T_PF_SIGNOUT
+How do you all get through the front gate? | T_PF_CODE
+Where did you park the car on Friday? | T_PF_PARK
+What's your daily driver, Tess? | T_PF_CAR
+Are both the lights working on your hatchback? | T_PF_LIGHT
+When did the barbecue actually get going? | T_PF_BBQ_START
+Who rocked up for the end-of-vintage feed? | T_PF_WHO_BBQ
+Were Owen and Priya there too? | T_PF_WHO_BBQ
+Did you have a few wines at the barbecue? | T_PF_DRINK
+Give us the rundown on how the barbecue went, Tess. | T_FR_BBQ
+What did Martin get up to in his speech? | T_F_SPEECH
+And then? | T_BBQ T_FR_BBQ
+When Nadia kicked off at Martin, what time was that? | T_F_SHOUT_TIME
+How do you know? | T_F_SHOUT_TIME
+Who else was there? | T_F_SHOUT_WHO
+What was Nadia so wild about? | T_F_SHOUT_WHAT
+How did Martin take it? | T_F_SHOUT_REACT
+What was his vibe like for the rest of the night? | T_F_AFTER_MOOD
+Who else knew Martin was thinking of flicking the estate? | T_PF_SALE_WHO
+Did Jordy hang around after the blow-up? | T_F_JORDY_TIME
+How do you know? | T_F_JORDY_HOW
+Did you lend a hand packing down the tables and bins? | T_F_TIDY
+Who else stuck around to help? | T_F_TIDY
+What time did you actually shoot through on Friday? | T_L1
+How do you know? | T_F_LEFT_HOW
+Where was Martin when you locked up and headed off? | T_F_LEFT_MARTIN
+Which road did you take back to Ashby? | T_F_LEFT_ROUTE
+Did you spot anyone else out on the valley road? | T_F_LEFT_PASS
+What did you get up to once you got home? | T_AFTER
+What time did you pull into the driveway? | T_F_HOME_TIME
+How do you know? | T_F_HOME_HOW
+Was Callum still up when you walked in? | T_F_HOME_CALLUM
+Did you two have much of a chat? | T_F_HOME_CALLUM
+What did you do straight after saying goodnight to Callum? | T_F_HOME_DID
+What show did you chuck on? | T_F_HOME_WATCH
+When did you finally hit the sack? | T_F_BED_TIME
+Were you in the ferment room at any stage on Friday? | T_PF_FERM
+Do you know what the CCTV setup is like out at the winery? | T_CAMS
+Who was supposed to get that back camera sorted? | T_F_CAMS_WHO
+How long has it been on the blink? | T_F_CAMS_WHEN
+Tell us what you know about Nadia Kerr. | T_ABOUT_NADIA
+What's Jordy Mason like as a worker? | T_ABOUT_JORDY
+And Owen Lisle, Martin's nephew? | T_ABOUT_OWEN
+What's Priya Nair's deal with the estate? | T_ABOUT_PRIYA
+How well do you know Leigh Morgan? | T_ABOUT_LEIGH
+And Hine Walker across the road? | T_ABOUT_HINE
+Who's going to be running the show at Kale Estate now? | T_PF_INCHARGE
+How are you and Callum travelling financially at the moment? | T_PF_OWN_MONEY
+Would you be sweet with me having a quick look at your phone? | T_PHONE_YES
+Can you chuck your signature on this consent form for me? | T_PHONE_SIGN
+Just so we're clear, this is completely voluntary and you can pull consent whenever you want. | T_PHONE_CONSENT_OK
+Why is there nothing on this handset from before Saturday morning? | T_PHONE_RESET
+Whereabouts do you reckon you dropped your old phone? | T_F_NEWPH_WHERE
+How'd you score a replacement phone first thing on a Saturday? | T_F_NEWPH_GOT
+When did you get this one up and running? | T_F_NEWPH_WHEN
+Did you bother telling your telco the old one was gone? | T_F_NEWPH_REPORT
+Any chance we could hang onto your phone for a few days to check it out? | T_PHONE_TAKE_YES T_PHONE_TAKE_NO
+Did you have anything to do with what happened to Martin, Tess? | T_DENY
+You went back to the winery that night. | STOCK T_P1
+I don't think you lost that phone. | STOCK T_P1
+Something doesn't add up here, Tess. | STOCK T_ALL_1
+You're not giving me the full picture. | STOCK T_ALL_1
+You were in that ferment room with Martin. | T_PF_FERM
+Callum told us you didn't get into bed till quarter to one. | T_DOG_1
+I don't believe you went straight to sleep. | STOCK T_TOLD_1 T_TOLD_2
+You know more about that back camera being down than you're letting on. | T_CAMS
+Martin wasn't happy with the events books. | STOCK T_DUNNO_1 T_NOTSURE_1
+You've been dipping into the wedding deposits. | T_MONEY_1
+I think you wiped your own phone on Saturday morning. | T_PHONE_RESET
+You drove past Owen on the valley road that night. | T_F_LEFT_PASS
+You had a headlight out when you went back out there. | T_PF_LIGHT
+Nadia's not the only one who can turn that fan off. | T_PF_PANEL_WHO
+You're covering for someone. | STOCK T_NOTSURE_1 T_DUNNO_1
+You killed Martin to stop Monday's meeting. | T_DENY
+Stop mucking me around, Tess. | T_P1
+Right, I hear you. | NOD
+Cheers for your time today, Tess, we'll be in touch. | T_ST_THANKS
