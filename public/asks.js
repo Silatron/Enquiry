@@ -4,6 +4,7 @@
    Written by hand. Add more wordings here when a test shows a question going to the wrong line. */
 window.ASKS = {
 tess: {
+  T_PHONE_SIM: ["can we check the sim card too", "can i look at your sim", "can we take the sim out", "whats the sim number", "can i see the sim card", "mind if i check the sim"],
   T_PF_CONTACT_GIVE: ["can you write it down for me", "write your details down", "jot them down for me"],
   T_F_GATE_IN: ["did you put your code in or go in", "did you go through the gate", "did you drive in"],
   T_F_GATE_LONG: ["how long did you sit at the gate", "how long were you at the gate", "how long did you wait there"],
