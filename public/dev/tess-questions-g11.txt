@@ -1,0 +1,360 @@
+# INTERVIEW 1
+so you're the events manager here, walk me through what you're telling us | T_FR_FRIDAY
+!put MPHONE
+that's the texts from martin on friday night, explain those | T_F_DAY_TEXT
+!put TPHONE
+now the phone records, same handset all weekend, what's going on there | T_PHONE_RESET
+!put GATE
+that's the texts and the phone, now the gate keypad log with your code late friday | T_L2
+!put HINE
+one-headlight car turning in at the gate at 23:44, your take | T_LIGHT_1
+!put SERVO
+valley road service station camera, same one-headlight car heading toward the estate | T_LIGHT_1
+!put CALLUM
+callum says you got into bed around 00:45, cold, letting biscuit out | T_DOG_1
+!put PANEL
+gas panel log, alarm muted and fan off with the manager code late friday | T_PANEL
+!put MONEY
+deposits missing from the estate's bank and booking records | T_MONEY_2
+!put TCAR
+car exam turned up a blown left headlight, grape skins on the mat, and the deposit book | T_BOOK_1
+!put PM
+post-mortem shows bruising on his arms and a head injury | T_PM_EARLY
+who else was at the barbecue when nadia went off | T_F_SHOUT_WHO
+how did you know it was around nine when that started | T_F_SHOUT_TIME
+what did martin actually say back to her | T_F_SHOUT_REACT
+why did you tell callum that biscuit wandered off | T_DOG_WHY
+how did a deaf fourteen-year-old dog get down the road | T_DOG_2
+did you ever touch the ferment room on friday | T_PF_FERM
+who else has the manager code for that panel | T_PF_PANEL_WHO
+what's your mobile number so we have it on file | T_PF_CONTACT
+can you write your email and work line down | T_PF_CONTACT_GIVE
+any chance we can check your handset right now | T_PHONE_YES
+mind if we pull the sim card out too | T_PHONE_SIM
+you can withdraw consent whenever you want, clear on that | T_PHONE_CONSENT_OK
+sign this consent form for the phone check | T_PHONE_SIGN
+can we hold onto that phone for testing | T_PHONE_TAKE_YES
+where did you supposedly drop the old one | T_F_NEWPH_WHERE
+did you report it missing to the carrier | T_F_NEWPH_REPORT
+how'd you get a replacement set up so fast | T_F_NEWPH_GOT
+when did you last lay eyes on martin | T_PF_LASTSAW
+which way did you drive home after locking up | T_F_LEFT_ROUTE
+did you pass anyone on the valley road | T_F_LEFT_PASS
+was there a sign-in book in the office | T_PF_SIGNIN
+do people ever bother signing out | T_PF_SIGNOUT
+did you have anything to drink at the barbecue | T_PF_DRINK
+thanks for your time today | T_ST_THANKS
+# INTERVIEW 2
+how's it going, eh, rough couple of days in the parking lot out there | T_GREET
+sorry for your loss, for sure, tough on the whole crew | T_ST_CONDOL
+what's your title at the winery, eh | T_ST_JOB
+who's living with you over in ashby | T_ST_ME
+tell me the whole story of friday night from start to finish | T_FR_FRIDAY
+what time did you actually roll out of the parking lot | T_L1
+how'd you know it was ten past ten | T_F_LEFT_HOW
+where was martin parked or heading when you left | T_F_LEFT_MARTIN
+how was his mood before nadia blew up | T_F_AFTER_MOOD
+what did he say in that speech | T_F_SPEECH
+who was still around when the yelling started | T_F_SHOUT_WHO
+when did jordy take off on his bike | T_F_JORDY_TIME
+how'd you know he left early | T_F_JORDY_HOW
+who helped stack chairs and pack the chiller | T_F_TIDY
+do you have a washroom break or just head straight home | T_F_HOME_DID
+what was on the telly when you got back | T_F_HOME_WATCH
+!put CALLUM
+callum says you climbed into bed around 00:45 freezing cold, give your head a shake | T_DOG_1
+how late did you open the door for biscuit | T_F_DOG_TIME
+where'd you track her down | T_F_DOG_WHERE
+!put GATE
+keypad log shows your code used late friday night, eh | T_L2
+jordy's got his own code, so why's yours lighting up | T_L3
+what time did you dial him from your cell | T_F_RANG_TIME
+where were you pulled over when you rang | T_F_RANG_WHERE
+why didn't you tell callum you were heading back out | T_F_RANG_CALLUM
+!put HINE
+hine walker phoned in a one-headlight car at the gate near 23:44 | T_LIGHT_1
+!put SERVO
+gas bar camera on the valley road caught the same single headlight heading in | T_LIGHT_1
+!put TPHONE
+carrier records show the same handset all weekend, no new cell | T_PHONE_YES
+mind if we look at your cell right now | T_PHONE_SIM
+why's it wiped clean before saturday | T_PHONE_RESET
+!put PANEL
+gas panel log shows alarm muted and fan off with the manager code | T_PANEL
+!put MPHONE
+martin's texts from friday night are on his download | T_F_DAY_TEXT
+!put MONEY
+bank and booking records show deposits missing from the estate | T_MONEY_2
+!put TCAR
+rcmp-style exam of your car found a blown left light, grape skins, and the deposit book | T_BOOK_1
+!put PM
+post-mortem shows arm bruising and a head injury, eh | T_PM_EARLY
+anything else you want to add before we wrap | T_ALL_1
+# INTERVIEW 3
+are you okay to keep going | T_ST_GOON
+did you work on saturday | T_PF_SAT
+is there a sign-in book at the estate | T_PF_SIGNIN
+did you sign out on friday | T_PF_SIGNOUT
+did you have a glass of wine at the barbecue | T_PF_DRINK
+was nadia the first to leave | T_PF_ORDER
+did you lock the cellar door when you left | T_F_LEFT_MARTIN
+did you pass anyone on the valley road | T_F_LEFT_PASS
+was callum awake when you got home | T_F_HOME_CALLUM
+did you go to bed right after | T_F_BED_TIME
+!put CALLUM
+did you get into bed around 00:45 | T_DOG_1
+is biscuit deaf | T_F_ME_DOG
+did she wander down the road | T_DOG_2
+!put GATE
+was your gate code used late friday | T_L2
+did you ring martin from the road | T_L3
+did he answer that call | T_F_RANG_TIME
+did you drive through the gate | T_F_GATE_IN
+were there lights on at the winery | T_F_GATE_SEE
+!put HINE
+was that your car at the gate at 23:44 | T_LIGHT_1
+!put SERVO
+is that your car on the service station camera | T_LIGHT_1
+can we look at your phone | T_PHONE_YES
+will you sign the consent form | T_PHONE_SIGN
+do you know you can withdraw consent anytime | T_PHONE_CONSENT_OK
+was this phone wiped | T_PHONE_RESET
+!put TPHONE
+is it the same handset all weekend | T_PHONE_IMEI
+did you report the old one lost | T_F_NEWPH_REPORT
+!put PANEL
+did you turn off the ferment room fan | T_PANEL
+do you know the manager code | T_PF_PANEL
+!put MPHONE
+did martin text you friday night | T_F_DAY_TEXT
+!put MONEY
+were deposits missing from the estate | T_MONEY_2
+!put TCAR
+was the deposit book in your car | T_BOOK_1
+did you put it there | T_BOOK_2
+!put PM
+did you hurt martin | T_DENY
+walk me through what you think happened to him | T_HOW_DIED
+is there anything else | T_ALL_1
+# INTERVIEW 4
+hi tess, thanks for sitting down, can i grab a tea or keep it simple | T_ST_TEA_NO
+what's your role at kale estate | T_ST_JOB
+tell me what happened on friday night | T_FR_FRIDAY
+sounds like a brutal shift, you're doing great | T_ST_GOON
+so what time did you actually head home | T_L1
+how'd you know it was ten past ten | T_F_LEFT_HOW
+who stayed behind to help with the chairs | T_F_TIDY
+what did martin say in his speech | T_F_SPEECH
+how did he take nadia's outburst | T_F_SHOUT_REACT
+!put MPHONE
+you're still waiting on his texts, yet he texted you friday night | T_F_DAY_TEXT
+why wasn't that on your phone | T_PHONE_YES
+mind if we check the sim card too | T_PHONE_SIM
+why's there nothing on it before saturday | T_PHONE_RESET
+!put TPHONE
+phone records say same handset all weekend, you're lying to my face | T_PHONE_IMEI
+when did you get it set up | T_F_NEWPH_WHEN
+!put GATE
+and your gate code ran late friday night, still "jordy"? | T_L2
+stop playing games, you went back out there | T_L3
+what time did you dial him | T_F_RANG_TIME
+where were you sitting when you called | T_F_RANG_WHERE
+!put HINE
+hine walker saw a one-headlight car turn in at 23:44 | T_LIGHT_1
+!put SERVO
+service station camera caught that same light heading up the valley | T_LIGHT_1
+!put CALLUM
+callum says you got into bed around 00:45 freezing cold | T_DOG_1
+how did a deaf old dog get down the road | T_DOG_2
+!put PANEL
+gas panel log shows the alarm muted and fan off with your code | T_PANEL
+who else knows that code | T_PF_PANEL_WHO
+!put MONEY
+deposits never made it to the estate's accounts | T_MONEY_2
+how long have you been skimming them | T_F_MONEY_WHEN
+did martin know about the missing money | T_F_MONEY_MARTIN
+!put TCAR
+car exam turned up a blown left headlight, grape skins, and the deposit book | T_BOOK_1
+you expect me to buy that you didn't know it was there | T_BOOK_2
+!put PM
+post-mortem shows bruising on his arms and a head injury | T_PM_EARLY
+did you kill him | T_DENY
+how do you think he died | T_HOW_DIED
+do you need a minute | T_ST_GOON
+thanks for talking with us today | T_ST_THANKS
+# INTERVIEW 5
+sure you did, four years and you barely slept | T_GREET
+convenient that you keep checking your phone | T_ST_DAY
+that's the third version of the evening already | T_FR_FRIDAY
+oh, "a bit choked up," real poetic | T_F_SPEECH
+funny how everyone leaves right after nadia | T_F_ORDER
+sure, you stacked every chair by yourself | T_F_TIDY
+"ten past ten," right on cue | T_F_LEFT_HOW
+!put CALLUM
+callum says you climbed into bed at 00:45 freezing cold | T_DOG_1
+right, a deaf fourteen-year-old dog went on a midnight stroll | T_DOG_2
+!put GATE
+and your code magically worked late friday night | T_L2
+jordy's got his own code, genius | T_L3
+!put HINE
+one-headlight car at the gate at 23:44, totally not you | T_LIGHT_1
+!put SERVO
+valley road camera loves a blown left headlight | T_LIGHT_1
+mind if we see your phone, since you've got nothing to hide | T_PHONE_YES
+!put TPHONE
+same handset all weekend, great new-phone story | T_PHONE_IMEI
+how did you get a replacement set up on a saturday morning | T_F_NEWPH_GOT
+!put PANEL
+alarm muted and fan off with the manager code | T_PANEL
+"i don't know anything about the fan," classic | T_PF_PANEL_WHO
+!put MPHONE
+martin's texts from friday night don't match your fairy tale | T_F_DAY_TEXT
+!put MONEY
+deposits missing from the estate, you were "going to pay it back" | T_MONEY_2
+"july," sure it was only once | T_F_MONEY_WHEN
+!put TCAR
+deposit book in your car, must have floated there | T_BOOK_1
+you expect me to buy that twice | T_BOOK_2
+!put PM
+bruising on his arms and a head injury | T_PM_EARLY
+did you kill him | T_DENY
+how did he die then | T_HOW_DIED
+who else would even bother | T_WHO_ISSUES
+what about owen | T_STEER_O
+do you know the back camera's been playing up | T_CAMS
+who was meant to get that fixed | T_F_CAMS_WHO
+sign the consent form if you're so innocent | T_PHONE_SIGN
+can we keep the handset for testing | T_PHONE_TAKE_YES
+you're hiding something aren't you | STOCK T_ALL_1
+right, moving on | NOD
+that's all for now | T_ST_THANKS
+# INTERVIEW 6
+can we look at your phone before we go any further | T_PHONE_YES
+who texted whom on friday night, you or martin | T_F_DAY_TEXT
+what did martin's texts actually say | T_F_MONEY_MARTIN
+did you call him from the road after those texts | T_L3
+what time did that call go through | T_F_RANG_TIME
+where were you pulled over when you rang | T_F_RANG_WHERE
+why didn't he pick up | STOCK
+are you consenting to us looking through your phone and withdrawing anytime | T_PHONE_CONSENT_OK
+can you sign this consent form for the search | T_PHONE_SIGN
+can we check the sim card and sim number too | T_PHONE_SIM
+why is there nothing on this handset before saturday | T_PHONE_RESET
+!put TPHONE
+carrier records show the same imei all weekend, not a new phone | T_PHONE_IMEI
+where did you supposedly lose the old one | T_F_NEWPH_WHERE
+did you report the lost phone to the network | T_F_NEWPH_REPORT
+did someone factory reset this handset | T_PHONE_RESET
+when did you set it up on saturday | T_F_NEWPH_WHEN
+can we take the phone away for forensic examination | T_PHONE_TAKE_YES
+!put MPHONE
+martin's download has the texts you claim weren't there | T_F_DAY_TEXT
+!put GATE
+did the gate log line up with your call to him | T_F_GATE_IN
+how long did you sit at the gate after ringing | T_F_GATE_LONG
+could you see any lights down at the winery | T_F_GATE_SEE
+did you text him again once you got home | STOCK
+who else has your mobile number on the staff list | T_PF_CONTACT
+can you write your email and work line down | T_PF_CONTACT_GIVE
+what's your new mobile number | T_PF_NEWNUM
+do you usually message martin about work | T_TEXT_MARTIN
+did you delete anything from the messages app | T_PHONE_RESET
+!put MONEY
+did his texts mention the missing deposits | T_F_MONEY_MARTIN
+did you move those deposits yourself | T_F_MONEY_HOW
+who else knew about the transfers | T_F_MONEY_WHO
+!put TCAR
+was the deposit book still in your car when we checked | T_BOOK_1
+did you try to wipe your car's bluetooth too | STOCK
+is there anything else on the phone you want to warn us about | T_ALL_1
+okay, noted | NOD
+thanks for your time | T_ST_THANKS
+# INTERVIEW 7
+what if i told you we're just trying to get the full picture | T_ST_WHY
+would it surprise you if nadia's outburst wasn't the only thing people noticed | T_F_SHOUT_WHO
+what if jordy had already left before you finished stacking chairs | T_F_JORDY_TIME
+would it surprise you if martin went back down to the tanks after the house | T_F_LEFT_MARTIN
+what if you had stayed home at ten past ten, would we be here | T_F_LEFT_HOW
+!put CALLUM
+what if callum's timing of 00:45 is right | T_DOG_1
+is there any reason someone would say a deaf old dog wandered off | T_DOG_2
+!put GATE
+what if your gate code was the only one used late friday | T_L2
+would it surprise you if someone said you sat at the gate calling him | T_L3
+!put HINE
+what if hine walker saw a car with one headlight turn in at 23:44 | T_LIGHT_1
+!put SERVO
+what if the valley road camera matched that same headlight | T_LIGHT_1
+would you let us check your phone if it cleared you | T_PHONE_YES
+what if we told you you can withdraw consent at any point | T_PHONE_CONSENT_OK
+!put TPHONE
+what if the records show the same handset all weekend | T_PHONE_IMEI
+is there any reason a wiped phone would have no history before saturday | T_PHONE_RESET
+!put PANEL
+what if the gas panel log shows the manager code muting the alarm | T_PANEL
+would it surprise you if nadia's code wasn't the one logged | T_PF_PANEL_WHO
+!put MPHONE
+what if martin's phone download shows texts to you friday night | T_F_DAY_TEXT
+!put MONEY
+what if the bank records show deposits never reached the estate | T_MONEY_2
+would it surprise you if priya asked questions on monday | T_F_MONEY_MARTIN
+!put TCAR
+what if the deposit book turned up in your car | T_BOOK_1
+is there any reason it would be in your boot | T_BOOK_2
+!put PM
+what if the post-mortem points to bruising on his arms | T_PM_EARLY
+would it surprise you if someone asked whether you hurt him | T_DENY
+what if you had called for help right away | T_NOHELP_DENY
+how do you think he actually died | T_HOW_DIED
+what if owen was around that night | T_STEER_O
+do you think the back camera was left off on purpose | T_CAMS
+would you sign a consent form for the handset | T_PHONE_SIGN
+can we hold onto it for a few days | T_PHONE_TAKE_YES
+what if there's something else you haven't mentioned | T_ALL_1
+okay to keep going | T_ST_GOON
+thanks tess | T_ST_THANKS
+# INTERVIEW 8
+hi, sorry, i've never done one of these, how are you holding up | T_GREET
+what do you actually drink at home, tea or coffee | T_ST_TEA_NO
+what's the winery like on a normal day | T_ST_WORK
+who's on the team with you | T_F_WORK_TEAM
+how long is the drive from ashby in the morning | T_PF_HOME
+how long is the drive from ashby to kale estate | T_PF_HOME
+what was martin like as a boss | T_FR_MARTIN
+did he ever get grumpy with you | T_MARTIN
+tell me about the after-hours tours | T_F_JOB_TOURS
+what's the henderson wedding like | T_F_WED_WHAT
+tell me about friday night's barbecue | T_FR_BBQ
+who was at the barbecue | T_PF_WHO_BBQ
+what time did you leave | T_L1
+when did you head off home | T_F_LEFT_HOW
+where did you park your car | T_PF_PARK
+do you have kids | T_PF_KIDS
+who's biscuit again | T_F_ME_DOG
+what does callum do for work | T_F_ME_CALLUM
+!put CALLUM
+callum mentioned 00:45 and biscuit, what happened there | T_DOG_1
+!put GATE
+your gate code showed up late, do you know how that works | T_L2
+did you ring martin from the road | T_L3
+!put HINE
+someone saw a car with one headlight at the gate | T_LIGHT_1
+!put SERVO
+and a camera on the valley road had one light too | T_LIGHT_1
+can i look at your phone, just to see | T_PHONE_YES
+why's it empty before saturday | T_PHONE_RESET
+!put PANEL
+there's a gas panel log with the manager code, do you know about that | T_PANEL
+!put MPHONE
+martin's phone had texts to you friday night | T_F_DAY_TEXT
+!put MONEY
+the booking records looked short on deposits | T_MONEY_2
+!put TCAR
+they found a deposit book in your car | T_BOOK_1
+!put PM
+the post-mortem mentioned bruising and a head injury | T_PM_EARLY
+did you hurt him | T_DENY
+how do you think he died | T_HOW_DIED
+is there anything else | T_ALL_1
+are you okay to keep going | T_ST_GOON
+thanks for your time | T_ST_THANKS
