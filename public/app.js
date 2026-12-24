@@ -674,31 +674,12 @@ function openPhone(id) {
     // faint prints and a swipe smudge, as you'd see on a dark screen: not obvious, and nothing labels it
     const prints = () => { const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", "0 0 120 220"); svg.setAttribute("class", "ph-prints");
       const add = (tag, at) => { const e = document.createElementNS(ns, tag); for (const k2 in at) e.setAttribute(k2, at[k2]); svg.append(e); return e; };
-      // latent prints: fine ridge lines (a whorl or a loop), warped by noise so the lines wander and break like real skin,
-      // faded out unevenly so each is only partly there, one dragged into a smear, and all brighter where the light catches the glass
+      // latent prints, drawn once as a picture (see latentPrintPixels) and laid on the glass
       const mk = (tag, at, parent) => { const e = document.createElementNS(ns, tag); for (const k2 in at) e.setAttribute(k2, at[k2]); (parent || svg).append(e); return e; };
       const defs = mk("defs", {});
       const sheen = mk("linearGradient", { id: "fpSheen", x1: "0", y1: "0", x2: "1", y2: "1" }, defs);
       for (const [o, a] of [["0", ".35"], [".45", "1"], [".7", ".45"], ["1", ".25"]]) mk("stop", { offset: o, "stop-color": "#fff", "stop-opacity": a }, sheen);
-      const PR = [{ x: 30, y: 186, rot: -25, sc: 1, kind: "whorl", seed: 3, cut: [0.15, -0.2] }, { x: 86, y: 172, rot: 20, sc: 0.9, kind: "loop", seed: 8, cut: [-0.25, 0.1] },
-        { x: 60, y: 38, rot: 75, sc: 0.85, kind: "loop", seed: 13, cut: [0.3, 0.25], smear: 1 }, { x: 98, y: 118, rot: -60, sc: 0.75, kind: "whorl", seed: 21, cut: [-0.1, 0.3] }, { x: 40, y: 96, rot: 10, sc: 0.7, kind: "whorl", seed: 34, cut: [0.35, -0.3], smear: 1 }];
-      PR.forEach((f, i) => {
-        const flt = mk("filter", { id: "fpw" + i, x: "-30%", y: "-30%", width: "160%", height: "160%" }, defs);
-        mk("feTurbulence", { type: "fractalNoise", baseFrequency: "0.09", numOctaves: "2", seed: String(f.seed), result: "n" }, flt);
-        mk("feDisplacementMap", { in: "SourceGraphic", in2: "n", scale: "2.6", xChannelSelector: "R", yChannelSelector: "G", result: "d" }, flt);
-        mk("feGaussianBlur", { in: "d", stdDeviation: f.smear ? "1.6 0.25" : "0.22" }, flt);
-        const rg = mk("radialGradient", { id: "fpg" + i, cx: String(0.5 + f.cut[0]), cy: String(0.5 + f.cut[1]), r: "0.55" }, defs);
-        for (const [o, a] of [["0", "1"], [".55", ".75"], ["1", "0"]]) mk("stop", { offset: o, "stop-color": "#fff", "stop-opacity": a }, rg);
-        const mf = mk("filter", { id: "fpn" + i }, defs);
-        mk("feTurbulence", { type: "fractalNoise", baseFrequency: "0.35", numOctaves: "1", seed: String(f.seed + 5), result: "t" }, mf);
-        mk("feColorMatrix", { in: "t", type: "matrix", values: "0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -0.55", result: "ta" }, mf);
-        mk("feComposite", { in: "SourceGraphic", in2: "ta", operator: "in" }, mf);
-        const m = mk("mask", { id: "fpm" + i, maskContentUnits: "userSpaceOnUse" }, defs);
-        mk("ellipse", { cx: f.x, cy: f.y, rx: 11 * f.sc, ry: 14 * f.sc, fill: "url(#fpg" + i + ")", filter: "url(#fpn" + i + ")", transform: "rotate(" + f.rot + " " + f.x + " " + f.y + ")" }, m);
-        const g = mk("g", { class: "fp", mask: "url(#fpm" + i + ")", filter: "url(#fpw" + i + ")", transform: "translate(" + f.x + " " + f.y + ") rotate(" + f.rot + ") scale(" + f.sc + " " + (f.sc * (f.smear ? 0.8 : 1)) + ")" });
-        if (f.kind === "whorl") for (let k = 0; k < 13; k++) mk("ellipse", { cx: (k % 3) * 0.12, cy: 0, rx: 0.9 + k * 0.82, ry: 1.3 + k * 1.02 }, g);
-        else for (let k = 0; k < 13; k++) { const r = 0.8 + k * 0.82; mk("path", { d: "M" + (-r) + " 14 L" + (-r) + " 0 A" + r + " " + (r * 1.25) + " 0 0 1 " + r + " 0 L" + r + " 14" }, g); }
-      });
+      const img = mk("image", { x: 0, y: 0, width: 120, height: 220, class: "fp", preserveAspectRatio: "none" }); const tex = latentPrintTexture(); if (tex) img.setAttribute("href", tex);
       const pt = n => [30 + ((n - 1) % 3) * 30, 110 + Math.floor((n - 1) / 3) * 30];
       // the pattern as a real greasy trace: wobbly, broken in places, heavier where the finger pressed, mixed in with other smears
       let seed = 7; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
@@ -862,6 +843,69 @@ function openPhone(id) {
 function tessCard() { const d = el("div", "tcard"); d.setAttribute("role", "img"); d.setAttribute("aria-label", "A tasting card with Tess's handwriting: her email and the cellar door number");
   d.append(el("div", "tcard-head", "KALE ESTATE  \u00b7  TASTING NOTES"), el("div", "tcard-hand", "Tess Haddon"), el("div", "tcard-hand", "t.haddon@nimbus.mail"), el("div", "tcard-hand", "Cellar door 06 555 0172")); return d; }
 // her swipe pattern, as dots 1 to 9 on a 3 by 3 grid
+// Latent fingerprints on dark glass, drawn pixel by pixel: real ridge flow (whorls, loops with arches round them),
+// ridges that break and wander, pores, an uneven partial edge where the finger only half touched, one dragged into a smear,
+// all faint and brighter in the band where the light catches the glass. W x H pixels for a 120 x 220 screen.
+function latentPrintPixels(W, H) {
+  const S = W / 120, out = new Uint8ClampedArray(W * H * 4);
+  const hash = (x, y, s) => { let h = (x * 374761393 + y * 668265263 + s * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const sm = t => t * t * (3 - 2 * t);
+  const vnoise = (x, y, s) => { const xi = Math.floor(x), yi = Math.floor(y), xf = sm(x - xi), yf = sm(y - yi);
+    const a = hash(xi, yi, s), b = hash(xi + 1, yi, s), c = hash(xi, yi + 1, s), d = hash(xi + 1, yi + 1, s);
+    return a + (b - a) * xf + (c - a) * yf + (a - b - c + d) * xf * yf; };
+  const fbm = (x, y, s) => vnoise(x, y, s) * 0.6 + vnoise(x * 2.1, y * 2.1, s + 7) * 0.3 + vnoise(x * 4.3, y * 4.3, s + 13) * 0.1;
+  const acc = new Float32Array(W * H);
+  // x, y: centre in screen units; r: finger half-width; rot in degrees; kind; seed; cut: which side is missing; a: strength; smear: drag in units
+  const PR = [{ x: 31, y: 184, r: 9, rot: -22, kind: "whorl", seed: 3, cut: [0.5, -0.4], a: 1 },
+    { x: 87, y: 171, r: 8.5, rot: 18, kind: "loop", seed: 8, cut: [-0.6, 0.2], a: 0.85 },
+    { x: 61, y: 40, r: 8, rot: 78, kind: "loop", seed: 13, cut: [0.3, 0.6], a: 0.7, smear: [5, 1.5] },
+    { x: 99, y: 117, r: 7.5, rot: -64, kind: "whorl", seed: 21, cut: [-0.2, 0.7], a: 0.6 },
+    { x: 38, y: 98, r: 7, rot: 8, kind: "loop", seed: 34, cut: [0.7, -0.3], a: 0.5, smear: [-2, 6] },
+    { x: 79, y: 64, r: 7.5, rot: -35, kind: "whorl", seed: 55, cut: [-0.5, -0.5], a: 0.35 }];
+  const period = 0.85; // ridge spacing in screen units (about half a millimetre)
+  for (const f of PR) {
+    f.r *= 1.3; const ca = Math.cos(f.rot * Math.PI / 180), sa = Math.sin(f.rot * Math.PI / 180), R = f.r * 1.45;
+    const x0 = Math.max(0, Math.floor((f.x - R - 8) * S)), x1 = Math.min(W - 1, Math.ceil((f.x + R + 8) * S));
+    const y0 = Math.max(0, Math.floor((f.y - R - 8) * S)), y1 = Math.min(H - 1, Math.ceil((f.y + R + 8) * S));
+    const ridge = (px, py) => { // px, py in screen units; returns ridge brightness 0..1
+      const dx = px - f.x, dy = py - f.y; let u = (dx * ca + dy * sa) / f.r, v = (-dx * sa + dy * ca) / f.r; // finger frame, tip towards -v
+      const w = fbm(u * 1.6 + 9, v * 1.6, f.seed); u += (fbm(u * 2.2, v * 2.2 + 4, f.seed + 2) - 0.5) * 0.12; v += (w - 0.5) * 0.12;
+      const e = (u * u) / 0.62 + (v * v) / 0.95; if (e > 1.15) return 0;
+      let ph; const r = Math.hypot(u, v * 0.82);
+      if (f.kind === "whorl") ph = Math.hypot(u + 0.05 * Math.sin(v * 3), v * 0.8);
+      else { const p = -v * 0.9 + 0.15, q = u; ph = p < 0 ? Math.hypot(p, q) : Math.abs(q) * (1 - 0.18 * p) + 0.04 * p * p; } // a loop: ridges come in from one side, turn round the core and go back out
+      const c = Math.cos(2 * Math.PI * ph * f.r / period);
+      let val = Math.max(0, (c - 0.15) / 0.85); val = Math.pow(val, 0.8);
+      // breaks, pores, edge and partial contact
+      if (vnoise(px * 3.2, py * 3.2, f.seed + 40) < 0.22) val *= 0.15;
+      if (hash(Math.floor(px * 7), Math.floor(py * 7), f.seed) < 0.06) val *= 0.2;
+      const edge = 1 - sm(Math.min(1, Math.max(0, (e - 0.55 + (fbm(u * 3, v * 3, f.seed + 9) - 0.5) * 0.5) / 0.5)));
+      const part = sm(Math.min(1, Math.max(0, 0.75 + (u * f.cut[0] + v * f.cut[1]) * 1.3 + (fbm(u * 2.5 + 3, v * 2.5, f.seed + 17) - 0.5) * 0.9)));
+      const press = 0.55 + 0.45 * fbm(u * 1.3 + 5, v * 1.3 + 5, f.seed + 23);
+      return val * edge * part * press; };
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      const px = x / S, py = y / S; let v;
+      if (f.smear) { v = 0; const n = 7; for (let k = 0; k < n; k++) { const t = k / (n - 1); v += ridge(px - f.smear[0] * t * 0.6, py - f.smear[1] * t * 0.6) * (1 - t * 0.6); } v /= 3.2; }
+      else v = ridge(px, py);
+      if (v > 0) acc[y * W + x] = Math.max(acc[y * W + x], v * f.a);
+    }
+  }
+  for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) {
+    const v = acc[i]; if (!v) continue;
+    const px = x / S, py = y / S, band = Math.exp(-Math.pow((px * 0.9 + py * 0.45 - 105) / 55, 2)); // where the light catches
+    const a = v * (0.09 + 0.13 * band);
+    out[i * 4] = 222; out[i * 4 + 1] = 218; out[i * 4 + 2] = 208; out[i * 4 + 3] = Math.round(a * 255);
+  }
+  return out;
+}
+let _printTex = null;
+function latentPrintTexture() {
+  if (_printTex !== null) return _printTex;
+  _printTex = "";
+  try { if (/jsdom/i.test(navigator.userAgent)) return _printTex;
+    const W = 540, H = 990, c = document.createElement("canvas"); c.width = W; c.height = H; const ctx = c.getContext("2d"); if (!ctx) return _printTex;
+    const im = ctx.createImageData(W, H); im.data.set(latentPrintPixels(W, H)); ctx.putImageData(im, 0, 0); _printTex = c.toDataURL("image/png"); } catch (e) { _printTex = ""; }
+  return _printTex; }
 const TESS_PATTERN = "1235789";
 function patternSvg(seq, cls) { const pt = n => [20 + ((n - 1) % 3) * 40, 20 + Math.floor((n - 1) / 3) * 40];
   const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", "0 0 120 120"); svg.setAttribute("class", cls || "");

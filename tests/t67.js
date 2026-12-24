@@ -15,8 +15,8 @@ check("there's no SIM button outside an interview",![...doc.getElementById("shee
 tap("Photograph it");check("photographing the back puts it on the board",S.pinned.includes("TBACK")&&!!C.DOCS.TBACK.brief);
 check("no 'leave it on the table' button any more",![...doc.querySelectorAll("#sheetHost button")].some(b=>/table/.test(b.textContent)));
 tap("Edges");const pw=doc.querySelector(".ph-power");check("the edges show a side button with no label on it",!!pw&&!pw.textContent);
-pw.click();const sm=doc.querySelector(".ph-prints .sm"),fp=[...doc.querySelectorAll(".ph-prints g.fp")].filter(g=>g.children.length>=10);
-check("pressing it darkens the screen, which shows faint prints and a smudge of her pattern, with no words about it",!!sm&&fp.length>=4&&doc.querySelectorAll(".ph-prints .sm").length===3&&!/pattern|smudge|print/i.test(txt()));
+pw.click();const sm=doc.querySelector(".ph-prints .sm"),fp=doc.querySelectorAll(".ph-prints image.fp");
+check("pressing it darkens the screen, which shows faint prints and a smudge of her pattern, with no words about it",!!sm&&fp.length===1&&doc.querySelectorAll(".ph-prints .sm").length===3&&!/pattern|smudge|print/i.test(txt()));
 doc.querySelector(".ph-glassbtn").click();doc.querySelector(".ph-glassbtn").click();
 tap("Settings");
 check("settings has real pages",["Nimbus account","Wi-Fi","Mobile network","Battery","Screen lock","About phone"].every(n=>txt().includes(n)));
