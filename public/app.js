@@ -461,6 +461,7 @@ function lookSvg(L) {
 }
 const meName = () => S.me ? "Detective " + S.me.last : "Detective";
 function viewSetup(v) {
+  if (!S.openingSeen && window.Opening && !window.Opening.active && !TRY) window.Opening.play(() => { S.openingSeen = 1; save(); });
   v.append(el("h2", null, "Who are you?"));
   v.append(el("p", "muted", "Pick your detective and give them a name. It doesn't change the case, only who's on it."));
   const pick = { look: (S.meDraft && S.meDraft.look) || "" };
@@ -485,7 +486,9 @@ function viewSetup(v) {
   }
   const note = el("p", "muted"); pc.append(pr, note); v.append(pc);
   pr.children[pace.v === "quick" ? 1 : 0].click();
-  const go = el("button", "btn", "Start the case"); const r = el("div", "row"); r.append(go); v.append(r);
+  const go = el("button", "btn", "Start the case"); const r = el("div", "row"); r.append(go);
+  if (window.Opening) { const again = el("button", "btn3", "Watch the opening again"); again.type = "button"; again.onclick = () => window.Opening.play(); r.append(again); }
+  v.append(r);
   go.onclick = () => {
     const first = i1.value.trim(), last = i2.value.trim();
     if (!pick.look) return toast("Pick a detective first.");
