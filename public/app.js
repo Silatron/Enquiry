@@ -2965,7 +2965,7 @@ async function ask(q) {
 
     let r = null;
     if (!chosen) {
-      r = await early; dbg("line picked after " + (Date.now() - t0) + " ms");
+      r = await early; dbg("line picked after " + (Date.now() - t0) + " ms"); if (DEBUG) { const e = window.ENQ_LASTEMB; dbg("top: " + (window.ENQ_LASTPICK || "-") + (e ? " | meaning: " + Object.entries(e).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([a, b]) => a + " " + b.toFixed(2)).join(", ") : " | meaning model off")); }
       if (!r || typeof r !== "object") r = await sample.json(pickerPrompt(k, q, tag, putNow, bareOK), { modelTier: "default", cache: false });
       P.rap = Math.max(0, Math.min(3, P.rap + Math.min(qn === 1 && !P.mode ? 0 : 1, Number(r.rapport_delta) || 0)));
       for (const f of (Array.isArray(r.flags) ? r.flags : [])) if (["LED", "IMPROPER"].includes(f)) fl.add(f);
