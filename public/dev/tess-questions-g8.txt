@@ -1,0 +1,161 @@
+# INTERVIEW 1
+kia ora tess, i'm really sorry to hear about martin, i know how hard this must be | T_ST_CONDOL
+how are you holding up today? | T_ST_DAY
+can i get you a cuppa or are you right for a drink? | T_ST_TEA_NO
+take your time, we're just here to look into what happened to martin | T_ST_WHY
+why do you think someone should have been with him? | T_F_WHY_THERE
+what was martin like to work for? | T_FR_MARTIN
+how did you two usually keep in touch? | T_TEXT_MARTIN
+when was his last text to you? | T_F_DAY_TEXT
+still pretty rough, isn't it? | T_ST_DAY_2
+what's your role at kale estate? | T_ST_JOB
+who else is on the team with you? | T_F_WORK_TEAM
+tell me about nadia | T_ABOUT_NADIA
+what about jordy, how's he going? | T_ABOUT_JORDY
+and owen? | T_ABOUT_OWEN
+who's priya? | T_ABOUT_PRIYA
+who is leigh? | T_ABOUT_LEIGH
+does hine live nearby? | T_ABOUT_HINE
+how did you find out martin had died? | T_FR_SAT
+were you rostered on saturday? | T_PF_SAT
+what are your normal days and hours? | T_PF_DAYS
+walk me through the barbecue on friday | T_FR_BBQ
+what was his speech about? | T_F_SPEECH
+how do you know the argument was about nine? | T_F_SHOUT_TIME
+how did martin take it? | T_F_SHOUT_REACT
+who helped you pack up at the end? | T_F_TIDY
+how do you know you left around ten past ten? | T_F_LEFT_HOW
+where was martin when you headed off? | T_F_LEFT_MARTIN
+did you pass anyone on the valley road? | T_F_LEFT_PASS
+tell me about your home life with callum | T_ST_ME
+what sort of dog is biscuit? | T_F_ME_DOG
+what did you do when you got home? | T_F_HOME_DID
+did you watch anything on tv? | T_F_HOME_WATCH
+reckon the warriors have a chance this weekend? | T_ST_OFF_1
+sorry, fair enough—are you happy to keep going? | T_ST_GOON
+thanks for your time today, tess | T_ST_THANKS
+# INTERVIEW 2
+what happened on friday? who's in charge now? | T_FR_FRIDAY T_PF_INCHARGE
+when did the bbq kick off? who was there? | T_PF_BBQ_START T_PF_WHO_BBQ
+how do i get a list of everyone? did you sign in? | T_PF_GUESTLIST T_PF_SIGNED_IN
+do staff sign out? what's the ferment room like? | T_PF_SIGNOUT T_PF_FERM_ABOUT
+did you go in there friday? do you have the panel code? | T_PF_FERM T_PF_PANEL
+what is the code for the gas panel? | T_PF_PANEL_ASK
+what do you reckon happened to him? | T_HOW_DIED
+who had a grudge against martin? | T_WHO_ISSUES
+were you sleeping with martin? | T_PF_AFFAIR
+did you fuck martin? | T_PF_AFFAIR
+when did you last see him? how was his mood? | T_PF_LASTSAW T_PF_MARTIN_MOOD
+what did you two talk about at the bbq? | T_F_LASTWORK_WHAT
+where did you park? what do you drive? | T_PF_PARK T_PF_CAR
+is your headlight out? | T_PF_LIGHT
+what's your email and new mobile number? | T_PF_CONTACT T_PF_NEWNUM
+yeah go on, write it down | T_PF_CONTACT_GIVE
+any money trouble yourself? | T_PF_OWN_MONEY
+who knew about the te awa sale? | T_PF_SALE_WHO
+what did you do after you left? | T_AFTER
+oh, that reminds me, how's the henderson wedding coming along? | T_F_WED_WHAT
+cut the waffle—what time did you leave? | T_L1
+!put GATE
+keypad log has your code at 23:41, explain | T_L2
+jordy's got his own code, don't give me that | T_L3
+!put HINE
+neighbour saw a one-eyed car at 23:44 | T_LIGHT_2
+!put PANEL
+fan was killed with the manager code | T_PANEL
+!put CALLUM
+callum says you got into bed at 00:45 freezing | T_DOG_1
+biscuit's fourteen and deaf, she never leaves the porch | T_DOG_2
+!put MONEY
+where did the deposits go? | T_MONEY_1
+!put MPHONE
+martin texted you about monday—you took the cash | T_MONEY_2
+how did you move it? | T_F_MONEY_HOW
+did you kill martin? | T_DENY
+how much do you earn on that salary? | T_ST_OFF_3
+where's the deposit book? | T_F_MONEY_BOOK
+!put TCAR
+it was in your spare wheel well | T_BOOK_1
+you expect me to believe you don't know how it got there? | T_BOOK_2
+# INTERVIEW 3
+you do not have to say anything unless you want to, but anything you do say may be recorded and given in evidence, and you can speak to a lawyer; do you understand? | T_CAUT_PROC
+do you want a lawyer before we go on? | T_CAUT_LAW
+okay, we've got your lawyer here—what's your age? | T_PF_AGE
+did you have a drink at the bbq? | T_NO
+were you working on saturday? | T_NO_2
+is there a gate code for staff? | T_YES
+are there cameras on the winery? | T_CAMS
+who's meant to fix the back camera? | T_F_CAMS_WHO
+how long has it been down? | T_F_CAMS_WHEN
+can I have a look at your phone? | T_PHONE_YES
+you are consenting to us looking through your phone, and you can withdraw that consent at any time—clear on that? | T_PHONE_CONSENT_OK
+please sign this consent form | T_PHONE_SIGN
+why is there nothing on this phone before saturday? | T_PHONE_RESET
+where did you lose the old one? | T_F_NEWPH_WHERE
+did you report it lost? | T_F_NEWPH_REPORT
+!put TPHONE
+phone records show the same IMEI all weekend | T_PHONE_IMEI
+can we check the SIM card too? | GAP
+could we take the phone away for forensic examination? | T_PHONE_TAKE_NO
+so you're withdrawing consent to keep it? | NOD
+right, no comment from here unless I put something to you | T_NC_1
+who has the manager code? | T_PF_PANEL_WHO
+!put GATE
+gate log shows your code at 23:41 | T_L2
+!put MPHONE
+martin's phone has your 23:38 call | T_L3
+what time did you ring him? | T_F_RANG_TIME
+where were you pulled over? | T_F_RANG_WHERE
+why didn't you tell callum you went back out? | T_F_RANG_CALLUM
+!put SERVO
+service station camera shows your car at 23:34 and 00:15 | T_LIGHT_2
+!put CALLUM
+callum says you came to bed at 00:45 | T_DOG_1
+why lie to callum about the dog? | T_F_RANG_DOGLIE
+!put TCAR
+deposit book in your boot | T_BOOK_1
+!put MONEY
+deposits went to ashby events | T_MONEY_2
+!put PM
+post-mortem shows grip bruises on his arms | T_PM_EARLY
+you went inside at 23:41, didn't you? | T_L4
+why didn't you call 111? | T_F_NOHELP
+# INTERVIEW 4
+how are you doing, tess? | T_ST_DAY
+where do you live again? | T_PF_HOME
+what car do you drive? | T_PF_CAR
+earlier you said you had a headlight out—which side? | T_PF_LIGHT
+lots of cars have that, right? | T_LIGHT_1
+when did you sign in on friday? | T_PF_SIGNED_IN
+do people usually sign out? | T_PF_SIGNOUT
+what time did the barbecue start? | T_PF_BBQ_START
+who was at the barbecue? | T_PF_WHO_BBQ
+how do we get a full list of who was there? | T_PF_GUESTLIST
+you mentioned nadia went off at nine—who else heard it? | T_F_SHOUT_WHO
+what was the argument about? | T_F_SHOUT_WHAT
+you said jordy slipped off early—how do you know he left? | T_F_JORDY_HOW
+when did you last see martin? | T_PF_LASTSAW
+how did he seem when you last spoke? | T_F_LASTWORK_HOW
+earlier you said you left about ten past ten—which road did you take? | T_F_LEFT_ROUTE
+what time did you get home? | T_F_HOME_TIME
+how do you know it was half ten? | T_F_HOME_HOW
+was callum awake when you got in? | T_F_HOME_CALLUM
+what's callum's job? | T_F_ME_CALLUM
+you said you didn't know your new mobile number—still no idea? | T_PF_NEWNUM
+what are your contact details again? | T_PF_CONTACT
+do you have the gas panel code? | T_PF_PANEL
+what is the panel code? | T_PF_PANEL_ASK
+who runs the estate now? | T_PF_INCHARGE
+have you got any money worries? | T_PF_OWN_MONEY
+who knew martin was selling to te awa? | T_PF_SALE_WHO
+did you go into the ferment room on friday? | T_PF_FERM
+!put GATE
+gate log has code 07 at 23:41 | T_L2
+!put MPHONE
+missed call at 23:38—you sat at the gate? | T_L3
+how long did you sit at the gate? | T_F_GATE_LONG
+could you see any lights from the gate? | T_F_GATE_SEE
+did you put your code in or go in? | T_F_GATE_IN
+!put PANEL
+alarm muted 23:50, fan off 23:51 | T_PANEL
+did you have an affair with martin? | T_PF_AFFAIR

@@ -87,7 +87,7 @@
   const lastAsk = q => { const parts = String(q).split(/(?<=[.!])\s+/).map(x => x.trim()).filter(Boolean); if (parts.length < 2 || !/\?\s*$/.test(q)) return q; const a = parts.filter(x => /\?\s*$/.test(x)); return a.length === 1 && a[0].length > 12 ? a[0] : q; };
   // full names ("Nadia Kerr") read as the first name, the way she'd talk about them
   const FULL = /\b(martin) kale\b|\b(nadia) kerr\b|\b(jordy) mason\b|\b(owen) lisle\b|\b(priya) nair\b|\b(hine) walker\b|\b(leigh) morgan\b|\b(callum) haddon\b/gi;
-  const LEADIN = /^\s*(before we (get|go|start|move) (in)?to [^,]*,|(just )?(quickly|briefly),|ok(ay)?,? so,?|so,|right,|now,|and so,?|(ok(ay)?,?\s*)?(fair enough,?\s*)?(let'?s get |let'?s go |anyway,?\s*)?back to (the case|friday|business)\s*[,—–:-]*)\s*/i;
+  const LEADIN = /^\s*((cut the (waffle|crap|bs|bull\w*)|cut to the chase|enough( of the)? (waffle|chat|small talk)|stop (waffling|stalling)|spare me( the \w+)?|never mind (that|all that)|forget (that|all that))\s*[,—–:.!-]*\s*|before we (get|go|start|move) (in)?to [^,]*,|(just )?(quickly|briefly),|ok(ay)?,? so,?|so,|right,|now,|and so,?|(ok(ay)?,?\s*)?(fair enough,?\s*)?(let'?s get |let'?s go |anyway,?\s*)?back to (the case|friday|business)\s*[,—–:-]*)\s*/i;
   function pickJSON(p, emb) {
     const q = unaddress(section(p, "NEW QUESTION FROM THE DETECTIVE", "YOUR JOB"), p), l = q.toLowerCase();
     const tagv = (section(p, "turn_classification:", "\n") || "").trim();
@@ -95,7 +95,7 @@
     const lastA = (section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^[A-Z]+: /.test(x) && !/^DETECTIVE: /.test(x)).pop() || "");
     // the offer of a drink is only answered near the start, and only once: a bare "yes" later is about something else
     // a short "yes please" or "no thanks" answers whatever she last offered (Steve, 23 Dec: "yes please" to her writing her number down got the tea line)
-    const offerTea = /get you a (tea|cuppa|coffee|drink)|cup of tea\?|tea or (anything|coffee)/i.test(lastA), offerNumber = /write my (number|email)/i.test(lastA);
+    const writeDown = /\bwrite (it|them|that|those|(it|them|that|those) down|down|your (details|number|email|contact)|me your)\b|\bjot (it|them) down\b/.test(l); const offerTea = /get you a (tea|cuppa|coffee|drink)|cup of tea\?|tea or (anything|coffee)/i.test(lastA), offerNumber = /write my (number|email)/i.test(lastA);
     const teaGone = section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^DETECTIVE: /.test(x)).length > 4 || /^\S+_TEA_(YES|NO) \(already played\)/m.test(p) || (!!lastA && !offerTea && !/\b(tea|coffee|cuppa|drink|water|milk|sugar|jug)\b/.test(l) && (offerNumber || /\?\s*$/.test(lastA) || section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^DETECTIVE: /.test(x)).length > 3));
     const clips = section(p, "CLIPS (id [when it plays]: line)", "HOW TO CHOOSE").split("\n").map(x => x.match(/^(\S+)( \(already played\))? \[(.*?)\]: (.*)$/)).filter(Boolean).map(m => ({ id: m[1], played: !!m[2], when: m[3], line: m[4] }));
     const qt = toks(q); if (put && !/^0/.test(put)) qt.push(...toks(put));
@@ -164,6 +164,7 @@
     const shortNo = /^\s*(no|nah|nope|i'?m (good|fine|right|ok(ay)?|sweet))\b[\w\s,'.!]{0,24}$/.test(l) && !/\?\s*$/.test(q);
     if (offerNumber && shortYes) id = (clips.find(c => /_PF_CONTACT_GIVE$/.test(c.id)) || {}).id || "NOD";
     else if (offerNumber && shortNo) id = "NOD";
+    else if (writeDown && !/^\S+_PF_CONTACT_GIVE \(already played\)/m.test(p)) id = (clips.find(c => /_PF_CONTACT_GIVE$/.test(c.id)) || {}).id || id;
     else if (teaGone && /^\s*(yes|yeah|yep|yup|ok(ay)?|right|sure|cool|mm+|uh[- ]?huh|go on|alright)\W*$/.test(l)) id = "NOD";
     if (/They were cautioned last turn/.test(p) && /understand|go on|carry on|continue|ok to|happy to/.test(l)) id = (clips.find(c => /CAUT_PROC/.test(c.id)) || {}).id || id;
     const pickU = re => (clips.find(c => re.test(c.id) && !c.played) || clips.find(c => re.test(c.id)) || {}).id;
@@ -198,8 +199,17 @@
   // a few lines only make sense if the question says so in words: a flat denial needs the question to be about
   // killing or hurting him, the tours answer needs tours. Without this a close-sounding question can pull them in.
   const GATE = {
+    T_F_RANG_TIME: /\b(time|when|o'?clock|what hour)\b/, T_F_RANG_WHY: /^(?!.*\b(111|911|999|000|ambulance|emergency|help|police)\b).*\b(why|how come|what for|reason)\b/,
+    T_F_RANG_WHERE: /\b(where|place|spot|pulled over|pull over|parked|stopped)\b/,
+    T_F_RANG_CALLUM: /\b(callum|husband|he|him|tell|told)\b/, T_F_RANG_DOGLIE: /\b(dog|biscuit|lie|lied|lying|story|let (her|the dog) out)\b/,
+    // round 8 (Gemini): words that only look like these lines
+    T_PF_PANEL_WHO: /\b(who|whose|anyone|anybody|else|which (people|staff))\b/, T_PF_FERM_ABOUT: /^(?!.*\b(go|goes|went|gone|been|were you|was you|did you|enter\w*|inside)\b)/,
+    T_F_ME_CALLUM: /\b(job|work|do for (a )?living|teach\w*|does (he|callum) do)\b/, T_FR_SAT: /\b(find out|found out|hear|heard|saturday|morning|news|told you|learn\w*)\b/,
+    T_PF_FRISTART: /^(?!.*\b(home|get back|got back|got in|get in)\b)/, T_F_JORDY_TIME: /\b(jordy|he|him)\b/, T_PHONE_YES: /\b(phone|mobile|cell|handset|device)\b/,
+    T_PF_CODE: /^(?!.*\b(how long|sit|sat|wait\w*)\b)/, T_F_SHOUT_TIME: /\b(time|when|nine|how do you know|o'?clock)\b/, T_F_SHOUT_REACT: /^(?!.*\b(after you left|you left|you do after)\b)/,
+    T_F_LEFT_MARTIN: /\b(martin|he|him|boss)\b/,
     T_WHO_ISSUES: /\b(who|anyone|anybody|someone|any ?one|enem\w*|grudge|martin and nadia|nadia and martin|between them|did they get on|get on with each other)\b/,
-    T_PF_CONTACT_GIVE: /^\b$/, T_PF_NEWNUM: /\bnew\b/, T_F_DAY_TEXT: /\b(text\w*|messag\w*|call\w*|rang|ring|phon\w*|hear from|heard from|contact\w*)\b/, T_PF_MARTIN_MOOD: /\b(seem\w*|mood|off|act\w*|strange|weird|upset|stress\w*|quiet|happy|alright|ok|okay|like|himself|normal|worried)\b/, T_PF_LASTSAW: /\b(saw|see|seen|last (time|saw|see))\b/, T_PF_CONTACT: /^(?!.*\bnew (mobile|cell|phone|number)\b)/, T_PF_PANEL: /^(?!.*\b(what('?s| is| was)|tell me|give me|read me)\b.*\bcode\b)/, T_PF_PANEL_ASK: /\b(what('?s| is| was)|tell me|give me|read me|say)\b.*\bcode\b/, T_PF_AFFAIR: /^(?!.*\bthe fuck\b).*\b(affair|sleep\w*|slept|sex\w*|fuck\w*|shag\w*|bang\w*|screw\w*|root\w*|bonk\w*|romantic\w*|seeing (each other|him)|together|relationship|involved|hook\w*|intimate|feelings|in love|love)\b/, T_PF_GUESTLIST: /\b(list|everyone|everybody|who (was|were)|people|guests?|names|present|there|attend\w*)\b/, T_ST_OTHERQ: /^\b$/, T_TEXT_MARTIN: /^(?!.*\b(who|sex\w*|affair|sleep\w*|romantic|seeing each other|together|intimate|sorry|condolences|when|last)\b)/, T_PF_AGE: /\b(how old|age|born|birthday|year)\b/, T_ST_JOB: /^(?!.*\b(after|left|did you do)\b)/, T_ST_TEA_YES: /^(?!\s*(no|nah|nope)\b)(?!.*\b(no need|no thanks|no thank you|not for me|without|i'?m (fine|good|right|sweet)))/, T_ST_TEA_NO: /\b(no|nah|nope|not|without|fine|good|right|sweet|ok(ay)?|pass)\b/,
+    T_PF_CONTACT_GIVE: /^\b$/, T_PF_NEWNUM: /\bnew\b/, T_F_DAY_TEXT: /\b(text\w*|messag\w*|call\w*|rang|ring|phon\w*|hear from|heard from|contact\w*)\b/, T_PF_MARTIN_MOOD: /\b(seem\w*|mood|off|act\w*|strange|weird|upset|stress\w*|quiet|happy|alright|ok|okay|like|himself|normal|worried)\b/, T_PF_LASTSAW: /\b(saw|see|seen|last (time|saw|see))\b/, T_PF_CONTACT: /^(?!.*\bnew (mobile|cell|phone|number)\b)/, T_PF_PANEL: /^(?!.*\b(what('?s| is| was)|tell me|give me|read me)\b.*\bcode\b)/, T_PF_PANEL_ASK: /\b(what('?s| is| was)|tell me|give me|read me|say)\b.*\bcode\b/, T_PF_AFFAIR: /^(?!.*\bthe fuck\b).*\b(affair|sleep\w*|slept|sex\w*|fuck\w*|shag\w*|bang\w*|screw\w*|root\w*|bonk\w*|romantic\w*|seeing (each other|him)|together|relationship|involved|hook\w*|intimate|feelings|in love|love)\b/, T_PF_GUESTLIST: /\b(list|everyone|everybody|who (was|were)|people|guests?|names|present|there|attend\w*)\b/, T_ST_OTHERQ: /^\b$/, T_TEXT_MARTIN: /^(?!.*\b(who|sex\w*|affair|sleep\w*|romantic|seeing each other|together|intimate|sorry|condolences|when|last|111|911|999|000|ambulance|emergency|help)\b)/, T_PF_AGE: /\b(how old|age|born|birthday|year)\b/, T_ST_JOB: /^(?!.*\b(after|left|did you do)\b)/, T_ST_TEA_YES: /^(?!\s*(no|nah|nope)\b)(?!.*\b(no need|no thanks|no thank you|not for me|without|i'?m (fine|good|right|sweet)))/, T_ST_TEA_NO: /\b(no|nah|nope|not|without|fine|good|right|sweet|ok(ay)?|pass)\b/,
     T_DENY: /^(?!.*\bwho\b).*\b(kill(ed)?|hurt|harm(ed)?|murder(ed)?|involved|responsible|did (it|this)|do (it|this)|to do with)\b/,
     T_PHONE_WITHDRAW: /(?!)/, // the game plays this itself
     T_ST_WHY: /^(?!\s*(who|what|where|when|which|why|how|did|do|does|was|were|is|are|could|would|can|will|have|has)\b)(?!.*\?\s*$)/,

@@ -2943,7 +2943,7 @@ async function ask(q) {
       // no snapping at a new question, no replaying a long answer
       const ban = [];
       if (id && family(id) === "told" && maxOverlap(q, P.hist.filter(h => h.t === "q").slice(0, -1).map(h => h.x)) < 0.6) ban.push(...D.clips[k].filter(l => family(l.id) === "told").map(l => l.id));
-      if (id && !family(id) && P.played.includes(id) && CLIP[k][id].line.length > 140 && !REPEAT_ASK.test(q)) ban.push(id);
+      if (id && !family(id) && P.played.includes(id) && P.hist.some(h => h.t === "a" && h.k === id) && CLIP[k][id].line.length > 140 && !REPEAT_ASK.test(q)) ban.push(id); // only once actually said: a line covered by a longer answer can still answer its own question
       // Jordy says "I did the plunge" once; after that the same claim is not made again in other words
       if (k === "jordy" && id && JCLAIM.test(id) && P.played.some(x => JCLAIM.test(x)) && !REPEAT_ASK.test(q)) ban.push(...D.clips.jordy.filter(l => JCLAIM.test(l.id)).map(l => l.id));
       if (ban.length && tag !== "CHALLENGE_NO_EVIDENCE") {
