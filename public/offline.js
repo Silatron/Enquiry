@@ -82,7 +82,11 @@
   // words a phone's speech-to-text often gets wrong for this case
   const MISHEARD = [[/\bnad(ir|ya|iya|ea)\b/gi, "nadia"], [/\bjord(ie|i|ey|ee)\b/gi, "jordy"], [/\bfermenter\b/gi, "ferment"], [/\bpre[ -]?ya\b/gi, "priya"], [/\bhinny|hene\b/gi, "hine"], [/\bcolumn\b/gi, "callum"], [/\bbarbie\b/gi, "barbecue"],
     // common typing slips (Steve, 23 Dec: "tell me abiout the ferment room")
-    [/\ba(bi|ob|bo|nb|vb)?out\b|\babuot\b|\babotu\b|\babut\b/gi, "about"], [/\bfer(m|n)e(n|m)t\b|\bferemnt\b|\bfermet\b/gi, "ferment"], [/\bmartn\b|\bmatrin\b|\bmarin\b/gi, "martin"], [/\btexted\b/gi, "texted"], [/\b(u)\b/gi, "you"], [/\bur\b/gi, "your"], [/\bwot\b/gi, "what"], [/\bwen\b/gi, "when"]];
+    [/\ba(bi|ob|bo|nb|vb)?out\b|\babuot\b|\babotu\b|\babut\b/gi, "about"], [/\bfer(m|n)e(n|m)t\b|\bferemnt\b|\bfermet\b/gi, "ferment"], [/\bmartn\b|\bmatrin\b|\bmarin\b/gi, "martin"], [/\btexted\b/gi, "texted"], [/\b(u)\b/gi, "you"], [/\bur\b/gi, "your"], [/\bwot\b/gi, "what"], [/\bwen\b/gi, "when"],
+    // US, UK and Australian words for the same things, and voice-to-text slips (Gemini round 9)
+    [/\bash(bie|bee|by's|bey)\b/gi, "ashby"], [/\bcal(lam|um|lem)\b/gi, "callum"], [/\bbiskit\b/gi, "biscuit"], [/\bcell ?phone\b|\bcell\b(?= (number|records|phone))/gi, "phone"],
+    [/\bparking lot\b|\bparking garage\b/gi, "car park"], [/\b(gas station|petrol station|service station)\b/gi, "servo"], [/\btrunk\b/gi, "boot"], [/\bhood\b(?= of (the|your) car)/gi, "bonnet"],
+    [/\blawyer(ed)? up\b|\bsolicitor\b/gi, "lawyer"], [/\bmiranda( rights| warning)?\b|\bpace caution\b/gi, "caution"], [/\b(911|999|000|triple zero|triple nine)\b/gi, "111"], [/\bautopsy\b/gi, "post-mortem"], [/\bcarrier\b(?= (records|log|says))/gi, "phone company"], [/\btelco\b/gi, "phone company"]];
   // a chatty run-up ("Fair enough, vintage sounds flat out. Who's at home?"): the question is the last sentence that asks one
   const lastAsk = q => { const parts = String(q).split(/(?<=[.!])\s+/).map(x => x.trim()).filter(Boolean); if (parts.length < 2 || !/\?\s*$/.test(q)) return q; const a = parts.filter(x => /\?\s*$/.test(x)); return a.length === 1 && a[0].length > 12 ? a[0] : q; };
   // full names ("Nadia Kerr") read as the first name, the way she'd talk about them
@@ -203,6 +207,7 @@
     T_F_RANG_WHERE: /\b(where|place|spot|pulled over|pull over|parked|stopped)\b/,
     T_F_RANG_CALLUM: /\b(callum|husband)\b/, T_F_RANG_DOGLIE: /\b(dog|biscuit|lie|lied|lying|story|let (her|the dog) out)\b/,
     // round 9 (Gemini)
+    T_PF_ORDER: /\b(first|before|after|order)\b/,
     T_PHONE_SIM: /\b(sim|iccid)\b/, T_F_DOG_TIME: /\b(dog|biscuit|let (her|the dog) out)\b/, T_F_ME_DOG: /\b(dog|biscuit|pet|pup\w*)\b/, T_PF_SIGNIN: /^(?!.*\bout\b)/,
     T_F_HOME_CALLUM: /\b(callum|husband|partner)\b/, T_ST_CONDOL: /\b(sorry|condolence\w*|loss|passing|passed)\b/, T_F_HOME_TIME: /\b(time|when|o'?clock|what hour|how long)\b/,
     T_F_LEFT_HOW: /\b(how do you know|how did you know|how'?d you know|how are you sure|sure|clock|dash)\b/,

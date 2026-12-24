@@ -4,6 +4,7 @@
    Written by hand. Add more wordings here when a test shows a question going to the wrong line. */
 window.ASKS = {
 tess: {
+  T_PF_ORDER: ["did nadia leave before or after jordy", "who left first nadia or jordy", "what order did people leave in", "who went first"],
   T_NOHELP_DENY: ["why didnt you call 111", "why didnt you ring 999 for an ambulance", "did you call 911 when you saw him go down", "why didnt you ring 000", "why didnt you get help"],
   T_DOG_WHY: ["why did you tell callum that story about the dog", "why did you say you let biscuit out", "why tell callum about the dog"],
   T_F_ARG_OUT: ["what time did you walk out of the ferment room", "what time did you leave the estate after"],
