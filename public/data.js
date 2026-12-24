@@ -156,6 +156,7 @@ window.CASE_DATA={"clips":{"tess":[
 {"id":"T_SIL_MONEY","mood":"broken","line":"(voice drops) I didn't think he'd actually bring Priya in on Monday.","when":"Silence extension after T_MONEY_2 (the game plays this itself)"},
 {"id":"T_CAUT_REACT","mood":"tense","line":"(straightens up) You're cautioning me? Seriously?","when":"Caution given"},
 {"id":"T_CAUT_PROC","mood":"guarded","line":"Fine. I understand. Ask what you want.","when":"Goes on after the caution"},
+{"id":"T_CAUT_EXPLAIN","mood":"guarded","line":"(flat) I don't have to say anything. Whatever I do say gets recorded and could be used in court. And I can talk to a lawyer first, in private. For free, you said.","when":"After the caution, the detective asks her to explain her rights back in her own words"},
 {"id":"T_CAUT_LAW","mood":"cold","line":"Then I want a lawyer before I say anything else.","when":"Asks for a lawyer"},
 {"id":"T_PRETEXT_1","mood":"confused","line":"You pulled me over for my licence. Why are we talking about Martin?","when":"Driving arrest pretext: First question about Martin"},
 {"id":"T_PRETEXT_2","mood":"sharp","line":"Hold on, you didn't caution me for that. I'm done talking.","when":"Driving arrest pretext: Pushed again with no caution for the death"},

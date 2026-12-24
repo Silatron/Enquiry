@@ -2735,6 +2735,7 @@ function needMet(k, id) {
     if (key === "shownAny" && !v.some(c => P.shown.includes(c))) return false;
     if (key === "notShown" && P.shown.includes(v)) return false;
     if (key === "played" && !P.played.includes(v)) return false;
+    if (key === "caut" && !P.cautionGiven) return false;
     if (Array.isArray(v) && P.lay[key] != null && (P.lay[key] < v[0] || P.lay[key] > v[1])) return false;
   }
   return true;
