@@ -2405,7 +2405,7 @@ $("ivConsent").onclick = () => { const k = cur; if (!k) return; const c = C.PEOP
     const r = el("div", "row"); const go = el("button", "btn", "Ask"); go.onclick = () => { const what = f.value.trim(); if (!what) return; closeSheet();
       ask("Would you be willing to let me " + what.replace(/^(to |let me |can i |could i )/i, "").replace(/[?.]+$/, "") + "? You don't have to agree, it's your choice, and you can change your mind at any time."); };
     const cl = el("button", "btn2", "Cancel"); cl.onclick = closeSheet; r.append(go, cl); box.append(r); f.focus(); }); };
-$("ivBreak").onclick = () => { const k = cur; if (!k) return; cancelSilence(false); stopVoice();
+$("ivBreak").onclick = () => { const k = cur; if (!k) return; cancelSilence(false); stopVoice(); takeBreak();
   sheet(box => { box.append(el("h2", null, "Take a break"));
     const r = el("div", "row"); const tr = el("button", "btn2", "Read the transcript"); tr.onclick = () => { closeSheet(); showTranscript(k); };
     const bd = el("button", "btn2", "Look over your board"); bd.onclick = () => { const items = boardItems(); box.replaceChildren(el("h2", null, "Your board"));
@@ -2449,7 +2449,6 @@ function renderIV() {
   $("marks").replaceChildren(); if (lastA) markRow(k, lastA.k, true);
   renderTopics(k);
   $("extraBtns").replaceChildren();
-  if (!P.over && !P.paused) { const b = el("button", "btn2", "Take a break"); b.disabled = busy; b.onclick = takeBreak; $("extraBtns").append(b); }
   if (k === "hine" && !P.clock && !P.over) { const b = el("button", "btn2", "Ask her to read the oven clock against your phone"); b.onclick = hineClock; b.disabled = busy; $("extraBtns").append(b); }
   if (P.over) sys(P.overMsg || "Interview over.");
   else if (P.paused) sys(P.pauseMsg || "Interview paused.");
@@ -2514,9 +2513,8 @@ function putPair(A, B) {
   save(); renderIV();
   $("you").textContent = "You put the " + A.n.toLowerCase() + " and the " + B.n.toLowerCase() + " side by side in front of " + C.PEOPLE[cur].short + ".";
 }
-function takeBreak() {
-  const P = S.P[cur]; if (busy || !P || P.over || P.paused) return; stopChain(); cancelSilence(false); stopVoice();
-  P.paused = true; P.pauseMsg = "Interview paused for a break. Tap Resume when you're ready to go on.";
+function takeBreak() { // a break is logged in the transcript; in the run-through, the colleague's Callum interview comes in during it
+  const P = S.P[cur]; if (!P || P.over) return;
   P.hist.push({ t: "s", x: "Break, " + fmt(now()) + "." });
   if (RUN && cur === "tess" && !S.logged.some(l => l.code === "CALLUM")) {
     S.logged.push({ id: "c_045", text: "Callum: woke about 00:45, Tess freezing, said she let Biscuit out", code: "CALLUM", time: "Sat 00:45", k: "callum", q: 0, taint: "" });
