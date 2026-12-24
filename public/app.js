@@ -674,7 +674,31 @@ function openPhone(id) {
     // faint prints and a swipe smudge, as you'd see on a dark screen: not obvious, and nothing labels it
     const prints = () => { const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", "0 0 120 220"); svg.setAttribute("class", "ph-prints");
       const add = (tag, at) => { const e = document.createElementNS(ns, tag); for (const k2 in at) e.setAttribute(k2, at[k2]); svg.append(e); return e; };
-      for (const [x, y, r] of [[30, 190, 9], [88, 178, 8], [62, 40, 7], [96, 120, 6]]) for (let i = 0; i < 4; i++) add("ellipse", { cx: x, cy: y, rx: r - i * 2, ry: r * 1.3 - i * 2.4, class: "fp" });
+      // latent prints: fine ridge lines (a whorl or a loop), warped by noise so the lines wander and break like real skin,
+      // faded out unevenly so each is only partly there, one dragged into a smear, and all brighter where the light catches the glass
+      const mk = (tag, at, parent) => { const e = document.createElementNS(ns, tag); for (const k2 in at) e.setAttribute(k2, at[k2]); (parent || svg).append(e); return e; };
+      const defs = mk("defs", {});
+      const sheen = mk("linearGradient", { id: "fpSheen", x1: "0", y1: "0", x2: "1", y2: "1" }, defs);
+      for (const [o, a] of [["0", ".35"], [".45", "1"], [".7", ".45"], ["1", ".25"]]) mk("stop", { offset: o, "stop-color": "#fff", "stop-opacity": a }, sheen);
+      const PR = [{ x: 30, y: 186, rot: -25, sc: 1, kind: "whorl", seed: 3, cut: [0.15, -0.2] }, { x: 86, y: 172, rot: 20, sc: 0.9, kind: "loop", seed: 8, cut: [-0.25, 0.1] },
+        { x: 60, y: 38, rot: 75, sc: 0.85, kind: "loop", seed: 13, cut: [0.3, 0.25], smear: 1 }, { x: 98, y: 118, rot: -60, sc: 0.75, kind: "whorl", seed: 21, cut: [-0.1, 0.3] }, { x: 40, y: 96, rot: 10, sc: 0.7, kind: "whorl", seed: 34, cut: [0.35, -0.3], smear: 1 }];
+      PR.forEach((f, i) => {
+        const flt = mk("filter", { id: "fpw" + i, x: "-30%", y: "-30%", width: "160%", height: "160%" }, defs);
+        mk("feTurbulence", { type: "fractalNoise", baseFrequency: "0.09", numOctaves: "2", seed: String(f.seed), result: "n" }, flt);
+        mk("feDisplacementMap", { in: "SourceGraphic", in2: "n", scale: "2.6", xChannelSelector: "R", yChannelSelector: "G", result: "d" }, flt);
+        mk("feGaussianBlur", { in: "d", stdDeviation: f.smear ? "1.6 0.25" : "0.22" }, flt);
+        const rg = mk("radialGradient", { id: "fpg" + i, cx: String(0.5 + f.cut[0]), cy: String(0.5 + f.cut[1]), r: "0.55" }, defs);
+        for (const [o, a] of [["0", "1"], [".55", ".75"], ["1", "0"]]) mk("stop", { offset: o, "stop-color": "#fff", "stop-opacity": a }, rg);
+        const mf = mk("filter", { id: "fpn" + i }, defs);
+        mk("feTurbulence", { type: "fractalNoise", baseFrequency: "0.35", numOctaves: "1", seed: String(f.seed + 5), result: "t" }, mf);
+        mk("feColorMatrix", { in: "t", type: "matrix", values: "0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -0.55", result: "ta" }, mf);
+        mk("feComposite", { in: "SourceGraphic", in2: "ta", operator: "in" }, mf);
+        const m = mk("mask", { id: "fpm" + i, maskContentUnits: "userSpaceOnUse" }, defs);
+        mk("ellipse", { cx: f.x, cy: f.y, rx: 11 * f.sc, ry: 14 * f.sc, fill: "url(#fpg" + i + ")", filter: "url(#fpn" + i + ")", transform: "rotate(" + f.rot + " " + f.x + " " + f.y + ")" }, m);
+        const g = mk("g", { class: "fp", mask: "url(#fpm" + i + ")", filter: "url(#fpw" + i + ")", transform: "translate(" + f.x + " " + f.y + ") rotate(" + f.rot + ") scale(" + f.sc + " " + (f.sc * (f.smear ? 0.8 : 1)) + ")" });
+        if (f.kind === "whorl") for (let k = 0; k < 13; k++) mk("ellipse", { cx: (k % 3) * 0.12, cy: 0, rx: 0.9 + k * 0.82, ry: 1.3 + k * 1.02 }, g);
+        else for (let k = 0; k < 13; k++) { const r = 0.8 + k * 0.82; mk("path", { d: "M" + (-r) + " 14 L" + (-r) + " 0 A" + r + " " + (r * 1.25) + " 0 0 1 " + r + " 0 L" + r + " 14" }, g); }
+      });
       const pt = n => [30 + ((n - 1) % 3) * 30, 110 + Math.floor((n - 1) / 3) * 30];
       // the pattern as a real greasy trace: wobbly, broken in places, heavier where the finger pressed, mixed in with other smears
       let seed = 7; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
@@ -684,6 +708,7 @@ function openPhone(id) {
           d += "M" + (x1 + (rnd() - 0.5) * 4).toFixed(1) + " " + (y1 + (rnd() - 0.5) * 4).toFixed(1) + " Q" + mx.toFixed(1) + " " + my.toFixed(1) + " " + (x2 + (rnd() - 0.5) * 4).toFixed(1) + " " + (y2 + (rnd() - 0.5) * 4).toFixed(1) + " "; }
         add("path", { d, class: "sm s" + pass }); }
       for (let i = 0; i < 9; i++) { const x = 10 + rnd() * 100, y = 20 + rnd() * 190; add("path", { d: "M" + x.toFixed(0) + " " + y.toFixed(0) + " q" + ((rnd() - 0.5) * 30).toFixed(0) + " " + ((rnd() - 0.5) * 20).toFixed(0) + " " + ((rnd() - 0.5) * 40).toFixed(0) + " " + ((rnd() - 0.5) * 10).toFixed(0), class: "wipe" }); }
+      add("rect", { x: 0, y: 0, width: 120, height: 220, class: "glare" });
       return svg; };
     const showSim = () => { tp.simAsked = 1; save(); scr.replaceChildren(); scr.className = "ph-screen ph-app-screen"; scr.style.backgroundImage = "";
       scr.append(top("SIM tray", home)); scr.append(el("p", "ph-sub", "She shrugs and pops the tray out with an earring.")); const c = el("div", "ph-simcard"); c.append(el("div", "ph-chip"), el("div", "ph-iccid", "89 64 01 0123 4567 8901 2")); scr.append(c);
