@@ -5,6 +5,8 @@ const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 /* Test link: ?try=tess opens a fresh practice game straight into that interview. It keeps its own save, so a real game is never touched. */
 const TRY = ((location.search || "").match(/[?&]try=([a-z]+)/) || [])[1] || window.ENQUIRY_TRY || "";
+/* ?try=tess&run=1 is the recorded run-through: the gate log and the service station camera are already on the board, and when you take a break your colleague's interview with Callum comes in. */
+const RUN = !!TRY && /[?&]run=1\b/.test(location.search || "");
 /* A fault log for testing on a phone: add &debug=1 to the address and a small log shows what the
    face players, her voice and the mic did, with a button to copy it. */
 const DEBUG = /[?&]debug=1/.test(location.search || "");
@@ -615,6 +617,7 @@ function docCard(code, opts = {}) {
   const body = el("div", /LOG|^KALE/.test(d.text) || code === "PANEL" || code === "GATE" ? "mono" : "doc", d.text);
   { const ev = ((window.PHOTO_FILES || {}).evidence || {}), vid = ev[code.toLowerCase() + "-video"], pic = ev[code.toLowerCase()];
     if (d !== C.DOCS.WCAMX && (vid || pic)) { const m = vid ? el("video") : el("img"); m.src = vid || pic; m.className = "evmedia"; m.style.cssText = "width:100%;border-radius:8px;margin:6px 0;background:#000"; if (vid) { m.controls = true; m.playsInline = true; m.preload = "metadata"; if (pic) m.poster = pic; } else m.alt = d.n + ", still"; body.prepend(m); } }
+  if (code === "TSMUDGE") { const g = evPicture(code); g.style.cssText = "width:160px;height:300px;margin:6px 0"; body.prepend(g); }
   if (!opts.open) { body.hidden = true; }
   const r = el("div", "row");
   const t = el("button", "btn2", opts.open ? "Hide" : "Read"); t.onclick = () => { body.hidden = !body.hidden; t.textContent = body.hidden ? "Read" : "Hide"; markSeen(code); };
@@ -665,32 +668,14 @@ function openPhone(id) {
       if (view === "front") { const body = el("div", "ph-body"); const glass = el("button", "ph-glassbtn" + (dark ? " dark" : "")); glass.type = "button"; glass.setAttribute("aria-label", dark ? "The phone's screen, dark" : "The phone's screen");
         if (dark) { glass.append(prints()); glass.onclick = () => { dark = false; examine("front"); }; }
         else { glass.append(el("span", "ph-glasstime", ph.time || ""), el("span", "ph-glassdate", "Saturday")); glass.onclick = home; }
-        body.append(el("span", "ph-speaker"), glass); stage.append(body); }
+        body.append(el("span", "ph-speaker"), glass); stage.append(body);
+        if (dark) { const r = el("div", "row"); const pb = el("button", "btn3", S.pinned.includes("TSMUDGE") ? "Photographed" : "Photograph it"); pb.disabled = S.pinned.includes("TSMUDGE"); pb.onclick = () => { pin("TSMUDGE"); pb.textContent = "Photographed"; pb.disabled = true; }; r.append(pb); scr.append(r); } }
       else if (view === "back") { const b = el("div", "ph-backplate"); b.append(el("div", "ph-cam"), el("div", "ph-label", "NV-7  A2219\nIMEI 35 209611 482713 4")); stage.append(b);
         const r = el("div", "row"); const pb = el("button", "btn3", S.pinned.includes("TBACK") ? "Photographed" : "Photograph it"); pb.disabled = S.pinned.includes("TBACK"); pb.onclick = () => { pin("TBACK"); pb.textContent = "Photographed"; pb.disabled = true; }; r.append(pb); scr.append(r); }
       else { const side = el("div", "ph-side"); side.append(el("span", "ph-vol up"), el("span", "ph-vol down"), el("span", "ph-tray"));
         const pw = el("button", "ph-power"); pw.type = "button"; pw.setAttribute("aria-label", "Button on the right edge"); pw.onclick = () => { dark = true; examine("front"); };
         side.append(pw); stage.append(side); } };
-    // faint prints and a swipe smudge, as you'd see on a dark screen: not obvious, and nothing labels it
-    const prints = () => { const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", "0 0 120 220"); svg.setAttribute("class", "ph-prints");
-      const add = (tag, at) => { const e = document.createElementNS(ns, tag); for (const k2 in at) e.setAttribute(k2, at[k2]); svg.append(e); return e; };
-      // latent prints, drawn once as a picture (see latentPrintPixels) and laid on the glass
-      const mk = (tag, at, parent) => { const e = document.createElementNS(ns, tag); for (const k2 in at) e.setAttribute(k2, at[k2]); (parent || svg).append(e); return e; };
-      const defs = mk("defs", {});
-      const sheen = mk("linearGradient", { id: "fpSheen", x1: "0", y1: "0", x2: "1", y2: "1" }, defs);
-      for (const [o, a] of [["0", ".35"], [".45", "1"], [".7", ".45"], ["1", ".25"]]) mk("stop", { offset: o, "stop-color": "#fff", "stop-opacity": a }, sheen);
-      const img = mk("image", { x: 0, y: 0, width: 120, height: 220, class: "fp", preserveAspectRatio: "none" }); const tex = latentPrintTexture(); if (tex) img.setAttribute("href", tex);
-      const pt = n => [30 + ((n - 1) % 3) * 30, 110 + Math.floor((n - 1) / 3) * 30];
-      // the pattern as a real greasy trace: wobbly, broken in places, heavier where the finger pressed, mixed in with other smears
-      let seed = 7; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
-      const pts = TESS_PATTERN.split("").map(n => pt(+n));
-      for (let pass = 0; pass < 3; pass++) { let d = ""; for (let i = 0; i < pts.length - 1; i++) { const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
-          if (rnd() < 0.25 && pass) continue; const mx = (x1 + x2) / 2 + (rnd() - 0.5) * 7, my = (y1 + y2) / 2 + (rnd() - 0.5) * 7;
-          d += "M" + (x1 + (rnd() - 0.5) * 4).toFixed(1) + " " + (y1 + (rnd() - 0.5) * 4).toFixed(1) + " Q" + mx.toFixed(1) + " " + my.toFixed(1) + " " + (x2 + (rnd() - 0.5) * 4).toFixed(1) + " " + (y2 + (rnd() - 0.5) * 4).toFixed(1) + " "; }
-        add("path", { d, class: "sm s" + pass }); }
-      for (let i = 0; i < 9; i++) { const x = 10 + rnd() * 100, y = 20 + rnd() * 190; add("path", { d: "M" + x.toFixed(0) + " " + y.toFixed(0) + " q" + ((rnd() - 0.5) * 30).toFixed(0) + " " + ((rnd() - 0.5) * 20).toFixed(0) + " " + ((rnd() - 0.5) * 40).toFixed(0) + " " + ((rnd() - 0.5) * 10).toFixed(0), class: "wipe" }); }
-      add("rect", { x: 0, y: 0, width: 120, height: 220, class: "glare" });
-      return svg; };
+    const prints = phonePrints;
     const showSim = () => { tp.simAsked = 1; save(); scr.replaceChildren(); scr.className = "ph-screen ph-app-screen"; scr.style.backgroundImage = "";
       scr.append(top("SIM tray", home)); scr.append(el("p", "ph-sub", "She shrugs and pops the tray out with an earring.")); const c = el("div", "ph-simcard"); c.append(el("div", "ph-chip"), el("div", "ph-iccid", "89 64 01 0123 4567 8901 2")); scr.append(c);
       const r = el("div", "row"); const pb = el("button", "btn3", S.pinned.includes("TSIM") ? "Photographed" : "Photograph it"); pb.disabled = S.pinned.includes("TSIM"); pb.onclick = () => { pin("TSIM"); pb.textContent = "Photographed"; pb.disabled = true; }; r.append(pb); scr.append(r); };
@@ -899,6 +884,26 @@ function latentPrintPixels(W, H) {
   return out;
 }
 let _printTex = null;
+// faint prints and a swipe smudge, as you'd see on a dark screen: not obvious, and nothing labels it
+function phonePrints() { const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", "0 0 120 220"); svg.setAttribute("class", "ph-prints");
+      const add = (tag, at) => { const e = document.createElementNS(ns, tag); for (const k2 in at) e.setAttribute(k2, at[k2]); svg.append(e); return e; };
+      // latent prints, drawn once as a picture (see latentPrintPixels) and laid on the glass
+      const mk = (tag, at, parent) => { const e = document.createElementNS(ns, tag); for (const k2 in at) e.setAttribute(k2, at[k2]); (parent || svg).append(e); return e; };
+      const defs = mk("defs", {});
+      const sheen = mk("linearGradient", { id: "fpSheen", x1: "0", y1: "0", x2: "1", y2: "1" }, defs);
+      for (const [o, a] of [["0", ".35"], [".45", "1"], [".7", ".45"], ["1", ".25"]]) mk("stop", { offset: o, "stop-color": "#fff", "stop-opacity": a }, sheen);
+      const img = mk("image", { x: 0, y: 0, width: 120, height: 220, class: "fp", preserveAspectRatio: "none" }); const tex = latentPrintTexture(); if (tex) img.setAttribute("href", tex);
+      const pt = n => [30 + ((n - 1) % 3) * 30, 110 + Math.floor((n - 1) / 3) * 30];
+      // the pattern as a real greasy trace: wobbly, broken in places, heavier where the finger pressed, mixed in with other smears
+      let seed = 7; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+      const pts = TESS_PATTERN.split("").map(n => pt(+n));
+      for (let pass = 0; pass < 3; pass++) { let d = ""; for (let i = 0; i < pts.length - 1; i++) { const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+          if (rnd() < 0.25 && pass) continue; const mx = (x1 + x2) / 2 + (rnd() - 0.5) * 7, my = (y1 + y2) / 2 + (rnd() - 0.5) * 7;
+          d += "M" + (x1 + (rnd() - 0.5) * 4).toFixed(1) + " " + (y1 + (rnd() - 0.5) * 4).toFixed(1) + " Q" + mx.toFixed(1) + " " + my.toFixed(1) + " " + (x2 + (rnd() - 0.5) * 4).toFixed(1) + " " + (y2 + (rnd() - 0.5) * 4).toFixed(1) + " "; }
+        add("path", { d, class: "sm s" + pass }); }
+      for (let i = 0; i < 9; i++) { const x = 10 + rnd() * 100, y = 20 + rnd() * 190; add("path", { d: "M" + x.toFixed(0) + " " + y.toFixed(0) + " q" + ((rnd() - 0.5) * 30).toFixed(0) + " " + ((rnd() - 0.5) * 20).toFixed(0) + " " + ((rnd() - 0.5) * 40).toFixed(0) + " " + ((rnd() - 0.5) * 10).toFixed(0), class: "wipe" }); }
+      add("rect", { x: 0, y: 0, width: 120, height: 220, class: "glare" });
+  return svg; }
 function latentPrintTexture() {
   if (_printTex !== null) return _printTex;
   _printTex = "";
@@ -2444,6 +2449,7 @@ function renderIV() {
   $("marks").replaceChildren(); if (lastA) markRow(k, lastA.k, true);
   renderTopics(k);
   $("extraBtns").replaceChildren();
+  if (!P.over && !P.paused) { const b = el("button", "btn2", "Take a break"); b.disabled = busy; b.onclick = takeBreak; $("extraBtns").append(b); }
   if (k === "hine" && !P.clock && !P.over) { const b = el("button", "btn2", "Ask her to read the oven clock against your phone"); b.onclick = hineClock; b.disabled = busy; $("extraBtns").append(b); }
   if (P.over) sys(P.overMsg || "Interview over.");
   else if (P.paused) sys(P.pauseMsg || "Interview paused.");
@@ -2480,17 +2486,43 @@ function renderTopics(k) {
   for (const [t, on] of notes) box.append(el("div", "tpt" + (on ? " done" : ""), (on ? "\u2713 " : "\u2022 ") + t + (on ? " (on the board)" : "")));
   if (!notes.length) box.append(el("p", "muted", "Answers you note appear here. Ask about one in more detail and it goes on the case board."));
 }
+// a picture of a piece of evidence, where one exists: the photo itself, or for the phone's screen the marks on the glass
+function evPicture(code) {
+  if (code === "TSMUDGE") { const g = el("div", "ph-glassbtn dark evglass"); g.append(phonePrints()); return g; }
+  const pic = ((window.PHOTO_FILES || {}).evidence || {})[code.toLowerCase()];
+  if (!pic) return null; const im = el("img", "evpic"); im.src = pic; im.alt = docOf(code).n; return im;
+}
+// putting a photo in front of someone shows it full size, so you see exactly what you've put
+function showEvidence(code) {
+  const pic = evPicture(code); if (!pic) return;
+  document.querySelectorAll(".evshow").forEach(x => x.remove());
+  const o = el("div", "evshow"); o.setAttribute("role", "dialog"); o.setAttribute("aria-label", docOf(code).n);
+  const f = el("figure"); f.append(pic, el("figcaption", null, docOf(code).n + " \u00b7 tap to close")); o.append(f);
+  const close = () => { o.remove(); document.removeEventListener("keydown", esc); }; const esc = e => { if (e.key === "Escape") close(); };
+  o.onclick = close; document.addEventListener("keydown", esc); document.body.append(o);
+}
 function putEvidence(it) {
   const P = S.P[cur]; unlockPhoneVoice(); cancelSilence(true);
   if (P.pending.length === 2 && P.warn3 !== it.code) { P.warn3 = it.code; sys("That would be three things at once. People tend to clam up when it all lands together. Tap it again to put it anyway."); return; }
   P.warn3 = ""; P.pending.push(it.code); P.hist.push({ t: "e", x: it.n + ". " + it.brief }); save(); renderIV();
   $("you").textContent = "You put the " + it.n.toLowerCase() + " in front of " + C.PEOPLE[cur].short + ".";
+  showEvidence(it.code);
 }
 function putPair(A, B) {
   const P = S.P[cur]; if (P.pending.length) return; unlockPhoneVoice(); cancelSilence(true);
   for (const it of [A, B]) { P.pending.push(it.code); P.hist.push({ t: "e", x: it.n + ". " + it.brief }); }
   save(); renderIV();
   $("you").textContent = "You put the " + A.n.toLowerCase() + " and the " + B.n.toLowerCase() + " side by side in front of " + C.PEOPLE[cur].short + ".";
+}
+function takeBreak() {
+  const P = S.P[cur]; if (busy || !P || P.over || P.paused) return; stopChain(); cancelSilence(false); stopVoice();
+  P.paused = true; P.pauseMsg = "Interview paused for a break. Tap Resume when you're ready to go on.";
+  P.hist.push({ t: "s", x: "Break, " + fmt(now()) + "." });
+  if (RUN && cur === "tess" && !S.logged.some(l => l.code === "CALLUM")) {
+    S.logged.push({ id: "c_045", text: "Callum: woke about 00:45, Tess freezing, said she let Biscuit out", code: "CALLUM", time: "Sat 00:45", k: "callum", q: 0, taint: "" });
+    toast("Your colleague has finished interviewing Callum Haddon. His account is on your board.");
+  }
+  save(); renderIV();
 }
 function hineClock() {
   const P = S.P.hine; if (busy || P.clock) return;
@@ -3074,7 +3106,7 @@ function fix(d) {
 function start(data) {
   S = fix(data || load());
   const tryK = TRY && C.PEOPLE[TRY] ? TRY : "";
-  if (tryK) { S = fresh(); S.me = { first: "Test", last: "Run", look: "a" }; S.pace = "quick"; openEnquiry(); S.known = S.known || []; if (!S.known.includes(tryK)) S.known.push(tryK); S.tab = "people"; save(); }
+  if (tryK) { S = fresh(); S.me = { first: "Test", last: "Run", look: "a" }; S.pace = "quick"; openEnquiry(); S.known = S.known || []; if (!S.known.includes(tryK)) S.known.push(tryK); S.tab = "people"; if (RUN) for (const c of ["GATE", "SERVO"]) if (!S.pinned.includes(c)) { S.pinned.push(c); markSeen(c); } save(); }
   $("bellBtn").onclick = openAlerts; $("menuBtn").onclick = openMenu;
   $("skip1").onclick = () => { if (S.pace === "real") return; skip(60); }; $("skipNext").onclick = () => { if (S.pace === "real") return; skipNext(); };
   tick(true); renderAll(); legalBtns();
