@@ -45,7 +45,19 @@
 }`;
 
   /* ---------- music: a slow, quiet minor pad with a soft low pulse, made in Web Audio ---------- */
-  let ac = null, master = null, timer = null;
+  let ac = null, master = null, timer = null, voice = null;
+  const NARRATION = "clips/opening/narration.mp3";
+  // the narration, when the recorded file is there; the music sits lower under it
+  function startNarration() {
+    try {
+      const a = new Audio(NARRATION); a.preload = "auto"; a.volume = 1;
+      a.onplaying = () => { if (ac && master) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0.055, t + 2); } };
+      a.onerror = () => {};
+      setTimeout(() => { const p = a.play(); if (p && p.catch) p.catch(() => {}); }, 2200);
+      voice = a;
+    } catch (e) { voice = null; }
+  }
+  function stopNarration() { if (voice) { try { voice.pause(); } catch (e) {} voice = null; } }
   function startMusic() {
     try {
       ac = new (window.AudioContext || window.webkitAudioContext)();
@@ -59,7 +71,7 @@
       lp.connect(master); lp.connect(verb); verb.connect(wet); wet.connect(master); master.connect(ac.destination);
       // faintly heard: fade in over 6 seconds to a low level
       master.gain.linearRampToValueAtTime(0.0001, ac.currentTime + 0.05);
-      master.gain.linearRampToValueAtTime(0.11, ac.currentTime + 6);
+      master.gain.linearRampToValueAtTime(0.09, ac.currentTime + 6);
       const hz = m => 440 * Math.pow(2, (m - 69) / 12);
       // A minor, F major, D minor, E (sus then major): unhurried, a little uneasy
       const CHORDS = [[45, 57, 60, 64], [41, 57, 60, 65], [38, 57, 62, 65], [40, 56, 59, 64]];
@@ -122,7 +134,7 @@
     root.append(start, stage, skip); document.body.append(root);
     let ended = false, endTimer = null;
     const finish = (fast) => {
-      if (ended) return; ended = true; clearTimeout(endTimer); stopMusic(fast ? 0.6 : 2.5);
+      if (ended) return; ended = true; clearTimeout(endTimer); stopMusic(fast ? 0.6 : 2.5); stopNarration();
       root.classList.add("out"); document.removeEventListener("keydown", onKey);
       setTimeout(() => { root.remove(); active = null; if (onDone) onDone(); }, fast ? 450 : 1500);
     };
@@ -130,7 +142,7 @@
     document.addEventListener("keydown", onKey);
     skip.onclick = () => finish(true);
     begin.onclick = () => {
-      startMusic();
+      startMusic(); startNarration();
       start.style.opacity = "0";
       setTimeout(() => { start.remove(); stage.classList.add("on"); const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; skip.textContent = reduce ? "Start the case" : "Skip"; if (!reduce) endTimer = setTimeout(() => finish(false), (CRAWL_SECONDS - 4) * 1000); }, 1200);
     };
