@@ -94,6 +94,8 @@ window.CASE_DATA={"clips":{"tess":[
 {"id":"T_BOOK_1","mood":"thrown","line":"I don't know how that got there.","when":"TCAR deposit book, first time"},
 {"id":"T_BOOK_2","mood":"cold","line":"No comment.","when":"Deposit book raised again"},
 {"id":"T_DOG_1","mood":"steady","line":"I let Biscuit out, she wandered off.","when":"CALLUM put"},
+{"id": "T_DOG_WHY", "mood": "guarded", "line": "(shrugs) Because that's what happened. She got out. It's not a story.", "when": "Asked why she told Callum she let the dog out, or why she said that about Biscuit, before her story about Friday night has changed", "added": 1},
+{"id": "T_NOHELP_DENY", "mood": "thrown", "line": "(stares at you) Ring who? I wasn't in there. I didn't know anything had happened.", "when": "Asked why she didn't call 111, 911, 999, 000, an ambulance or for help, before she has admitted going into the ferment room", "added": 1},
 {"id":"T_DOG_2","mood":"very quiet","line":"(silent for a long moment) She did that night.","when":"Detective points out Biscuit is old, deaf and never leaves the porch"},
 {"id":"T_LIGHT_1","mood":"dismissive","line":"Lots of cars have a headlight out.","when":"SERVO or HINE before layer 3"},
 {"id":"T_LIGHT_2","mood":"resigned","line":"(nods slowly) Yes. That was me.","when":"SERVO or HINE at layer 3 or later"},
