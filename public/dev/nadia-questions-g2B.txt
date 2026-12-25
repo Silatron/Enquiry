@@ -1,0 +1,108 @@
+# INTERVIEW 1
+Hello Nadia, I'm focusing on the people around Martin first. | N_GREET
+How did Tess actually get on with him in the weeks leading up to Friday? | N_BOOKS
+What made you notice the frost between them at the grill? | N_F_BOOKS_TESS
+And how do you and Tess get along when you're both under the pump? | N_ABOUT_TESS
+Where does Jordy fit into the crew—does he pull his weight? | N_ABOUT_JORDY
+How did you catch him cutting corners on the plunges? | N_F_JORDY_HOW
+What about Owen—did Martin have patience for him? | N_OWEN
+What sort of messes has he gotten into? | N_F_OWEN_CALLS
+Did he have any beef with Martin over work? | N_F_OWEN_WORK
+Who is Leigh to Martin, and how did she treat the staff? | N_ABOUT_LEIGH
+Who handles the estate's ledgers—does Priya keep Martin on a short leash? | N_ABOUT_PRIYA
+Does Hine across the road ever mention who's coming and going? | N_ABOUT_HINE
+What about Tess's husband, Callum—did he have any friction with Martin? | N_ABOUT_CALLUM
+Who was Grant Whitfield, and how did Martin handle him? | N_ABOUT_GRANT
+And Ben Arlo—you called him a friendly rival earlier. | N_ABOUT_BEN
+!put BARS
+Bar footage puts you with Ben at The Oak Room from 22:20 to 00:30. | N_L2
+Who was picking up the tab for those rounds? | N_F_OAK_PAY
+Why hold back on mentioning Ben until we brought him up? | N_L2_WHY
+Did anyone else in the estate circle know you were talking to Ben? | N_F_OAK_ARRANGE
+!put NPHONE
+Your records show a 22:22 text to an unidentified number—who was that? | N_F_NPHONE_SMS
+What about Wade Corrigan—did Martin ever clash with him? | N_ABOUT_WADE
+Did anyone in that whole group have a real reason to want Martin dead? | N_WHO_ISSUES
+!put BNADIA
+Ben's statement lines up with your hours at the bar, including the courtyard. | N_F_OAK_BEN
+If you had to pick one person who couldn't stomach the sale, who'd you name? | STOCK
+Thanks for walking me through the crew. | N_ST_THANKS
+# INTERVIEW 2
+Good afternoon, what is your good name for the record? | N_GREET
+Just now you're running the cellar on your own, is it? | N_PF_INCHARGE
+Kindly tell me about the bakkie—is it the white one parked outside? | N_PF_CAR
+You left the estate at nine-forty only, is it? | N_LEFT
+And you drove past the robot—sorry, the turnoff—straight home? | N_PF_HOME
+!put SERVO
+The forecourt camera has a white bakkie at 21:47—kindly confirm if that's yours. | N_SERVO_UTE
+!put MPHONE
+Martin's phone shows your 21:49 message and his reply, plus his 21:24 text calling off the sale. | N_NOSALE
+So you didn't know he'd backed out before you went to town? | STOCK
+!put NPHONE
+Your mobile pings say town from 22:11 with a gap till after midnight. | N_L2
+Kindly do the needful and explain that hour in the courtyard. | N_F_OAK_COURT
+Who else was sitting with you and Ben, is it? | N_F_OAK_WHO
+Did you tell Ben about the row at the barbecue? | N_F_OAK_WHAT
+Did you accept his offer just now, or are you still thinking? | N_F_OAK_DECIDE
+!put NHOME
+We found letters about selling your two percent share—kindly clarify. | N_NHOME_L2
+How much was that share worth on paper, is it? | N_F_SHARE_WORTH
+!put PANEL
+The gas panel log shows a mute at 23:50—kindly explain how your code fits. | N_PANEL_NAME
+Only you, Martin and Tess have the manager code, is it? | N_CODES
+Who pegs the door when the room is empty? | N_F_PEG_WHO
+Do you wear steel caps or gumboots on shift? | N_PF_BOOTS
+!put PRINT
+Forensics found a size seven gumboot print only—not your boots? | N_PRINT
+Thank you, we'll be in touch. | N_ST_THANKS
+# INTERVIEW 3
+Don't give me the grieving act, Nadia—you blew up at him in front of twenty people. | N_GREET_LAW
+You threatened to kill everything you built, and then you vanished. | N_KILL
+You think a quick text at nine-forty-nine wipes out a public fury? | N_F_TEXT
+You went back up the valley after the bar, didn't you? | N_ACCUSED
+Still sticking to that story after Martin's dead? | N_ACCUSED_2
+You knew the gas panel inside out and knew how to silence it. | N_PF_PANEL
+You wanted the sale dead so you could keep your leverage. | N_F_SHARE_SALE
+!put PANEL
+The panel log shows the alarm muted at 23:50 and the fan cut at 23:51. | N_PANEL_NAME
+!put PCODES
+Only three codes exist, and yours is one of them. | N_PCODES
+!put NPHONE
+Your phone jumped to town and went dark for nearly an hour. | N_NPHONE_L2
+!put BARS
+The bar cameras have you with Ben Arlo until half past midnight. | N_L2
+So you lied to my face about going straight to bed. | N_L2_WHY
+Who paid to keep you quiet at The Oak Room? | N_F_OAK_PAY
+Did Ben even know you were capable of this? | N_F_OAK_BEN
+!put PRINT
+A women's size seven gumboot print was left in the lees by tank six. | N_PRINT
+!put TABLET
+Martin's last tablet log was 23:05—right in your window. | N_TABLET
+!put GATE
+Your gate code isn't on the log after morning. | N_GATE_NONE
+!put NCAR
+Your ute came back clean because you scrubbed it. | N_NCAR
+!put NHOME
+Those agent letters prove you were already cashing out. | N_NHOME_L2
+You're still denying you had a hand in this? | N_DENY
+# INTERVIEW 4
+hey nadir so you said you went home after the barbecue but what about the oak rum | N_L2
+and bend arlo was with you there right how long did you stay | N_L2_TIMES
+so why did you hide the oak rum from us in the first place | N_L2_WHY
+what did you guys even talk about over drinks and did he offer the job | N_F_OAK_WHAT
+did you say yes to bend arlo or are you still deciding | N_F_OAK_DECIDE
+who else saw you in the oak rum and who paid for the round | N_F_OAK_PAY
+when you went out to the courtyard with co two on your mind how long was that | N_F_OAK_COURT
+was anyone else out there with you and did you check your phone | N_F_OAK_PHONE
+!put NPHONE
+so the tower logs have a gap between eleven sixteen and midnight fifteen why is that | N_NPHONE_L2
+who was that text at ten twenty two to | N_F_NPHONE_SMS
+and how did you get back to the fermenter after last drinks | N_ACCUSED_2
+did you use the tank sticks or the walkway when you checked six | N_PF_FERM
+!put PANEL
+the gas log says muted at twenty three fifty with a manager code so explain | N_PANEL_NAME
+!put NHOME
+we also found those letters about your share why were you shopping it around | N_NHOME_L2
+!put BARS
+the bar cameras show you leaving at half twelve so did you go straight home | N_F_OAK_HOME
+can bend arlo back all of that up if we call him in | N_F_OAK_BEN

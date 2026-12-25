@@ -115,20 +115,20 @@ tess: [
 ],
 nadia: [
   { id: "bbq", n: "The barbecue", pts: [
-    { id: "nf_salewhy", t: "She was against the sale", from: ["N_GREET", "N_GREET_LAW", "N_BBQ", "N_FR_BBQ", "N_F_SALE_WHO", "N_F_SALE_WHEN", "N_PF_SALE_WHO", "N_KILL"], q: [
+    { id: "nf_salewhy", t: "She was against the sale", from: ["N_GREET", "N_GREET_LAW", "N_BBQ", "N_FR_BBQ", "N_FR_FRIDAY", "N_F_SALE_WHO", "N_F_SALE_WHEN", "N_PF_SALE_WHO", "N_KILL"], q: [
       ["N_F_SALE_WHY", "tight", "why she was so against the sale", "Because a company like that buys the name, trucks the fruit to their own plant and turns this place into a tasting room with a gift shop. Nine years of work, gone in a spreadsheet."],
       ["N_F_SALE_JOB", "dry", "what would have happened to her job if it sold", "They'd have kept me on for a year to make it look good. After that, who knows."],
       ["N_F_SALE_KNEW", "tight", "when she first knew Martin meant to sell", "He told me privately a week before. I thought I'd talked him out of it. Then he stood up and announced it."] ] },
     { id: "nf_textwhere", t: "She texted Martin after she left", from: ["N_F_TEXT", "N_MPHONE_TEXT"], q: [
       ["N_F_TEXT_WHERE", "quiet", "where she was when she texted him", "In the ute, outside the cottage. I'd only just pulled up. I didn't want to go in still angry."] ] },
-    { id: "nf_sale", t: "Martin told everyone he was selling", from: ["N_GREET", "N_GREET_LAW", "N_BBQ"], q: [
+    { id: "nf_sale", t: "Martin told everyone he was selling", from: ["N_GREET", "N_GREET_LAW", "N_BBQ", "N_FR_FRIDAY"], q: [
       ["N_F_SALE_WHEN", "tight", "when Martin announced it", "During his speech, about half eight. He said it like it was good news."],
       ["N_F_SALE_WHO", "tight", "who he was selling to", "A bigger outfit. He didn't name them, but we all knew it was one of the big wine companies."] ] },
-    { id: "nf_shout", t: "She lost her temper in front of everyone", from: ["N_GREET", "N_GREET_LAW", "N_BBQ", "N_KILL", "N_KILL_2"], q: [
+    { id: "nf_shout", t: "She lost her temper in front of everyone", from: ["N_GREET", "N_GREET_LAW", "N_BBQ", "N_KILL", "N_KILL_2", "N_FR_FRIDAY"], q: [
       ["N_F_SHOUT_WHAT", "ashamed", "what she said exactly", "I said if he sold to a corporate he'd kill everything we built. (closes her eyes) Those words."],
       ["N_F_SHOUT_TIME", "dry", "how she knows what time it was", "Not long after the speech. Nine, maybe. I wasn't checking my watch while I was yelling."],
       ["N_F_SHOUT_REACT", "upset", "how Martin reacted", "He said \"Noted.\" That's what he always said when he was done arguing."] ] },
-    { id: "nf_left", t: "She left about twenty to ten", from: ["N_GREET", "N_GREET_LAW", "N_BBQ", "N_LEFT"], q: [
+    { id: "nf_left", t: "She left about twenty to ten", from: ["N_GREET", "N_GREET_LAW", "N_BBQ", "N_LEFT", "N_FR_FRIDAY", "N_FR_FRIDAY_L2"], q: [
       ["N_F_LEFT_HOW", "plain", "how she knows it was twenty to ten", "I looked at the clock in the ute when I got in. Nine-forty. I thought, I'll be home by ten."],
       ["N_F_LEFT_GATE", "plain", "whether she used her gate code", "The gate was open. They held it open for the barbecue."],
       ["N_F_LEFT_WHO", "plain", "who was still there when she left", "Martin, Tess, Jordy, a couple of the casuals. I didn't do a headcount."],
@@ -149,7 +149,7 @@ nadia: [
       ["N_F_OAK_ARRANGE", "plain", "how and when the meeting was arranged", "He texted me on Thursday. Friday after ten, The Oak Room. After the barbecue I nearly didn't go.", { main: [2, 2]}] ] },
     { id: "nf_phonewhy", t: "She won't hand over her phone", from: ["N_PHONE_L1"], q: [
       ["N_F_PHONE_WHY", "guarded", "why she won't hand over her phone, or what she doesn't want seen", "Because there's personal stuff on it that's got nothing to do with Martin. I'd like to keep it that way.", { main: [1, 1]}] ] },
-    { id: "nf_home", t: "She went home, had a glass of wine and went to bed", from: ["N_GREET", "N_GREET_LAW", "N_L1"], q: [
+    { id: "nf_home", t: "She went home, had a glass of wine and went to bed", from: ["N_GREET", "N_GREET_LAW", "N_L1", "N_FR_FRIDAY", "N_NEVER_BACK"], q: [
       ["N_F_HOME_TIME", "guarded", "what time she got home", "Just after ten.", { main: [1, 1] }],
       ["N_F_HOME_WHO", "guarded", "whether anyone was with her", "No. I live alone.", { main: [1, 1] }],
       ["N_F_HOME_BED", "guarded", "what time she went to bed", "Late. I don't know. I haven't been sleeping well.", { main: [1, 1] }] ] },

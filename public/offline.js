@@ -14,7 +14,7 @@
   function tag(q, putN) {
     const s = q.trim(), l = s.toLowerCase(), qs = (s.match(/\?/g) || []).length;
     if (putN && /\?|what|how|explain|tell/.test(l)) return "EVIDENCE_PUT";
-    if (/\b(liar|lying|bullshit|you did it|you did this|you killed|you murdered|murderer|murderess|killer|it was you|you'?re the one who|i know you|stop lying|don't lie|we know you|come off it)\b/.test(l)) return "CHALLENGE_NO_EVIDENCE";
+    if (/\b(liar|lying|bullshit|you did it|you did this|you killed|you murdered|murderer|murderess|killer|it was you|you'?re the one who|i know you(?!'?re (tired|knackered|exhausted|upset|busy|grieving|shattered)| (must be|have been|had) )|stop lying|don't lie|we know you|come off it)\b/.test(l)) return "CHALLENGE_NO_EVIDENCE";
     if (qs >= 2) return "MULTIPLE";
     if (/^(hi|hello|kia ora|morning|good (morning|afternoon|evening))\b|^(i'?m|my name is) (detective|det)\b|^thanks?\b|^thank you\b/.test(l) && qs === 0) return "OTHER";
     if (/^\s*(tell|describe|explain|walk me|talk me|take me|show me|run me)\b|^\s*how\b|what happened|anything (else|more)|is there (anything|something)|^\s*(can|could|may) i\b|would you mind/.test(l)) return "OPEN_TEDS";
@@ -91,7 +91,9 @@
     // US, UK and Australian words for the same things, and voice-to-text slips (Gemini round 9)
     [/\bash(bie|bee|by's|bey)\b/gi, "ashby"], [/\bcal(lam|um|lem)\b/gi, "callum"], [/\bbiskit\b/gi, "biscuit"], [/\bcell ?phone\b|\bcell\b(?= (number|records|phone))/gi, "phone"],
     [/\bparking lot\b|\bparking garage\b/gi, "car park"], [/\b(gas station|petrol station|service station)\b/gi, "servo"], [/\btrunk\b/gi, "boot"], [/\bhood\b(?= of (the|your) car)/gi, "bonnet"],
-    [/\blawyer(ed)? up\b|\bsolicitor\b/gi, "lawyer"], [/\bmiranda( rights| warning)?\b|\bpace caution\b/gi, "caution"], [/\b(911|999|000|triple zero|triple nine)\b/gi, "111"], [/\bautopsy\b/gi, "post-mortem"], [/\bcarrier\b(?= (records|log|says))/gi, "phone company"], [/\btelco\b/gi, "phone company"]];
+    [/\blawyer(ed)? up\b|\bsolicitor\b/gi, "lawyer"], [/\bmiranda( rights| warning)?\b|\bpace caution\b/gi, "caution"], [/\b(911|999|000|triple zero|triple nine)\b/gi, "111"], [/\bautopsy\b/gi, "post-mortem"], [/\bcarrier\b(?= (records|log|says))/gi, "phone company"], [/\btelco\b/gi, "phone company"],
+    // Irish, Scottish, Indian and South African wording, and more voice-to-text slips (Gemini Nadia round 2)
+    [/\boak (rum|rome|roam|groom|rooms)\b/gi, "oak room"], [/\bbend? (arlo|harlow|arlow|carlo)\b/gi, "ben arlo"], [/\bco ?two\b|\bc o (2|two)\b/gi, "co2"], [/\bgraft\b/gi, "work"], [/\bknackered\b/gi, "tired"], [/\bpolis\b/gi, "police"], [/\bbakkies?\b/gi, "ute"], [/\brobots?\b/gi, "traffic lights"], [/,?\s*is it\s*\?/gi, "?"], [/\bkindly do the needful and\s*/gi, ""], [/\bdo the needful\b/gi, "help"], [/\bkindly\b/gi, "please"], [/\byour good name\b/gi, "your name"], [/\byer man\b/gi, "he"], [/\bwhen you'?re (both )?under the pump\b/gi, "under pressure"], [/\bwhere does (\w+) fit (in|into)\b/gi, "how does $1 fit into"], [/\bgave (him|her) both barrels\b/gi, "had a go at $1"]];
   // a chatty run-up ("Fair enough, vintage sounds flat out. Who's at home?"): the question is the last sentence that asks one
   // "You said Jordy 'slipped off'. How do you know he'd gone?" (Gemini round 10): the quote says what "he" is, the frame around it says nothing
   const lastAsk = q => { const parts = String(q).split(/(?<=[.!]["'”’]?)\s+/).map(x => x.trim()).filter(Boolean); if (parts.length < 2 || !/\?\s*$/.test(q)) return q; const a = parts.filter(x => /\?\s*$/.test(x)); if (!(a.length === 1 && a[0].length > 12)) return q;
@@ -140,7 +142,7 @@
     { const A = (window.ASKS || {}), have = id => Object.values(A).some(x => x[id]);
       const extra = clips.filter(c => !have(c.id) && !stockRe.test(c.id)).map(c => [c.id, c.when.replace(/^Follow-up on [^:]*:\s*/, "")]);
       // with the meaning model: its closeness, nudged by the word match so exact wordings still count
-      const raw = section(p, "NEW QUESTION FROM THE DETECTIVE", "YOUR JOB"), ws = askScores(q, extra, askWho); if (raw.length > q.length + 15) { const wf = askScores(raw, extra, askWho); for (const k in wf) if (wf[k] > (ws[k] || 0)) ws[k] = wf[k]; } { /* a long, rambling question: its last clause is usually the real ask ("sorry to bother you, ..., how are you holding up?") */ const parts = q.split(/[,;:—–]|\.\s/).map(x => x.trim()).filter(x => x.split(/\s+/).length >= 3); if (q.split(/\s+/).length > 11 && parts.length > 1 && !/evidence_put_this_turn: [1-9]/.test(String(p))) { const wt = askScores(parts[parts.length - 1], extra, askWho); for (const k in wt) if (0.95 * wt[k] > (ws[k] || 0)) ws[k] = 0.95 * wt[k]; } } const sc = emb ? Object.fromEntries(Object.keys(emb).map(k => [k, emb[k] + 0.3 * (ws[k] || 0)])) : ws; let bi = null, bv = 0;
+      const raw = section(p, "NEW QUESTION FROM THE DETECTIVE", "YOUR JOB"), ws = askScores(q, extra, askWho); if (raw.length > q.length + 15) { const wf = askScores(raw, extra, askWho); for (const k in wf) if (wf[k] > (ws[k] || 0)) ws[k] = wf[k]; } { /* a long, rambling question: its last clause is usually the real ask ("sorry to bother you, ..., how are you holding up?") */ const parts = q.split(/[,;:—–]|\.\s/).map(x => x.trim()).filter(x => x.split(/\s+/).length >= 3); if (q.split(/\s+/).length > 11 && parts.length > 1 && !/evidence_put_this_turn: [1-9]/.test(String(p))) { const wt = askScores(parts[parts.length - 1], extra, askWho); for (const k in wt) if (0.95 * wt[k] > (ws[k] || 0)) ws[k] = 0.95 * wt[k]; } } { /* a bare follow-up ("why?", "who?", "the job?", "and then?") is about what she just said: lines that follow on from her last answer get a lift (Gemini Nadia round 2) */ const rawQ = section(p, "NEW QUESTION FROM THE DETECTIVE", "YOUR JOB").trim().replace(/^(um+|uh+|so|and|ok(ay)?|right)[, ]+/i, ""); if (rawQ.split(/\s+/).length <= 3 && lastA) { const nrm = x => String(x).toLowerCase().replace(/\([^)]*\)/g, "").replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim(); const la = nrm(lastA.replace(/^[A-Z]+: /, "")), lc = la && (clips.find(c => c.played && nrm(c.line) === la) || clips.find(c => c.played && la.length > 20 && nrm(c.line).startsWith(la.slice(0, 40)))); if (lc) { const C = window.CASE && window.CASE.PEOPLE && window.CASE.PEOPLE[askWho], aft = new Set(); for (const g of ((window.FOLLOW || {})[askWho] || [])) for (const pt of g.pts || []) if ((pt.from || []).includes(lc.id) || (pt.q || []).some(f => f[0] === lc.id)) for (const f of pt.q || []) aft.add(f[0]); ws[lc.id] = (ws[lc.id] || 0) - 0.3; const bw = toks(rawQ.toLowerCase()).filter(w => !/^(the|a|and|so|then|um|uh|ok|okay|right)$/.test(w)), wh = (rawQ.toLowerCase().match(/^(why|who|where|when|how|what)\b/) || [])[1]; for (const k of aft) { if (k === lc.id) continue; const c = clips.find(x => x.id === k); if (!c) continue; const w = c.when.replace(/^Follow-up on [^:]*:\s*/, "").toLowerCase(); const hit = (wh && (new RegExp("\\b" + wh + "\\b").test(w) || (wh === "when" && /what time/.test(w)) || (wh === "why" && /how come/.test(w)) || (wh === "who" && /\b(anyone|anybody|someone|whose)\b/.test(w)) || (/^how (much|many)\b/i.test(rawQ) && /\b(worth|paid|cost|price|money|much|many)\b/.test(w)))) || bw.some(t => t.length > 2 && !/^(why|who|where|when|how|what)$/.test(t) && new RegExp("\\b" + t).test(w)); ws[k] = (ws[k] || 0) + (hit ? 0.75 : 0.15); } } } } const sc = emb ? Object.fromEntries(Object.keys(emb).map(k => [k, emb[k] + 0.3 * (ws[k] || 0)])) : ws; let bi = null, bv = 0;
       // "Did Nadia do it?" asks her to point at someone else, the same as a leading question does
       // a line about someone answers a question about them ("what's Nadia like?"), not one that only names them
       const aboutQ = !/\b(when|what time|where|why|how come|what did|did (she|he|they|nadia|owen|jordy|priya|leigh|hine|callum) \w+|(nadia|owen|jordy|priya|leigh|hine|callum) (rang|called|said|told|left|went|did|was doing|had on)|(were|was) \w+ (actually |really )?(and \w+ )?(there|at|around|in)|is \w+ (there|around))\b/.test(l) || /\b(how well do you know|do you know (her|him|nadia|owen|jordy|priya|leigh|hine|callum)\b|what do you know about|tell (me|us) (a bit |more )?about)\b/.test(l);
@@ -213,27 +215,32 @@
   // the meaning model, when it has loaded: scores each line offered by closeness in meaning to the question
   const OUTSIDE = /\b(pin( number)?|passcode|what breed|how much (is|are|was|were) \w+ (offering|paying|worth)|offer(ing|ed)? to buy|insurance|life policy|beneficiar\w*|brix|oak room|takeaway)\b/;
   const OUTSIDE_N = /\b(pin( number)?|passcode|what breed|insurance|life policy|beneficiar\w*|takeaway)\b/; // Nadia knows the Oak Room, Ben and the sugar readings
-  const EMB_MIN = 0.52, EMB_STATEMENT = 0.6, EVID_ONLY = /^T_(DOG_1|L2|BOOK_1|PM)$/;
+  const EMB_MIN = 0.52, EMB_STATEMENT = 0.6, EVID_ONLY = /^(T_(DOG_1|L2|BOOK_1|PM)|N_(PCODES|GATE_NONE|SERVO_UTE|NCAR|TABLET|PRINT|NHOME_L1|NHOME_L2|MPHONE_TEXT))$/;
   // a few lines only make sense if the question says so in words: a flat denial needs the question to be about
   // killing or hurting him, the tours answer needs tours. Without this a close-sounding question can pull them in.
-  const GATE_STRICT = new Set(["N_NOSALE", "N_MPHONE_TEXT"]); // Martin's phone holds both: the question's words say which part is meant
+  const GATE_STRICT = new Set(["N_NOSALE", "N_MPHONE_TEXT", "N_NPHONE_L2"]); // Martin's phone holds both: the question's words say which part is meant
   const GATE = {
     // Nadia (25 Dec)
+    N_F_TEXT: /\b(a word|word with|text\w*|txt\w*|messag\w*|contact\w*|reach(ed)? out|call\w*|rang|ring|phon\w*|hear from|heard from|touch|speak|spoke|talk\w*|in touch|sms|wrote|write)\b/, N_F_OAK_WHO: /\b(who|anyone|anybody|saw|seen|see|witness\w*|place you)\b/,
+    // round 2 (Gemini): the 22:22 text is its own follow-up; a plain "did you ...?" isn't an accusation; going in isn't describing the room
+    N_NPHONE_L2: /^(?!.*\b(22:?22|10:?22|ten twenty[- ]?two|unidentified|unknown (number|line))\b)(?!.*\bwho\b.*\b(text|sms|messag)\w*)(?=.*\b(phone|tower|mast|pings?|pinged|records?|cell|mobile|handset|gap|dark|signal|town|jumped|logs?)\b)/,
+    N_ACCUSED: /^(?!\s*(what|when|where|how long|which)\b)(?!.*\b(didn'?t|did not) know\b)(?!\s*(did|do|have|were|was|are|can|could) you\b(?!.*\b(didn'?t you|kill\w*|murder\w*|hurt)\b))/, N_ACCUSED_2: /^(?!\s*(what|when|where|how long|which)\b)(?!\s*(did|do|have|were|was|are|can|could) you\b(?!.*\b(didn'?t you|kill\w*|murder\w*|hurt)\b))/,
+    N_PF_FERM_ABOUT: /^(?!.*\b(go|goes|went|gone|been|were you|was you|did you|enter\w*|inside|again)\b)/,
     N_PF_TESS_LAST: /\btess\b/, N_PF_GATE_SHUT: /\bgate\b/, N_PF_ALONE: /\b(with you|riding|passenger|on your own|alone|by yourself)\b/,
-    N_LEFT: /^(?!.*\b(bar|oak ?room|pub|courtyard|went back|go back|back to|came back)\b)/, N_TESS_MARTIN_0: /\b(between|getting on|get on|got on|fall(en)? out|fell out|relationship|going on|frosty)\b/,
+    N_LEFT: /^(?!.*\b(bar|oak ?room|pub|courtyard|went back|go back|back to|came back|who|text\w*|messag\w*|where (did|were|was)|take you|line of sight)\b)/, N_TESS_MARTIN_0: /\b(between|getting on|get on|got on|treat\w*|fall(en)? out|fell out|relationship|going on|frosty)\b/,
     N_OWEN: /\b(owen|nephew|he|him|his)\b/,
     N_F_OWEN_CALLS: /\b(owen|he|him|his|trouble|bad calls?|nephew|liability)\b/, N_F_PEG_WHO: /\b(peg\w*|door)\b/, N_ROOM: /\b(happened|think|theory|reckon|room|guess|idea)\b/,
     N_F_START_WAY: /\b(how did you get in|early|quarter to seven|6 ?4[58]|six forty|sign\w*|gate log|8 ?1[02]|eight|which way|first thing|before the gate)\b/,
     N_ST_DAY: /^(?!.*\b(courtyard|friday|night|bar|there|then|after|when|equity|codes?|phone|back|share)\b).*\b(how|holding up|ok|okay|alright|feeling|coping|going|doing)\b/,
-    N_ST_CONDOL: /\b(sorry|condolence\w*|loss|passing|passed)\b/, N_ST_GOON: /^(?!.*\b(how|what|where|who|why|news|friday|martin|tell|heard?)\b)/,
+    N_ST_CONDOL: /^(?!.*\bsorry,? (to (bother|trouble|interrupt|keep|disturb|drag)|the |i mean|i meant|my mistake|that'?s (all|it)))(?!.*\b(that'?s all|all i (had|have|need)|that'?s it for)\b)(?=.*\b(sorry|condolence\w*|loss|passing|passed)\b)/, N_ST_GOON: /^(?!.*\b(how|what|where|who|why|news|friday|martin|tell|heard?)\b)/,
     N_PF_BBQ_START: /\b(barbecue|bbq|start\w*|kick\w*|party|get there|got there|arrive\w*|begin|began)\b/,
     N_PF_FRISTART: /^(?!.*\bhome\b).*\b(start\w*|get in|got in|arrive\w*|morning|to work|sign\w*|clock\w*)\b/,
     N_PF_SIGNED_IN: /\b(sign\w*|clock\w*|swipe\w*|book)\b/, N_PF_SIGNIN: /\b(sign\w*|clock\w*|book|timesheet|log (your|their) hours|record (your|their) hours)\b/,
     N_PF_PANEL: /\b(panel|codes?|manager|fan|alarm|gas)\b/, N_PF_CODE: /^(?!.*\btop gate\b).*\b(gate|codes?|keypad|get in|swipe)\b/,
     N_PF_PARK: /\bwhere (did|do) you (usually |normally )?park\b|\bwhere was (your|the) (ute|car) parked\b|\bpark(ed)? (it|the ute|your ute)\b/,
-    N_PF_CAR: /\b(car|vehicle|ute|truck|wheels)\b|\bwhat (do|did) you drive\b/,
+    N_PF_CAR: /^(?!.*\b(to the bar|over to the bar|get a lift|got a lift|oak ?room|get there|got there)\b)(?=.*(\b(car|vehicle|ute|truck|wheels)\b|\bwhat (do|did) you drive\b))/,
     N_PF_ORDER: /\b(left (first|before|after)|who left|before (you|jordy|her)|after (you|jordy|her) left|first or|what order|in order|still there when you left)\b/,
-    N_F_LEFT_HOW: /\b(how do you know|how did you know|how are you sure|sure|clock|watch|time right|how d(o|id) you get the time)\b/, N_F_LEFT_WHO: /\b(who|anyone|still (there|going|standing))\b/,
+    N_F_LEFT_HOW: /\b(how do you know|how did you know|how are you sure|sure|clock|watch|time right|how d(o|id) you get the time|pin (it )?down|dash\w*)\b/, N_F_LEFT_WHO: /\b(who|anyone|still (there|going|standing))\b/,
     N_FR_JOB: /^(?!.*\b(offer\w*|alibi|rival|ben|arlo)\b).*\b(job|work|role|winemaker|vintage|day to day|what you do|duties|involve)\b/,
     N_ABOUT_BEN_L2: /^(?!.*\b(offer\w*|job|take|accept\w*|pitch\w*|table|confirm|back (you|that) up)\b)/, N_ABOUT_BEN: /^(?!.*\b(offer\w*|job|take|accept\w*|pitch\w*|table)\b)/,
     N_PANEL_M: /\b(martin|himself|he|him)\b/, N_F_FAN_ALARM: /^(?!.*\b(who|how long)\b)/, N_F_SALE_JOB: /\b(job|kept (you )?on|keep you|work|employ\w*|role|position)\b/,
@@ -242,7 +249,7 @@
     N_L2: /\boak ?room\b|\btower\b|\bphone records\b|\bin town\b|\bben\b|\barlo\b|\bbar\b|\bpub\b|\bcamera|\blie\b|\blied\b|\blying\b|\btruth\b|rule you out|eliminate|where were you really|actually were|with (a man|someone|ben)|\bcourtyard\b/,
     N_L2_WHY: /\b(lie|lied|lying|why|keep (it|that) (quiet|secret)|didn'?t you (say|tell|mention)|hid(e|ing)?|cover\w*)\b/,
     N_KILL: /\bkill\w*\b|\bthreat\w*\b|everything (we|you) built/, N_KILL_2: /\bkill\w*\b|\bthreat\w*\b|everything (we|you) built/,
-    N_PF_OWN_MONEY: /\b(money|cash|skint|hard up|debt|debts|bills|financ\w*|broke|owe|mortgage|struggl\w*)\b/, N_PF_SALE_WHO: /\b(sale|sell\w*|te awa|buyer|buying|bought)\b/,
+    N_PF_OWN_MONEY: /\b(money|cash|skint|hard up|debt|debts|bills|financ\w*|broke|owe|mortgage|struggl\w*)\b/, N_PF_SALE_WHO: /^(?=.*\b(who|whom|which|buyer|buying|bought|te awa|knew|know|told)\b).*\b(sale|sell\w*|te awa|buyer|buying|bought)\b/,
     N_PHONE_L1: /\b(phone|mobile|handset|cell|texts?)\b/, N_PHONE_L2: /\b(phone|mobile|handset|cell|texts?)\b/,
     N_ST_WHY: /^(?!\s*(who|what|where|when|which|why|how|did|do|does|was|were|is|are|could|would|can|will|have|has)\b)(?!.*\?\s*$)/,
     N_PF_CO2: /\b(co2|gas|carbon|dioxide|deadly|danger\w*|fumes?|breathe)\b/,
@@ -250,10 +257,10 @@
     N_ABOUT_WADE: /\b(wade|possum\w*|tuck|hunter|corrigan|spotlight\w*|rabbit\w*)\b/, N_ABOUT_GRANT: /\b(grant|te awa|buyer|whitfield)\b/,
     N_PF_INHERIT: /\b(inherit\w*|gets? (the|his|it)|his will|estate now|benefit\w*|owns? it now|left to)\b/,
     N_PF_SHARE: /\b(a share|your share|shares|stake|part[- ]?own\w*|own (any|a) (part|bit|piece)|equity|percent|piece of the)\b/,
-    N_NOSALE: /\b(not selling|wasn'?t selling|call(ed|ing)? (it |the sale |the deal )?off|changed his mind|pulled out|(said|say|saying) no|walked (it )?back|wasn'?t going to sell|no sale|off the table|buyer|te awa)\b/, N_MPHONE_TEXT: /^(?!.*\b(then what|and then|after that|what next)\b).*\b(text\w*|message\w*|nine forty|9 ?49|21 ?49|noted|sleep|you sent|last thing)\b/,
-    N_PANEL_NAME: /\b(code|codes|list|means|could have|your name|one of (only )?three)\b/,
+    N_NOSALE: /\b(not selling|wasn'?t selling|call(ed|ing)? (it |the sale |the deal )?off|changed his mind|pulled out|(said|say|saying) no|walked (it )?back|wasn'?t going to sell|no sale|off the table|buyer|te awa|back(ed)? out|backing out)\b/, N_MPHONE_TEXT: /^(?!.*\b(then what|and then|after that|what next|call(ed|ing)? (it |the sale |the deal )?off|te awa|not selling|backed out|pulled out|no sale)\b).*\b(text\w*|message\w*|nine forty|9 ?49|21 ?49|noted|sleep|you sent|last thing)\b/,
+    N_PANEL_NAME: /\b(code|codes|list|means|could have|your name (is |'?s )?on|one of (only )?three)\b/,
     N_PF_HOWDIED: /\b(how (he|martin) died|how did (he|martin) die|been told|cause of death|what (killed|happened to) (him|martin)|what do you know about (his|martin'?s) death)\b/,
-    N_PF_ALARM_HEAR: /\b(hear|heard|loud|siren)\b/, N_PF_CAMS: /^(?!.*\bcourtyard\b).*\b(camera\w*|cctv|footage|recorder|security)\b/,
+    N_PF_ALARM_HEAR: /\b(hear|heard|loud|siren)\b/, N_PF_CAMS: /^(?!.*\b(courtyard|bar|oak ?room|pub)\b).*\b(camera\w*|cctv|footage|recorder|security)\b/,
     N_PF_BOOTS: /\b(boots?|shoes?|gumboots?|wellies|wellingtons|size|footwear|rubber boots)\b/,
     N_PF_KIDS: /\b(kids?|children|child|partner|married|husband|wife|seeing anyone|boyfriend|girlfriend)\b/,
     N_PF_PANEL: /\b(you|your)\b/, N_PF_ORDER: /\b(first|before|after|order|still there)\b/,
