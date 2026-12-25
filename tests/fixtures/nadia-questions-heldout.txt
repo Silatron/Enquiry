@@ -1,0 +1,88 @@
+# Nadia held-out set 2, written 25 Dec after her lines were built and before any tuning on it.
+# INTERVIEW 1 (US detective, polite)
+good morning ms kerr, i'm detective hayes. how are you doing today | N_ST_DAY
+i'm sorry for your loss | N_ST_CONDOL
+so what exactly is your position here | N_ST_JOB
+how many years have you been at the winery | N_ST_JOB
+walk me through friday from the beginning | N_FR_FRIDAY N_FR_DAY
+what time did you clock in friday morning | N_PF_FRISTART N_PF_SIGNED_IN
+what kind of vehicle do you drive | N_PF_CAR
+where's your place relative to the winery | N_PF_HOME
+what time did the party start | N_PF_BBQ_START
+roughly how many folks were at the cookout | N_PF_WHO_BBQ
+tell me what happened between you and mr kale | N_BBQ N_FR_BBQ N_F_SHOUT_WHAT
+what did he say when you yelled at him | N_F_SHOUT_REACT
+who was the buyer | N_PF_SALE_WHO N_F_SALE_WHO N_ABOUT_GRANT
+why does a sale bother you so much | N_F_SALE_WHY
+what time did you take off | N_LEFT
+how do you know the time | N_F_LEFT_HOW
+did you reach out to him after you left | N_F_TEXT
+where were you when you sent that | N_F_TEXT_WHERE
+and after that | N_L1
+what time did you hit the sack | N_F_HOME_BED
+can anybody vouch for you being home | N_F_HOME_WHO
+# INTERVIEW 2 (UK detective, process)
+right, can we start with how you heard the news | N_FR_SAT
+who phoned you | N_F_SAT_WHO
+what did you do after his call | N_F_SAT_WHAT
+you rang tess, how did she take it | N_F_SAT_TESS
+is there CCTV on site | N_PF_CAMS
+when did the rear camera pack in | N_F_CAMS_WHEN
+whose job was it to get it repaired | N_F_CAMS_WHO
+can you get onto the estate other than through the main gate | N_LANE
+is that lane gate logged at all | N_F_LANE_LOG
+how long would it take from town that way | N_F_LANE_TIME
+did you use it on friday night | N_F_LANE_FRI
+explain the gas panel to me | N_FAN N_PF_PANEL
+who can silence the alarm | N_FAN N_CODES
+how long does the alarm stay off once it's muted | N_FAN
+why would anyone peg that door | N_PEG
+what footwear do you wear at work | N_PF_BOOTS
+do you own a pair of wellies | N_PF_BOOTS
+what's in tank six | N_PF_TANK6
+explain plunging to me | N_PF_PLUNGE
+# INTERVIEW 3 (Australian detective, people)
+what's tess like | N_ABOUT_TESS
+does she know her way round that panel | N_TOURS
+tell me about the young fella, jordy | N_ABOUT_JORDY N_JORDY
+how did you catch him skipping | N_F_JORDY_HOW
+and owen, what's his story | N_OWEN
+what sort of bad calls | N_F_OWEN_CALLS
+was he about on friday night | N_OWEN_WHERE
+who's leigh morgan | N_ABOUT_LEIGH
+who keeps the books | N_ABOUT_PRIYA
+the neighbour opposite, what's she like | N_ABOUT_HINE
+do you know a bloke called wade corrigan | N_ABOUT_WADE
+anyone have it in for martin | N_WHO_ISSUES
+have you got a stake in the business | N_PF_SHARE
+what would that be worth if it sold | N_F_SHARE_WORTH
+so the sale would've paid you, why fight it | N_F_SHARE_SALE
+are you short of cash | N_PF_OWN_MONEY
+who's in charge now he's gone | N_PF_INCHARGE
+who stands to inherit | N_PF_INHERIT
+mind if i have a look through your mobile | N_PHONE_L1
+what's on there you don't want me seeing | N_F_PHONE_WHY
+# INTERVIEW 4 (sharp, evidence)
+you hated him selling, didn't you | N_KILL N_F_SALE_WHY N_BBQ
+did you go back out there friday night | N_NEVER_BACK
+did you have anything to do with his death | N_DENY
+!put PANEL
+someone with a manager code muted the alarm at 23:50 and shut the fan off at 23:51 | N_PANEL_M N_PANEL_NAME
+so it's you, tess or martin | N_PANEL_NAME N_CODES
+!put TABLET
+martin's last tablet entry was 23:05 | N_TABLET
+!put SERVO
+is this your ute at 21:47 | N_SERVO_UTE
+!put NHOME
+we found letters to agents about selling your share when we searched your place | N_NHOME_L1
+!put BARS
+the oak room's cameras show you walking in at 22:20 with a man | N_L2
+why tell me you went home to bed | N_L2_WHY
+what time did you leave the bar | N_L2_TIMES N_F_OAK_HOME
+what were you and him discussing | N_F_OAK_WHAT
+when did he first sound you out about the job | N_F_OAK_WHEN
+you were out in the courtyard for nearly an hour, with no camera | N_F_OAK_COURT
+were you texting anyone out there | N_F_OAK_PHONE
+have you said yes to him | N_F_OAK_DECIDE
+i still think you went back to the winery | N_ACCUSED_2 N_NEVER_BACK
+can i see your phone now | N_PHONE_L2

@@ -8,6 +8,66 @@ _Tess Haddon, 36, events and cellar door manager at Kale Estate for four years. 
 
 ### Main lines
 
+**T_ST_DAY** (tired)  
+(turns the mug in her hands) Honestly? Not great. I keep picking up my phone like he's going to text. But I'm okay. Thanks for asking.  
+_When: Small talk: asked how she is, how she's holding up or how her day is going_
+
+**T_ST_DAY_2** (tired)  
+Still pretty wrecked, to be honest. But I want to help.  
+_When: Small talk: asked how she is again, after T_ST_DAY has played_
+
+**T_ST_JOB** (polite)  
+I'm the events and cellar door manager at Kale Estate. Weddings, tastings, the after-hours tours. Four years now.  
+_When: Small talk: asked what her job or role is (her title). For an open invitation to tell you about her job, T_FR_JOB is the answer._
+
+**T_ST_WORK** (warm)  
+I love it, mostly. It's a small team, everyone mucks in. Vintage is mad busy, but the weddings are the fun part.  
+_When: Small talk: asked what it's like working there, or whether she likes it._
+
+**T_ST_ME** (warm)  
+(small smile) Not much to tell. Me and Callum, and Biscuit, our old dog. She's fourteen and deaf as a post.  
+_When: Small talk: asked about herself, her home life or her family_
+
+**T_ST_WHY** (shaken)  
+Okay. Whatever you need. I just keep thinking someone should have been there.  
+_When: The detective says why they are there or what the interview is for, and asks nothing else_
+
+**T_ST_TEA_YES** (warm)  
+(gets up) Sure. Milk? I'll just put the jug on.  
+_When: Small talk: the detective says yes to a cup of tea or coffee_
+
+**T_ST_TEA_NO** (warm)  
+Okay. Sit wherever you like.  
+_When: Small talk: the detective says no thanks to a cup of tea, or just sits down_
+
+**T_ST_CONDOL** (quiet)  
+(nods, looks down) Thank you. It still doesn't feel real.  
+_When: Small talk: the detective says sorry for her loss or about Martin, with no question_
+
+**T_ST_OTHERQ** (quiet)  
+Sorry, what was the other thing you asked?  
+_When: Only after she answers one part of a two-part question and has nothing for the other part_
+
+**T_ST_GOON** (quiet)  
+(nods) Yeah. Sorry. Keep going.  
+_When: Small talk: the detective checks she's okay to keep going, or offers her a minute_
+
+**T_ST_THANKS** (polite)  
+That's okay. Ring me if you need anything else.  
+_When: The detective thanks her or says that's all for now_
+
+**T_ST_OFF_1** (tired)  
+(rubs her eyes) Sorry, I'm not really up for small talk today. Can we just talk about Martin?  
+_When: A question with nothing to do with the case or her life: sport, the weather, the news, the detective's own life_
+
+**T_ST_OFF_2** (guarded)  
+I don't think that's going to help you, is it? Ask me whatever you need about Friday.  
+_When: A question with nothing to do with the case or her life, asked again_
+
+**T_ST_OFF_3** (guarded)  
+I'd rather not get into that, if that's okay.  
+_When: A personal question that isn't the detective's business and has nothing to do with the case_
+
 **T_GREET** (shaken)  
 (sits, both hands round a mug) Hi. Sorry, I've barely slept. Can I get you a tea or anything?  
 _When: First line, no lawyer_
@@ -18,7 +78,7 @@ _When: First line, lawyer present_
 
 **T_BBQ** (warm)  
 (wraps her hands round the mug) It was a nice night, mostly. The whole team was there. Then about nine Nadia had a go at Martin in front of everyone: "You sell this place to a corporate and you'll kill everything we built." It went pretty quiet after that. Jordy slipped off early, I helped tidy up, and I left about ten past ten.  
-_When: Open question about the barbecue, any layer_
+_When: A quick or closed question about how the barbecue went (was it a good night, was there any trouble). For an open invitation to describe the barbecue, T_FR_BBQ is the answer._
 
 **T_AFTER** (evasive)  
 (looks away) Nothing, really. I drove home, Callum was heading to bed, I went to bed. (pause) Martin was in such a good mood earlier, you know. Before all that.  
@@ -26,7 +86,235 @@ _When: Open question about after she left, layers 1 and 2. Short answer and drif
 
 **T_MARTIN** (tearful)  
 (eyes fill) He was so good to work for. Four years. He trusted me with the whole events side.  
-_When: Open question about Martin or her job_
+_When: A quick or closed question about Martin as a boss (was he good to work for, how long did you work for him). For an open question about what Martin was like, T_FR_MARTIN is the answer._
+
+**T_FR_FRIDAY** (evasive)  
+Um. Okay. So Friday was the end-of-vintage barbecue, Martin does one every year for the team. I'd been at work all day, and from about four I was setting up, because I'd said I'd do the food. People started turning up about six. Nadia, Jordy, Martin obviously. It was nice, actually. Really nice, for a while. Martin did a little speech about half eight, thanking everyone, and he got a bit choked up, which isn't like him. And then, I think it was about nine, Nadia went off at him in front of everyone, about the sale. It went really quiet. He just said "noted" and went and got another beer. Nadia left not long after. Jordy slipped off before ten, he didn't even help with the chairs. So it was me tidying up mostly. Bins, chairs, the food into the chiller. Martin had gone up to the house by then. And I left about ten past ten, drove home, Callum was heading to bed, and I went to bed. (pause) That's... yeah. That's it, really.  
+_When: Her full first account: an open invitation to tell everything about Friday or Friday night, or take you through it from the start (tell me everything, talk me through Friday, what happened on Friday). Layer 1 only._
+
+**T_FR_BBQ** (warm)  
+It was a good night, mostly. Everyone was tired but happy, you know, vintage was nearly done. We had the tables out by the cellar door, Martin was on the grill, he wouldn't let anyone else near it. He did a speech, thanked everyone, said we were like family. (sighs) And then Nadia... about nine, she had a go at him about the sale. "You'll kill everything we built", something like that. Everyone just stood there. I didn't know where to look. After that it sort of fizzled out. Nadia went, Jordy went, I did the tidying up. Martin was quiet after that.  
+_When: Open question about the barbecue itself: tell me about the barbecue, what was it like, describe the evening there._
+
+**T_FR_MARTIN** (tearful)  
+(eyes fill) Martin was... he was a good boss. A really good one. He gave me this job when I'd never done hospitality, and he let me run events my way. He could be blunt, he didn't do small talk, but if a client gave me grief he'd back me every time. He loved the place. He'd walk the rows every morning with his coffee. This year was hard on him, though, with the sale talk and vintage on top. He'd been stressed. I keep thinking about that speech.  
+_When: Open question about Martin: tell me about Martin, what was he like, what was he like to work for._
+
+**T_FR_JOB** (warm)  
+So I run the events side and the cellar door. Weddings, functions, tastings. Bookings, deposits, all the client stuff. And the after-hours tours, which are my favourite, small groups through the ferment room with a glass in hand. I do the gas safety talk on those. It's a tiny team, really. Nadia makes the wine, Jordy's our cellar hand, Owen helps in the vineyard, Priya does the books from town. Everyone mucks in. Vintage is mad. And we've got the Henderson wedding in two weeks, so I'm flat out.  
+_When: Open question about her job or working at the estate: tell me about your job, what do you do there, what's it like working there._
+
+**T_FR_SAT** (tearful)  
+Nadia rang me, about half eight I think. I was still in bed. I didn't... I couldn't take it in. I made her say it twice. Then I just sat on the end of the bed. Callum made me a cup of tea. I've been sort of useless since, to be honest.  
+_When: How she found out Martin had died, or about Saturday morning: how did you hear, who told you, tell me about Saturday._
+
+**T_PF_SAT** (calm)  
+No, I had the weekend off. There wasn't an event on.  
+_When: Plain fact: whether she was working or rostered on Saturday or that weekend._
+
+**T_PF_DAYS** (calm)  
+Tuesday to Friday at the cellar door, ten till four. Plus any weekend with a wedding or a function on.  
+_When: Plain fact: what days or hours she works, her roster._
+
+**T_PF_HOME** (calm)  
+In Ashby, with Callum. It's about twenty-five minutes down the valley road.  
+_When: Plain fact: where she lives, or how far it is from the estate._
+
+**T_PF_CAR** (calm)  
+A little red hatchback. Nothing flash, but it gets me around.  
+_When: Plain fact: what car or vehicle she drives._
+
+**T_PF_CODE** (calm)  
+We've all got our own code for the gate. You punch it in at the keypad.  
+_When: Plain fact: whether she has a gate code, or how staff get in through the gate._
+
+**T_PF_SIGNIN** (calm)  
+There's a sign-in book in the office. We sign in when we get in.  
+_When: Plain fact: whether there is a sign-in book, or whether staff log their hours._
+
+**T_PF_FRISTART** (calm)  
+About quarter past nine. A normal day at the cellar door, then I set up for the barbecue.  
+_When: Plain fact: what time she started work or got in on Friday._
+
+**T_PF_PANEL** (calm)  
+Yes. I need it for the tours.  
+_When: Plain fact: whether she has a code for the gas panel in the ferment room._
+
+**T_PF_PANEL_WHO** (calm)  
+Me, Nadia and Martin. It's the manager code.  
+_When: Plain fact: who has the code for the gas panel, or who else has it. Not when the panel log is put to her._
+
+**T_DENY** (shaken)  
+(stares at you) No. God, no. I would never hurt Martin.  
+_When: Asked straight out whether she killed Martin, hurt him or had anything to do with his death_
+
+**T_PHONE_SIGN** (calm)  
+(reads it, then signs at the bottom) There.  
+_When: The detective asks her to sign a consent form to search her phone, after she has offered it_
+
+**T_PHONE_CONSENT_OK** (calm)  
+(nods) Yeah, I understand. That's fine.  
+_When: The detective tells her she is consenting to them looking through her phone and that she can withdraw that consent at any time, after she has offered it_
+
+**T_PHONE_WITHDRAW** (guarded)  
+(reaches across and takes the phone back) Actually... can I have that back? I need my phone.  
+_When: She takes her phone back once she is caught out over the reset (the game plays this itself)_
+
+**T_ABOUT_NADIA** (calm)  
+Nadia's the winemaker. She's been here nine years, longer than any of us. She's full on, but nobody knows the wine like her. We get on fine.  
+_When: Asked about Nadia herself: who she is, what she does, what she's like, how they get on_
+
+**T_ABOUT_OWEN** (guarded)  
+Owen's Martin's nephew. He does a few days a week out in the vines. Nice enough. Bit of a drifter.  
+_When: Asked about Owen himself: who he is, what he does, what he's like_
+
+**T_ABOUT_JORDY** (warm)  
+Jordy's our cellar hand. Twenty-two, works hard, bit quiet. He's a good kid.  
+_When: Asked about Jordy himself: who he is, what he does, what he's like_
+
+**T_ABOUT_PRIYA** (calm)  
+Priya's the accountant. She's not staff, she comes in every few weeks to do the books.  
+_When: Asked about Priya herself: who she is or what she does_
+
+**T_ABOUT_LEIGH** (warm)  
+Leigh's Martin's partner. She lives in the city and comes down most weekends. Lovely woman. God, she must be in bits.  
+_When: Asked about Leigh herself: who she is or what she's like_
+
+**T_ABOUT_HINE** (calm)  
+Hine? She lives across the road from the estate. Lovely old lady. I don't really know her, just to wave to.  
+_When: Asked about Hine herself: who she is or whether Tess knows her_
+
+**T_PF_WHO_BBQ** (calm)  
+Heaps of people. The core team, some of our clients, a bunch of the casuals. It was busy. Martin did his speech and everything.  
+_When: Plain fact: who was at the barbecue_
+
+**T_PF_OWN_MONEY** (guarded)  
+(a beat) Everyone's got bills. Mortgage, power, same as anyone.  
+_When: Asked about her own money: whether she is in debt, short of money or struggling financially_
+
+**T_PF_SALE_WHO** (calm)  
+After Friday night, everyone. Nadia made sure of that. Before that, I don't know. Martin kept it pretty quiet.  
+_When: Asked who knew Martin was thinking of selling the estate, or about the Te Awa sale_
+
+**T_PF_FERM_ABOUT** (calm)  
+It's where the wine ferments. Big steel tanks, and a walkway up top for the plunging. Nadia and Jordy are in there most days, and I take the tour groups through.  
+_When: Plain fact: asked to describe the ferment room, what it is or what is in it (not whether she went in)_
+
+**T_PF_FERM** (calm)  
+No. I was out at the tables and the cellar door all night.  
+_When: Asked whether she went into the ferment room on Friday, before she admits going back_
+
+**T_PF_SIGNED_IN** (calm)  
+Yeah, when I got in. About quarter past nine.  
+_When: Plain fact: whether she signed in on Friday, or what time she signed in_
+
+**T_PF_SIGNOUT** (calm)  
+Not really. Nobody bothers signing out. We just sign in when we get in.  
+_When: Plain fact: whether she signed out on Friday, or whether staff sign out_
+
+**T_PF_BBQ_START** (calm)  
+Half five, officially. I'd been setting up from about four.  
+_When: Plain fact: what time the barbecue started_
+
+**T_TEXT_MARTIN** (calm)  
+Text mostly, or I'd ring him. Most days, really. Bookings, rosters, that sort of thing. He was hopeless with email.  
+_When: Asked whether, how or how often she texted, rang or messaged Martin, or how she contacts him_
+
+**T_HOW_DIED** (quiet)  
+(shakes her head) Nadia said it was the gas. Some kind of accident in the ferment room. That's all I know.  
+_When: Asked how she thinks Martin died, or what she thinks happened to him_
+
+**T_WHO_ISSUES** (guarded)  
+(hesitates) Nobody, really. Him and Nadia had words about the sale. That's about it.  
+_When: Asked who had problems with Martin, who didn't get on with him, or whether he had enemies, before she trusts you_
+
+**T_PF_INCHARGE** (calm)  
+I don't know, honestly. Nadia runs the wine side. Nobody's said anything about the rest yet.  
+_When: Plain question: who is in charge now, or who runs the estate without Martin_
+
+**T_PF_LIGHT** (guarded)  
+(a small beat) The left one, yeah. It's been out a couple of weeks. I keep meaning to get it done.  
+_When: Plain question whether her car has a headlight out, before any camera footage or witness about the car has been put to her._
+
+**T_PF_LATE** (warm)  
+Most nights in vintage, yeah. He was usually the last one out.  
+_When: Plain fact: whether Martin usually worked late or was often there at night._
+
+**T_PF_KIDS** (warm)  
+No kids. Just Biscuit, and she's spoilt enough for three.  
+_When: Plain fact: whether she has children._
+
+**T_PF_DRINK** (calm)  
+A glass of wine early on, that's all. I was driving.  
+_When: Plain fact: whether or how much she drank at the barbecue._
+
+**T_PF_PARK** (calm)  
+Out the front by the cellar door, same as always.  
+_When: Plain fact: where she parked on Friday._
+
+**T_PF_AGE** (calm)  
+Thirty-six.  
+_When: Plain fact: how old she is._
+
+**T_PF_CONTACT_GIVE** (plain)  
+(writes on the back of a tasting card and slides it across) My email, and the cellar door. I don't know my new mobile number off by heart yet.  
+_When: The detective says yes to her offer to write her number down_
+
+**T_PF_GUESTLIST** (calm)  
+(thinks) Staff sign in at the office, so the book will have most of us. Guests, I don't know. It wasn't a ticketed thing, people just turned up.  
+_When: Plain fact: asked how to get a full list of who was at the barbecue_
+
+**T_PF_PANEL_ASK** (guarded)  
+(hesitates) I don't think I should give that to you. It's a work code.  
+_When: Asked what the gas panel or alarm code actually is_
+
+**T_PF_NEWNUM** (plain)  
+(shrugs) Honestly, I don't know it yet. It's all new, I haven't had to give it to anyone.  
+_When: Asked for her new mobile number_
+
+**T_PF_ORDER** (calm)  
+Nadia went first, not long after the row. Then Jordy slipped off, before ten.  
+_When: Asked who left the barbecue first, or whether Nadia left before or after Jordy_
+
+**T_PF_LASTSAW** (quiet)  
+When I was tidying up. He went up to the house a bit before ten, and I locked the cellar door and left not long after.  
+_When: Plain fact: when she last saw Martin_
+
+**T_PF_MARTIN_MOOD** (quiet)  
+(thinks) He was in great form to start with. Then Nadia had a go at him about the sale and he went quiet, kept to himself. I put it down to him being tired. I didn't think anything was really wrong.  
+_When: Plain fact: how Martin seemed on Friday night, or whether he seemed off_
+
+**T_PF_AFFAIR** (thrown)  
+(stares at you) No. God, no. He was my boss. I'm married.  
+_When: Plain fact: whether she and Martin were having an affair or a sexual or romantic relationship._
+
+**T_PF_CONTACT** (plain)  
+It's on the staff list. I can write my email and the work number down for you if you like.  
+_When: Plain fact: her phone number, email or contact details._
+
+**T_PHONE_SIM** (calm)  
+(shrugs) Go for it. I don't know the number off by heart, if that's what you're after.  
+_When: Asked if police can check, look at or take out her SIM card, or see the SIM number, while they have her phone_
+
+**T_PHONE_YES** (calm)  
+(hesitates, then slides her phone across the table) Sure. Have a look.  
+_When: Asked if they can look at, check or see her phone, or whether she'll let them download it (she hands it over)_
+
+**T_PHONE_RESET** (guarded)  
+(shrugs) It's a new phone. I lost my old one at the barbecue, so I set this one up Saturday morning.  
+_When: Asked why her phone has been reset or wiped, or why there's nothing on it before Saturday_
+
+**T_PHONE_TAKE_YES** (guarded)  
+(hesitates, then pushes it across) Fine. Take it. There's nothing on it anyway.  
+_When: Asked whether the police can take or keep her phone, or send it away to be examined, after she has let them look at it_
+
+**T_PHONE_TAKE_NO** (guarded)  
+(pulls it back across the table) I need my phone. Mum's ringing me tonight. Sorry.  
+_When: Asked whether the police can take or keep her phone, or send it away to be examined, after she has let them look at it_
+
+**T_PHONE_IMEI** (guarded)  
+(goes quiet, looks down at her hands) I've got nothing more to say about the phone.  
+_When: Shown the phone records (TPHONE) after saying it was a new phone: the records show the same handset, by its IMEI, on Friday night and Saturday. Also when pressed again on the new-phone story after that._
 
 **T_STEER_N** (confiding)  
 (lowers her voice) You heard what Nadia said to him.  
@@ -34,7 +322,7 @@ _When: Rapport 2 or more, asked who might have wanted to hurt Martin_
 
 **T_STEER_O** (confiding)  
 Owen's always short of money. Martin bailed him out before.  
-_When: Rapport 2 or more, asked about Owen or who else was around_
+_When: Rapport 2 or more, asked whether Owen was around that night, has money problems or is in trouble (a plain question about who Owen is gets T_ABOUT_OWEN)_
 
 **T_HELPS** (guarded)  
 (shrugs) I wouldn't be surprised.  
@@ -50,11 +338,11 @@ _When: GATE put at layer 1, moves to layer 2_
 
 **T_L3** (quiet)  
 (quietly) I just wanted to talk to him. I rang, he didn't answer, I sat at the gate for a bit and went home.  
-_When: Layer 2 breaks: Jordy's own code shown or said, MPHONE or TPHONE_
+_When: Layer 2 breaks: Jordy's own code shown or said, MPHONE, TPHONE or TLOC_
 
 **T_L4** (broken)  
 (long pause, then very quiet) All right. I went in. We argued, he slipped and hit his head. He was swearing at me when I left. He was fine.  
-_When: Layer 3 breaks: GATE in and out times, TCAR lees, or PRINT with THOME_
+_When: Layer 3 breaks: GATE in and out times, TCAR lees, TLOC location history, or PRINT with THOME_
 
 **T_L4_AGAIN** (broken)  
 He was fine when I left. He was swearing at me.  
@@ -99,6 +387,14 @@ _When: Deposit book raised again_
 **T_DOG_1** (steady)  
 I let Biscuit out, she wandered off.  
 _When: CALLUM put_
+
+**T_DOG_WHY** (guarded)  
+(shrugs) Because that's what happened. She got out. It's not a story.  
+_When: Asked why she told Callum she let the dog out, or why she said that about Biscuit, before her story about Friday night has changed_
+
+**T_NOHELP_DENY** (thrown)  
+(stares at you) Ring who? I wasn't in there. I didn't know anything had happened.  
+_When: Asked why she didn't call 111, 911, 999, 000, an ambulance or for help, before she has admitted going into the ferment room_
 
 **T_DOG_2** (very quiet)  
 (silent for a long moment) She did that night.  
@@ -204,6 +500,118 @@ _When: Stock: unclear question_
 I'm not sure what you're asking.  
 _When: Same_
 
+**T_SIL_MARTIN** (tearful)  
+(wipes her eyes) Sorry. He gave me this job when I'd never worked in hospitality. I owe him a lot.  
+_When: Silence extension (the game plays this itself)_
+
+**T_SIL_BBQ** (warm)  
+It was the first time all year everyone was in the one place. Martin even did a little speech.  
+_When: Silence extension (the game plays this itself)_
+
+**T_SIL_L1** (tired)  
+I was shattered, honestly. It had been a long week with the Henderson wedding.  
+_When: Silence extension (the game plays this itself)_
+
+**T_SIL_CAMS** (guarded)  
+I think someone was meant to ring the installer about it. I can't remember who.  
+_When: Silence extension (the game plays this itself)_
+
+**T_SIL_REL** (tearful)  
+That's what makes this so awful. He was like family, really.  
+_When: Silence extension (the game plays this itself)_
+
+**T_SIL_DAY** (tired)  
+Callum's been great. He keeps making me cups of tea I don't drink.  
+_When: Silence extension (the game plays this itself)_
+
+**T_SIL_WORK** (warm)  
+Martin let me run the events my way. Not many owners would.  
+_When: Silence extension (the game plays this itself)_
+
+**T_SIL_JOB** (warm)  
+The tours are my favourite bit. Small groups, after hours, a glass in hand.  
+_When: Silence extension (the game plays this itself)_
+
+**T_SIL_LEFTM** (guarded)  
+The lights were on up at the house. That's the last I saw of him.  
+_When: Silence extension (the game plays this itself)_
+
+**T_SIL_HOME** (tired)  
+I just wanted my bed, to be honest.  
+_When: Silence extension (the game plays this itself)_
+
+**T_SIL_DOG** (quiet)  
+(quietly) She's getting on a bit now.  
+_When: Silence extension (the game plays this itself)_
+
+**T_SIL_SHOUT** (calm)  
+Nadia was really upset, though. I've never heard her like that.  
+_When: Silence extension (the game plays this itself)_
+
+**T_SIL_TIDY** (warm)  
+Martin kept saying leave it, he'd do the rest in the morning. Typical Martin.  
+_When: Silence extension (the game plays this itself)_
+
+**T_RAM_1** (quiet)  
+(stares at the mug) Sorry. It still doesn't feel real. I keep expecting him to walk into the cellar door with a box of something.  
+_When: Ramble while the detective holds a silence (the game plays this itself)_
+
+**T_RAM_2** (tired)  
+Vintage is meant to be the good bit of the year, you know? Everyone tired but happy.  
+_When: Ramble while the detective holds a silence (the game plays this itself)_
+
+**T_RAM_3** (tired)  
+Callum says I should take a few days off. I wouldn't know what to do with myself.  
+_When: Ramble while the detective holds a silence (the game plays this itself)_
+
+**T_RAM_4** (quiet)  
+(rubs her eyes) Sorry. I'm all over the place today.  
+_When: Ramble while the detective holds a silence (the game plays this itself)_
+
+**T_RAM_5** (quiet)  
+His mug's still sitting next to the coffee machine at work. Nobody wants to move it.  
+_When: Ramble while the detective holds a silence (the game plays this itself)_
+
+**T_RAM_6** (guarded)  
+(quietly) I just keep going over Friday in my head.  
+_When: Ramble while the detective holds a silence (the game plays this itself)_
+
+**T_TAN_WED** (chatty)  
+(brightens a little) Oh, that reminds me, the Henderson wedding's in two weeks and I still haven't rung the caterer. Two hundred guests, and the marquee people keep changing the... sorry. It's all just piling up.  
+_When: Tangent: drifts off when asked about after she left (the game plays this itself)_
+
+**T_TAN_BACK_1** (flustered)  
+Sorry. Sorry, I do that when I'm nervous. What were you asking?  
+_When: Back on topic after the detective cuts in (the game plays this itself)_
+
+**T_TAN_BACK_2** (flustered)  
+Anyway. Sorry. What was the question?  
+_When: Back on topic when nobody cut in (the game plays this itself)_
+
+**T_UM_1** (thinking)  
+(breathes out) Um.  
+_When: Filler while she thinks (the game plays this itself)_
+
+**T_UM_2** (thinking)  
+Sorry, um.  
+_When: Filler while she thinks (the game plays this itself)_
+
+**T_UM_3** (thinking)  
+(thinks) Right.  
+_When: Filler while she thinks (the game plays this itself)_
+
+**T_UM_4** (thinking)  
+Let me think.  
+_When: Filler while she thinks (the game plays this itself)_
+
+**T_IDLE_1** (calm)  
+(listens, waiting for your next question)  
+_When: Idle after a line, calm: about 15 seconds of small natural movement, no speech (the game plays this itself)_
+
+**T_IDLE_2** (guarded)  
+(waits, a little uneasy)  
+_When: Idle after a line, once she's nervous: about 15 seconds, no speech (the game plays this itself)_
+
 **T_SIL_AFTER** (uneasy)  
 (looks down at her mug) I just hated seeing him so stressed about Monday.  
 _When: Silence extension after T_AFTER (the game plays this itself)_
@@ -223,6 +631,10 @@ _When: Caution given_
 **T_CAUT_PROC** (guarded)  
 Fine. I understand. Ask what you want.  
 _When: Goes on after the caution_
+
+**T_CAUT_EXPLAIN** (guarded)  
+(flat) I don't have to say anything. Whatever I do say gets recorded and could be used in court. And I can talk to a lawyer first, in private. For free, you said.  
+_When: After the caution, the detective asks her to explain her rights back in her own words_
 
 **T_CAUT_LAW** (cold)  
 Then I want a lawyer before I say anything else.  
@@ -291,6 +703,19 @@ Everyone who was still there. We were all round the tables.
 **T_F_SHOUT_REACT** (warm), answers how Martin reacted  
 He just said "Noted," and went and got another beer. That was Martin.
 
+**T_F_SHOUT_WHAT** (calm), answers what Nadia was angry about or what the argument was about  
+The sale. Martin's been talking to Te Awa about buying the place. Nadia's put nine years into those vines.
+
+Statement: "Martin was in good spirits until Nadia's outburst"
+
+**T_F_AFTER_MOOD** (warm), answers why she said Martin was in a good mood, or what changed his mood  
+Before Nadia went off at him he was in great form. After that he went quiet. Kept to himself.
+
+Statement: "Martin gave a speech at the barbecue"
+
+**T_F_SPEECH** (warm), answers what Martin's speech was about  
+Thanking everyone for vintage. He got a bit choked up, actually. Said we were like family.
+
 Statement: "Jordy slipped off early"
 
 **T_F_JORDY_TIME** (calm), answers when Jordy left  
@@ -340,6 +765,9 @@ I don't know. Late-ish. I wasn't watching the clock.
 **T_F_BED_LATER** (quiet), answers what time she went to bed, once she has admitted going back  
 About quarter to one.
 
+**T_F_HOME_CALLUM** (calm), answers what Callum was doing when she got home or whether they talked  
+He was brushing his teeth. We said goodnight, that was about it.
+
 Statement: "She let Biscuit out and Biscuit wandered off"
 
 **T_F_DOG_TIME** (evasive), answers when she let the dog out  
@@ -355,6 +783,9 @@ Statement: "Four years working for Martin, running events"
 **T_F_JOB_WHAT** (warm), answers what her job involves  
 Weddings, functions, the cellar door, bookings and deposits. The after-hours tours too.
 
+**T_F_JOB_REL** (warm), answers how she got on with Martin or what their relationship was like  
+Really well. He was more a mate than a boss most days. He always backed me with the clients.
+
 **T_F_JOB_TOURS** (calm), answers the after-hours tours  
 Small groups after hours. I take them through the ferment room and do the gas safety talk. CO2 and all that.
 
@@ -363,6 +794,77 @@ At the barbecue. Just work stuff.
 
 **T_F_JOB_MOOD** (calm), answers how Martin had been lately  
 Stressed about the sale, I suppose. Vintage is always mad.
+
+Statement: "Says she and Martin only talked work at the barbecue"
+
+**T_F_LASTWORK_WHAT** (guarded), answers what the work stuff was, or what they talked about at the barbecue  
+(shrugs) The Henderson wedding, mostly. Numbers for the marquee. Nothing exciting.
+
+**T_F_LASTWORK_HOW** (guarded), answers how Martin seemed when they talked, or whether anything was wrong between them  
+Tired. A bit short with me, maybe. It was a long night for everyone.
+
+Statement: "A small team where everyone mucks in"
+
+**T_F_WORK_TEAM** (warm), answers who else works there or who is on the team  
+Nadia's the winemaker, Jordy's our cellar hand, Owen helps in the vineyard. Priya does the books from town.
+
+#### Tess herself
+
+Statement: "Lives with her husband Callum and old dog Biscuit"
+
+**T_F_ME_CALLUM** (warm), answers who Callum is or what he does  
+My husband. He teaches at the primary school in Ashby. He's been amazing this weekend.
+
+**T_F_ME_DOG** (warm), answers about Biscuit the dog  
+(small smile) She's a spaniel cross. Sleeps most of the day now. She doesn't go far.
+
+Statement: "Keeps expecting a text from Martin"
+
+**T_F_DAY_TEXT** (guarded), answers when Martin last texted her, or what about  
+(glances at her phone) Friday night. Just work stuff. I can't believe that's the last one.
+
+Statement: "Has the Henderson wedding coming up"
+
+**T_F_WED_WHAT** (warm), answers about the Henderson wedding  
+Two hundred guests, a marquee on the top lawn. Biggest one we've ever done. I've been planning it since March.
+
+Statement: "Thinks someone should have been with Martin"
+
+**T_F_WHY_THERE** (quiet), answers why she said someone should have been there  
+He was always down there on his own at night in vintage. We used to tell him off about it.
+
+#### The cameras
+
+Statement: "Says the back camera has been playing up"
+
+**T_F_CAMS_WHO** (guarded), answers who looks after the cameras or who was meant to fix the back one  
+Martin sorted all that. I think the installer's number's on the office wall.
+
+**T_F_CAMS_WHEN** (guarded), answers how long the back camera has been playing up  
+(shrugs) A while? I don't really look at them.
+
+#### Going back to the estate
+
+Statement: "Says Martin slipped but was fine when she left"
+
+**T_F_NOHELP** (broken), answers why she didn't call for help or an ambulance, or why she left him  
+(voice cracks) Because he was fine! He was up, he was swearing at me. If I'd thought for one second he was hurt...
+
+#### Her phone
+
+Statement: "Says it's a new phone; she lost her old one at the barbecue"
+
+**T_F_NEWPH_WHERE** (guarded), answers where or how she lost the old phone  
+(shrugs) Somewhere at the barbecue. It'll turn up in a bin bag, probably.
+
+**T_F_NEWPH_GOT** (guarded), answers where she got the new phone, or how she got one so early on a Saturday  
+I had an old one in the drawer. I just set it up.
+
+**T_F_NEWPH_WHEN** (guarded), answers when or why she set it up so early on Saturday  
+First thing. I couldn't sleep.
+
+**T_F_NEWPH_REPORT** (guarded), answers whether she reported the old phone lost or rang the phone company  
+No. Didn't get round to it. It's a phone.
 
 #### The money
 
@@ -380,6 +882,11 @@ July. It was only meant to be the once, to tide me over.
 **T_F_MONEY_MARTIN** (quiet), answers whether Martin knew or what he said about it  
 He texted me on Friday night. He wanted it all out in the open on Monday, with Priya there.
 
+**T_F_MONEY_WHO** (quiet), answers who else knew she was taking the deposits  
+Nobody. I do the events banking. Nobody else looks at it.
+
+Statement: "The deposit book has come up"
+
 **T_F_MONEY_BOOK** (guarded), answers where the deposit book is  
 It should be in Martin's desk drawer. That's where he keeps it.
 
@@ -395,6 +902,12 @@ I needed to talk to him about work. It couldn't wait till Monday.
 
 **T_F_RANG_WHERE** (quiet), answers where she was when she rang  
 Pulled over on the valley road, near the gate.
+
+**T_F_RANG_CALLUM** (quiet), answers why she didn't tell Callum she was going back out  
+He'd gone to bed. I thought I'd be back before he noticed.
+
+**T_F_RANG_DOGLIE** (quiet), answers why she told Callum she'd let Biscuit out  
+(looks down) I didn't want him knowing I'd gone back out there.
 
 Statement: "She sat at the gate for a bit"
 
@@ -513,11 +1026,11 @@ _When: Asked if Owen was around_
 
 **N_L1** (guarded)  
 I went home, had a glass of wine and went to bed.  
-_When: Asked where she went after leaving, layer 1_
+_When: Asked where she went or what she did after leaving the barbecue, layer 1_
 
 **N_L2** (embarrassed)  
 (exhales, looks away) I was at The Oak Room with Ben Arlo from Arlo Wines. He offered me a job. I didn't want anyone to know.  
-_When: BARS put, or rapport 3 with the detective explaining they need to rule her out_
+_When: BARS, OAKSTAFF, BNADIA or NPHONE put (layer 1 breaks), the detective names The Oak Room or Ben Arlo, or rapport 3 with the detective explaining they need to rule her out_
 
 **N_L2_TIMES** (plain)  
 About twenty past ten till half past twelve. Then home to bed.  
@@ -663,9 +1176,365 @@ _When: Stock_
 That's it. That's all I've got.  
 _When: Stock, when asked for anything else and they have nothing more to add_
 
+**N_ST_DAY** (tired)  
+(shrugs, arms still folded) Not great. I've been in since six keeping the ferments going. It's easier than sitting at home.  
+_When: Small talk: asked how she is, how she's holding up or how her day is going_
+
+**N_ST_DAY_2** (tired)  
+Same as before. Ask what you need to.  
+_When: Small talk: asked how she is again, after N_ST_DAY has played_
+
+**N_ST_JOB** (plain)  
+I'm the winemaker. Nine years here. I run the cellar, the ferments and the blending. Martin and I made the wine together.  
+_When: Small talk: asked what her job or role is, or how long she has worked at the estate_
+
+**N_ST_WORK** (proud)  
+I love it. Loved it. Best Syrah in the valley, and I'll argue with anyone who says otherwise.  
+_When: Small talk: asked whether she likes her job or what it's like working there_
+
+**N_ST_ME** (plain)  
+Not much to tell. I live on my own down the valley road. No partner, no kids. The job's most of my life, if I'm honest.  
+_When: Small talk: asked about herself, her home life or her family_
+
+**N_ST_WHY** (plain)  
+(nods) Good. Somebody should be asking.  
+_When: The detective says why they are there or what the interview is for, and asks nothing else_
+
+**N_ST_CONDOL** (grieving)  
+(jaw tight) Thanks. He'd have hated all this fuss.  
+_When: Small talk: the detective says sorry for her loss or about Martin, with no question_
+
+**N_ST_THANKS** (plain)  
+Fine. You know where I'll be. In there, with his wine.  
+_When: The detective thanks her, says goodbye or ends the interview_
+
+**N_ST_GOON** (plain)  
+Go ahead.  
+_When: The detective asks if they can ask her some questions, or asks her permission to start_
+
+**N_ST_OTHERQ** (plain)  
+What was the other thing you asked?  
+_When: Only after she answers one part of a two-part question and has nothing for the other part_
+
+**N_ST_OFF_1** (dry)  
+I'd rather keep to Martin, if that's all right.  
+_When: Small talk with nothing to do with the case: sport, weather, politics, religion, her pay or other personal matters_
+
+**N_ST_OFF_2** (dry)  
+Can we stick to Friday? I've got a ferment to check.  
+_When: Small talk with nothing to do with the case, after N_ST_OFF_1 has played_
+
+**N_ST_OFF_3** (dry)  
+(raises an eyebrow) That's got nothing to do with Martin.  
+_When: Small talk with nothing to do with the case, a third time_
+
+**N_FR_FRIDAY** (tight)  
+Long day. I was in early, did the pump-overs, checked six in the afternoon. Barbecue at half five. Martin made his speech and told us he was selling, and I lost my temper. I left about twenty to ten, went home, had a glass of wine and went to bed.  
+_When: Open question about Friday or her day and night, before she has told you about The Oak Room_
+
+**N_FR_FRIDAY_L2** (tired)  
+Long day. Pump-overs, the barbecue, Martin's speech, my outburst. I left about twenty to ten, went home and changed, and met Ben Arlo at The Oak Room till about half twelve. Then home to bed.  
+_When: Open question about Friday or her day and night, once she has told you about The Oak Room_
+
+**N_FR_BBQ** (tight)  
+It started well. Good food, everyone tired and happy, vintage nearly in. Then about half eight Martin stood up to thank us and said he was selling to a bigger company. I sat on it for half an hour, then I let him have it, in front of everyone. I left not long after.  
+_When: Open question asking her to tell you about the barbecue or describe it_
+
+**N_FR_MARTIN** (grieving)  
+He was stubborn and impatient, and he had the best palate I've ever worked with. He took a chance on me nine years ago, when I'd only ever been an assistant. (looks away) Most of what I know, I learned from him.  
+_When: Open question asking her to tell you about Martin or describe what he was like_
+
+**N_FR_JOB** (plain)  
+Vintage is the whole year squeezed into six weeks. The fruit comes in, I make the picking calls with Martin, then I run the ferments: pump-overs, plunging, pressing. After that it's barrels, blending and bottling. Twelve-hour days at this time of year.  
+_When: Open question asking her to tell you about her job or what her work involves_
+
+**N_FR_SAT** (grieving)  
+Jordy rang me just after eight. He could barely get the words out. I drove straight up, but your people had the gate taped off, so I sat in the ute on the road. I rang Tess about half eight so she wouldn't hear it from someone else.  
+_When: How she found out Martin had died, or about Saturday morning_
+
+**N_FR_DAY** (plain)  
+In at quarter to seven. I walked the Syrah block, ran into town for yeast nutrient and was back about eight. Pump-overs, a press load, and I checked six at about four. Then the barbecue.  
+_When: Asked what she did on Friday during the day, before the barbecue_
+
+**N_PF_DAYS** (plain)  
+In vintage, every day. Seven till dark, give or take. The rest of the year it's closer to normal hours.  
+_When: Plain fact: what days or hours she works_
+
+**N_PF_FRISTART** (plain)  
+Quarter to seven. I signed the book when I got in.  
+_When: Plain fact: what time she started work or got in on Friday_
+
+**N_PF_HOME** (plain)  
+A cottage on the valley road, about ten minutes down from the gate toward town. Just past the service station.  
+_When: Plain fact: where she lives, or how far it is from the estate_
+
+**N_PF_CAR** (plain)  
+A white ute. Fifteen years old and it smells of grapes.  
+_When: Plain fact: what car or vehicle she drives_
+
+**N_PF_CODE** (plain)  
+Yes, my own code for the front gate. We've all got one.  
+_When: Plain fact: whether she has a gate code, or how staff get in through the gate_
+
+**N_PF_PANEL** (plain)  
+Yes, I've got a manager code for the gas panel.  
+_When: Plain fact: whether she herself has a code for the gas panel_
+
+**N_PF_SIGNIN** (plain)  
+There's a book in the office. Martin wanted everyone signed in, for the insurance. Nobody ever signs out.  
+_When: Plain fact: whether there is a sign-in book, or whether staff log their hours_
+
+**N_PF_SIGNED_IN** (plain)  
+Yes, first thing. Quarter to seven, or near enough.  
+_When: Plain fact: whether she signed in on Friday, or what time she signed in_
+
+**N_PF_WHO_BBQ** (plain)  
+Martin, Tess, Jordy, me, the casual pickers and their partners, and a few of our regular customers. Twenty-odd people. I didn't see Owen.  
+_When: Plain fact: who was at the barbecue_
+
+**N_PF_BBQ_START** (plain)  
+Half five, at the cellar door. I came straight over from the press.  
+_When: Plain fact: what time the barbecue started_
+
+**N_PF_DRINK** (plain)  
+Two glasses over the evening. I was driving.  
+_When: Plain fact: whether or how much she drank at the barbecue_
+
+**N_PF_PARK** (plain)  
+By the barrel shed, where I always park.  
+_When: Plain fact: where she parked on Friday_
+
+**N_PF_LATE** (plain)  
+Every night in vintage. He'd do a last round of the tanks about eleven and log it on the tablet. You could set your watch by it.  
+_When: Plain fact: whether Martin usually worked late, or did rounds of the tanks at night_
+
+**N_PF_LASTSAW** (quiet)  
+When I walked out, about twenty to ten. He was by the grill with his back to me. I didn't say goodbye.  
+_When: Plain fact: when she last saw Martin_
+
+**N_PF_MARTIN_MOOD** (quiet)  
+Pleased with himself to start with. Vintage nearly in, the sale lined up. After I went off at him he went quiet. I couldn't tell you after that. I'd gone.  
+_When: Plain fact: how Martin seemed on Friday night, or whether he seemed off_
+
+**N_PF_KIDS** (plain)  
+No. No kids, no partner. Just the job.  
+_When: Plain fact: whether she has children or a partner_
+
+**N_PF_CONTACT** (plain)  
+My mobile's on the staff list in the office. I'm not going anywhere.  
+_When: Plain fact: her phone number or contact details_
+
+**N_PF_INCHARGE** (plain)  
+Nobody, officially. I'm keeping the ferments going because they won't wait for the lawyers.  
+_When: Plain question: who is in charge now, or who runs the estate without Martin_
+
+**N_PF_SALE_WHO** (plain)  
+Te Awa Wine Group. Martin didn't say the name to the team until Friday, but I'd met their man in February. I knew.  
+_When: Asked who Martin was selling to, or who knew about the sale_
+
+**N_ABOUT_GRANT** (dry)  
+Grant something, from Te Awa. He came out in February in a very clean car and talked about synergies. I told him what I thought of that.  
+_When: Asked about Grant Whitfield, the buyer or the people from Te Awa, or whether she met them_
+
+**N_PF_OWN_MONEY** (plain)  
+I'm fine. There's a mortgage on the cottage, like everyone. Nothing I can't pay.  
+_When: Asked about her own money: whether she is in debt, short of money or struggling_
+
+**N_PF_SHARE** (plain)  
+A small one. Martin gave me two percent in 2021 instead of a pay rise. It's not enough to stop anything, if that's what you're wondering.  
+_When: Plain fact: whether she owns part of the estate, or has shares in it_
+
+**N_PF_INHERIT** (plain)  
+No idea. His sister, I suppose, or Leigh. That's one for his lawyer.  
+_When: Asked who gets the estate or Martin's money now, or who inherits_
+
+**N_PF_FERM_ABOUT** (plain)  
+Six steel tanks with a walkway along the top for plunging. Only six is running now, the Syrah. The gas panel's out in the corridor. It's the most dangerous room on the estate, and everyone who works here knows it.  
+_When: Plain fact: asked to describe the ferment room, what it is or what is in it_
+
+**N_PF_FERM** (plain)  
+On and off all day Friday. Pump-overs in the morning, and I checked six at about four. It was fine. Everything was fine.  
+_When: Asked whether she went into the ferment room on Friday_
+
+**N_PF_PLUNGE** (plain)  
+A red ferment pushes the skins up into a cap on top. You push it back down every few hours, or it dries out and spoils. On six you do it from the walkway with a long steel plunger.  
+_When: Asked what plunging is or why the tank needs plunging_
+
+**N_PF_TANK6** (proud)  
+Syrah, from the block behind the shed. The only red still fermenting. It's the best fruit we've had in years.  
+_When: Asked about tank six, what is in it or what wine it is_
+
+**N_PF_CO2** (precise)  
+A ferment that size breathes out a lot of CO2. You can't see it or smell it, and it sits low. Without the fan, that room becomes deadly within a couple of hours.  
+_When: Asked how dangerous CO2 is, how the gas builds up or how long it takes_
+
+**N_PF_CAMS** (plain)  
+There's one on the front yard. The one at the back, by the loading door, has been dead for weeks. Martin kept saying he'd get someone out.  
+_When: Asked about cameras at the winery, CCTV or the camera recorder_
+
+**N_PF_BOOTS** (dry)  
+Steel caps. Size seven Ridgelines. I don't own gumboots. Can't stand them.  
+_When: Plain fact: what boots or shoes she wears at work, or her shoe size_
+
+**N_PF_ALARM_HEAR** (plain)  
+The siren? You'd hear it from the car park. From Martin's house, maybe not. It's three hundred metres up the hill, and he kept his windows shut.  
+_When: Asked whether anyone would hear the gas alarm, or how loud it is_
+
+**N_PF_ORDER** (plain)  
+I left before Jordy. He was still at the drinks table when I went.  
+_When: Asked who left the barbecue first, or whether she left before or after Jordy_
+
+**N_NPHONE_L2** (plain)  
+That's me in town, and home again at quarter to one. The gap's when I was out in the courtyard with Ben. My phone was in my bag.  
+_When: NPHONE put: her phone records, on the town tower from 22:11 with a gap from 23:16 to 00:15, once she has told you about The Oak Room_
+
+**N_PF_HOWDIED** (grieving)  
+Nobody's told me anything. Jordy said gas. That's all I know.  
+_When: Asked what she knows about how Martin died, before the gas panel log has been put to her_
+
+**N_LANE** (plain)  
+The top gate on Ridge Road? Anyone who works the vines knows that padlock code. The harvest trucks come in that way. It's not on the gate log.  
+_When: Asked about the top gate, the Ridge Road gate, the vineyard track, the padlock, or another way into the estate_
+
+**N_PF_STILE** (plain)  
+There's a stile beside the front gate for people on foot. You don't need a code to climb it.  
+_When: Asked whether someone could get past the front gate on foot, walk in, or about the stile_
+
+**N_DENY** (firm)  
+No. (looks straight at you) I would never have hurt him.  
+_When: Asked straight out whether she killed or hurt Martin, or had anything to do with his death_
+
+**N_WHO_ISSUES** (plain)  
+Nobody who'd hurt him. He rubbed people up the wrong way, me included on Friday. That's not the same thing.  
+_When: Asked who might have wanted to hurt Martin, or whether he had enemies or problems with anyone_
+
+**N_ABOUT_TESS** (plain)  
+Tess runs events and the cellar door. She's good with people, brilliant with brides. We're different animals, but we've always got on.  
+_When: Asked about Tess herself: who she is, what she's like, how they get on_
+
+**N_ABOUT_JORDY** (plain)  
+First vintage. Keen, strong, twenty-two. Needs watching. I've caught him skipping plunges.  
+_When: Asked about Jordy himself: who he is or what he's like_
+
+**N_ABOUT_LEIGH** (grieving)  
+Martin's partner, four years now. She lives in the city and came out most weekends. She'll be in pieces.  
+_When: Asked about Leigh Morgan, or Martin's partner_
+
+**N_ABOUT_PRIYA** (plain)  
+Priya Nair, our accountant in Ashby. She does the books and comes out once a month. Sensible woman.  
+_When: Asked about Priya, the accountant or who does the books_
+
+**N_ABOUT_CALLUM** (plain)  
+Tess's husband. He's a teacher. I've met him at the Christmas do. Quiet, nice man.  
+_When: Asked about Callum, or Tess's husband_
+
+**N_ABOUT_HINE** (plain)  
+Hine across the road. She watches that gate better than any camera. Brings us scones every vintage.  
+_When: Asked about Hine Walker, or the neighbour across the road_
+
+**N_ABOUT_BEN** (guarded)  
+(a beat too quickly) Ben Arlo, from Arlo Wines. Everyone in the valley knows Ben. We're competitors. Friendly ones.  
+_When: Asked about Ben Arlo or Arlo Wines, before she has told you about The Oak Room_
+
+**N_ABOUT_BEN_L2** (tired)  
+He's a decent man and a good winemaker, and he's offered me a job. Leave him out of this as much as you can.  
+_When: Asked about Ben Arlo or Arlo Wines, once she has told you about The Oak Room_
+
+**N_TESS_MARTIN_0** (plain)  
+I don't know. You'd have to ask Tess.  
+_When: Asked what was going on between Martin and Tess, or how they were getting on, at low rapport_
+
+**N_ABOUT_WADE** (plain)  
+I don't know him.  
+_When: Asked about Wade Corrigan or the man who shoots possums on the Tuck farm_
+
+**N_PHONE_L1** (guarded)  
+(her hand goes to her pocket) What for? I'll show you Martin's last text. That's the only thing on there about him.  
+_When: Asked to look at her phone, hand it over or consent to it being looked at, before she has told you about The Oak Room_
+
+**N_PHONE_L2** (tired)  
+(slides it across the table) Go on, then. You'll find Ben's texts. That's all I was hiding.  
+_When: Asked to look at her phone, hand it over or consent to it being looked at, once she has told you about The Oak Room_
+
+**N_ACCUSED_2** (sharp)  
+I was in a bar with Ben until half twelve. You've seen the cameras. Look somewhere else.  
+_When: Accused of killing Martin or of going back to the estate, once she has told you about The Oak Room_
+
+**N_SERVO_UTE** (plain)  
+That'll be me going home. I live past the service station.  
+_When: SERVO put: the service station camera with the white ute at 21:47_
+
+**N_MPHONE_TEXT** (grieving)  
+That's mine. (reads it, swallows) "Noted. Get some sleep." That was the last thing he ever said to me.  
+_When: MPHONE put: her text to Martin at 21:49 and his reply_
+
+**N_NOSALE** (stunned)  
+(stares at it) He said no? After I'd gone? (a long pause) He never told me. I went home thinking he'd sold us out.  
+_When: Told or shown that Martin texted the buyer that he wasn't selling after all (MPHONE)_
+
+**N_NHOME_L1** (guarded)  
+I wanted to know what my share was worth. That's not a crime.  
+_When: NHOME put: the letters to agents about selling her share, before she has told you about The Oak Room_
+
+**N_NHOME_L2** (tired)  
+If I took Ben's job, I'd have had to sell my share. So I asked a couple of agents what it was worth.  
+_When: NHOME put: the letters to agents about selling her share, once she has told you about The Oak Room_
+
+**N_NCAR** (dry)  
+Told you. Nothing in there but my boots and a lot of dust.  
+_When: NCAR put: her ute was examined and is clean_
+
+**N_PCODES** (plain)  
+That's what I told you. Three of us.  
+_When: PCODES put: the installer's records of who holds a manager code_
+
+**N_TABLET** (quiet)  
+That's Martin's last round. Five past eleven, same as every night. (a pause) There's nothing at half nine. That was Jordy's plunge.  
+_When: TABLET put: the tank tablet's last entry by Martin at 23:05_
+
+**N_GATE_NONE** (plain)  
+I'm not on it after the morning because I left while the gate was still open for the barbecue.  
+_When: GATE put: the gate log_
+
+**N_CAUT_REACT** (still)  
+(goes very still) Am I a suspect now? (a beat) Fine. I understand. I've got nothing to hide about Martin.  
+_When: Right after she is cautioned_
+
+**N_CAUT_EXPLAIN** (dry)  
+I don't have to say anything. If I do, it's recorded and can be used in court. And I can talk to a lawyer first, for free. I'm not stupid.  
+_When: Asked to explain her rights or the caution in her own words, after she has been cautioned_
+
+**N_SIL_L1** (guarded)  
+(picks at a thumbnail) I didn't sleep much, if that's what you want to know.  
+_When: Silence after her account of going home (the game plays this itself)_
+
+**N_SIL_BBQ** (ashamed)  
+I'd give anything to take that back.  
+_When: Silence after her account of the barbecue (the game plays this itself)_
+
+**N_SIL_MARTIN** (grieving)  
+He took a chance on me when nobody else would.  
+_When: Silence after she talks about Martin (the game plays this itself)_
+
 ### Follow-up lines, by topic
 
 #### The barbecue
+
+Statement: "She was against the sale"
+
+**N_F_SALE_WHY** (tight), answers why she was so against the sale  
+Because a company like that buys the name, trucks the fruit to their own plant and turns this place into a tasting room with a gift shop. Nine years of work, gone in a spreadsheet.
+
+**N_F_SALE_JOB** (dry), answers what would have happened to her job if it sold  
+They'd have kept me on for a year to make it look good. After that, who knows.
+
+**N_F_SALE_KNEW** (tight), answers when she first knew Martin meant to sell  
+He told me privately a week before. I thought I'd talked him out of it. Then he stood up and announced it.
+
+Statement: "She texted Martin after she left"
+
+**N_F_TEXT_WHERE** (quiet), answers where she was when she texted him  
+In the ute, outside the cottage. I'd only just pulled up. I didn't want to go in still angry.
 
 Statement: "Martin told everyone he was selling"
 
@@ -707,6 +1576,37 @@ Statement: "She texted Martin and he replied"
 
 #### After she left
 
+Statement: "She was at The Oak Room with Ben Arlo"
+
+**N_F_OAK_WHAT** (tired), answers what she and Ben talked about  
+The job. Head winemaker at Arlo. Money, start date, what I'd have to bring. And Martin, the sale. I was in a state.
+
+**N_F_OAK_COURT** (plain), answers what she was doing out in the courtyard, or how long she was out there  
+Ben smokes, so we went out to the courtyard for most of an hour. Just talking. It's walled in. You can only go back through the bar.
+
+**N_F_OAK_PHONE** (plain), answers whether she used her phone at the bar or in the courtyard  
+Not out there. I texted my sister when I sat down, then it went in my bag. I didn't want to look at it after what I'd said to Martin.
+
+**N_F_OAK_COURTWHO** (plain), answers whether anyone else saw her in the courtyard  
+The bar manager. He brought a drink out to us at some point and came back later for the glasses.
+
+**N_F_OAK_HOME** (plain), answers what time she got home from The Oak Room, or how she got home  
+Drove home after last drinks. Home by about quarter to one, straight to bed.
+
+**N_F_OAK_DECIDE** (tired), answers whether she took the job  
+I said I'd think about it. Then Saturday happened. I haven't thought about anything since.
+
+**N_F_OAK_WHEN** (plain), answers when Ben first approached her about the job  
+A coffee a few weeks back. Friday was the first time we talked it through properly.
+
+**N_F_OAK_ARRANGE** (plain), answers how and when the meeting was arranged  
+He texted me on Thursday. Friday after ten, The Oak Room. After the barbecue I nearly didn't go.
+
+Statement: "She won't hand over her phone"
+
+**N_F_PHONE_WHY** (guarded), answers why she won't hand over her phone, or what she doesn't want seen  
+Because there's personal stuff on it that's got nothing to do with Martin. I'd like to keep it that way.
+
 Statement: "She went home, had a glass of wine and went to bed"
 
 **N_F_HOME_TIME** (guarded), answers what time she got home  
@@ -736,6 +1636,28 @@ One glass. I was driving.
 Yes. I'd rather you were discreet about it.
 
 #### The gas panel and the ferment room
+
+Statement: "The back camera has been dead for weeks"
+
+**N_F_CAMS_WHEN** (plain), answers when the back camera stopped working  
+Middle of March, roughly. It just stopped one day.
+
+**N_F_CAMS_WHO** (plain), answers who was meant to get the camera fixed  
+Tess deals with the contractors. I'd assumed it was on her list.
+
+Statement: "Vineyard staff know the top gate on Ridge Road"
+
+**N_F_LANE_LOG** (plain), answers whether the top gate logs who comes in, or has a camera  
+No. It's a chain and a padlock, not a keypad. No camera either. Nothing's recorded.
+
+**N_F_LANE_USE** (plain), answers how often she uses the top gate  
+Most mornings in vintage. I come in the top way to look at the blocks before anyone's about.
+
+**N_F_LANE_TIME** (plain), answers how long it takes to get to the estate by the top gate, or how far it is from the winery  
+From town, round by Ridge Road? A quarter of an hour, maybe a bit more. Then it's a walk down the track past Martin's house to the winery.
+
+**N_F_LANE_FRI** (firm), answers whether she used the top gate on Friday night  
+No. I didn't go anywhere near the estate after I left.
 
 Statement: "Only Martin, Tess and she hold the manager code"
 
@@ -768,6 +1690,22 @@ I've heard her do the talk a dozen times. She shows them the panel and explains 
 
 #### Martin and the team
 
+Statement: "Martin gave her a two percent share"
+
+**N_F_SHARE_WORTH** (dry), answers what her share is worth, or whether she'd have been paid out in a sale  
+On paper, a couple of hundred thousand, at the price they were talking. I'd rather have had the vineyard.
+
+**N_F_SHARE_SALE** (sharp), answers why she'd oppose a sale that would have paid her  
+Yes, I'd have been paid out. Think what you like about that. I still didn't want it.
+
+Statement: "Owen keeps making bad calls"
+
+**N_F_OWEN_CALLS** (dry), answers what bad calls Owen has made  
+Lost his licence last year for drink driving. Owes money round town, so I hear. Martin bailed him out at least once.
+
+**N_F_OWEN_WORK** (fond), answers what Owen is like at work  
+When he turns up, he works hard. It's the turning up.
+
 Statement: "Martin was difficult, and she loved working for him"
 
 **N_F_MARTIN_DIFF** (upset), answers what she means by difficult  
@@ -785,6 +1723,31 @@ Statement: "Jordy skips plunges"
 
 **N_F_JORDY_HOW** (dry), answers how she caught Jordy or knows he skips  
 Twice in the last fortnight. There's a gap in the tablet log and the cap's dry.
+
+#### Saturday and her working day
+
+Statement: "Jordy rang her on Saturday morning and she rang Tess"
+
+**N_F_SAT_WHO** (grieving), answers who told her, or who rang her  
+Jordy. Just after eight. He'd rung the ambulance and then me.
+
+**N_F_SAT_TESS** (quiet), answers how Tess sounded or reacted when she rang her  
+Like I'd woken her. She went very quiet, then said she'd have to ring me back.
+
+**N_F_SAT_WHAT** (grieving), answers what she did after Jordy rang, or where she went  
+Sat in the ute on the road for an hour. Then one of your people told me to go home.
+
+Statement: "She got in at quarter to seven on Friday"
+
+**N_F_START_WAY** (plain), answers how she got in that early, or why the gate has her later  
+I came in the top gate off Ridge Road, to walk the Syrah block before anyone was about. Then I went out to town for yeast nutrient and came back through the front gate about eight.
+
+#### Her phone
+
+Statement: "Her phone records show her in town"
+
+**N_F_NPHONE_SMS** (plain), answers who she texted at 22:22, or whose the other number is  
+My sister, Ruth, in Nelson. I told her I was meeting Ben about a job. She's the only person I told.
 
 ## Owen Lisle
 

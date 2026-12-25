@@ -1,0 +1,90 @@
+# Nadia held-out set 1, written 25 Dec before her new lines were built. "question | ids that count as right"
+# INTERVIEW 1 (warm, open)
+hi nadia, i'm sorry about martin. how are you holding up | N_ST_DAY N_ST_CONDOL
+what's your role here at the estate | N_ST_JOB
+how long have you worked here | N_ST_JOB N_PF_DAYS
+do you enjoy it | N_ST_WORK
+i'm here because we need to understand what happened to martin on friday night | N_ST_WHY
+tell me about friday | N_FR_FRIDAY N_BBQ
+what time did the barbecue start | N_PF_BBQ_START
+who was there | N_PF_WHO_BBQ
+tell me about the argument you had with martin | N_F_SHOUT_WHAT N_KILL N_BBQ
+what did he say back | N_F_SHOUT_REACT
+what exactly was he selling | N_F_SALE_WHO
+why were you so against the sale | N_F_SALE_WHY
+what time did you leave | N_LEFT N_F_LEFT_HOW
+how do you know it was twenty to ten | N_F_LEFT_HOW
+did you speak to martin again after you left | N_F_TEXT
+what did you do when you got home | N_L1 N_F_HOME_BED
+did anyone see you at home | N_F_HOME_WHO
+how did you find out martin had died | N_FR_SAT
+who did you call after that | N_F_SAT_TESS
+how did tess sound when you told her | N_F_SAT_TESS
+what was martin like as a boss | N_MARTIN N_FR_MARTIN
+is there anything else you think i should know | N_ALL_1 N_BOOKS
+thanks for your time nadia | N_ST_THANKS
+# INTERVIEW 2 (blunt, factual)
+what car do you drive | N_PF_CAR
+where do you live | N_PF_HOME
+do you have a gate code | N_PF_CODE
+do you have the code for the gas panel | N_PF_PANEL N_CODES
+who else has that code | N_CODES
+how does the fan work | N_FAN
+can anyone turn the fan off | N_FAN N_CODES
+what does the alarm do | N_F_FAN_ALARM
+who pegs the ferment room door | N_F_PEG_WHO N_PEG
+what time did you start work on friday | N_PF_FRISTART
+did you sign in | N_PF_SIGNED_IN
+were you in the ferment room on friday | N_PF_FERM
+what does plunging mean | N_PF_PLUNGE
+who was meant to plunge tank six that night | N_JORDY
+are there cameras at the winery | N_PF_CAMS
+is there any other way onto the estate apart from the front gate | N_LANE
+what boots do you wear at work | N_PF_BOOTS N_PRINT
+how much did you drink at the barbecue | N_PF_DRINK
+did you go back to the estate that night | N_NEVER_BACK N_NO
+did you kill martin | N_DENY N_ACCUSED
+when did you last see him | N_PF_LASTSAW
+how did he seem that night | N_PF_MARTIN_MOOD
+# INTERVIEW 3 (people, motive)
+tell me about tess | N_ABOUT_TESS N_TOURS
+does tess know how the panel works | N_TOURS
+what about owen | N_OWEN
+what bad calls has owen made | N_F_OWEN_CALLS
+was owen there on friday night | N_OWEN_WHERE
+tell me about jordy | N_ABOUT_JORDY N_JORDY
+who is leigh | N_ABOUT_LEIGH
+do you know ben arlo | N_ABOUT_BEN
+who would want to hurt martin | N_WHO_ISSUES
+did martin have any enemies | N_WHO_ISSUES
+what was going on between martin and tess | N_BOOKS
+who gets the estate now | N_PF_INHERIT
+are you in any money trouble | N_PF_OWN_MONEY
+do you own any part of the estate | N_PF_SHARE
+who's running the place now | N_PF_INCHARGE
+what happens to your job if it's sold | N_F_SALE_JOB
+have you met anyone from te awa | N_PF_GRANT N_ABOUT_GRANT
+can i have a look at your phone | N_PHONE_L1
+why not | N_F_PHONE_WHY
+# INTERVIEW 4 (evidence and pressure)
+!put SERVO
+this is the service station camera, a white ute at 21:47 heading to town | N_SERVO_UTE
+!put MPHONE
+martin's phone shows you texted him at 21:49 | N_MPHONE_TEXT N_F_TEXT
+it also shows martin told the buyer at 9:24 he wasn't selling | N_NOSALE
+!put PANEL
+the panel log shows a manager code muted the alarm and turned the fan off at 11:50 | N_PANEL_M N_PANEL_NAME
+your code is one of only three that could do that | N_PANEL_NAME
+you said you'd kill everything he built | N_KILL
+i think you went back and had it out with him | N_ACCUSED
+!put BARS
+the bar cameras have you at the oak room from 10:20 with a man | N_L2
+who was the man | N_L2 N_F_OAK_BEN
+what time did you get there and leave | N_L2_TIMES
+why did you lie to me | N_L2_WHY
+what did you talk about | N_F_OAK_WHAT
+you went out to the courtyard at 11:20, what were you doing out there | N_F_OAK_COURT
+did you use your phone out there | N_F_OAK_PHONE
+did you take the job | N_F_OAK_DECIDE
+what time did you get home | N_F_OAK_HOME
+can i look at your phone now | N_PHONE_L2

@@ -82,7 +82,7 @@
     return q.replace(new RegExp("(^|,\\s*)" + name + "\\s*(?=[,?.!]|$),?", "gi"), "$1").replace(/,\s*([?.!]|$)/, "$1").replace(LEADIN, "").replace(FULL, (m, ...g) => g.slice(0, 8).find(Boolean)).trim(); };
   // a lead-in ("Before we get into Friday, ...", "So, ...") isn't part of what's asked
   // words a phone's speech-to-text often gets wrong for this case
-  const MISHEARD = [[/\bnad(ir|ya|iya|ea)\b/gi, "nadia"], [/\bjord(ie|i|ey|ee)\b/gi, "jordy"], [/\bfermenter\b/gi, "ferment"], [/\bpre[ -]?ya\b/gi, "priya"], [/\bhinny|hene\b/gi, "hine"], [/\bcolumn\b/gi, "callum"], [/\bbarbie\b/gi, "barbecue"],
+  const MISHEARD = [[/\bnad(ir|ya|iya|ea)\b/gi, "nadia"], [/\bjord(ie|i|ey|ee)\b/gi, "jordy"], [/\bfermenter\b/gi, "ferment"], [/\bpre[ -]?ya\b/gi, "priya"], [/\bhinny|hene\b/gi, "hine"], [/\bcolumn\b/gi, "callum"], [/\bbarbie\b/gi, "barbecue"], [/\bcook-?out\b/gi, "barbecue"], [/\bfolks\b/gi, "people"], [/\bhit the (sack|hay)\b/gi, "go to bed"], [/\bwould'?ve\b/gi, "would have"],
     // common typing slips (Steve, 23 Dec: "tell me abiout the ferment room")
     [/\ba(bi|ob|bo|nb|vb)?out\b|\babuot\b|\babotu\b|\babut\b/gi, "about"], [/\bfer(m|n)e(n|m)t\b|\bferemnt\b|\bfermet\b/gi, "ferment"], [/\bmartn\b|\bmatrin\b|\bmarin\b/gi, "martin"], [/\btexted\b/gi, "texted"], [/\b(u)\b/gi, "you"], [/\bur\b/gi, "your"], [/\bwot\b/gi, "what"], [/\bwen\b/gi, "when"],
     // quick chat typing (Gemini round 10: "wat time u leave bbq", "can i see ur phne", "imei matches fri n sat")
@@ -171,7 +171,8 @@
       // a small detail she has no line for (what colour, what he was wearing, how many) gets "I didn't notice", not a nearby line about the same night
       if (emb && id && detail && !Object.values(window.ASKS || {}).some(x => (x[id] || []).some(a => a.includes(detailW)))) id = (clips.find(c => /_DIDNT_/.test(c.id) && !c.played) || clips.find(c => /_DIDNT_/.test(c.id)) || {}).id || null;
     // things she has no way of knowing (Martin's PIN, the sale price, other people's evenings away from the estate): an honest "I don't know", not a nearby line
-    if (id && (OUTSIDE.test(l) || (/\b(leigh|wade|grant|ben)\b/.test(l) && /\b(what time|when|did|was|were|had|has)\b/.test(l))) && !((ws[id] || 0) >= 0.6)) id = (clips.find(c => /_DUNNO_/.test(c.id) && !c.played) || clips.find(c => /_DUNNO_/.test(c.id)) || {}).id || id; }
+    const nadiaQ = /^N_/.test(id || ""), outside = nadiaQ ? OUTSIDE_N : OUTSIDE;
+    if (id && (outside.test(l) || (!nadiaQ && /\b(leigh|wade|grant|ben)\b/.test(l) && /\b(what time|when|did|was|were|had|has)\b/.test(l))) && !((ws[id] || 0) >= 0.6)) id = (clips.find(c => /_DUNNO_/.test(c.id) && !c.played) || clips.find(c => /_DUNNO_/.test(c.id)) || {}).id || id; }
     // a bare "yes" or "okay" once the small talk is over isn't a question: she just waits for the next one
     const shortYes = /^\s*(yes|yeah|yep|yup|ok(ay)?|right|sure|cool|mm+|uh[- ]?huh|go on|alright|please|cheers|thanks|thank you|if you (could|don'?t mind)|that'?d be (great|good|lovely|handy)|that would be (great|good|lovely|handy))\b[\w\s,'.!]{0,24}$/.test(l) && !/\?\s*$/.test(q) && !/\b(no|nah|nope)\b/.test(l);
     const shortNo = /^\s*(no|nah|nope|i'?m (good|fine|right|ok(ay)?|sweet))\b[\w\s,'.!]{0,24}$/.test(l) && !/\?\s*$/.test(q);
@@ -209,10 +210,34 @@
   }
   // the meaning model, when it has loaded: scores each line offered by closeness in meaning to the question
   const OUTSIDE = /\b(pin( number)?|passcode|what breed|how much (is|are|was|were) \w+ (offering|paying|worth)|offer(ing|ed)? to buy|insurance|life policy|beneficiar\w*|brix|oak room|takeaway)\b/;
-  const EMB_MIN = 0.52, EMB_STATEMENT = 0.6, EVID_ONLY = /^[A-Z]_(DOG_1|L2|BOOK_1|PM)$/;
+  const OUTSIDE_N = /\b(pin( number)?|passcode|what breed|insurance|life policy|beneficiar\w*|takeaway)\b/; // Nadia knows the Oak Room, Ben and the sugar readings
+  const EMB_MIN = 0.52, EMB_STATEMENT = 0.6, EVID_ONLY = /^T_(DOG_1|L2|BOOK_1|PM)$/;
   // a few lines only make sense if the question says so in words: a flat denial needs the question to be about
   // killing or hurting him, the tours answer needs tours. Without this a close-sounding question can pull them in.
   const GATE = {
+    // Nadia (25 Dec)
+    N_ST_DAY: /^(?!.*\b(courtyard|friday|night|bar|there|then|after|when)\b)/,
+    N_F_SHOUT_TIME: /^(?!.*\bwhen you\b)(?=.*\b(time|when|nine|how do you know|o'?clock)\b)/, N_OWEN_WHERE: /\b(owen|nephew|he|him)\b/,
+    N_ST_GOON: /^(?!.*\b(how|what|when|where|who|why|news|friday|martin|tell|heard?)\b)/,
+    N_DENY: /^(?!.*\bwho\b).*\b(kill(ed|ing)?|a hand in|hurt|harm(ed)?|murder(ed)?|involved|responsible|did (it|this)|do (it|this)|to do with)\b/,
+    N_L2: /\boak ?room\b|\btower\b|\bphone records\b|\bin town\b|\bben\b|\barlo\b|\bbar\b|\bpub\b|\bcamera|\blie\b|\blied\b|\blying\b|\btruth\b|rule you out|eliminate|where were you really|actually were|with (a man|someone|ben)|\bcourtyard\b/,
+    N_L2_WHY: /\b(lie|lied|lying|why|keep (it|that) (quiet|secret)|didn'?t you (say|tell|mention)|hid(e|ing)?|cover\w*)\b/,
+    N_KILL: /\bkill\w*\b|\bthreat\w*\b|everything (we|you) built/, N_KILL_2: /\bkill\w*\b|\bthreat\w*\b|everything (we|you) built/,
+    N_PF_OWN_MONEY: /\b(money|cash|skint|hard up|debt|debts|bills|financ\w*|broke|owe|mortgage|struggl\w*)\b/, N_PF_SALE_WHO: /\b(sale|sell\w*|te awa|buyer|buying|bought)\b/,
+    N_PHONE_L1: /\b(phone|mobile|handset|cell|texts?)\b/, N_PHONE_L2: /\b(phone|mobile|handset|cell|texts?)\b/,
+    N_ST_WHY: /^(?!\s*(who|what|where|when|which|why|how|did|do|does|was|were|is|are|could|would|can|will|have|has)\b)(?!.*\?\s*$)/,
+    N_PF_CO2: /\b(co2|gas|carbon|dioxide|deadly|danger\w*|fumes?|breathe)\b/,
+    N_LANE: /\bother than\b.*\bgate\b|\bapart from the (front|main) gate\b|\bonto the estate\b|\bhow else\b|\bother way\b|\bback (way|gate|road|entrance|lane|track)\b|\blane\b|\bridge road\b|\banother (way|entrance|gate|road)\b|\bwithout (using |going through )?the (front )?gate\b|\bway in\b|\bentrances?\b/,
+    N_ABOUT_WADE: /\b(wade|possum|shoot\w*|tuck|hunter)\b/, N_ABOUT_GRANT: /\b(grant|te awa|buyer|whitfield)\b/,
+    N_PF_INHERIT: /\b(inherit\w*|gets? (the|his|it)|his will|estate now|benefit\w*|owns? it now|left to)\b/,
+    N_PF_SHARE: /\b(share|shares|stake|part[- ]?own\w*|own (any|a) (part|bit|piece)|equity)\b/,
+    N_NOSALE: /\b(no|not selling|wasn'?t selling|called (it )?off|changed his mind|pulled out|said no|wasn'?t going to sell)\b/,
+    N_PANEL_NAME: /\b(code|codes|list|means|could have|your name|one of (only )?three)\b/,
+    N_PF_HOWDIED: /\b(how (he|martin) died|how did (he|martin) die|been told|cause of death|what (killed|happened to) (him|martin)|what do you know about (his|martin'?s) death)\b/,
+    N_PF_ALARM_HEAR: /\b(hear|heard|loud|siren)\b/, N_PF_CAMS: /^(?!.*\bcourtyard\b).*\b(camera\w*|cctv|footage|recorder|security)\b/,
+    N_PF_BOOTS: /\b(boots?|shoes?|gumboots?|wellies|wellingtons|size|footwear|rubber boots)\b/,
+    N_PF_KIDS: /\b(kids?|children|child|partner|married|husband|wife|seeing anyone|boyfriend|girlfriend)\b/,
+    N_PF_PANEL: /\b(you|your)\b/, N_PF_ORDER: /\b(first|before|after|order|still there)\b/,
     T_F_RANG_TIME: /^(?!.*\b(111|911|999|000|ambulance|emergency|help|(hope|hoping|want\w*|going|mean\w*) to say|what did you (say|tell|want))\b)(?=.*\b(ring\w*|rang|call\w*|phone\w*)\b).*\b(time|when|o'?clock|what hour)\b/, T_F_RANG_WHY: /^(?!.*\b(111|911|999|000|ambulance|emergency|help|police)\b).*\b(why|how come|what for|reason)\b/,
     T_F_RANG_WHERE: /\b(where|place|spot|pulled over|pull over|parked|stopped)\b/,
     T_F_RANG_CALLUM: /\b(callum|husband)\b/, T_F_RANG_DOGLIE: /\b(dog|biscuit|lie|lied|lying|story|let (her|the dog) out)\b/,
