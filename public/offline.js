@@ -123,7 +123,7 @@
       if (stockRe.test(c.id) || /_ALL_|^(YES|NO|[A-Z]_YES|[A-Z]_NO)$|_CURT$|CURT/.test(c.id)) continue; if (GATE[c.id] && !GATE[c.id].test(l)) continue; if (/_TEA_(YES|NO)$/.test(c.id) && teaGone) continue;
       const wt = toks(c.when), lt = toks(c.line);
       if (/\bwhere\b/i.test(c.when)) wt.push("place"); if (/\bwhen\b|what time/i.test(c.when)) wt.push("time");
-      if (/CAUT|_NC_|_NC$|_P\d|PRESS|IMPROPER|SULKY|PRETEXT/.test(c.id)) continue;
+      if (/CAUT(?!_EXPLAIN)|_NC_|_NC$|_P\d|PRESS|IMPROPER|SULKY|PRETEXT/.test(c.id)) continue;
       let s = 0; for (const w of qset) { const f = w === "martin" ? 0.5 : 1, nw = wt.filter(x => x === w).length; s += f * (2 * Math.min(nw, w === "martin" ? 1 : 2) + (lt.includes(w) ? 0.4 : 0)); }
       s = 3 * s / (2 * Math.max(qset.size, 1)) - 0.02 * wt.length;
       if (/^Follow-up on/.test(c.when) && s > 0) s += statement ? -9 : 0.6;
@@ -247,7 +247,7 @@
     if (!M.ready) { M.load().catch(() => {}); return null; } // still downloading: the word matcher answers this one
     const q = unaddress(section(p, "NEW QUESTION FROM THE DETECTIVE", "YOUR JOB"), p);
     const clips = section(p, "CLIPS (id [when it plays]: line)", "HOW TO CHOOSE").split("\n").map(x => x.match(/^(\S+)( \(already played\))? \[(.*?)\]: (.*)$/)).filter(Boolean).map(m => ({ id: m[1], played: !!m[2], when: m[3] }))
-      .filter(c => !/^[A-Z]_(DUNNO|NOTSURE|NOREM|DIDNT|TOLD|WHAT)(_\d+)?$|_ALL_|CURT|CAUT|_NC_|_NC$|_P\d|PRESS|IMPROPER|SULKY|PRETEXT/.test(c.id));
+      .filter(c => !/^[A-Z]_(DUNNO|NOTSURE|NOREM|DIDNT|TOLD|WHAT)(_\d+)?$|_ALL_|CURT|CAUT(?!_EXPLAIN)|_NC_|_NC$|_P\d|PRESS|IMPROPER|SULKY|PRETEXT/.test(c.id));
     if (!clips.length) return null;
     const A = window.ASKS || {}, who = Object.keys(A).find(k => clips.some(c => A[k][c.id])) || "";
     const lastA = (section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^[A-Z]+: /.test(x) && !/^DETECTIVE: /.test(x)).pop() || "").replace(/^[A-Z]+: /, "");

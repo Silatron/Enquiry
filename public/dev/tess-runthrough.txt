@@ -1,0 +1,24 @@
+# INTERVIEW 1
+No, that's fine. Thanks. As I said, I'm very sorry about Martin. | T_ST_CONDOL
+So I just want to reiterate, I'm here because of Martin's death. We're talking to everyone who was at the barbecue on Friday, so we can fully understand what happened. | T_ST_WHY
+So I want you to take a moment and then tell me everything that happened on Friday, from when you got to work until you went to bed. | T_FR_FRIDAY
+Tess, what time did you leave? | T_L1
+What did you do when you got home? | T_F_HOME_DID
+Can you tell me how you communicated with Martin? | T_TEXT_MARTIN
+Would you be happy for me to have a look at your phone? | T_PHONE_YES
+Thank you, Tess. Just so you're aware that we're going to look through your device under consent, and you are providing consent. You can withdraw your consent at any time. Do you understand that? | T_PHONE_CONSENT_OK
+So, Tess, I've just had a look through your phone. Can you please explain why there's nothing on it before Saturday? | T_PHONE_RESET
+Tess, I've spoken with a colleague who interviewed Callum, and his account doesn't match yours. Before we go on, I need to caution you. You have the right to remain silent. You do not have to make any statement. Anything you say will be recorded and may be given in evidence in court. You have the right to speak with a lawyer without delay and in private before deciding whether to answer any questions. Police have a list of lawyers you may speak to for free. | T_CAUT_REACT
+Could you please explain to me what those rights mean? | T_CAUT_EXPLAIN
+Yes, that's correct. | NOD
+!put CALLUM
+Callum says you got into bed at a quarter to 1:00. You were cold, and you said you let Biscuit out. What can you tell me about that? | T_DOG_1
+Callum and you have both said that Biscuit's 14 and deaf. Can you explain how she got out that night? | T_DOG_2
+!put GATE
+Tess, I want you to have a look at this. This is the gate keypad log. Your code was used at 11:41 on Friday. Explain that to me. | T_L2
+!put MPHONE
+Jordy has his own code, and it's on the system. This is Martin's phone. At 9:58 on Friday night he texted you: 'Bring the deposit book Monday 8am. Priya will be there. Don't make me do this the hard way.' You texted back asking to talk that night, and he said no. At 11:38 you rang him. You told me you went home at ten past ten and went to bed. Explain that. | T_L3
+!put SERVO
+This is the service station camera. Have a look at this photo on the Valley Road at 11:34 on Friday. Can you tell me about that car? | T_LIGHT_2
+You told me you sat at the gate for a bit and went home. Your code let you in at 11:41, and the gate shows you leaving at 12:08. Callum says you got into bed at a quarter to one, freezing cold. You weren't sitting at the gate. Tell me what happened. | T_L4
+How was Martin when you left? | T_L4_AGAIN

@@ -2503,18 +2503,20 @@ function showEvidence(code) {
   const close = () => { o.remove(); document.removeEventListener("keydown", esc); }; const esc = e => { if (e.key === "Escape") close(); };
   o.onclick = close; document.addEventListener("keydown", esc); document.body.append(o);
 }
+// "Callum's account" keeps its capital and takes no "the"; "Gate log" reads "the gate log"
+const evName = n => /^[A-Z][a-z]+'s\b/.test(n) ? n : "the " + n.charAt(0).toLowerCase() + n.slice(1);
 function putEvidence(it) {
   const P = S.P[cur]; unlockPhoneVoice(); cancelSilence(true);
   if (P.pending.length === 2 && P.warn3 !== it.code) { P.warn3 = it.code; sys("That would be three things at once. People tend to clam up when it all lands together. Tap it again to put it anyway."); return; }
   P.warn3 = ""; P.pending.push(it.code); P.hist.push({ t: "e", x: it.n + ". " + it.brief }); save(); renderIV();
-  $("you").textContent = "You put the " + it.n.toLowerCase() + " in front of " + C.PEOPLE[cur].short + ".";
+  $("you").textContent = "You put " + evName(it.n) + " in front of " + C.PEOPLE[cur].short + ".";
   showEvidence(it.code);
 }
 function putPair(A, B) {
   const P = S.P[cur]; if (P.pending.length) return; unlockPhoneVoice(); cancelSilence(true);
   for (const it of [A, B]) { P.pending.push(it.code); P.hist.push({ t: "e", x: it.n + ". " + it.brief }); }
   save(); renderIV();
-  $("you").textContent = "You put the " + A.n.toLowerCase() + " and the " + B.n.toLowerCase() + " side by side in front of " + C.PEOPLE[cur].short + ".";
+  $("you").textContent = "You put " + evName(A.n) + " and " + evName(B.n) + " side by side in front of " + C.PEOPLE[cur].short + ".";
 }
 function takeBreak() { // a break is logged in the transcript; in the run-through, the colleague's Callum interview comes in during it
   const P = S.P[cur]; if (!P || P.over) return;
@@ -3108,7 +3110,7 @@ function fix(d) {
 function start(data) {
   S = fix(data || load());
   const tryK = TRY && C.PEOPLE[TRY] ? TRY : "";
-  if (tryK) { S = fresh(); S.me = { first: "Test", last: "Run", look: "a" }; S.pace = "quick"; openEnquiry(); S.known = S.known || []; if (!S.known.includes(tryK)) S.known.push(tryK); S.tab = "people"; if (RUN) for (const c of ["GATE", "SERVO"]) if (!S.pinned.includes(c)) { S.pinned.push(c); markSeen(c); } save(); }
+  if (tryK) { S = fresh(); S.me = { first: "Test", last: "Run", look: "a" }; S.pace = "quick"; openEnquiry(); S.known = S.known || []; if (!S.known.includes(tryK)) S.known.push(tryK); S.tab = "people"; if (RUN) for (const c of ["GATE", "MPHONE", "SERVO"]) if (!S.pinned.includes(c)) { S.pinned.push(c); markSeen(c); } save(); }
   $("bellBtn").onclick = openAlerts; $("menuBtn").onclick = openMenu;
   $("skip1").onclick = () => { if (S.pace === "real") return; skip(60); }; $("skipNext").onclick = () => { if (S.pace === "real") return; skipNext(); };
   tick(true); renderAll(); legalBtns();
