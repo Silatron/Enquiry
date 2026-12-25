@@ -118,7 +118,8 @@ nadia: [
     { id: "nf_salewhy", t: "She was against the sale", from: ["N_GREET", "N_GREET_LAW", "N_BBQ", "N_FR_BBQ", "N_FR_FRIDAY", "N_F_SALE_WHO", "N_F_SALE_WHEN", "N_PF_SALE_WHO", "N_KILL"], q: [
       ["N_F_SALE_WHY", "tight", "why she was so against the sale", "Because a company like that buys the name, trucks the fruit to their own plant and turns this place into a tasting room with a gift shop. Nine years of work, gone in a spreadsheet."],
       ["N_F_SALE_JOB", "dry", "what would have happened to her job if it sold", "They'd have kept me on for a year to make it look good. After that, who knows."],
-      ["N_F_SALE_KNEW", "tight", "when she first knew Martin meant to sell", "He told me privately a week before. I thought I'd talked him out of it. Then he stood up and announced it."] ] },
+      ["N_F_SALE_KNEW", "tight", "when she first knew Martin meant to sell", "He told me privately a week before. I thought I'd talked him out of it. Then he stood up and announced it."],
+      ["N_F_SALE_MARTIN", "thinking", "what made Martin want to sell, or his reasons for selling", "He said it was a price he'd never see again. (pause) And I think he was tired. He'd carried this place on his own for a long time."] ] },
     { id: "nf_textwhere", t: "She texted Martin after she left", from: ["N_F_TEXT", "N_MPHONE_TEXT"], q: [
       ["N_F_TEXT_WHERE", "quiet", "where she was when she texted him", "In the ute, outside the cottage. I'd only just pulled up. I didn't want to go in still angry."] ] },
     { id: "nf_sale", t: "Martin told everyone he was selling", from: ["N_GREET", "N_GREET_LAW", "N_BBQ", "N_FR_FRIDAY"], q: [
@@ -143,6 +144,7 @@ nadia: [
       ["N_F_OAK_PHONE", "plain", "whether she used her phone at the bar or in the courtyard", "Not out there. I texted my sister when I sat down, then it went in my bag. I didn't want to look at it after what I'd said to Martin.", { main: [2, 2]}],
       ["N_F_OAK_PAY", "plain", "who paid at The Oak Room, or how they paid", "Ben paid. He insisted. I didn't argue.", { main: [2, 2]}],
       ["N_F_OAK_COURTWHO", "plain", "whether anyone else saw her in the courtyard", "The bar manager. He brought a drink out to us at some point and came back later for the glasses.", { main: [2, 2]}],
+      ["N_F_OAK_KNEW", "quiet", "whether anyone else knew she was meeting Ben", "Only my sister, Ruth. Nobody at the estate. That was the whole point.", { main: [2, 2]}],
       ["N_F_OAK_HOME", "plain", "what time she got home from The Oak Room, or how she got home", "Drove home after last drinks. Home by about quarter to one, straight to bed.", { main: [2, 2]}],
       ["N_F_OAK_DECIDE", "tired", "whether she took the job", "I said I'd think about it. Then Saturday happened. I haven't thought about anything since.", { main: [2, 2]}],
       ["N_F_OAK_WHEN", "plain", "when Ben first approached her about the job", "A coffee a few weeks back. Friday was the first time we talked it through properly.", { main: [2, 2]}],

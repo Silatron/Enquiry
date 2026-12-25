@@ -255,6 +255,8 @@ nadia: {
   N_PF_GATE_SHUT: ["who shuts the gate after an event", "who locks the front gate at night", "when does the gate close"],
   N_PF_ALONE: ["was anyone with you in the ute", "was anyone riding with you", "were you on your own when you left"],
   N_F_OAK_PAY: ["who paid", "did you pay cash or card", "who paid for the drinks", "who picked up the tab", "who paid for the rounds", "who paid at the oak room"],
+  N_F_SALE_MARTIN: ["why did martin want to sell", "why was he selling", "what made martin decide to sell", "why did selling make sense to him", "what was in it for martin", "did he say why he was selling", "why would he sell the place"],
+  N_F_OAK_KNEW: ["did anyone else know you were meeting ben", "who knew about the meeting", "did anyone at the estate know about ben", "did you tell anyone you were going", "was anyone else in on it", "who else knew about the job offer"],
   N_ALL_1: ["is there anything else", "anything else i should know", "anything else you want to tell me", "is there anything i havent asked", "are you finished adding to your account", "anything to add", "have you got anything else to add"],
   N_PHONE_L1: ["can i look at your phone", "can i see your phone", "would you hand over your phone", "will you consent to us looking at your phone", "can we download your phone"],
   N_PHONE_L2: ["can i look at your phone now", "will you show me your phone now", "can i see the texts from ben"],
