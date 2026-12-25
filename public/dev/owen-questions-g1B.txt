@@ -1,0 +1,92 @@
+# INTERVIEW 1
+Hello Owen, thanks for seeing us. | O_GREET
+You're not under arrest, just having a word about your uncle. | O_ST_WHY
+How long have you been working the bond store and vines? | O_ST_JOB
+And you're banned from driving at the moment? | O_DRIVE_L1
+When were you nicked for that? | O_PF_LICENCE
+What's your saloon car like to run? | O_PF_CAR
+Tell me about Friday evening, from knocking off. | O_FRI_L1
+Who were you gaming with? | O_F_GAME_WHO
+!put GATE
+Your code went through the gate at 22:10, and a car left at 22:31. | O_L2
+Which jacket were you after? | O_F_SHED_JACKET
+!put SERVO
+The petrol station camera caught a silver saloon at 22:03 and 22:38. | O_SERVO_L2
+!put SHED
+Six cases are missing from the bond store. | O_L3
+Still in the boot? | O_CASES
+!put MPHONE
+Martin sent a message at 22:40 about the Reserve. | O_TEXT
+Did you think about ringing him back? | O_F_TEXT_WHY
+What time did you pull out of the estate? | O_F_CASES_TIME
+Did you see anyone else on the lane? | O_F_CASES_SEEN
+!put WCAM
+The front camera shows Martin walking in alone at 23:01. | O_WCAM_L2
+Did you go near the ferment room? | O_ROOM
+!put PANEL
+The gas panel was muted at 23:50. | O_PANEL_LOG
+Who holds the manager code? | O_PF_CODES
+Did you kill Martin? | O_DENY
+Fair enough. We'll leave it there. | O_ST_THANKS
+# INTERVIEW 2
+G'day Owen, fair dinkum sorry about your uncle. | O_ST_CONDOL
+What'd you get up to on Friday arvo? | O_FR_DAY
+Why'd you skip the barbecue? | O_PF_BBQ_WHY
+Did you hit Martin up for cash recently? | O_PF_LOAN_0
+What were you doing Friday night? | O_FRI_L1
+!put SERVO
+Silver sedan at the servo at 22:03, heading back at 22:38. | O_SERVO
+!put GATE
+Gate log's got your code at 22:10. | O_L2
+Ten minutes for a jacket, eh? | O_F_SHED_LONG
+!put SHED
+Six cases of Reserve missing from the shed. | O_L3
+Who's the mate you're trying to square up with? | O_F_CASES_MATE
+How much are you in the hole? | O_F_CASES_OWE
+Not gonna dob him in, fair enough. What'd you punt it on? | O_F_CASES_DEBT
+Still got the grog in the boot? | O_CASES
+!put CS_5
+Word is you've been flogging estate grog at the rugby club. | O_CS5_L3
+Did you have a buyer lined up? | O_F_CASES_SELL
+What did Martin reckon about the debt? | O_BAILOUT
+Did you touch the gas panel? | O_PANEL
+Who actually muted the alarm at 23:50? | STOCK
+What happened inside the ferment room? | STOCK
+Did Tess go back to the estate later? | STOCK
+Righto, cheers for your time, mate. | O_ST_THANKS
+# INTERVIEW 3
+hey owens u got a min | O_ST_GOON
+wat time did u start friday | O_PF_FRISTART
+how did u get in if no gate log | O_PF_TOPWAY
+u skip the bbq and who were u gaming with | O_PF_BBQ O_F_GAME_WHO
+!put GATE
+gate log has 22 10 and 22 31 | O_L2
+was the bonds head locked and how long were u | O_F_SHED_KEY O_F_SHED_LONG
+!put MPHONE
+martin text at 22 40 | O_L3
+did u read it and did u reply | O_F_TEXT_WHAT O_F_TEXT_WHY
+!put PANEL
+gas pannel muted 23 50 | O_PANEL_LOG
+who muted it and why was fan off | STOCK O_PF_CO2
+what happened inside the winery | STOCK
+did tess go back later | STOCK
+ok cheers | O_ST_THANKS
+# INTERVIEW 4
+You're lying about being home Friday night, Owen. | O_L1
+A nephew stealing from his own uncle's estate — pretty low. | O_BAILOUT
+Earlier you said you were gaming till one, yet you weren't even here. | O_F_GAME_PROOF
+!put GATE
+Your code opened the gate at 22:10, so the "all night at home" story's dead. | O_L2
+Earlier you claimed you're disqualified, so why were you driving? | O_DRIVE_L2
+And you said you didn't see Martin — did you cross paths with anyone? | O_TESS
+Earlier you said you don't go in the shed, yet you've got a key. | O_PF_SHEDKEY
+!put SHED
+Six cases of 2019 Reserve Syrah are missing from the bond shed. | O_L3
+!put OCAR
+We found six cases of 2019 Reserve Syrah in your boot. | O_CARSEARCH_L3
+!put CB_OWEN
+You called us Sunday about passing Tess's car near the gate just before 22:10. | O_F_TESS_WHYSAY
+!put CS_5
+We had a tip you've been selling estate wine cheap at the rugby club. | O_CS5_L3
+You're still denying you had anything to do with his death? | O_DENY
+Alright, that's all for now. | O_ST_THANKS

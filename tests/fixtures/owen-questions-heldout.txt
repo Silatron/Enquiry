@@ -27,7 +27,7 @@ did you go inside the main building | O_ROOM
 right, thanks for that owen | O_ST_THANKS
 # INTERVIEW 2 (Australian, blunt, with evidence)
 g'day owen, sorry about your uncle mate | O_ST_CONDOL
-where were ya friday arvo and night | O_L1 O_FR_DAY
+where were ya friday arvo and night | O_L1 O_FR_DAY O_FRI_L1
 !put MPHONE
 martin sent you a text at 10 40 friday night saying he knew you took the reserve | O_L2
 !put SHED
@@ -74,7 +74,7 @@ your cell didnt hit a tower till ten fifty | O_OPHONE_L1
 !put SERVO
 gas station camera has a silver sedan going toward the estate at 10 03 | O_SERVO
 !put CB_OWEN
-you phoned in about tesses car on sunday | O_L2
+you phoned in about tesses car on sunday | O_L2 O_CBOWEN_L1
 where were you when you saw her | O_TESS O_TESS_WHEN
 how fast was she going | O_F_TESS_FAST O_TESS
 were you driving | O_DRIVE_L2

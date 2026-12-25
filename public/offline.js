@@ -137,7 +137,7 @@
       if (c.played && !again) s -= 2;
       if (s > bs) { bs = s; best = c; }
     }
-    let id = best && bs >= 0.9 ? best.id : null;
+    let id = best && bs >= (askWho === "owen" ? 1.4 : 0.9) ? best.id : null; // Owen: a loose word overlap alone is worse than an honest "not sure"
     // a close match to one of the written ways of asking beats the word count above
     { const A = (window.ASKS || {}), have = id => Object.values(A).some(x => x[id]);
       const extra = clips.filter(c => !have(c.id) && !stockRe.test(c.id)).map(c => [c.id, c.when.replace(/^Follow-up on [^:]*:\s*/, "")]);
@@ -175,7 +175,7 @@
       // a small detail she has no line for (what colour, what he was wearing, how many) gets "I didn't notice", not a nearby line about the same night
       if (emb && id && detail && !Object.values(window.ASKS || {}).some(x => (x[id] || []).some(a => a.includes(detailW)))) id = (clips.find(c => /_DIDNT_/.test(c.id) && !c.played) || clips.find(c => /_DIDNT_/.test(c.id)) || {}).id || null;
     // things she has no way of knowing (Martin's PIN, the sale price, other people's evenings away from the estate): an honest "I don't know", not a nearby line
-    const nadiaQ = /^N_/.test(id || ""), outside = nadiaQ ? OUTSIDE_N : OUTSIDE;
+    const nadiaQ = /^N_/.test(id || ""), outside = nadiaQ ? OUTSIDE_N : /^O_/.test(id || "") ? new RegExp(OUTSIDE.source + "|" + OUTSIDE_O.source) : OUTSIDE;
     if (id && (outside.test(l) || (!nadiaQ && /\b(leigh|wade|grant|ben)\b/.test(l) && /\b(what time|when|did|was|were|had|has)\b/.test(l))) && !((ws[id] || 0) >= 0.6)) id = (clips.find(c => /_DUNNO_/.test(c.id) && !c.played) || clips.find(c => /_DUNNO_/.test(c.id)) || {}).id || id; }
     // a bare "yes" or "okay" once the small talk is over isn't a question: she just waits for the next one
     const shortYes = /^\s*(yes|yeah|yep|yup|ok(ay)?|right|sure|cool|mm+|uh[- ]?huh|go on|alright|please|cheers|thanks|thank you|if you (could|don'?t mind)|that'?d be (great|good|lovely|handy)|that would be (great|good|lovely|handy))\b[\w\s,'.!]{0,24}$/.test(l) && !/\?\s*$/.test(q) && !/\b(no|nah|nope)\b/.test(l);
@@ -349,25 +349,81 @@
   };
   /* OWEN GATES START (from /mnt/project-files/enquiry/owen/owen_gates.js; only O_ ids) */
   Object.assign(GATE, {
+    O_ST_DAY: /^(?!.*\b(cheers|thanks?|thank you|ta|friday|night|there|then|after|when|done|for now|leave it|money|phone|car|boot|jacket|shift|vines|vineyard|do (out|for|at))\b).*\b(how|holding up|ok|okay|alright|feeling|coping|going|doing|rough|good)\b/,
+    O_ST_WORK: /\b(do you like|enjoy\w*|love|hate|good (place|job)|is it (good|ok|okay|alright)|like working|like it|what'?s it like|what is it like|happy|grounded)\b/,
+    O_F_GAME_HOW: /\b(how|know|sure|when|what time|log\w*|stop\w*|finish\w*|call(ed)? it|pack\w*)\b/,
+    O_F_CASES_BACK: /\b(why|how come|didn'?t|did not|keep|kept|hang\w* on|give (it|them) back|return\w*)\b/,
+    O_F_TEXT_WHAT: /\b(say|said|says|read (me|it out)|word\w*|exactly|what was in|what did it)\b/,
+    O_FR_MARTIN: /^(?!.*\b(sell\w*|sale|house|lights?|anything to do|kill\w*|hurt|dying|death|die|died|murder\w*|reckon about|think about the debt)\b)/,
+    O_F_CASES_MATE: /\b(who|name|identify|tell me (who|his))\b/,
+    O_F_CASES_WHAT: /\b(which|what (wine|kind|type|was it|was in)|what did you take)\b/,
+    O_F_CASES_HOW: /\b(how|carr(y|ied)|load\w*|haul\w*|21|twenty|long|trips?)\b/,
+    O_F_CASES_WHEN: /\b(when|what time|what night|which night)\b/,
+    O_F_CASES_DEBT: /^(?!.*\b(martin|uncle|he|him) (reckon|think|thought|say|said|feel)\b)(?!.*\b(fan|panel|mut\w*|alarm|inside the)\b)(?=.*\b(why|how|what (for|did you|pushed)|bet\w*|debts?|owe\w*|punt\w*|gambl\w*|take them|do it|rack\w*|run (it|that) up|into him)\b)/,
+    O_NOMARTIN: /\b(martin|uncle|him|he|his)\b/,
+    O_PF_MARTIN_MOOD: /\b(martin|uncle|him|he|his)\b/,
+    O_PF_PARK: /^(?!.*\bpull(ed)? out\b)/,
+    O_PF_ALONE: /\b(with you|alone|on your own|by yourself|in the car|go with|come with|anyone with|nobody else|over at)\b/,
+    O_WENTBACK: /^(?!.*\b(tess|she|her|nadia|jordy|anyone|anybody|someone|somebody|text\w*|ring|rang|call\w*|repl\w*|messag\w*)\b)(?=.*\b(back|return\w*|again|later)\b)/,
+    O_PF_FERM: /^(?!.*\bhappened\b)(?=.*\b(go|goes|ever|often|like|in there|describe|work)\b)/,
+    O_ROOM: /^(?!.*\bwhat happened\b)(?=.*\b(go|went|gone|inside|in the|into|enter\w*|near|been)\b)/,
+    O_L1: /^(?!.*\b(afternoon|during the day|morning|at work)\b)(?!.*\b(top gate|padlock|ridge road)\b(?!.*\b(that night|friday night)\b))(?=.*\b(where|home|out|friday|night|go|went|leave|left|at the|between|anywhere|flat|house|lying|estate|winery)\b)/,
+    O_FR_DAY: /^(?!.*\b(night|evening|after you got home|knocking off)\b)/,
+    O_F_MARTIN_SORRY: /\b(let (him )?down|sorry|mean|meant)\b/,
+    O_F_CASES_BEFORE: /\b(stole|steal\w*|stolen|nick\w*|taken|took|first time|done this)\b/,
+    O_CASES: /\b(cases?|wine|reserve|boot|car|them|they|where|sold|still got|grog)\b/,
+    O_F_CASES_SELL: /\b(sell\w*|sold|buy\w*|flog\w*|club|lined up|who (was|were) (going|gonna)|take them off)\b/,
+    O_TESS: /^(?!.*\b(tess|she|her|nadia|jordy) (go|goes|went|come|came|back|return\w*|do|did)\b)(?!.*\bdid (tess|she|nadia|jordy)\b)(?!.*\b(see|saw|seen|spot\w*|notice\w*) (you|ya)\b)(?=.*\b(see|saw|seen|pass\w*|spot\w*|cross\w*|run into|ran into|anyone|anybody|cars?|road|way|lane|her|tess)\b)/,
+    O_F_CASES_HOWKNEW: /\b(how|know|knew|find out|found out|work(ed)? it out)\b/,
+    O_MOTIVE: /^(?!.*\bpolice (left|came|told|turned up|knocked|had gone)\b)/,
+    O_DARK: /^(?!.*\b(tess|she|her|nadia|jordy) (go|goes|went|come|came|back|return\w*|do|did)\b)(?!.*\bdid (tess|she|nadia|jordy)\b)(?!.*\bhow did you (haul|carry|get|load|move)\b)/,
+    O_ABOUT_TESS: /^(?!.*\b(tess|she|her|nadia|jordy) (go|goes|went|come|came|back|return\w*|do|did)\b)(?!.*\bdid (tess|she|nadia|jordy)\b)/,
+    O_F_CASES_TIME: /^(?!.*\b(police|cops|your lot)\b)(?!.*\b(tess|she|her|nadia|jordy) (go|goes|went|come|came|back|return\w*|do|did)\b)(?!.*\bdid (tess|she|nadia|jordy)\b)(?!.*\b(text\w*|repl\w*|ring|rang|call\w*)\b)(?=.*\b(time|when|leave|left|pull(ed)? out|get home|got home|get back|got back|home|drive out)\b)/,
+    O_ACCUSED_L2: /^(?!.*\bwhat happened (in|inside)\b)(?=.*\b(you|your)\b)/,
+    O_ACCUSED_L3: /^(?!.*\bwhat happened (in|inside)\b)(?=.*\b(you|your)\b)/,
+    O_PF_FERM_FRI: /^(?!.*\bwhat happened (in|inside)\b)/,
+    O_PF_CO2: /^(?!.*\bwhat happened (in|inside)\b)/,
+    O_F_MARTIN_JOB: /\b(job|work\w*|come to|came to|end(ed)? up|get the job|got the job|how did you|take you on|took you on)\b/,
+    O_ABOUT_CALLUM: /\b(callum|husband)\b/,
+    O_ABOUT_NADIA: /^(?!.*\b(and martin|martin and|between|history|get on|got on)\b).*\b(nadia|winemaker)\b/,
+    O_ABOUT_JORDY: /\b(jordy|cellar hand)\b/,
+    O_ABOUT_LEIGH: /\b(leigh|partner)\b/,
+    O_ABOUT_PRIYA: /\b(priya|accountant|books)\b/,
+    O_ABOUT_HINE: /\b(hine|neighbou?r|across the road)\b/,
+    O_ABOUT_MUM: /\b(mum|mom|mother|family|perth|told)\b/,
+    O_ABOUT_OTHERS: /\b(grant|wade|te awa|possum\w*|whitfield|corrigan|shooter)\b/,
+    O_ABOUT_BEN: /\b(ben|arlo)\b/,
+    O_F_CASES_OWE: /\b(how much|owe\w*|debts?|into (him|this guy)|in the hole|deep)\b/,
+    O_F_CASES_SEEN: /\b(see|saw|seen|spot\w*|anyone|anybody|notice\w*|clock\w*|around|witness\w*)\b/,
+    O_TESS_MARTIN: /\b(martin|uncle|him|between|get on|got on|together|relationship)\b/,
+    O_F_CASES_JACKET: /\b(jacket|coat|puffer|made (it|that) up)\b/,
+    O_F_GAME_WHAT: /\b(game|play\w*|kind of|shooter)\b/,
+    O_F_GAME_WHO: /\b(who|with|crew|boys|mates|buddies|anyone|headset)\b/,
+    O_PF_LEFTHOME: /^(?!.*\b(police|cops|they|your lot)\b)/,
+    O_F_GAME_START: /\b(start\w*|when|what time|log(ged)? on|get on|got on|begin|began)\b/,
+    O_F_GAME_START2: /\b(start\w*|when|what time|log(ged)? on|get on|got on|begin|began)\b/,
+    O_F_SHED_WHEN: /^(?!.*\b(police|cops|your lot)\b)(?=.*\b(when|what time|time)\b)/,
+    O_PF_DISKS: /\b(floppy|floppies|disks?|discs?)\b/,
     O_PF_DAYS: /^(?!.*\bhow (do|did) you get\b)(?!.*\bget (to|out to) work\b)/,
     O_PF_TOPWAY: /\b(gate|log|logged|which way|how did you get (in|onto|on|through)|top|ridge|back way|no (entry|record)|not on|isn'?t on|doesn'?t (show|have)|code|keypad|swipe)\b/,
     O_PF_LASTSAW: /^(?!.*\b(her|she|tess|car|hatch\w*)\b).*\b(last|when|friday|at work|during the day|morning|in person|that day|day ?time|while you were working)\b/,
     O_ST_JOB: /\b(how long|how did you|get the job|got the job|years?|start(ed)?|end up|ended up|come to|how come you work)\b/,
     O_PF_BBQ: /^(?!.*\b(why|how come)\b).*\b(barbecue|bbq|cookout|do|party|drinks|function|event|speech)\b/,
-    O_PF_CODES: /\b(who|anyone|anybody|codes?|have it|has it|holds?)\b/,
-    O_PF_LEFTWORK: /\b(finish\w*|knock\w*|leave|left|clock\w*|get off|got off|pack\w* up|what time|when|go home|went home|head\w* (home|off)|stop(ped)? work)\b/,
+    O_PF_CODES: /^(?!.*\b(muted?|switched|turned|shut|who did|actually)\b).*\b(who|anyone|anybody|codes?|have it|has it|holds?)\b/,
+    O_PF_LEFTWORK: /^(?!.*\b(tell me|walk me|talk me|take me|evening|night|pull(ed)? out of the estate)\b).*\b(finish\w*|knock\w*|leave|left|clock\w*|get off|got off|pack\w* up|what time|when|go home|went home|head\w* (home|off)|stop(ped)? work)\b/,
     O_CONTACT: /^(?!.*\b(us|the police|the enquiry|in about|crime stoppers)\b).*\b(text\w*|ring|rang|call\w*|touch|contact\w*|talk|speak|phone|hear|messag\w*)\b/,
-    O_FR_SAT: /^(?!.*\b(martin|he|uncle) (find|found|know|knew)\b)(?!.*\b(take|took|give|gave|bring|brought) (it|them|the wine|the cases) back\b)(?!.*\breturn\w*)/,
+    O_FR_SAT: /^(?!.*\bwhat happened (in|inside)\b)(?!.*\b(martin|he|uncle) (find|found|know|knew)\b)(?!.*\b(take|took|give|gave|bring|brought) (it|them|the wine|the cases) back\b)(?!.*\breturn\w*)/,
     O_SHOES: /^(?!.*\b(in|into|inside) (your|the|his) boot\b|.*\bboot of\b|.*\b(car|trunk)\b)/,
-    O_DRIVE_L1: /\b(driv\w*|car|get (to|out|around|about|there)|lifts?|licen[cs]e|disqualif\w*|banned|wheels|how (do|did) you get)\b/,
+    O_DRIVE_L1: /^(?!.*\bhow (far|long)\b).*\b(driv\w*|car|get (to|out|around|about|there)|lifts?|licen[cs]e|disqualif\w*|banned|wheels|how (do|did) you get)\b/,
     O_DRIVE_L2: /\b(driv\w*|car|get (to|out|around|about|there)|lifts?|licen[cs]e|disqualif\w*|banned|wheels|how (do|did) you get)\b/,
-    O_TESS: /^(?!.*\b(see|saw|seen|spot\w*|notice\w*) (you|ya)\b)/,
-    O_PF_HOWDIED: /\b(die|died|death|dead|kill\w*|cause|gas|happened to (him|martin|your uncle)|told|tell)\b/,
+    O_PF_HOWDIED: /^(?!.*\b(did you|you) (kill|hurt|murder|do it|do this)\w*)(?=.*\b(die|died|death|dead|kill\w*|cause|gas|happened to (him|martin|your uncle)|told|tell)\b)/,
   });
   // Owen's own slang and the forms people use with him (only when Owen is answering)
   const MISHEARD_O = [[/\b(how|what|where|why|who|when)'d\b/gi, "$1 did"], [/\bsaloon( car)?\b/gi, "sedan"], [/\bhead ?lamps?\b/gi, "headlight"], [/\bsquiz\b/gi, "look"], [/\bclock(ed)? (you|him|me)\b/gi, "see $2"],
-    [/\bdob(bed)? (you|him|me) in\b/gi, "report $2"], [/\b(grog|booze|plonk|piss)\b/gi, "wine"], [/\bnick(ed|ing)?\b/gi, "stole"], [/\bknock(ed)? off\b/gi, "finish"], [/\bpack(ed)? it in\b/gi, "stop"],
-    [/\bya\b/gi, "you"], [/\bbanned from driving\b/gi, "disqualified"], [/\bgonna\b/gi, "going to"], [/\bcops\b/gi, "police"]];
+    [/\bdob(bed)? (you|him|me) in\b/gi, "report $2"], [/\b(grog|booze|plonk|piss)\b/gi, "wine"], [/\bnick(ed)? for\b/gi, "caught for"], [/\bnick(ed|ing)?\b(?= (the|six|it|them|wine|from|cases?|stuff|off))/gi, "stole"], [/\bknock(ed)? off\b/gi, "finish"], [/\bpack(ed)? it in\b/gi, "stop"],
+    [/\bya\b/gi, "you"], [/\bbanned from driving\b/gi, "disqualified"], [/\bgonna\b/gi, "going to"], [/\bcops\b/gi, "police"], [/\bowens\b/gi, "owen"], [/\blicense\b/gi, "licence"], [/\bapartment\b/gi, "flat"], [/\btrunk\b/gi, "boot"], [/\bpunt(ed)?\b/gi, "bet"]];
+  // what someone else did, which Owen can't know: an honest "I don't know"
+  const OUTSIDE_O = /\bdid (tess|nadia|jordy|she)\b(?! (drive|driving|have|pass|look|seem))|\b(tess|nadia|jordy|she) (went|go|goes|come|came|return\w*) back\b|\bwho (actually )?(muted|switched off|turned off|shut off)\b/;
   /* OWEN GATES END */
   async function embScores(p) {
     const M = window.ENQ_EMBED; if (!M || M.failed) return null;

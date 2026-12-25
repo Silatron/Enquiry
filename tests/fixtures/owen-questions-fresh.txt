@@ -98,7 +98,7 @@ did you ask your uncle for a loan | O_PF_LOAN_0 O_PF_LOAN
 !put SHED
 six cases of reserve are missing from the bond shed | O_SHED_L1
 !put CB_OWEN
-you called us sunday about tess's car | O_L2
+you called us sunday about tess's car | O_L2 O_CBOWEN_L1
 did you see anyone near the gate | O_TESS
 what time was that | O_TESS_WHEN
 did you go in the winery | O_ROOM

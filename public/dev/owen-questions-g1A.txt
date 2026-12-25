@@ -1,0 +1,135 @@
+# INTERVIEW 1
+Hey Owen, I'm Detective Inspector — sorry about your uncle. | O_GREET
+It really is a shock, mate. | O_ST_CONDOL
+How long have you been out at Kale Estate? | O_ST_JOB
+What does a normal shift look like for you in the vines? | O_JOB
+You mentioned Friday was one of those days — what were you doing out there? | O_FR_DAY
+Signed in at eight, eh? Why didn't the gate log show you that morning? | O_PF_TOPWAY
+Wait, is that top gate actually on any log? | O_PF_TOPGATE
+And you knocked off at five — did you stick around for the barbecue? | O_PF_BBQ
+Why pass on the barbecue? | O_PF_BBQ_WHY
+Walk me through your Friday night after you got home. | O_FRI_L1
+Who were you on the headset with till one? | O_F_GAME_WHO
+So nobody else was over at your flat? | O_PF_ALONE
+!put SERVO
+That camera's seven minutes from the gate. Silver sedan going out at 22:03, back at 22:38. | O_SERVO
+You've got a silver car yourself, right? | O_PF_CAR
+!put GATE
+Code 09, O. Lisle, in at 22:10 Friday, sensor out at 22:31. | O_L2
+Why were you out there for twenty-one minutes if you only wanted a jacket? | O_GAP_L2
+Where in the bond shed was it hanging? | O_F_SHED_WHERE
+And you've got the key to get in? | O_F_SHED_KEY
+!put SHED
+Six cases of 2019 Reserve Syrah missing from the stack. | O_L3
+Still got them in the boot? | O_CASES
+How did you haul six cases out there in the dark? | O_F_CASES_HOW
+Who was going to buy them off you? | O_F_CASES_SELL
+!put MPHONE
+Martin sent you a text at 22:40 saying he knew you took the Reserve. | O_TEXT
+What did you do when you read it? | O_F_TEXT_WHY
+Did you go back near the ferment room after dropping the wine? | O_ROOM
+What do you know about the gas panel? | O_PANEL
+Did you have anything to do with your uncle dying? | O_DENY
+Alright, cheers for talking to us, Owen. | O_ST_THANKS
+# INTERVIEW 2
+Good morning, buddy. Mind if we get started? | O_ST_GOON
+Walk me through it — what do you do out at the vineyard? | O_JOB
+And your apartment in town — how far is the drive? | O_PF_HOME
+You're not allowed to drive, right? | O_DRIVE_L1
+Why'd they pull your license? | O_PF_LICENCE
+So how'd you spend Friday night? | O_FRI_L1
+What game were you playing? | O_F_GAME_WHAT
+When'd you log on? | O_F_GAME_START
+Can your buddies back up that you were online the whole time? | O_F_GAME_PROOF
+!put CB_OWEN
+You called the hotline Sunday about passing Tess's car near the gate. | O_L2 O_CBOWEN_L1
+Which way was she heading? | O_F_TESS_DIR
+Could you tell who was behind the wheel? | O_F_TESS_DRIVER
+Did you see any lights on at the winery when you pulled in? | O_DARK
+What about Martin's house up the hill? | O_F_DARK_HOW
+!put OCAR
+We checked your trunk — six cases of 2019 Reserve Syrah. | O_CARSEARCH_L3
+How much are you into this guy for? | O_F_CASES_OWE
+Why didn't you return them Saturday once you heard? | O_F_CASES_BACK
+!put OPHONE
+Your cell phone didn't hit the Ashby tower until 22:50. | O_OPHONE_L2
+Why'd you lie about staying home all night? | O_WHYLIE_L3
+Did you ever go inside the ferment room? | O_ROOM
+!put PANEL
+The gas panel log shows the alarm muted at 23:50 and the fan off at 23:51. | O_PANEL_LOG
+Do you know who has the manager code? | O_PF_CODES
+!put PRINT
+Forensics found a women's size 7 boot print in the lees. | O_PRINT
+!put OHOME
+We searched your apartment and found size 11 steel-toes and old floppy disks. | O_OHOME
+What's with the floppy disks? | O_PF_DISKS
+Let's read you Miranda before we go any further. | O_CAUT_REACT
+You're still with me? | O_CAUT_PROC
+Any chance you want a lawyer? | O_CAUT_LAW
+Alright, we're done for now, buddy. | O_ST_THANKS
+# INTERVIEW 3
+Kia ora Owen. | O_GREET
+Were you home Friday night? | O_L1
+Did you leave the flat? | O_NO
+Were you gaming? | O_YES
+Did you go to the barbecue? | O_PF_BBQ
+Do you work Fridays? | O_PF_DAYS
+Did you see Martin Friday morning? | O_PF_LASTSAW
+Did you ask him for money recently? | O_PF_LOAN_0
+Did you have a key to the bond shed? | O_PF_SHEDKEY
+Can we look at your phone? | O_PHONE_L1
+!put GATE
+Was your code used at 22:10? | O_L2
+Did you go in the ferment room? | O_ROOM
+Did you see Martin that night? | O_NOMARTIN
+Did you drive out there? | O_DRIVE_L2
+Did you use the top gate that night? | O_PF_TOPGATE_FRI
+Did you return later? | O_WENTBACK
+Can we search your car? | O_CARSEARCH
+!put MPHONE
+Did you get Martin's text at 22:40? | O_L3
+Did you sell any wine? | O_CS5_L3
+Is the wine in your boot? | O_CASES
+Did you steal from him before? | O_F_CASES_BEFORE
+Were you alone? | O_PF_ALONE
+Did you know the camera misses the side track? | O_F_CASES_CAM
+Walk me through Friday night properly now. | O_FR_FRIDAY_L3
+!put SHED
+Were six cases missing from the stack? | O_YES_2
+!put PANEL
+Did you touch the gas panel? | O_PANEL
+Did you kill Martin? | O_DENY
+Did you shut the fan off? | O_ACCUSED_L3
+So you didn't hurt him? | O_NO_2
+Thanks for your time. | O_ST_THANKS
+# INTERVIEW 4
+Hey Owen, I know this is a lot. | O_ST_CONDOL
+How are you holding up today? | O_ST_DAY
+How's your mum doing over in Perth? | O_ABOUT_MUM
+Sounds like she and Martin were tight. | O_FR_MARTIN
+What did you mean when you said you let him down? | O_F_MARTIN_SORRY
+Did he ever pull you out of a hole before? | O_BAILOUT
+When was that? | O_F_BAIL_WHEN
+You seem pretty grounded out in the vines, though. | O_ST_WORK
+Still rough, eh? | O_ST_DAY_2
+What was your evening like on Friday? | O_FRI_L1
+Did you hear from Martin at all before the weekend? | O_LAST_L1
+!put GATE
+Your code registered at 22:10, and the sensor caught a car leaving at 22:31. | O_L2
+Twenty-one minutes is a long time to grab a jacket, Owen. | O_GAP_L2
+Was it actually on the hook inside? | O_F_SHED_WHERE
+And you didn't run into anyone on the way out? | O_TESS
+When did you pass her? | O_TESS_WHEN
+!put MPHONE
+Martin read the gate alert at 22:36 and texted you at 22:40. | O_L3
+What pushed you to take them? | O_F_CASES_DEBT
+That's a heavy thing to carry after losing him. | O_FR_SAT
+What'd you do once the police left? | O_F_SAT_WHAT
+How's your head with the money side of things now? | O_PF_MONEY_L3
+Did you think he'd actually ring the cops? | O_MOTIVE
+Why'd you go with the jacket story at first? | O_WHYLIE_L3
+Were there any other cars up at the estate? | O_F_DARK_CARS
+Do you know Nadia and Martin's history? | O_NADIA_MARTIN
+What about Tess and Martin? | O_TESS_MARTIN
+Who do you think runs the events best now? | O_ABOUT_TESS
+I won't keep you much longer. | O_ST_THANKS

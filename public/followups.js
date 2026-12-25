@@ -216,7 +216,7 @@ owen: [
     { id: "of_game2", t: "He was gaming online with his mates", from: ["O_FRI_L1", "O_L1", "O_FR_FRIDAY_L2", "O_FR_FRIDAY_L3", "O_WENTBACK"], q: [
       ["O_F_GAME_PROOF", "shifty", "whether the game or his mates can show he was online", "(hesitates) Probably. Ask the boys.", { main: [1, 1]}],
       ["O_F_GAME_PROOF2", "plain", "whether the game or his mates can show he was online, once he has admitted going out", "From about eleven, yeah. Ask the boys.", { main: [2, 3]}] ] },
-    { id: "of_shed2", t: "He popped out to the shed for his jacket", from: ["O_L2", "O_FR_FRIDAY_L2"], q: [
+    { id: "of_shed2", t: "He popped out to the shed for his jacket", from: ["O_L2", "O_FR_FRIDAY_L2", "O_CBOWEN_L1"], q: [
       ["O_F_SHED_WHERE", "shifty", "where the jacket was", "On the hook inside the bond shed door. Where I always leave it.", { main: [2, 2]}],
       ["O_F_SHED_JACKET", "shifty", "what jacket, or where the jacket is now", "Black puffer. It's around here somewhere.", { main: [2, 2]}] ] },
     { id: "of_cases2", t: "He took six cases of wine", from: ["O_L3", "O_CASES", "O_FR_FRIDAY_L3"], q: [
@@ -235,7 +235,7 @@ owen: [
       ["O_F_GAME_HOW", "casual", "how he knows it was about one", "That's when Deano logged off and the rest of us gave up."],
       ["O_F_GAME_START", "shifty", "what time he started gaming", "Early. After tea.", { main: [1, 1] }],
       ["O_F_GAME_START2", "plain", "what time he started gaming, once he has admitted going out", "About eleven, when I got back.", { main: [2, 3] }] ] },
-    { id: "of_shed", t: "He popped out to the shed for his jacket", from: ["O_L2"], q: [
+    { id: "of_shed", t: "He popped out to the shed for his jacket", from: ["O_L2", "O_CBOWEN_L1"], q: [
       ["O_F_SHED_WHEN", "shifty", "what time he went out", "About ten, I guess.", { main: [2, 3] }],
       ["O_F_SHED_WHY", "shifty", "why he needed the jacket that night", "It's my good one. I left it there Thursday.", { main: [2, 2] }],
       ["O_F_SHED_KEY", "plain", "how he got into the shed", "I've got a key to the bond shed. Uncle Martin gave me one for the pallets.", { main: [2, 3] }],
@@ -248,13 +248,13 @@ owen: [
       ["O_F_CASES_SEEN", "ashamed", "whether anyone saw him take them", "(shakes his head) No one. The winery was dark. I didn't think anyone saw me.", { main: [3, 3] }] ] }
   ] },
   { id: "road", n: "What he saw out there", pts: [
-    { id: "of_tess2", t: "He passed Tess's car with one headlight", from: ["O_TESS", "O_TESS_WHEN", "O_CBOWEN"], q: [
+    { id: "of_tess2", t: "He passed Tess's car with one headlight", from: ["O_TESS", "O_TESS_WHEN", "O_CBOWEN", "O_CBOWEN_L1"], q: [
       ["O_F_TESS_DIR", "plain", "which way she was heading", "Towards town. Away from the estate."],
       ["O_F_TESS_FAST", "plain", "how fast she was going", "Pretty quick. She was flying, eh."],
       ["O_F_TESS_SURE", "plain", "whether he's sure it was her car", "Pretty sure. Red hatch, one light out. Can't think of anyone else's like that."],
       ["O_F_TESS_WHYSAY", "plain", "why he didn't mention it sooner, or why he rang it in", "Didn't think it mattered. She was going home from the barbecue, wasn't she?"],
       ["O_F_TESS_LATER", "plain", "whether he saw her or her car again later", "Nah. I was home by then."] ] },
-    { id: "of_tess", t: "He passed Tess's car with one headlight", from: ["O_TESS", "O_TESS_WHEN"], q: [
+    { id: "of_tess", t: "He passed Tess's car with one headlight", from: ["O_TESS", "O_TESS_WHEN", "O_CBOWEN", "O_CBOWEN_L1"], q: [
       ["O_F_TESS_HOW", "plain", "how he knows it was Tess", "Red hatchback, one light out. Everyone at work knows that car. She's been saying she'll fix it for weeks."],
       ["O_F_TESS_WHICH", "plain", "which headlight was out", "The left one. It's been out for ages."],
       ["O_F_TESS_DRIVER", "plain", "whether he could see who was driving", "Not really. Just the car. It was dark."] ] },
