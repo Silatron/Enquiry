@@ -11,7 +11,7 @@
       "The first call says it looks like an accident. Whether that holds is now down to you.",
       "You are the detective on call. Nobody will tell you where to look, who to speak to or what to ask. Every lead is one you find yourself.",
       "People will talk to you. Good questions get good answers. Careless ones get less, or nothing at all.",
-      "When you think you know what happened, put your case file to the reviewer. Prove it and someone is charged. Fall short and the file comes back to you."
+      "When you think you know what happened, put your case file to the reviewer. Prove it, and someone is charged. Get it wrong, and his death may go unpunished."
     ]
   };
   const CRAWL_SECONDS = 62;
