@@ -3107,7 +3107,7 @@ function fix(d) {
 function start(data) {
   S = fix(data || load());
   const tryK = TRY && C.PEOPLE[TRY] ? TRY : "";
-  if (tryK) { S = fresh(); S.me = { first: "Test", last: "Run", look: "a" }; S.pace = "quick"; openEnquiry(); S.known = S.known || []; if (!S.known.includes(tryK)) S.known.push(tryK); S.tab = "people"; if (RUN) for (const c of ["GATE", "SERVO"]) if (!S.pinned.includes(c)) { S.pinned.push(c); markSeen(c); } save(); }
+  if (tryK) { S = fresh(); S.me = { first: "Test", last: "Run", look: "a" }; S.pace = "quick"; openEnquiry(); S.known = S.known || []; if (!S.known.includes(tryK)) S.known.push(tryK); S.tab = "people"; if (RUN) for (const c of ["GATE", "MPHONE", "SERVO"]) if (!S.pinned.includes(c)) { S.pinned.push(c); markSeen(c); } save(); }
   $("bellBtn").onclick = openAlerts; $("menuBtn").onclick = openMenu;
   $("skip1").onclick = () => { if (S.pace === "real") return; skip(60); }; $("skipNext").onclick = () => { if (S.pace === "real") return; skipNext(); };
   tick(true); renderAll(); legalBtns();
