@@ -22,6 +22,8 @@
 .op-stars{position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none}
 .op-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2.5s ease;pointer-events:none}
 .op-bg.on{opacity:.75}
+.op-cold{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:2;opacity:1;transition:opacity .8s ease}
+.op-cold.out{opacity:0}
 .op-shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 60%,rgba(5,6,10,.15),rgba(5,6,10,.7) 75%),linear-gradient(rgba(5,6,10,.55),rgba(5,6,10,.1) 45%,rgba(5,6,10,.5))}
 .op-start{position:relative;text-align:center;padding:24px;max-width:520px;transition:opacity 1.2s ease}
 .op-start .op-pre{color:#9cc3d5;font-size:15px;letter-spacing:.04em;margin:0 0 28px;opacity:.9}
@@ -49,7 +51,7 @@
 
   /* ---------- music: a slow, quiet minor pad with a soft low pulse, made in Web Audio ---------- */
   let ac = null, master = null, timer = null, voice = null;
-  const NARRATION = "media/opening/narration.mp3", BACKDROP = "media/opening/background.mp4";
+  const NARRATION = "media/opening/narration.mp3", BACKDROP = "media/opening/background.mp4", COLD_OPEN = "media/opening/cold-open.mp4";
   // the narration, when the recorded file is there; the music sits lower under it
   function startNarration() {
     try {
@@ -151,10 +153,23 @@
     const onKey = e => { if (e.key === "Escape") finish(true); };
     document.addEventListener("keydown", onKey);
     skip.onclick = () => finish(true);
-    begin.onclick = () => {
+    const crawlNow = () => {
+      if (ended) return;
       startMusic(); startNarration();
       start.style.opacity = "0";
       setTimeout(() => { start.remove(); stage.classList.add("on"); const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; skip.textContent = reduce ? "Start the case" : "Skip"; if (!reduce) endTimer = setTimeout(() => finish(false), (CRAWL_SECONDS - 4) * 1000); }, 1200);
+    };
+    // the cold open plays first, with its own sound, when the clip is there; then the scrolling text
+    begin.onclick = () => {
+      let done = false;
+      const v = document.createElement("video"); v.className = "op-cold"; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "auto";
+      const next = () => { if (done) return; done = true; v.classList.add("out"); setTimeout(() => v.remove(), 900); crawlNow(); };
+      v.onended = next; v.onerror = () => { done = true; v.remove(); crawlNow(); };
+      v.src = COLD_OPEN; root.insertBefore(v, skip);
+      start.style.opacity = "0";
+      try { const p = v.play(); if (p && p.catch) p.catch(() => { if (!done) { done = true; v.remove(); crawlNow(); } }); } catch (e) { done = true; v.remove(); crawlNow(); }
+      v.onloadeddata = () => { v.dataset.ok = "1"; };
+      setTimeout(() => { if (!done && !v.dataset.ok) { done = true; v.remove(); crawlNow(); } }, 4000); // no clip yet: straight to the text
     };
     setTimeout(() => { try { begin.focus(); } catch (e) {} }, 50);
     active = { finish };

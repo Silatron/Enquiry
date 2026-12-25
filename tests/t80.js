@@ -15,7 +15,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  check("no borrowed film words",!/star wars|galaxy|far, far away|long time ago|jedi|episode/i.test(txt));
  check("has a Skip button",!!w.document.querySelector(".op-skip"));
  check("setup sits underneath",/Who are you\?/.test(w.document.body.textContent));
- w.document.querySelector(".op-begin").click();await wait(1300);
+ w.document.querySelector(".op-begin").click();await wait(5400);
  check("Begin starts the scroll",w.document.querySelector(".op-stage.on")&&!w.document.querySelector(".op-start"));
  w.document.querySelector(".op-skip").click();await wait(600);
  check("Skip closes it",!w.document.querySelector(".op"));
