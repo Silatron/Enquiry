@@ -2718,7 +2718,7 @@ const TRIG = {
   T_L4: (P, q) => has(P, "TCAR", "TLOC") || (has(P, "PRINT") && has(P, "THOME")) || (has(P, "GATE") && /23[:.]?41|11[:.]?41|00[:.]?08|12[:.]?08|eleven[- ]?forty|twenty (to|till) twelve|twelve (oh|o) ?eight|eight (minutes )?past (twelve|midnight)|eight past/i.test(q)),
   // Nadia's bar story gives way to the bar cameras, Ben's account or her phone on the town tower, to the detective
   // naming The Oak Room or Ben Arlo (she takes it they know), or to rapport 3
-  N_L2: (P, q) => has(P, "BARS", "BNADIA", "OAKSTAFF", "NPHONE") || P.rap >= 3 || /\boak ?(room|rooms|rum|rome|roam|groom)\b|\bben arlo\b|\bbend? (arlo|harlow|arlow|carlo)\b|\barlo wines\b|\bwith ben\b|\bmet ben\b|\bben'?s\b/i.test(q),
+  N_L2: (P, q) => has(P, "BARS", "BNADIA", "OAKSTAFF", "NPHONE") || P.rap >= 3 || /\boak ?(room|rooms|rum|rome|roam|groom)\b|\bben arlo\b|\bbend? (arlo|harlow|arlow|carlo)\b|\barlo wines\b|\bwith ben\b|\bmet ben\b|\bben'?s\b|\bbar (cameras?|footage|cctv|staff)\b/i.test(q),
   O_L2: P => has(P, "GATE", "MPHONE"),
   O_L3: (P, q) => has(P, "MPHONE", "OCAR") || (has(P, "SHED") && has(P, "GATE")) || (P.rap >= 2 && has(P, "GATE") && OGAP.test(q)),
   PLUNGE_2: P => has(P, "TABLET", "ROSTER", "MPHONE", "JPHONE") || P.rap >= 2,

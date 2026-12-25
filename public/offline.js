@@ -93,7 +93,7 @@
     [/\bparking lot\b|\bparking garage\b/gi, "car park"], [/\b(gas station|petrol station|service station)\b/gi, "servo"], [/\btrunk\b/gi, "boot"], [/\bhood\b(?= of (the|your) car)/gi, "bonnet"],
     [/\blawyer(ed)? up\b|\bsolicitor\b/gi, "lawyer"], [/\bmiranda( rights| warning)?\b|\bpace caution\b/gi, "caution"], [/\b(911|999|000|triple zero|triple nine)\b/gi, "111"], [/\bautopsy\b/gi, "post-mortem"], [/\bcarrier\b(?= (records|log|says))/gi, "phone company"], [/\btelco\b/gi, "phone company"],
     // Irish, Scottish, Indian and South African wording, and more voice-to-text slips (Gemini Nadia round 2)
-    [/\boak (rum|rome|roam|groom|rooms)\b/gi, "oak room"], [/\bbend? (arlo|harlow|arlow|carlo)\b/gi, "ben arlo"], [/\bco ?two\b|\bc o (2|two)\b/gi, "co2"], [/\bgraft\b/gi, "work"], [/\bknackered\b/gi, "tired"], [/\bpolis\b/gi, "police"], [/\bbakkies?\b/gi, "ute"], [/\brobots?\b/gi, "traffic lights"], [/,?\s*is it\s*\?/gi, "?"], [/\bkindly do the needful and\s*/gi, ""], [/\bdo the needful\b/gi, "help"], [/\bkindly\b/gi, "please"], [/\byour good name\b/gi, "your name"], [/\byer man\b/gi, "he"], [/\bwhen you'?re (both )?under the pump\b/gi, "under pressure"], [/\bwhere does (\w+) fit (in|into)\b/gi, "how does $1 fit into"], [/\bgave (him|her) both barrels\b/gi, "had a go at $1"]];
+    [/\boak (rum|rome|roam|groom|rooms)\b/gi, "oak room"], [/\bbend? (arlo|harlow|arlow|carlo)\b/gi, "ben arlo"], [/\bco ?two\b|\bc o (2|two)\b/gi, "co2"], [/\bgraft\b/gi, "work"], [/\bknackered\b/gi, "tired"], [/\bpolis\b/gi, "police"], [/\bbakkies?\b/gi, "ute"], [/\brobots?\b/gi, "traffic lights"], [/,?\s*is it\s*\?/gi, "?"], [/\bkindly do the needful and\s*/gi, ""], [/\bdo the needful\b/gi, "help"], [/\bkindly\b/gi, "please"], [/\byour good name\b/gi, "your name"], [/\byer man\b/gi, "he"], [/\bshout(ed|s)? (the |a |you a |me a |us a )?(rounds?|drinks?|dinner|tab)\b/gi, "paid for the $3"], [/\bshoot through\b|\bshot through\b/gi, "leave"], [/\bcold ones\b/gi, "drinks"], [/\bsneakers\b|\btrainers\b/gi, "shoes"], [/\bbottle-?o\b/gi, "liquor store"], [/\bsnags\b/gi, "sausages"], [/\bwhen you'?re (both )?under the pump\b/gi, "under pressure"], [/\bwhere does (\w+) fit (in|into)\b/gi, "how does $1 fit into"], [/\bgave (him|her) both barrels\b/gi, "had a go at $1"]];
   // a chatty run-up ("Fair enough, vintage sounds flat out. Who's at home?"): the question is the last sentence that asks one
   // "You said Jordy 'slipped off'. How do you know he'd gone?" (Gemini round 10): the quote says what "he" is, the frame around it says nothing
   const lastAsk = q => { const parts = String(q).split(/(?<=[.!]["'”’]?)\s+/).map(x => x.trim()).filter(Boolean); if (parts.length < 2 || !/\?\s*$/.test(q)) return q; const a = parts.filter(x => /\?\s*$/.test(x)); if (!(a.length === 1 && a[0].length > 12)) return q;
@@ -166,7 +166,7 @@
         if (pointsAway && /_ABOUT_/.test(c.id)) continue;
         if (/_ABOUT_/.test(c.id) && !aboutQ) continue;
         if (EVID_ONLY.test(c.id) && !(put && !/^0/.test(put))) continue;
-        if (/_ST_THANKS$/.test(c.id) && earlyTalk) continue;
+        if (/_ST_THANKS$/.test(c.id) && earlyTalk) continue; if (c.id === "N_PANEL_NAME" && !shownCodes.concat(putCodes).includes("PANEL")) continue; // her code on the list only bites once the panel log is out
         const v = (sc[c.id] || 0) - (c.played && !again ? 0.1 : 0) + (GATE[c.id] && sc[c.id] ? 0.1 : 0) + (pointsAway && /_HELPS$/.test(c.id) ? 0.15 : 0) + (putCodes.length && putCodes.some(cd => new RegExp("\\b" + cd + "\\b").test(c.when)) ? 0.6 + (layFits(c.when) ? (/layer \d breaks/i.test(c.when) ? 0.4 : 0.2) : /layers? \d/i.test(c.when) ? -0.3 : 0) + evFits(c.when) : 0); ranked.push([c.id, v]); if (v > bv) { bv = v; bi = c.id; } } // a line whose key words the question uses gets a small lift
       ranked.sort((a, b) => b[1] - a[1]); window.ENQ_LASTPICK = ranked.slice(0, 3).map(([k, v]) => k + " " + v.toFixed(2)).join(", ");
       // a weak match is worse than an honest "I'm not sure": below the bar she gives a stock answer instead
@@ -191,7 +191,7 @@
     else if (/\b(did|were|was|have|are|do) (you|u|ya) (two )?(ever )?(fuck\w*|shag\w*|bang\w*|screw\w*|root\w*|bonk\w*|sleep\w* with|slept with|hook\w* up with|get it on with|do it with)\b/.test(l) || /\b(fuck\w*|shag\w*|bang\w*|screw\w*|root\w*|bonk\w*) (martin|him|your boss)\b/.test(l)) id = pickU(/_PF_AFFAIR$/) || id; // crude affair question (Steve, 23 Dec: "did you fuck martin")
     else if (/\b(sorry (to hear|for your loss|about (martin|what happened|everything))|(my|our) condolences|sorry he'?s gone|sorry about your (boss|friend))\b/.test(l) && !/\?\s*$/.test(q)) id = pickU(/_ST_CONDOL$/) || pickU(/_ST_GOON$/) || id; // "I'm sorry to hear about Martin": she takes it, not a fact line
     else if (/\b(rugby|cricket|league|warriors|wahs|all blacks|black caps|silver ferns|netball|footy|super rugby|weather|brisk|chilly|freezing|rain(ing|y)?|sunny|nice day|vote[ds]?|election|holiday plans|christmas plans|church|religio\w*|pray\w*|salary|wages?|(how much|what) do (they|you) (actually )?(pay|earn)\w*|mug|locally made|movies?|films?|tv shows?)\b/.test(l) && !/\b(martin|friday|saturday|night|barbecue|bbq|winery|estate|ferment|phone|car|bed|callum|biscuit|dog|gate|home|tank|co2|police)\b/.test(l) || /\bfavou?rite\b/.test(l) && !/\b(martin|friday|night|ferment|tank|barbecue|bbq)\b/.test(l) && !/evidence_put_this_turn: [1-9]/.test(p)) id = pickU(/_ST_OFF_/) || id;
-    if (/anything (else|more)|is there (anything|something)/.test(l) && !/\bif anything\b|\b(need|want|have) anything (else|more)\b/.test(l) && !(best && /^Follow-up on/.test(best.when) && bs >= 2)) id = (clips.find(c => /_ALL_/.test(c.id) && !c.played) || clips.find(c => /_ALL_/.test(c.id)) || {}).id || id;
+    if (/anything (else|more)|is there (anything|something)|what('?s| is) the main thing (we'?re|we are) missing|anything we'?(ve)? missed/.test(l) && !/\bif anything\b|\b(need|want|have) anything (else|more)\b/.test(l) && !(best && /^Follow-up on/.test(best.when) && bs >= 2)) id = (clips.find(c => /_ALL_/.test(c.id) && !c.played) || clips.find(c => /_ALL_/.test(c.id)) || {}).id || id;
     if (!id && statement) {
       // pushed without a question: a guarded line, or "what do you mean?"
       const pick = re => (clips.find(c => re.test(c.id) && !c.played) || clips.find(c => re.test(c.id)) || {}).id;
@@ -202,6 +202,27 @@
     if (!id) {
       if (tagv === "CLOSED_YN" && /bare_yes_no_allowed: true/.test(p)) id = (clips.find(c => /(^|_)NOTSURE/.test(c.id)) || {}).id;
       id = id || (clips.find(c => /(^|_)DUNNO/.test(c.id)) || clips.find(c => /(^|_)NOTSURE/.test(c.id)) || clips[0] || {}).id;
+    }
+    // a leading question with a wrong detail ("You left at ten-thirty, didn't you?"): she corrects it, then gives the right fact (Gemini Nadia round 3)
+    if (askWho === "nadia" && !(put && !/^0/.test(put))) {
+      const confirm = /(,\s*|\s)(right|correct|yeah|eh|yes|no)\s*\?\s*$|\b(didn'?t|don'?t|doesn'?t|wasn'?t|weren'?t|haven'?t|hasn'?t|isn'?t|aren'?t|won'?t|can'?t|did|was|were|is|are|have|do) (you|he|she|it|they|i|there)\s*\??\s*$|^\s*(so |and )?(you|martin|he|owen|jordy|tess|the \w+)\b[^?]*\?\s*$/.test(l);
+      const num = "(\\d+(:\\d\\d)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|fifty|midnight|noon)";
+      const W = [
+        [/\b(years?)\b/, new RegExp("\\b" + num + " years\\b"), /\bnine years\b|\b9 years\b/, "N_ST_JOB"],
+        [/\b(barbecue|bbq|barbie)\b/, /\b(start\w*|kick\w*|began|begin)\b/, /\b(half (past )?five|five[- ]?thirty|5:?30|17:?30)\b/, "N_PF_BBQ_START"],
+        [/\b(left|leave|went home|head(ed)? off)\b/, new RegExp("\\b(" + num + "|half past|quarter (past|to))\\b"), /\b(twenty to ten|9:?40|nine[- ]?forty|21:?40)\b/, "N_LEFT"],
+        [/\b(sedan|suv|hatch\w*|van|wagon|car|motorbike)\b/, /\b(blue|red|black|silver|green|gr[ae]y|sedan|suv|hatch\w*|van|wagon|motorbike)\b/, /\b(white|ute|pickup)\b/, "N_PF_CAR"],
+        [/\b(stake|share|percent|%)\b/, new RegExp("\\b" + num + " ?(percent|%)"), /\b(two|2) ?(percent|%)/, "N_PF_SHARE"],
+        [/\bmut\w*\b/, new RegExp("\\b" + num + " hours?\\b"), /\b(eight|8) hours?\b/, "N_FAN"],
+        [/\b(tablet|last entry|last log)\b/, new RegExp("\\b(" + num + "|o'?clock)\\b"), /\b(23:?05|11:?05|eleven[- ]?oh[- ]?five|five past eleven)\b/, null],
+        [/\b(gumboots?|boots?|shoes?|wellies)\b/, /\bsize[- ]?(\d+|five|six|eight|nine|ten|eleven)\b|\byou wear (gumboots|wellies)\b/, /\bsize[- ]?(7|seven)\b/, "N_PF_BOOTS"],
+        [/\b(rang|called|phoned|rung|ring|call)\b/, /\b(owen|tess|leigh|priya|hine|callum|ben|grant|your sister|ruth)\b(?=.*\bsaturday\b)|\bsaturday\b.*\b(owen|tess|leigh|priya|hine|callum|ben|grant)\b (rang|called|phoned)/, /\bjordy\b/, "N_F_SAT_WHO"],
+        [/\b(codes?)\b/, /\b(jordy|owen|priya|leigh|hine|callum|grant|ben)\b/, /\bno\b/, "N_CODES"],
+        [/\b(sell\w*|sale|buyer)\b/, /\b(sydney|melbourne|auckland|american|french|chinese|japanese|overseas|foreign|brisbane|perth)\b/, /\bte awa\b/, null]
+      ];
+      const hit = confirm && W.find(([t, wr, ok]) => t.test(l) && wr.test(l) && !ok.test(l));
+      if (hit) { const wid = (clips.find(c => /_WRONG_/.test(c.id) && !c.played) || clips.find(c => /_WRONG_/.test(c.id)) || {}).id;
+        if (wid) { const fact = hit[3] && clips.find(c => c.id === hit[3] && !c.played) ? hit[3] : null; const kind0 = 0; return { rapport_delta: kind0, set_id: wid, also: fact ? [fact] : [], multi: !!fact, adopted: null, flags: [], coach: "A wrong detail: she corrects it." }; } }
     }
     const kind = /\b(sorry for your loss|must be hard|take your time|i understand|thank you|thanks|appreciate|i'?m here because|looking into)\b/.test(l) ? 1 : /\b(liar|lying|bullshit|stupid|idiot|or else)\b/.test(l) ? -1 : 0;
     return { rapport_delta: kind, set_id: id, adopted: null, flags: [], coach: emb ? "Answer picked on the phone, by meaning." : "Answer picked on the phone, by word matching (the meaning model hasn't loaded)." };
@@ -218,7 +239,7 @@
   const EMB_MIN = 0.52, EMB_STATEMENT = 0.6, EVID_ONLY = /^(T_(DOG_1|L2|BOOK_1|PM)|N_(PCODES|GATE_NONE|SERVO_UTE|NCAR|TABLET|PRINT|NHOME_L1|NHOME_L2|MPHONE_TEXT))$/;
   // a few lines only make sense if the question says so in words: a flat denial needs the question to be about
   // killing or hurting him, the tours answer needs tours. Without this a close-sounding question can pull them in.
-  const GATE_STRICT = new Set(["N_NOSALE", "N_MPHONE_TEXT", "N_NPHONE_L2"]); // Martin's phone holds both: the question's words say which part is meant
+  const GATE_STRICT = new Set(["N_NOSALE", "N_MPHONE_TEXT", "N_NPHONE_L2", "N_PANEL_NAME"]); // Martin's phone holds both: the question's words say which part is meant
   const GATE = {
     // Nadia (25 Dec)
     N_F_TEXT: /\b(a word|word with|text\w*|txt\w*|messag\w*|contact\w*|reach(ed)? out|call\w*|rang|ring|phon\w*|hear from|heard from|touch|speak|spoke|talk\w*|in touch|sms|wrote|write)\b/, N_F_OAK_WHO: /\b(who|anyone|anybody|saw|seen|see|witness\w*|place you)\b/,
@@ -291,6 +312,39 @@
     T_PF_FERM: /\bferment\b(?=.*\b(go|goes|went|gone|been|were you|was you|in there|enter\w*|inside|step\w*|set foot|near|touch\w*)\b)|\b(go|goes|went|gone|been|were you|was you|in there|enter\w*|inside|step\w*|set foot|near|touch\w*)\b.*\bferment/, T_MONEY_1: /\b(money|account|deposits?|bank\w*|company|ashby events)\b/,
     T_PANEL: /\b(fans?|panel|extract\w*)\b|(turn|switch)(ed|ing)? (it |them |the \w+ )?off/, T_DOG_1: /\b(out|night|late|friday|went|left|wander\w*|walk\w*|let)\b/,
     T_PF_SIGNED_IN: /\bsign(ed|ing)?\b(?!.*\bout\b)|\bsign[- ]?in\b|clock(ed)? in|swipe(d)? in|\bswipe\b/, T_PF_SIGNOUT: /\bsign(ed|ing)?\b.*\bout\b|\bsign[- ]?out\b|log(ged)? out|clock(ed)? out/, T_PF_BBQ_START: /^(?!.*\b((walk|talk|take|run) (me|us) through|swipe\w*|sign(ed)? in|clock(ed)? in)\b)(?=.*\b(what time|when|start\w*|arriv\w*|turn\w* up|kick\w* off|roll\w* in|get there|got there)\b).*\b(everyone|people|roll\w* in|barbecue|bbq|staff do|the do|party|function|turn(ing|ed)? up|arriv\w*|kick(ed)? off)\b/,
+    // Nadia round 3 (Gemini): these come last so they win over earlier entries for the same line
+    N_ST_GOON: /^(?!.*\b(how|what|where|who|why|news|friday|martin|tell|heard?)\b)|\b(mind if|can|could|may|ok if|okay if|alright if) (we|i) (get started|start|begin|kick off|ask( you)?)\b/,
+    N_PF_DAYS: /^(?!.*\b(like )?day to day\b)(?=.*\b(days?|hours?|shifts?|roster\w*|weekends?|vintage|harvest|rush)\b)/,
+    N_F_CODES_SHARE: /\b(codes?|pin|share\w*|pass\w*|hand\w*|give|gave|lend|lent|told|someone else)\b/, N_F_CODES_HOW: /\b(codes?|panel|manager|list|holds?)\b/,
+    N_NEVER_BACK: /\b(back|return\w*|again|set foot|later|after)\b/, N_F_HOME_WHO: /\b(who|anyone|anybody|someone|alone|with you|see you|saw you|nobody|on your own)\b/,
+    N_F_HOME_BED: /^(?!.*\btonight\b)(?=.*\b(bed|sleep|slept|turn(ed)? in|crash\w*|hit the (sack|hay|pillow)|time)\b)/,
+    N_F_OAK_COURT: /\b(courtyard|out there|outside|out back|smok\w*|ben|bar|hour)\b/,
+    N_F_SHOUT_REACT: /^(?!.*\b(tess|she|her)\b)(?=.*\b(martin|he|him|react\w*|respond\w*|say back|take it)\b)/,
+    N_PF_BBQ_START: /^(?!.*\bwho (was|were|else)\b)(?=.*\b(barbecue|bbq|start\w*|kick\w*|party|get there|got there|arrive\w*|begin|began)\b)/,
+    N_PF_LASTSAW: /^(?!.*\blast (text|message|thing he said)\b)(?=.*\b(saw|see|seen|glimpse|last (time|saw|see))\b)/,
+    N_F_LANE_TIME: /\b(top gate|ridge|track|lane|walk\w*|on foot|far|distance|minutes|down from|up from|that way|from town|how long)\b/,
+    N_ST_THANKS: /\b(thank\w*|thanks|cheers|appreciate\w*|goodbye|bye|that'?s (all|it|everything)|that covers|done for|wrap\w*|for now|be in touch|see you|let you (go|get back))\b/,
+    N_PF_PANEL: /^(?!.*\bbar manager\b)(?=.*\b(you|your)\b)/,
+    N_F_SALE_MARTIN: /\b(martin|he|him|his)\b.*\b(sell\w*|sale)\b|\b(sell\w*|sale)\b.*\b(martin|he|him|his)\b/,
+    N_DENY: /^(?!.*\b(who|someone|somebody|anyone|anybody)\b).*\b(kill(ed|ing)?|a hand in|hurt|harm(ed)?|murder(ed)?|involved|responsible|did (it|this)|do (it|this)|to do with)\b/,
+    N_F_LEFT_HOW: /^(?!.*\b(she|tess|briefing|tours?|panel)\b)(?=.*\b(how do you know|how did you know|how are you sure|sure|clock|watch|time right|how d(o|id) you get the time|pin (it )?down|dash\w*)\b)/,
+    N_PF_FERM_ABOUT: /^(?!.*\b(go|goes|went|gone|been|were you|was you|did you|enter\w*|inside|again)\b)(?=.*\b(ferment\w*|room|tanks?|cellar|in there|layout|inside)\b)/,
+    N_F_TEXT: /^(?=.*\b(martin|him|he)\b)(?=.*\b(speak|spoke|talk\w*) (to|with)\b)|\b(martin|him|he)\b.*\b(a word|word with|text\w*|txt\w*|messag\w*|contact\w*|reach(ed)? out|call\w*|rang|ring|phon\w*|hear from|heard from|touch|speak|spoke|talk\w*|in touch|sms|wrote|write|apolog\w*)\b|\b(a word|text\w*|txt\w*|messag\w*|apolog\w*|reach(ed)? out|in touch)\b/,
+    N_PF_CAR: /^(?!.*\b(to the bar|over to the bar|get a lift|got a lift|oak ?room|get there|got there|what time|when)\b)(?=.*(\b(car|vehicle|ute|truck|wheels|pickup)\b|\bwhat (do|did) you (actually |really |usually )?drive\b))/,
+    N_LEFT: /^(?!.*\b(bar|oak ?room|pub|courtyard|went back|go back|back to|came back|who|text\w*|messag\w*|where (did|were|was)|take you|line of sight|duck(ed)? in|code|punch\w*|keypad|gate)\b)/,
+    N_ST_DAY: /^(?!.*\b(courtyard|friday|night|bar|there|then|after|when|equity|codes?|phone|back|share|money|financ\w*|debt\w*|broke)\b).*\b(how|holding up|ok|okay|alright|feeling|coping|going|doing)\b/,
+    N_F_TEXT_WHERE: /\b(text\w*|messag\w*|sent|send|tapped|wrote|typed)\b/, N_F_HOME_TIME: /\b(time|when|what time|get home|got home|reach\w*|arriv\w*|o'?clock|how long)\b/,
+    N_F_SHOUT_TIME: /^(?!.*\bwhen you\b)(?=.*\b(shout\w*|said|say|argu\w*|row|speech|outburst|blew|lost (it|your temper))\b)(?=.*\b(time|when|nine|how do you know|o'?clock)\b)/,
+    N_F_OAK_HOME: /\b(home|back|leave|left|leaving|drive|drove|after|bed|straight)\b/, N_ABOUT_PRIYA: /\b(priya|accountant|accounts|bookkeep\w*|ledgers?|(who|does|keeps?|handles?) (does |keeps |handles )?the books)\b/,
+    N_NEVER_BACK: /\b(back|return\w*|again|set foot|later)\b/, N_F_CODES_SHARE: /\b(codes?|pins?)\b/, N_F_CODES_TECH: /\b(tech\w*|installer|service|fitter|contractor|other codes?|another code|engineer|old code)\b/,
+    N_ACCUSED: /^(?!.*\bback then\b)(?!\s*(what|when|where|how long|which)\b)(?!.*\b(didn'?t|did not) know\b)(?!\s*(did|do|have|were|was|are|can|could) you\b(?!.*\b(didn'?t you|kill\w*|murder\w*|hurt)\b))(?=.*\b(back|return\w*|went|go|kill\w*|did (it|this)|there|estate|winery|lying|lie|lied|story|after the bar|ferment|murder\w*|hurt|easy|blame)\b)/,
+    N_ACCUSED_2: /^(?!.*\bback then\b)(?!\s*(what|when|where|how long|which)\b)(?!\s*(did|do|have|were|was|are|can|could) you\b(?!.*\b(didn'?t you|kill\w*|murder\w*|hurt)\b))(?=.*\b(back|return\w*|went|go|kill\w*|did (it|this)|there|estate|winery|lying|lie|lied|story|after the bar|ferment|murder\w*|hurt|capable|budge)\b)/,
+    N_F_SALE_WHEN: /\b(sale|sell\w*|announc\w*|speech|told (everyone|them))\b/, N_F_SALE_KNEW: /\b(sale|sell\w*|know|knew|told|find out|found out|first hear\w*|heard)\b/,
+    N_NEVER_BACK: /^(?!.*\bback then\b)(?!.*\b(speak|spoke|talk\w*|text\w*|call\w*|rang|ring|messag\w*|contact\w*|hear from|heard from)\b)(?=.*\b(back|return\w*|again|set foot|later)\b)/,
+    N_F_SHOUT_TIME: /^(?!.*\bwhen you\b)(?=.*\b(shout\w*|said|say|argu\w*|row|speech|outburst|blew|blow(ing)? up|went off|go at|had a go|fight|lost (it|your temper))\b)(?=.*\b(time|when|nine|how do you know|o'?clock)\b)/,
+    N_F_CODES_HOW: /\b(codes?|panel|manager|list|holds?|three|have it|only)\b/, N_F_CODES_SHARE: /\b(codes?|pins?|theirs|pass(ed|ing)? (it|them|theirs|codes?)? ?(on|along)|shar(e|ed|ing) (it|them|codes?|theirs))\b/,
+    N_F_LEFT_GATE: /\b(gate|code|keypad|punch\w*|swipe\w*|log(ged)?)\b/,
+    N_L1: /^(?!.*\b(speak|spoke|talk(ed)?) (to|with)\b)/,
     T_F_JOB_TOURS: /\b(tours?|ferment|safety|groups?|show (people|visitors))\b/
   };
   async function embScores(p) {
@@ -327,7 +381,7 @@
     const s = String(q || "").trim(); let m = s.match(/^(.{6,}?\?)\s*(\S.{4,})$/);
     if (!(m && Q1.test(m[1]) && Q2.test(m[2]))) { m = s.match(new RegExp("^(.{8,}?)(?:,\\s*and\\s+(?:also\\s+)?|\\s+and\\s+(?:also\\s+)?|,\\s+)(" + QW + "\\b.{4,})$", "i")); if (!(m && Q1.test(m[1]) && /\b(you|your|he|she|they|it|martin|there)\b/i.test(m[2]))) return null; }
     const a = m[1].trim(), b = m[2].trim().replace(/^(and|also|plus|oh,?)\s+/i, "");
-    if (a.split(/\s+/).length < 3 || b.split(/\s+/).length < 2) return null;
+    if (a.split(/\s+/).length < 3 || b.split(/\s+/).length < 2) return null; if (/^(when|if|after|before|since|once|while|as)\b/i.test(a) && !/\?\s*$/.test(a)) return null;
     return [a, b];
   }
   const sample = { json: async p => {
