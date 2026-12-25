@@ -27,6 +27,16 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  check("can watch it again from setup",!!again);
  if(again){again.click();await wait(50);check("watching again opens it",!!w2.document.querySelector(".op"));
   const ev=new w2.KeyboardEvent("keydown",{key:"Escape"});w2.document.dispatchEvent(ev);await wait(600);check("Escape closes it",!w2.document.querySelector(".op"));}
+ const before={};for(let i=0;i<w2.localStorage.length;i++){const k=w2.localStorage.key(i);before[k]=w2.localStorage.getItem(k);}
+ const w4=open("https://example.test/?intro=1",before);await wait(300);
+ check("intro link plays it even after it was seen",!!w4.document.querySelector(".op .op-begin"));
+ w4.document.querySelector(".op-skip").click();await wait(600);
+ const after={};for(let i=0;i<w4.localStorage.length;i++){const k=w4.localStorage.key(i);after[k]=w4.localStorage.getItem(k);}
+ check("intro link leaves the saved game alone",JSON.stringify(before)===JSON.stringify(after));
+ w4.document.getElementById("menuBtn").click();await wait(50);
+ const wo=[...w4.document.querySelectorAll("button")].find(b=>/^Watch the opening$/.test(b.textContent));
+ check("menu has Watch the opening",!!wo);
+ if(wo){wo.click();await wait(50);check("menu option opens it",!!w4.document.querySelector(".op"));}
  const w3=open("https://example.test/?try=tess");await wait(300);
  check("practice interview link skips it",!w3.document.querySelector(".op"));
  console.log("errors",errs);console.log("ok",ok,"bad",bad);process.exit(0);

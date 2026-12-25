@@ -6,6 +6,7 @@ const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) 
 /* Test link: ?try=tess opens a fresh practice game straight into that interview. It keeps its own save, so a real game is never touched. */
 const TRY = ((location.search || "").match(/[?&]try=([a-z]+)/) || [])[1] || window.ENQUIRY_TRY || "";
 /* ?try=tess&run=1 is the recorded run-through: the gate log and the service station camera are already on the board, and when you take a break your colleague's interview with Callum comes in. */
+const INTRO = /[?&]intro=1\b/.test(location.search || "");
 const RUN = !!TRY && /[?&]run=1\b/.test(location.search || "");
 /* A fault log for testing on a phone: add &debug=1 to the address and a small log shows what the
    face players, her voice and the mic did, with a button to copy it. */
@@ -461,7 +462,7 @@ function lookSvg(L) {
 }
 const meName = () => S.me ? "Detective " + S.me.last : "Detective";
 function viewSetup(v) {
-  if (!S.openingSeen && window.Opening && !window.Opening.active && !TRY) window.Opening.play(() => { S.openingSeen = 1; save(); });
+  if (!S.openingSeen && window.Opening && !window.Opening.active && !TRY && !INTRO) window.Opening.play(() => { S.openingSeen = 1; save(); });
   v.append(el("h2", null, "Who are you?"));
   v.append(el("p", "muted", "Pick your detective and give them a name. It doesn't change the case, only who's on it."));
   const pick = { look: (S.meDraft && S.meDraft.look) || "" };
@@ -1842,6 +1843,7 @@ function openMenu() {
     { const g = el("details", "glossary"); g.append(el("summary", null, "Police terms"), glossList(GLOSS)); box.append(g); }
     const rl = el("label", "row"); rl.append(el("span", null, "Interview rules: ")); const sel = el("select"); for (const [v, n] of Object.entries(RULES_NAME)) { const o = el("option", null, n + " (" + CAUTION_NAME[v] + ")"); o.value = v; if ((S.rules || "nz") === v) o.selected = true; sel.append(o); }
     sel.onchange = () => { S.rules = sel.value; save(); legalBtns(); }; rl.append(sel); box.append(rl);
+    if (window.Opening) { const wo = el("button", "btn3", "Watch the opening"); wo.type = "button"; wo.onclick = () => { closeSheet(); window.Opening.play(); }; box.append(el("div", "row")); box.lastChild.append(wo); }
     const r = el("div", "row"); r.append(al, rs, cl); box.append(r);
     box.append(el("p", "muted", "Demo notes: real phone alerts aren't possible from a web page, so alerts show here while the page is open. Faces are placeholders until the AI-face clips are made; the words are the recorded-clip scripts."));
   });
@@ -3117,6 +3119,7 @@ function start(data) {
   setInterval(() => tick(false), 5000);
   setInterval(renderClock, 1000);
   connectClaude();
+  if (INTRO && window.Opening && !window.Opening.active) window.Opening.play();
   if (tryK) { startIV(tryK, "", { wait: true }); toast("Test link: a fresh practice game, straight into this interview. Your real game is kept separately."); }
 }
 window.__enquiry = { get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
