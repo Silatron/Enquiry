@@ -115,20 +115,20 @@ tess: [
 ],
 nadia: [
   { id: "bbq", n: "The barbecue", pts: [
-    { id: "nf_salewhy", t: "She was against the sale", from: ["N_BBQ", "N_FR_BBQ", "N_F_SALE_WHO", "N_F_SALE_WHEN", "N_PF_SALE_WHO", "N_KILL"], q: [
+    { id: "nf_salewhy", t: "She was against the sale", from: ["N_GREET", "N_GREET_LAW", "N_BBQ", "N_FR_BBQ", "N_F_SALE_WHO", "N_F_SALE_WHEN", "N_PF_SALE_WHO", "N_KILL"], q: [
       ["N_F_SALE_WHY", "tight", "why she was so against the sale", "Because a company like that buys the name, trucks the fruit to their own plant and turns this place into a tasting room with a gift shop. Nine years of work, gone in a spreadsheet."],
       ["N_F_SALE_JOB", "dry", "what would have happened to her job if it sold", "They'd have kept me on for a year to make it look good. After that, who knows."],
       ["N_F_SALE_KNEW", "tight", "when she first knew Martin meant to sell", "He told me privately a week before. I thought I'd talked him out of it. Then he stood up and announced it."] ] },
     { id: "nf_textwhere", t: "She texted Martin after she left", from: ["N_F_TEXT", "N_MPHONE_TEXT"], q: [
       ["N_F_TEXT_WHERE", "quiet", "where she was when she texted him", "In the ute, outside the cottage. I'd only just pulled up. I didn't want to go in still angry."] ] },
-    { id: "nf_sale", t: "Martin told everyone he was selling", from: ["N_BBQ"], q: [
+    { id: "nf_sale", t: "Martin told everyone he was selling", from: ["N_GREET", "N_GREET_LAW", "N_BBQ"], q: [
       ["N_F_SALE_WHEN", "tight", "when Martin announced it", "During his speech, about half eight. He said it like it was good news."],
       ["N_F_SALE_WHO", "tight", "who he was selling to", "A bigger outfit. He didn't name them, but we all knew it was one of the big wine companies."] ] },
-    { id: "nf_shout", t: "She lost her temper in front of everyone", from: ["N_BBQ", "N_KILL", "N_KILL_2"], q: [
+    { id: "nf_shout", t: "She lost her temper in front of everyone", from: ["N_GREET", "N_GREET_LAW", "N_BBQ", "N_KILL", "N_KILL_2"], q: [
       ["N_F_SHOUT_WHAT", "ashamed", "what she said exactly", "I said if he sold to a corporate he'd kill everything we built. (closes her eyes) Those words."],
       ["N_F_SHOUT_TIME", "dry", "how she knows what time it was", "Not long after the speech. Nine, maybe. I wasn't checking my watch while I was yelling."],
       ["N_F_SHOUT_REACT", "upset", "how Martin reacted", "He said \"Noted.\" That's what he always said when he was done arguing."] ] },
-    { id: "nf_left", t: "She left about twenty to ten", from: ["N_BBQ", "N_LEFT"], q: [
+    { id: "nf_left", t: "She left about twenty to ten", from: ["N_GREET", "N_GREET_LAW", "N_BBQ", "N_LEFT"], q: [
       ["N_F_LEFT_HOW", "plain", "how she knows it was twenty to ten", "I looked at the clock in the ute when I got in. Nine-forty. I thought, I'll be home by ten."],
       ["N_F_LEFT_GATE", "plain", "whether she used her gate code", "The gate was open. They held it open for the barbecue."],
       ["N_F_LEFT_WHO", "plain", "who was still there when she left", "Martin, Tess, Jordy, a couple of the casuals. I didn't do a headcount."],
@@ -141,6 +141,7 @@ nadia: [
       ["N_F_OAK_WHAT", "tired", "what she and Ben talked about", "The job. Head winemaker at Arlo. Money, start date, what I'd have to bring. And Martin, the sale. I was in a state.", { main: [2, 2]}],
       ["N_F_OAK_COURT", "plain", "what she was doing out in the courtyard, or how long she was out there", "Ben smokes, so we went out to the courtyard for most of an hour. Just talking. It's walled in. You can only go back through the bar.", { main: [2, 2]}],
       ["N_F_OAK_PHONE", "plain", "whether she used her phone at the bar or in the courtyard", "Not out there. I texted my sister when I sat down, then it went in my bag. I didn't want to look at it after what I'd said to Martin.", { main: [2, 2]}],
+      ["N_F_OAK_PAY", "plain", "who paid at The Oak Room, or how they paid", "Ben paid. He insisted. I didn't argue.", { main: [2, 2]}],
       ["N_F_OAK_COURTWHO", "plain", "whether anyone else saw her in the courtyard", "The bar manager. He brought a drink out to us at some point and came back later for the glasses.", { main: [2, 2]}],
       ["N_F_OAK_HOME", "plain", "what time she got home from The Oak Room, or how she got home", "Drove home after last drinks. Home by about quarter to one, straight to bed.", { main: [2, 2]}],
       ["N_F_OAK_DECIDE", "tired", "whether she took the job", "I said I'd think about it. Then Saturday happened. I haven't thought about anything since.", { main: [2, 2]}],
@@ -148,11 +149,11 @@ nadia: [
       ["N_F_OAK_ARRANGE", "plain", "how and when the meeting was arranged", "He texted me on Thursday. Friday after ten, The Oak Room. After the barbecue I nearly didn't go.", { main: [2, 2]}] ] },
     { id: "nf_phonewhy", t: "She won't hand over her phone", from: ["N_PHONE_L1"], q: [
       ["N_F_PHONE_WHY", "guarded", "why she won't hand over her phone, or what she doesn't want seen", "Because there's personal stuff on it that's got nothing to do with Martin. I'd like to keep it that way.", { main: [1, 1]}] ] },
-    { id: "nf_home", t: "She went home, had a glass of wine and went to bed", from: ["N_L1"], q: [
+    { id: "nf_home", t: "She went home, had a glass of wine and went to bed", from: ["N_GREET", "N_GREET_LAW", "N_L1"], q: [
       ["N_F_HOME_TIME", "guarded", "what time she got home", "Just after ten.", { main: [1, 1] }],
       ["N_F_HOME_WHO", "guarded", "whether anyone was with her", "No. I live alone.", { main: [1, 1] }],
       ["N_F_HOME_BED", "guarded", "what time she went to bed", "Late. I don't know. I haven't been sleeping well.", { main: [1, 1] }] ] },
-    { id: "nf_oak", t: "She was at The Oak Room with Ben Arlo", from: ["N_L2", "N_L2_TIMES"], q: [
+    { id: "nf_oak", t: "She was at The Oak Room with Ben Arlo", from: ["N_L2", "N_L2_TIMES", "N_FR_FRIDAY_L2"], q: [
       ["N_F_OAK_HOW", "plain", "how she knows the times", "The band was packing up when I got in, so after ten. And they call last drinks at half twelve.", { main: [2, 2] }],
       ["N_F_OAK_GOT", "plain", "how she got there", "Drove. I went home first, changed, then drove in.", { main: [2, 2] }],
       ["N_F_OAK_WHO", "plain", "who else saw her there", "The bar staff. Ben, obviously. It was busy for a Friday.", { main: [2, 2] }],
@@ -168,14 +169,14 @@ nadia: [
       ["N_F_LANE_USE", "plain", "how often she uses the top gate", "Most mornings in vintage. I come in the top way to look at the blocks before anyone's about."],
       ["N_F_LANE_TIME", "plain", "how long it takes to get to the estate by the top gate, or how far it is from the winery", "From town, round by Ridge Road? A quarter of an hour, maybe a bit more. Then it's a walk down the track past Martin's house to the winery."],
       ["N_F_LANE_FRI", "firm", "whether she used the top gate on Friday night", "No. I didn't go anywhere near the estate after I left."] ] },
-    { id: "nf_codes", t: "Only Martin, Tess and she hold the manager code", from: ["N_CODES"], q: [
+    { id: "nf_codes", t: "Only Martin, Tess and she hold the manager code", from: ["N_GREET", "N_GREET_LAW", "N_CODES"], q: [
       ["N_F_CODES_HOW", "plain", "how she knows who holds the code", "Martin set them up himself. He told me who had them when he gave me mine."],
       ["N_F_CODES_SHARE", "plain", "whether anyone shares or passes on codes", "Not that one. Martin would have sacked anyone who passed it on."],
       ["N_F_CODES_TECH", "unsure", "whether there are any other codes, like an installer's", "There was an installer's code when it went in. I think they turned it off at a service, but I couldn't swear to it. You'd have to ask them."] ] },
     { id: "nf_fan", t: "The fan runs day and night in vintage", from: ["N_FAN", "N_PANEL_M"], q: [
       ["N_F_FAN_WHY", "plain", "why the fan matters", "Ferments give off CO2. You can't smell it or see it. Without the fan that room fills up in a few hours."],
       ["N_F_FAN_ALARM", "plain", "what the alarm does", "It sounds when the CO2 gets high. Loud. You'd hear it from the car park."] ] },
-    { id: "nf_peg", t: "The door is only pegged when the room is empty", from: ["N_PEG"], q: [
+    { id: "nf_peg", t: "The door is only pegged when the room is empty", from: ["N_GREET", "N_GREET_LAW", "N_PEG"], q: [
       ["N_F_PEG_WHO", "plain", "who pegs the door", "Whoever's cleaning. Usually Jordy or me."] ] },
     { id: "nf_tours", t: "Tess runs the tours and knows the panel", from: ["N_TOURS"], q: [
       ["N_F_TOURS_HOW", "dry", "how she knows Tess knows the panel", "I've heard her do the talk a dozen times. She shows them the panel and explains the mute."] ] }
@@ -184,10 +185,10 @@ nadia: [
     { id: "nf_share", t: "Martin gave her a two percent share", from: ["N_PF_SHARE", "N_NHOME_L1", "N_NHOME_L2"], q: [
       ["N_F_SHARE_WORTH", "dry", "what her share is worth, or whether she'd have been paid out in a sale", "On paper, a couple of hundred thousand, at the price they were talking. I'd rather have had the vineyard."],
       ["N_F_SHARE_SALE", "sharp", "why she'd oppose a sale that would have paid her", "Yes, I'd have been paid out. Think what you like about that. I still didn't want it."] ] },
-    { id: "nf_owen", t: "Owen keeps making bad calls", from: ["N_OWEN"], q: [
+    { id: "nf_owen", t: "Owen keeps making bad calls", from: ["N_GREET", "N_GREET_LAW", "N_OWEN"], q: [
       ["N_F_OWEN_CALLS", "dry", "what bad calls Owen has made", "Lost his licence last year for drink driving. Owes money round town, so I hear. Martin bailed him out at least once."],
       ["N_F_OWEN_WORK", "fond", "what Owen is like at work", "When he turns up, he works hard. It's the turning up."] ] },
-    { id: "nf_martin", t: "Martin was difficult, and she loved working for him", from: ["N_MARTIN"], q: [
+    { id: "nf_martin", t: "Martin was difficult, and she loved working for him", from: ["N_MARTIN", "N_FR_MARTIN"], q: [
       ["N_F_MARTIN_DIFF", "upset", "what she means by difficult", "Stubborn. Wanted things his way. But he backed his people."] ] },
     { id: "nf_books", t: "Martin had been going through the events books", from: ["N_BOOKS"], q: [
       ["N_F_BOOKS_HOW", "plain", "how she knows about the books", "He had them spread over his desk every time I went in. That's not like him. He hates paperwork."],
@@ -200,11 +201,11 @@ nadia: [
       ["N_F_SAT_WHO", "grieving", "who told her, or who rang her", "Jordy. Just after eight. He'd rung the ambulance and then me."],
       ["N_F_SAT_TESS", "quiet", "how Tess sounded or reacted when she rang her", "Like I'd woken her. She went very quiet, then said she'd have to ring me back."],
       ["N_F_SAT_WHAT", "grieving", "what she did after Jordy rang, or where she went", "Sat in the ute on the road for an hour. Then one of your people told me to go home."] ] },
-    { id: "nf_start", t: "She got in at quarter to seven on Friday", from: ["N_PF_FRISTART", "N_PF_SIGNED_IN", "N_FR_DAY"], q: [
+    { id: "nf_start", t: "She got in at quarter to seven on Friday", from: ["N_GREET", "N_GREET_LAW", "N_PF_FRISTART", "N_PF_SIGNED_IN", "N_FR_DAY"], q: [
       ["N_F_START_WAY", "plain", "how she got in that early, or why the gate has her later", "I came in the top gate off Ridge Road, to walk the Syrah block before anyone was about. Then I went out to town for yeast nutrient and came back through the front gate about eight."] ] },
   ] },
   { id: "phone", n: "Her phone", pts: [
-    { id: "nf_nphone", t: "Her phone records show her in town", from: ["N_NPHONE_L2"], q: [
+    { id: "nf_nphone", t: "Her phone records show her in town", from: ["N_NPHONE_L2", "N_L2", "N_L2_TIMES", "N_FR_FRIDAY_L2"], q: [
       ["N_F_NPHONE_SMS", "plain", "who she texted at 22:22, or whose the other number is", "My sister, Ruth, in Nelson. I told her I was meeting Ben about a job. She's the only person I told.", { main: [2, 2]}] ] },
   ] }
 ],

@@ -57,7 +57,7 @@ who is leigh | N_ABOUT_LEIGH
 do you know ben arlo | N_ABOUT_BEN
 who would want to hurt martin | N_WHO_ISSUES
 did martin have any enemies | N_WHO_ISSUES
-what was going on between martin and tess | N_BOOKS
+what was going on between martin and tess | N_BOOKS N_TESS_MARTIN_0
 who gets the estate now | N_PF_INHERIT
 are you in any money trouble | N_PF_OWN_MONEY
 do you own any part of the estate | N_PF_SHARE

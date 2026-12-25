@@ -1,0 +1,136 @@
+# INTERVIEW 1
+good afternoon nadia, I'm going to walk you through what we have so far | N_ST_WHY
+!put SERVO
+this is the forecourt camera from twenty to ten, white ute heading toward town | N_SERVO_UTE
+you said you live past it, so that fits going home | N_PF_HOME
+!put MPHONE
+at nine forty-nine you sent martin a text and he replied "Noted. Get some sleep." | N_MPHONE_TEXT
+where were you sitting when you tapped that out | N_F_TEXT_WHERE
+so you left the estate at nine-forty, texted at nine forty-nine, and then what | N_L1
+!put PANEL
+at eleven-fifty someone muted the gas alarm and killed the fan on a manager code | N_PANEL_M
+who actually holds that code | N_CODES
+do people ever pass that code on or share it | N_F_CODES_SHARE
+!put NPHONE
+your handset hit the town mast at ten-eleven, then went quiet from eleven-sixteen to twelve-fifteen | N_L2
+why did you leave the oak room out of your first answer | N_L2_WHY
+what time did you walk into the bar and when did you leave | N_L2_TIMES
+who else was at the table with you and ben | N_F_OAK_WHO
+what were you two doing out in the walled courtyard for nearly an hour | N_F_OAK_COURT
+did you check your messages while you were out there | N_F_OAK_PHONE
+did anyone spot you two in the courtyard | N_F_OAK_COURTWHO
+did you go straight back to the cottage after last calls | N_F_OAK_HOME
+you mentioned he offered you a role, have you accepted it | N_F_OAK_DECIDE
+when did ben first float that move to you | N_F_OAK_WHEN
+how did you get in at six-forty-five on friday if the gate log says otherwise | N_F_START_WAY
+does the ridge road chain leave any record | N_F_LANE_LOG
+what is your actual job here day to day | N_FR_JOB
+who was at that cookout when martin spoke | N_PF_WHO_BBQ
+what did you shout at him in front of everyone | N_F_SHOUT_WHAT
+is there any camera covering the rear loading bay | N_PF_CAMS
+who was supposed to call the contractor about that dead lens | N_F_CAMS_WHO
+what footwear do you wear in the cellar | N_PF_BOOTS
+do you hold any equity in kale estate | N_PF_SHARE
+who texted you at ten twenty-two on the town mast | N_F_NPHONE_SMS
+# INTERVIEW 2
+ma'am, appreciate you sitting down with us, walk me through it | N_GREET
+how are you holding up today | N_ST_DAY
+sorry for your loss, rough way to lose a boss | N_ST_CONDOL
+walk me through your day and night on friday | N_FR_FRIDAY
+what did you do right after you pulled out of the parking lot | N_F_HOME_TIME
+anyone at the house who can back that up | N_F_HOME_WHO
+what time did you hit the pillow | N_F_HOME_BED
+what was the cookout like before things went south | N_FR_BBQ
+did you have a couple of drinks at the cookout | N_PF_DRINK
+who left that cookout before you | N_PF_ORDER
+did you talk to martin after you drove off | N_F_TEXT
+can I see those messages on your cell phone | N_PHONE_L1
+why hold back on your cell phone | N_F_PHONE_WHY
+how did you hear the news on saturday morning | N_FR_SAT
+what did you do after jordy hung up | N_F_SAT_WHAT
+how did tess sound when you called her | N_F_SAT_TESS
+what do you wear on your feet around the gas station and cellar | N_PF_BOOTS
+!put PRINT
+that footprint in the lees is a women's size seven | N_PRINT
+who usually pegs the ferment room door | N_F_PEG_WHO
+what is the deal with that gas panel and the mute | N_FAN
+who else knows how to work that panel | N_TOURS
+does jordy actually do his plunges | N_JORDY
+how did you catch him skipping | N_F_JORDY_HOW
+!put BARS
+the bar cameras put you at the oak room with ben arlo | N_L2
+why did ben bring up a job that night | N_F_OAK_WHAT
+how did you set up that meeting | N_F_OAK_ARRANGE
+will ben back up your timeline | N_F_OAK_BEN
+did you have anything to drink at the bar | N_F_OAK_DRINK
+!put NHOME
+we found letters to agents about unloading your share | N_NHOME_L2
+you're still saying you never went back to the estate | N_ACCUSED_2
+# INTERVIEW 3
+did you go back to the estate | N_NEVER_BACK
+did you leave at nine-forty | N_LEFT
+did you use your gate code leaving | N_F_LEFT_GATE
+did you have a manager code | N_PF_PANEL
+did martin mute that alarm himself | N_PANEL_M
+is the door pegged when someone is inside | N_PEG
+do you have children | N_PF_KIDS
+do you live alone | N_ST_ME
+did you sign in friday morning | N_PF_SIGNED_IN
+is there a sign-in book in the office | N_PF_SIGNIN
+was owen at the barbecue | N_OWEN_WHERE
+is owen reliable at work | N_F_OWEN_WORK
+does tess run the tours | N_F_TOURS_HOW
+do you know who holds the other codes | N_F_CODES_HOW
+is there a technician code left active | N_F_CODES_TECH
+was the barbecue still going when you left | N_F_LEFT_WHO
+did you text martin after leaving | N_F_TEXT
+did you drive to the oak room | N_L2
+did you drive straight there without changing | N_F_OAK_GOT
+how do you know the bar times | N_F_OAK_HOW
+did you stay in the courtyard for an hour | N_F_OAK_COURT
+did you accept ben's offer | N_F_OAK_DECIDE
+do you own shares in the winery | N_PF_SHARE
+would a sale have paid you out | N_F_SHARE_WORTH
+why fight a sale that pays you | N_F_SHARE_SALE
+!put NCAR
+was your ute clean on inspection | N_NCAR
+!put TABLET
+did martin log tank six at eleven-oh-five | N_TABLET
+!put GATE
+is your code missing from the night log | N_GATE_NONE
+do you know wade corrigan | N_ABOUT_WADE
+are you finished adding to your account | N_ALL_1
+# INTERVIEW 4
+hello nadia, take your time, I know this is a lot | N_GREET
+can I ask you a few questions when you're ready | N_ST_GOON
+how are you coping with everything | N_ST_DAY
+what was martin like to work with | N_FR_MARTIN
+what did you mean when you called him difficult | N_F_MARTIN_DIFF
+earlier you mentioned the syrah, what's in tank six | N_PF_TANK6
+can you explain plunging for someone outside wine | N_PF_PLUNGE
+what does the ferment room actually look like | N_PF_FERM_ABOUT
+how fast can co2 turn that room lethal | N_PF_CO2
+would anyone up at martin's house hear the siren | N_PF_ALARM_HEAR
+we have to rule everyone out properly, including you, so walk me through friday | N_FR_FRIDAY
+you said you lost your temper at the barbecue, what did martin say back | N_F_SHOUT_REACT
+when did you first realize he was planning to sell | N_F_SALE_KNEW
+who was he actually selling to | N_PF_SALE_WHO
+earlier you said you met grant from te awa, how did that go | N_ABOUT_GRANT
+who is leigh morgan in all of this | N_ABOUT_LEIGH
+and hine across the road, does she see much | N_ABOUT_HINE
+what about priya, does she handle the accounts | N_ABOUT_PRIYA
+how did you hear martin was gone | N_FR_SAT
+who rang you first on saturday | N_F_SAT_WHO
+what do you think happened in that room | N_ROOM
+!put MPHONE
+martin actually texted the buyer to call off the sale | N_NOSALE
+do you think you could have killed him | N_DENY
+I still need to clear up where you were after leaving, you mentioned going home | N_L1
+!put BNADIA
+ben arlo told us you were at the oak room together | N_L2
+why keep that meeting quiet from us | N_L2_WHY
+what did you two cover over those drinks | N_F_OAK_WHAT
+who texted you at ten twenty-two on the records | GAP
+!put NHOME
+we also saw letters to agents about your share | N_NHOME_L2
+thanks for your patience today, nadia | N_ST_THANKS

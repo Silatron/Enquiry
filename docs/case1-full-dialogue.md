@@ -1386,7 +1386,19 @@ _When: Asked who left the barbecue first, or whether she left before or after Jo
 
 **N_NPHONE_L2** (plain)  
 That's me in town, and home again at quarter to one. The gap's when I was out in the courtyard with Ben. My phone was in my bag.  
-_When: NPHONE put: her phone records, on the town tower from 22:11 with a gap from 23:16 to 00:15, once she has told you about The Oak Room_
+_When: Her phone records (NPHONE) put to her: the town tower from 22:11 and a gap from 23:16 to 00:15, once she has told you about The Oak Room_
+
+**N_PF_TESS_LAST** (plain)  
+At the cellar door, clearing plates, when I walked out. I didn't say goodbye to her either.  
+_When: Plain fact: when she last saw Tess on Friday_
+
+**N_PF_GATE_SHUT** (plain)  
+It closes itself at quarter to ten on a barbecue night. Martin set it that way. I was out before it shut.  
+_When: Asked who shuts or locks the front gate after an event, or when it closes_
+
+**N_PF_ALONE** (plain)  
+No. Just me.  
+_When: Asked whether anyone was with her in the ute, or riding with her, when she left_
 
 **N_PF_HOWDIED** (grieving)  
 Nobody's told me anything. Jordy said gas. That's all I know.  
@@ -1470,7 +1482,7 @@ _When: MPHONE put: her text to Martin at 21:49 and his reply_
 
 **N_NOSALE** (stunned)  
 (stares at it) He said no? After I'd gone? (a long pause) He never told me. I went home thinking he'd sold us out.  
-_When: Told or shown that Martin texted the buyer that he wasn't selling after all (MPHONE)_
+_When: MPHONE put, or told: Martin texted the buyer, Te Awa, at 21:24 that he wasn't selling after all_
 
 **N_NHOME_L1** (guarded)  
 I wanted to know what my share was worth. That's not a crime.  
@@ -1586,6 +1598,9 @@ Ben smokes, so we went out to the courtyard for most of an hour. Just talking. I
 
 **N_F_OAK_PHONE** (plain), answers whether she used her phone at the bar or in the courtyard  
 Not out there. I texted my sister when I sat down, then it went in my bag. I didn't want to look at it after what I'd said to Martin.
+
+**N_F_OAK_PAY** (plain), answers who paid at The Oak Room, or how they paid  
+Ben paid. He insisted. I didn't argue.
 
 **N_F_OAK_COURTWHO** (plain), answers whether anyone else saw her in the courtyard  
 The bar manager. He brought a drink out to us at some point and came back later for the glasses.
