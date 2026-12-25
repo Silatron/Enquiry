@@ -14,7 +14,7 @@
   function tag(q, putN) {
     const s = q.trim(), l = s.toLowerCase(), qs = (s.match(/\?/g) || []).length;
     if (putN && /\?|what|how|explain|tell/.test(l)) return "EVIDENCE_PUT";
-    if (/\b(liar|lying|bullshit|you did it|you did this|you killed|you murdered|murderer|murderess|killer|it was you|you'?re the one who|i know you(?!'?re (tired|knackered|exhausted|upset|busy|grieving|shattered)| (must be|have been|had) )|stop lying|don't lie|we know you|come off it)\b/.test(l)) return "CHALLENGE_NO_EVIDENCE";
+    if (/\b(liar|lying|bullshit|you did it|you did this|you killed|you murdered|murderer|murderess|killer|(?<!\bknow )(?<!\bknew )it was you|you'?re the one who|i know you(?!'?re (tired|knackered|exhausted|upset|busy|grieving|shattered)| (must be|have been|had) )|stop lying|don't lie|we know you|come off it)\b/.test(l)) return "CHALLENGE_NO_EVIDENCE";
     if (qs >= 2) return "MULTIPLE";
     if (/^(hi|hello|kia ora|morning|good (morning|afternoon|evening))\b|^(i'?m|my name is) (detective|det)\b|^thanks?\b|^thank you\b/.test(l) && qs === 0) return "OTHER";
     if (/^\s*(tell|describe|explain|walk me|talk me|take me|show me|run me)\b|^\s*how\b|what happened|anything (else|more)|is there (anything|something)|^\s*(can|could|may) i\b|would you mind/.test(l)) return "OPEN_TEDS";
@@ -77,8 +77,8 @@
   }
   // their own name said as a form of address ("How old are you, Tess?") isn't part of the question
   const NAMES = { T: "tess", N: "nadia", O: "owen", J: "jordy", C: "callum", H: "hine", P: "priya", L: "leigh", W: "wade", G: "grant", B: "ben" };
-  const unaddress = (q0, p) => { let q = /evidence_put_this_turn: [1-9]/.test(String(p)) ? q0 : lastAsk(q0); /* with evidence, the sentences before the question are what is put to her */ for (const [re, to] of MISHEARD) q = q.replace(re, to);
-    /* a bare one- or two-word follow-up ("how?", "when?", "martin know?") is about the last real question (Gemini round 10) */ { const bare = q.trim().replace(/[?.!]+$/, ""); if (bare && bare.split(/\s+/).length <= 2 && /^(where|how|when|why|who else|what else|again|martin know|who knew|how long|how much|then what|and then)$/i.test(bare)) { const prev = section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^DETECTIVE: /.test(x)).map(x => x.replace(/^DETECTIVE: /, "").replace(/[?.!]+\s*$/, "")).reverse().find(x => x.split(/\s+/).length >= 1 && !/^(where|how|when|why|who else|what else|again|then what|and then)\??$/i.test(x.trim())); if (prev) { let pq = prev; for (const [re, to] of MISHEARD) pq = pq.replace(re, to); q = bare + " " + pq + "?"; } } }
+  const unaddress = (q0, p) => { let q = /evidence_put_this_turn: [1-9]/.test(String(p)) ? q0 : lastAsk(q0); /* with evidence, the sentences before the question are what is put to her */ for (const [re, to] of MISHEARD) q = q.replace(re, to); if (/\nO_[A-Z0-9_]+( \(already played\))? \[/.test(String(p))) for (const [re, to] of MISHEARD_O) q = q.replace(re, to);
+    /* a bare one- or two-word follow-up ("how?", "when?", "martin know?") is about the last real question (Gemini round 10) */ { const bare = q.trim().replace(/[?.!]+$/, ""); if (bare && bare.split(/\s+/).length <= 2 && (/^(where|how|when|why|who else|what else|again|martin know|who knew|how long|how much|then what|and then)$/i.test(bare) || (/^(why not|how come)$/i.test(bare) && /\nO_[A-Z0-9_]+( \(already played\))? \[/.test(String(p))))) { const prev = section(p, "TRANSCRIPT SO FAR", "NEW QUESTION FROM THE DETECTIVE").split("\n").filter(x => /^DETECTIVE: /.test(x)).map(x => x.replace(/^DETECTIVE: /, "").replace(/[?.!]+\s*$/, "")).reverse().find(x => x.split(/\s+/).length >= 1 && !/^(where|how|when|why|why not|how come|who else|what else|again|then what|and then)\??$/i.test(x.trim())); if (prev) { let pq = prev; for (const [re, to] of MISHEARD) pq = pq.replace(re, to); q = bare + " " + pq + "?"; } } }
     const m = String(p).match(/\n([A-Z])_[A-Z0-9_]+( \(already played\))? \[/), name = m && NAMES[m[1]]; if (!name) return q.replace(LEADIN, "").replace(FULL, (m, ...g) => g.slice(0, 8).find(Boolean)).trim();
     return q.replace(new RegExp("(^|,\\s*)" + name + "\\s*(?=[,?.!]|$),?", "gi"), "$1").replace(/,\s*([?.!]|$)/, "$1").replace(LEADIN, "").replace(FULL, (m, ...g) => g.slice(0, 8).find(Boolean)).trim(); };
   // a lead-in ("Before we get into Friday, ...", "So, ...") isn't part of what's asked
@@ -157,7 +157,7 @@
       const layFits = w => { if (!layNow) return false; let m = w.match(/layer (\d) breaks/i); if (m) return +m[1] === layNow;
         m = w.match(/layers? (\d) (?:to|and) (\d)/i); if (m) return layNow >= +m[1] && layNow <= +m[2];
         m = w.match(/(?:at|before|,) layer (\d)\b/i); if (m) return /before/i.test(m[0]) ? layNow < +m[1] : +m[1] === layNow; return false; };
-      const putCodes = put && !/^0/.test(put) ? ((put.match(/\(([^)]*)\)/) || [])[1] || "").split(/,\s*/).filter(x => /^[A-Z]{2,}$/.test(x)) : [];
+      const putCodes = put && !/^0/.test(put) ? ((put.match(/\(([^)]*)\)/) || [])[1] || "").split(/,\s*/).filter(x => /^[A-Z]{2,}$/.test(x) || (askWho === "owen" && /^[A-Z]+_[A-Z0-9]+$/.test(x))) : [];
       const putHit = c => putCodes.some(cd => new RegExp("\\b" + cd + "\\b").test(c.when));
       const ranked = [];
       for (const c of clips) { if (/^A leading question/i.test(c.when) && tagv !== "LEADING" && !(/_HELPS$/.test(c.id) && pointsAway)) continue; if (GATE[c.id] && !GATE[c.id].test(l) && (!putHit(c) || GATE_STRICT.has(c.id))) continue; if (/_TEA_(YES|NO)$/.test(c.id) && teaGone) continue; { const lb = c.when.match(/layer (\d) breaks/i); if (layNow && lb && +lb[1] !== layNow && !(+lb[1] === layNow + 1 && putHit(c))) continue; } // her story only breaks one step at a time if (/_TEA_(YES|NO)$/.test(c.id) && teaGone) continue;
@@ -187,7 +187,7 @@
     else if (/^\s*((ok(ay)?|right|alright|fine),?\s*)?(noted|moving on|let'?s move on|got it|understood|fair enough|carry on)\W*$/.test(l)) id = "NOD"; // "okay, noted", "right, moving on" (Gemini round 11)
     if (/They were cautioned last turn/.test(p) && /understand|go on|carry on|continue|ok to|happy to/.test(l)) id = (clips.find(c => /CAUT_PROC/.test(c.id)) || {}).id || id;
     const pickU = re => (clips.find(c => re.test(c.id) && !c.played) || clips.find(c => re.test(c.id)) || {}).id;
-    if (/\b(catch you (later|soon)|see you (later|soon|round)|give you a (yell|call|ring|bell|buzz)|that'?ll do (us|me)?|that'?s all for (now|today)|we'?ll be in touch|i'?ll be in touch|thanks for your time|cheers for (that|your time))\b/.test(l) && !/\?\s*$/.test(q)) id = pickU(/_ST_THANKS$/) || id;
+    if (/\b(catch you (later|soon)|see you (later|soon|round(?! (there|here|the|that|back)))|give you a (yell|call|ring|bell|buzz)|that'?ll do (us|me)?|that'?s all for (now|today)|we'?ll be in touch|i'?ll be in touch|thanks for your time|cheers for (that|your time))\b/.test(l) && !/\?\s*$/.test(q)) id = pickU(/_ST_THANKS$/) || id;
     else if (/\b(did|were|was|have|are|do) (you|u|ya) (two )?(ever )?(fuck\w*|shag\w*|bang\w*|screw\w*|root\w*|bonk\w*|sleep\w* with|slept with|hook\w* up with|get it on with|do it with)\b/.test(l) || /\b(fuck\w*|shag\w*|bang\w*|screw\w*|root\w*|bonk\w*) (martin|him|your boss)\b/.test(l)) id = pickU(/_PF_AFFAIR$/) || id; // crude affair question (Steve, 23 Dec: "did you fuck martin")
     else if (/\b(sorry (to hear|for your loss|about (martin|what happened|everything))|(my|our) condolences|sorry he'?s gone|sorry about your (boss|friend))\b/.test(l) && !/\?\s*$/.test(q)) id = pickU(/_ST_CONDOL$/) || pickU(/_ST_GOON$/) || id; // "I'm sorry to hear about Martin": she takes it, not a fact line
     else if (/\b(rugby|cricket|league|warriors|wahs|all blacks|black caps|silver ferns|netball|footy|super rugby|weather|brisk|chilly|freezing|rain(ing|y)?|sunny|nice day|vote[ds]?|election|holiday plans|christmas plans|church|religio\w*|pray\w*|salary|wages?|(how much|what) do (they|you) (actually )?(pay|earn)\w*|mug|locally made|movies?|films?|tv shows?)\b/.test(l) && !/\b(martin|friday|saturday|night|barbecue|bbq|winery|estate|ferment|phone|car|bed|callum|biscuit|dog|gate|home|tank|co2|police)\b/.test(l) || /\bfavou?rite\b/.test(l) && !/\b(martin|friday|night|ferment|tank|barbecue|bbq)\b/.test(l) && !/evidence_put_this_turn: [1-9]/.test(p)) id = pickU(/_ST_OFF_/) || id;
@@ -347,6 +347,28 @@
     N_L1: /^(?!.*\b(speak|spoke|talk(ed)?) (to|with)\b)/,
     T_F_JOB_TOURS: /\b(tours?|ferment|safety|groups?|show (people|visitors))\b/
   };
+  /* OWEN GATES START (from /mnt/project-files/enquiry/owen/owen_gates.js; only O_ ids) */
+  Object.assign(GATE, {
+    O_PF_DAYS: /^(?!.*\bhow (do|did) you get\b)(?!.*\bget (to|out to) work\b)/,
+    O_PF_TOPWAY: /\b(gate|log|logged|which way|how did you get (in|onto|on|through)|top|ridge|back way|no (entry|record)|not on|isn'?t on|doesn'?t (show|have)|code|keypad|swipe)\b/,
+    O_PF_LASTSAW: /^(?!.*\b(her|she|tess|car|hatch\w*)\b).*\b(last|when|friday|at work|during the day|morning|in person|that day|day ?time|while you were working)\b/,
+    O_ST_JOB: /\b(how long|how did you|get the job|got the job|years?|start(ed)?|end up|ended up|come to|how come you work)\b/,
+    O_PF_BBQ: /^(?!.*\b(why|how come)\b).*\b(barbecue|bbq|cookout|do|party|drinks|function|event|speech)\b/,
+    O_PF_CODES: /\b(who|anyone|anybody|codes?|have it|has it|holds?)\b/,
+    O_PF_LEFTWORK: /\b(finish\w*|knock\w*|leave|left|clock\w*|get off|got off|pack\w* up|what time|when|go home|went home|head\w* (home|off)|stop(ped)? work)\b/,
+    O_CONTACT: /^(?!.*\b(us|the police|the enquiry|in about|crime stoppers)\b).*\b(text\w*|ring|rang|call\w*|touch|contact\w*|talk|speak|phone|hear|messag\w*)\b/,
+    O_FR_SAT: /^(?!.*\b(martin|he|uncle) (find|found|know|knew)\b)(?!.*\b(take|took|give|gave|bring|brought) (it|them|the wine|the cases) back\b)(?!.*\breturn\w*)/,
+    O_SHOES: /^(?!.*\b(in|into|inside) (your|the|his) boot\b|.*\bboot of\b|.*\b(car|trunk)\b)/,
+    O_DRIVE_L1: /\b(driv\w*|car|get (to|out|around|about|there)|lifts?|licen[cs]e|disqualif\w*|banned|wheels|how (do|did) you get)\b/,
+    O_DRIVE_L2: /\b(driv\w*|car|get (to|out|around|about|there)|lifts?|licen[cs]e|disqualif\w*|banned|wheels|how (do|did) you get)\b/,
+    O_TESS: /^(?!.*\b(see|saw|seen|spot\w*|notice\w*) (you|ya)\b)/,
+    O_PF_HOWDIED: /\b(die|died|death|dead|kill\w*|cause|gas|happened to (him|martin|your uncle)|told|tell)\b/,
+  });
+  // Owen's own slang and the forms people use with him (only when Owen is answering)
+  const MISHEARD_O = [[/\b(how|what|where|why|who|when)'d\b/gi, "$1 did"], [/\bsaloon( car)?\b/gi, "sedan"], [/\bhead ?lamps?\b/gi, "headlight"], [/\bsquiz\b/gi, "look"], [/\bclock(ed)? (you|him|me)\b/gi, "see $2"],
+    [/\bdob(bed)? (you|him|me) in\b/gi, "report $2"], [/\b(grog|booze|plonk|piss)\b/gi, "wine"], [/\bnick(ed|ing)?\b/gi, "stole"], [/\bknock(ed)? off\b/gi, "finish"], [/\bpack(ed)? it in\b/gi, "stop"],
+    [/\bya\b/gi, "you"], [/\bbanned from driving\b/gi, "disqualified"], [/\bgonna\b/gi, "going to"], [/\bcops\b/gi, "police"]];
+  /* OWEN GATES END */
   async function embScores(p) {
     const M = window.ENQ_EMBED; if (!M || M.failed) return null;
     if (!M.ready) { M.load().catch(() => {}); return null; } // still downloading: the word matcher answers this one

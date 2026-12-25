@@ -213,6 +213,22 @@ nadia: [
 ],
 owen: [
   { id: "night", n: "Friday night", pts: [
+    { id: "of_game2", t: "He was gaming online with his mates", from: ["O_FRI_L1", "O_L1", "O_FR_FRIDAY_L2", "O_FR_FRIDAY_L3", "O_WENTBACK"], q: [
+      ["O_F_GAME_PROOF", "shifty", "whether the game or his mates can show he was online", "(hesitates) Probably. Ask the boys.", { main: [1, 1]}],
+      ["O_F_GAME_PROOF2", "plain", "whether the game or his mates can show he was online, once he has admitted going out", "From about eleven, yeah. Ask the boys.", { main: [2, 3]}] ] },
+    { id: "of_shed2", t: "He popped out to the shed for his jacket", from: ["O_L2", "O_FR_FRIDAY_L2"], q: [
+      ["O_F_SHED_WHERE", "shifty", "where the jacket was", "On the hook inside the bond shed door. Where I always leave it.", { main: [2, 2]}],
+      ["O_F_SHED_JACKET", "shifty", "what jacket, or where the jacket is now", "Black puffer. It's around here somewhere.", { main: [2, 2]}] ] },
+    { id: "of_cases2", t: "He took six cases of wine", from: ["O_L3", "O_CASES", "O_FR_FRIDAY_L3"], q: [
+      ["O_F_CASES_WHEN", "ashamed", "when he took the wine", "Friday night. I got there about ten past ten.", { main: [3, 3]}],
+      ["O_F_CASES_HOW", "ashamed", "how he carried them, or why it took 21 minutes", "One at a time. Six trips to the car in the dark. That's why it took so long.", { main: [3, 3]}],
+      ["O_F_CASES_SELL", "ashamed", "who he was going to sell them to", "A guy at the rugby club said he'd take them. Never got that far.", { main: [3, 3]}],
+      ["O_F_CASES_HOWKNEW", "plain", "how Martin knew he'd taken them", "Must've got the ping off the gate. He gets a text every time someone comes in after hours. I forgot about that.", { main: [3, 3]}],
+      ["O_F_CASES_DEBT", "ashamed", "what the debt is for, or how he got into debt", "Bets. The league, mostly. I borrowed off him to cover it and lost that too.", { main: [3, 3]}],
+      ["O_F_CASES_BEFORE", "ashamed", "whether he has stolen from Martin before", "(shakes his head) Never. That was the first time.", { main: [3, 3]}],
+      ["O_F_CASES_CAM", "ashamed", "whether he knew the camera wouldn't see him", "Yeah. Everyone knows the front camera only does the yard. That's why I went round the side.", { main: [3, 3]}],
+      ["O_F_CASES_BACK", "ashamed", "why he didn't take the wine back on Saturday", "I was going to. Then your lot turned up and said he was dead, and I just panicked.", { main: [3, 3]}],
+      ["O_F_CASES_JACKET", "ashamed", "about the jacket, once he has admitted taking the wine", "There was no jacket. I made that up.", { main: [3, 3]}] ] },
     { id: "of_game", t: "He was at his flat gaming online till about one", from: ["O_FRI_L1", "O_L1"], q: [
       ["O_F_GAME_WHO", "casual", "who he was gaming with", "The boys. Same crew every Friday."],
       ["O_F_GAME_WHAT", "casual", "what game", "Just a shooter. We run squads."],
@@ -232,6 +248,12 @@ owen: [
       ["O_F_CASES_SEEN", "ashamed", "whether anyone saw him take them", "(shakes his head) No one. The winery was dark. I didn't think anyone saw me.", { main: [3, 3] }] ] }
   ] },
   { id: "road", n: "What he saw out there", pts: [
+    { id: "of_tess2", t: "He passed Tess's car with one headlight", from: ["O_TESS", "O_TESS_WHEN", "O_CBOWEN"], q: [
+      ["O_F_TESS_DIR", "plain", "which way she was heading", "Towards town. Away from the estate."],
+      ["O_F_TESS_FAST", "plain", "how fast she was going", "Pretty quick. She was flying, eh."],
+      ["O_F_TESS_SURE", "plain", "whether he's sure it was her car", "Pretty sure. Red hatch, one light out. Can't think of anyone else's like that."],
+      ["O_F_TESS_WHYSAY", "plain", "why he didn't mention it sooner, or why he rang it in", "Didn't think it mattered. She was going home from the barbecue, wasn't she?"],
+      ["O_F_TESS_LATER", "plain", "whether he saw her or her car again later", "Nah. I was home by then."] ] },
     { id: "of_tess", t: "He passed Tess's car with one headlight", from: ["O_TESS", "O_TESS_WHEN"], q: [
       ["O_F_TESS_HOW", "plain", "how he knows it was Tess", "Red hatchback, one light out. Everyone at work knows that car. She's been saying she'll fix it for weeks."],
       ["O_F_TESS_WHICH", "plain", "which headlight was out", "The left one. It's been out for ages."],
@@ -241,6 +263,11 @@ owen: [
       ["O_F_DARK_CARS", "plain", "whether there were other cars there", "Not that I saw. The car park was empty."] ] }
   ] },
   { id: "martin", n: "Him and Martin", pts: [
+    { id: "of_martin2", t: "He talks about Martin", from: ["O_FR_MARTIN", "O_BAILOUT", "O_ST_JOB"], q: [
+      ["O_F_MARTIN_JOB", "rueful", "how he came to work at the estate", "When he paid off my car loan. I had to work it back, and I just never left."],
+      ["O_F_MARTIN_SORRY", "quiet", "what he let Martin down over", "Turning up late. Money. The licence. Take your pick."] ] },
+    { id: "of_sat2", t: "Police told him on Saturday", from: ["O_FR_SAT"], q: [
+      ["O_F_SAT_WHAT", "low", "what he did after the police told him", "Rang Mum. Then sat here. Didn't know what else to do."] ] },
     { id: "of_bail", t: "Martin bailed him out once before", from: ["O_BAILOUT"], q: [
       ["O_F_BAIL_WHEN", "rueful", "when or what for", "Couple of years ago. Car loan. He paid it off and made me work it back."] ] },
     { id: "of_text", t: "He saw Martin's text and didn't reply", from: ["O_TEXT"], q: [

@@ -1,0 +1,162 @@
+# INTERVIEW 1 (warm, open)
+hi owen, sorry about your uncle | O_ST_CONDOL
+how are you holding up | O_ST_DAY
+what do you do out at the estate | O_JOB
+how long have you been working there | O_ST_JOB
+how did you end up working for him | O_F_MARTIN_JOB O_ST_JOB
+tell me about martin | O_FR_MARTIN
+what did you let him down over | O_F_MARTIN_SORRY
+what did you do on friday during the day | O_FR_DAY
+what time did you finish up on friday | O_PF_LEFTWORK
+did you go to the barbecue | O_PF_BBQ
+why not | O_PF_BBQ_WHY O_PF_BBQ_WHY2
+so what did you do on friday night | O_FRI_L1
+who were you gaming with | O_F_GAME_WHO
+what game | O_F_GAME_WHAT
+what time did you start | O_F_GAME_START
+can the boys back that up | O_F_GAME_PROOF
+when did you last hear from martin | O_LAST_L1
+when did you last actually see him | O_PF_LASTSAW
+how did he seem | O_PF_MARTIN_MOOD
+did you know he was selling the place | O_PF_SALE
+how do you get to work these days | O_DRIVE_L1
+how did you find out he'd died | O_FR_SAT
+what did you do after that | O_F_SAT_WHAT
+!put GATE
+this is the gate log, that's your code at ten past ten on friday night | O_L2
+what time did you leave home | O_PF_LEFTHOME
+why did you need the jacket that night | O_F_SHED_WHY
+where was it | O_F_SHED_WHERE
+did you see anyone on the way out | O_TESS
+how do you know it was tess | O_F_TESS_HOW
+which way was she heading | O_F_TESS_DIR
+what did you see at the winery | O_DARK
+were there other cars there | O_F_DARK_CARS
+did you see martin while you were there | O_NOMARTIN
+why did you tell me you were home all night | O_WHYLIE_L2
+thanks owen, that's all for now | O_ST_THANKS
+# INTERVIEW 2 (evidence led)
+good morning owen, i'm detective shaw, i'm looking into your uncle's death | O_ST_WHY
+where were you on friday night | O_L1
+!put SERVO
+this is the service station camera, a silver sedan heading to the estate at 22:03 | O_SERVO
+!put MPHONE
+your uncle texted you at 22:40, i know you took the reserve, bring it back or i call the police | O_L2
+so what did he mean, he knew you took the reserve | O_L3
+where are the cases now | O_CASES
+how much do you owe | O_F_CASES_OWE O_PF_MONEY_L3
+who is the mate | O_F_CASES_MATE
+what's the debt for | O_F_CASES_DEBT
+how did you carry six cases | O_F_CASES_HOW
+how did martin know it was you | O_F_CASES_HOWKNEW
+did you reply to his text | O_TEXT
+why not | O_F_TEXT_WHY
+why didn't you take it back on saturday | O_F_CASES_BACK
+did you go back to the estate later on | O_WENTBACK
+!put OPHONE
+your phone isn't on any tower until 22:50, why is that | O_OPHONE_L2
+did you go in the ferment room | O_ROOM
+did you kill your uncle | O_DENY
+you had every reason to, he was going to call the police on you | O_MOTIVE
+can we search your car | O_CARSEARCH_L3
+can i see your phone | O_PHONE_L3
+what about the jacket | O_F_CASES_JACKET
+were you on your own | O_PF_ALONE
+where did you park | O_PF_PARK
+did you know the camera couldn't see you round there | O_F_CASES_CAM
+have you taken wine before | O_F_CASES_BEFORE
+!put CS_5
+someone says you've been selling estate wine at the rugby club | O_CS5_L3
+who were you going to sell them to | O_F_CASES_SELL
+anything else you want to tell me | O_ALL_1
+# INTERVIEW 3 (US wording, closed)
+hey owen, mind if we get started | O_ST_GOON
+you doing okay man | O_ST_DAY
+do you work fridays | O_PF_DAYS
+what time did you get in friday morning | O_PF_FRISTART
+the gate log has no entry for you friday morning | O_PF_TOPWAY
+do you know the padlock code for the top gate | O_PF_TOPGATE
+do you have a gate code | O_PF_CODE
+do you have a key to the bond shed | O_PF_SHEDKEY
+do you have the code for the gas panel | O_PANEL
+who does have it | O_PF_CODES
+do you ever go in the ferment room | O_PF_FERM
+are you on the plunge roster | O_ROSTER
+what size boots do you wear | O_SHOES
+!put PRINT
+this print is a women's size 7 gumboot from by tank six | O_PRINT
+were you at the cookout | O_PF_BBQ
+did you leave the house friday night | O_L1
+do you own a car | O_PF_CAR
+can we search your car | O_CARSEARCH
+can we search your apartment | O_PF_SEARCHHOME
+!put OHOME
+we searched your apartment and found size 11 steel caps | O_OHOME O_PF_BOOTS11
+what are the floppy disks for | O_PF_DISKS
+are you in debt | O_PF_OWN_MONEY
+did you ask your uncle for a loan | O_PF_LOAN_0 O_PF_LOAN
+!put SHED
+six cases of reserve are missing from the bond shed | O_SHED_L1
+!put CB_OWEN
+you called us sunday about tess's car | O_L2
+did you see anyone near the gate | O_TESS
+what time was that | O_TESS_WHEN
+did you go in the winery | O_ROOM
+did you see martin | O_NOMARTIN
+21 minutes is a long time to grab a jacket | O_GAP_L2 O_L3
+thanks for your time | O_ST_THANKS
+# INTERVIEW 4 (rapport, kind)
+kia ora owen, i'm sorry about your uncle | O_ST_CONDOL
+i'm here because we need to understand what happened to him, and we're talking to everyone who worked there | O_ST_WHY
+tell me about yourself | O_ST_ME
+tell me about your mum | O_ABOUT_MUM
+do you like working in the vines | O_ST_WORK
+what's the work like at this time of year | O_FR_VINTAGE
+tell me about friday night | O_FRI_L1
+what time did you get on the game | O_F_GAME_START
+how do you know it was about one when you stopped | O_F_GAME_HOW
+tell me about tess | O_ABOUT_TESS
+how did tess and martin get on | O_TESS_MARTIN
+what's nadia like | O_ABOUT_NADIA
+did anyone have a problem with your uncle | O_WHO_ISSUES
+who gets the estate now | O_PF_INHERIT
+do you get anything | O_PF_INHERIT_ME
+how are you for money | O_PF_OWN_MONEY
+why didn't you go to the barbecue | O_PF_BBQ_WHY O_PF_BBQ_WHY2
+!put GATE
+your code opened the gate at 22:10 and a car went out at 22:31 | O_L2
+how did you get into the shed | O_F_SHED_KEY
+how long were you in there | O_F_SHED_LONG
+tell me about your licence | O_PF_LICENCE
+did you drive out there | O_DRIVE_L2
+did you go back out later | O_WENTBACK
+what did you see at the estate | O_DARK
+did you pass anyone | O_TESS
+were they going fast | O_F_TESS_FAST
+did you see her again later | O_F_TESS_LATER
+why didn't you tell us about her before | O_F_TESS_WHYSAY
+cheers owen, we'll be in touch | O_ST_THANKS
+# INTERVIEW 5 (car search first, then the rest)
+owen, i'm detective moana, we're talking to everyone from the estate | O_ST_WHY
+were you home on friday night | O_L1
+!put OCAR
+we've examined your car, there are six cases of 2019 reserve in the boot | O_L3
+when did you take them | O_F_CASES_WHEN O_FR_FRIDAY_L3
+!put LICENCE
+you're disqualified, so you drove out there anyway | O_DRIVE_L2 O_PF_LICENCE
+!put WCAM
+the front camera never picked you up | O_WCAM_L2
+!put PANEL
+someone muted the gas alarm at 23:50 with a manager code | O_PANEL_LOG
+!put OPHONE
+your phone was off until 22:50 | O_OPHONE_L2
+can i see your phone | O_PHONE_L3
+did you see your uncle that night | O_NOMARTIN
+did you go back later | O_WENTBACK
+!put OHOME
+we searched your flat | O_OHOME
+whose are the size 11 boots | O_PF_BOOTS11
+!put CB_OWEN
+you rang us about tess on sunday | O_CBOWEN
+why didn't you mention her before | O_F_TESS_WHYSAY
+thanks, that's it for today | O_ST_THANKS

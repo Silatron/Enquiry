@@ -1,0 +1,103 @@
+# INTERVIEW 1 (UK detective, polite)
+morning owen, detective inspector clarke, ok if we have a chat | O_ST_GOON
+how are you bearing up | O_ST_DAY
+what is it you do for your uncle | O_JOB
+how many days a week are you out there | O_PF_DAYS
+were you working on friday | O_FR_DAY O_PF_DAYS
+which bit of the vineyard were you on | O_FR_DAY
+did you go along to the staff do in the evening | O_PF_BBQ
+so how did you spend friday evening | O_FRI_L1
+who else was on the game with you | O_F_GAME_WHO
+and what time did you pack it in | O_F_GAME_HOW
+right, when did you last have any contact with martin | O_LAST_L1
+what was that about | O_LAST_L1 STOCK
+have you got a key for the bond store | O_PF_SHEDKEY
+is the silver saloon outside yours | O_PF_CAR
+you're banned from driving though aren't you | O_PF_LICENCE
+!put GATE
+this printout from the gate shows code 09 going in at ten past ten | O_L2
+what time did you nip out | O_F_SHED_WHEN O_PF_LEFTHOME
+why couldn't the jacket wait | O_F_SHED_WHY
+did you spot anybody on the road | O_TESS
+which headlamp was gone | O_F_TESS_WHICH
+could you make out the driver | O_F_TESS_DRIVER
+was the winery lit up | O_DARK
+was there anyone else parked up | O_F_DARK_CARS
+did you go inside the main building | O_ROOM
+right, thanks for that owen | O_ST_THANKS
+# INTERVIEW 2 (Australian, blunt, with evidence)
+g'day owen, sorry about your uncle mate | O_ST_CONDOL
+where were ya friday arvo and night | O_L1 O_FR_DAY
+!put MPHONE
+martin sent you a text at 10 40 friday night saying he knew you took the reserve | O_L2
+!put SHED
+there's six cases gone from the bond shed | O_L3
+so where's the grog now | O_CASES
+who do you owe | O_F_CASES_MATE
+how much are we talking | O_F_CASES_OWE O_PF_MONEY_L3
+how'd you rack that up | O_F_CASES_DEBT
+how'd you get them out to the car | O_F_CASES_HOW
+did anyone clock you | O_F_CASES_SEEN
+how'd martin find out | O_F_CASES_HOWKNEW
+did you text him back | O_TEXT
+what'd he say exactly | O_F_TEXT_WHAT
+why'd you keep the wine after you heard he was dead | O_F_CASES_BACK
+did ya head back out there later on | O_WENTBACK
+did you do it, did you kill martin | O_DENY
+he was gonna dob you in to the cops, that's a reason | O_MOTIVE
+can we have a squiz in your boot | O_CARSEARCH_L3
+was anyone with ya | O_PF_ALONE
+so was there ever a jacket | O_F_CASES_JACKET
+you've nicked from him before haven't you | O_F_CASES_BEFORE
+right, anything else | O_ALL_1
+# INTERVIEW 3 (US, voice to text and typos)
+hey owen im detective ruiz, sorry for your loss | O_ST_CONDOL
+how long you been working for your uncle | O_ST_JOB
+do u like it out there | O_ST_WORK
+wat time did u get to work friday | O_PF_FRISTART
+how come your not on the gate log friday morning | O_PF_TOPWAY
+whats the deal with the top gate | O_PF_TOPGATE
+what time did you get off work | O_PF_LEFTWORK
+did you hit the cookout | O_PF_BBQ
+how come | O_PF_BBQ_WHY O_PF_BBQ_WHY2
+do you have the code for the gas pannel | O_PANEL
+who has the manager code | O_PF_CODES
+whats your shoe size | O_SHOES
+do you ever go in the fermenter room | O_PF_FERM
+did you know your uncle was selling the winery | O_PF_SALE
+who gets the vineyard now | O_PF_INHERIT
+are you in his will | O_PF_INHERIT_ME
+how you doing for money | O_PF_OWN_MONEY
+can i look at your cell phone | O_PHONE_L1
+!put OPHONE
+your cell didnt hit a tower till ten fifty | O_OPHONE_L1
+!put SERVO
+gas station camera has a silver sedan going toward the estate at 10 03 | O_SERVO
+!put CB_OWEN
+you phoned in about tesses car on sunday | O_L2
+where were you when you saw her | O_TESS O_TESS_WHEN
+how fast was she going | O_F_TESS_FAST O_TESS
+were you driving | O_DRIVE_L2
+where'd you park | O_PF_PARK
+why did you say you were home all night | O_WHYLIE_L2
+i think you went in and saw your uncle | O_ACCUSED_L2
+ok thats all for now | O_ST_THANKS
+# INTERVIEW 4 (kind, people and family)
+hi owen, take your time, i know this is hard | O_ST_CONDOL
+can you tell me a bit about yourself | O_ST_ME
+does your mum know yet | O_ABOUT_MUM
+how did you hear what had happened | O_FR_SAT
+what did you do after the police left | O_F_SAT_WHAT
+what was your uncle like | O_FR_MARTIN
+did he ever help you out with money | O_BAILOUT
+when was that | O_F_BAIL_WHEN
+have you asked him for money lately | O_PF_LOAN_0 O_PF_LOAN
+what's tess like to work with | O_ABOUT_TESS
+and jordy | O_ABOUT_JORDY
+did martin and nadia get on | O_NADIA_MARTIN
+do you know leigh | O_ABOUT_LEIGH
+is there anyone who'd want to hurt your uncle | O_WHO_ISSUES
+do you know a guy called grant whitfield | O_ABOUT_OTHERS
+how dangerous is the gas in that room | O_PF_CO2
+what have you been told about how he died | O_PF_HOWDIED
+thanks owen, i'll leave it there | O_ST_THANKS
