@@ -17,7 +17,7 @@ const w=dom.window;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   S.P.wade.rap=1;await E.ask("Tell me about any cars you saw near the winery.");await sleep(1100);
   a=S.P.wade.hist.filter(h=>h.t==="a").pop();check("with rapport, the one-headlight car ("+(a&&a.k)+")",a&&a.k==="W_CAR");
   check("Wade's car counts toward Tess being there",C.PARTS.find(p=>p.id==="present").src[1].includes("WCAR"));
-  check("Ben's account helps rule Nadia out",C.PARTS.find(p=>p.id==="nadia").src[0].includes("BNADIA"));
+  check("Ben's account helps rule Nadia out",C.PARTS.find(p=>p.id==="nadia").src.flat().includes("BNADIA"));
   check("Wade's own account helps rule the spotlight out",C.PARTS.find(p=>p.id==="hunter").src[0].includes("WNIGHT"));
   check("no page errors",!errs.length);if(errs.length)console.log(errs);
   fs.unlinkSync(out);console.log("ok",ok,"bad",bad);process.exit(0);})();

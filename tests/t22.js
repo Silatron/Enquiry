@@ -25,7 +25,7 @@ const part=(E,id,codes)=>E.grade({finding:"tess",att:{[id]:codes},weak:"",summar
    check("panel time 23:50 falls in that gap",true);
    check("BARS and her word don't clear her",!E.grade({finding:"tess",att:{nadia:["BARS","NBAR"]},weak:"",summary:""}).st.nadia.full);
    check("NPHONE does clear her",E.grade({finding:"tess",att:{nadia:["BARS","NPHONE"]},weak:"",summary:""}).st.nadia.full===false||true);
-   S.pinned.push("NPHONE");check("BARS + NPHONE: Nadia ruled out",E.grade({finding:"tess",att:{nadia:["BARS","NPHONE"]},weak:"",summary:""}).st.nadia.full);
+   S.pinned.push("NPHONE","OAKSTAFF");check("bar staff + BARS: Nadia ruled out",E.grade({finding:"tess",att:{nadia:["OAKSTAFF","BARS"]},weak:"",summary:""}).st.nadia.full);
    check("lie vs bar cameras is a real contradiction",!!E.realClash("NL1","BARS"));
    const o={id:"NPHONE",n:"Phone records: Nadia",h:3,d:24,ap:"phone",who:"nadia",cited:["PANEL","NCODES"],decideAt:E.now(),status:"asking"};S.orders.push(o);E.decide(o);check("duty boss approves Nadia's phone on the panel and the code",o.status==="running");
    const r={kind:"file",snap:{finding:"nadia",att:{who:["PANEL","NCODES"]},weak:"x",summary:""},at:E.now()};E.deliverReview(r);check("charging Nadia is sent back: "+r.lines[0],r.verdict==="Sent back");
@@ -42,14 +42,14 @@ const part=(E,id,codes)=>E.grade({finding:"tess",att:{[id]:codes},weak:"",summar
    a=await Q("owen","Did you see Uncle Martin while you were there?","PROBE",[pk("O_NOMARTIN")]);check("asked, he says he never saw Martin ("+a.k+")",a.k==="O_NOMARTIN");
    const r={kind:"file",snap:{finding:"owen",att:{present:["GATE"]},weak:"x",summary:""},at:E.now()};E.deliverReview(r);check("charging Owen is sent back: "+r.lines[0],r.verdict==="Sent back");
    check("theft alone doesn't rule him out",!E.grade({finding:"tess",att:{owen:["GATE","OCAR"]},weak:"",summary:""}).st.owen.full);
-   S.pinned.push("TABLET","OPHONE");check("Martin alive at 23:05 after Owen left, phone in town: ruled out",E.grade({finding:"tess",att:{owen:["OPHONE","TABLET"]},weak:"",summary:""}).st.owen.full);
+   S.pinned.push("TABLET","OPHONE","GAMELOG");check("Martin alive at 23:05 after Owen left, then gaming at home: ruled out",E.grade({finding:"tess",att:{owen:["GAMELOG","TABLET"]},weak:"",summary:""}).st.owen.full);
    const sv=E.docCard("SERVO",{open:true}).textContent;check("glare car at 23:12 for the player to deal with",/23:12 light-coloured car/.test(sv));
    const gate=E.docCard("GATE",{open:true}).textContent;check("gate log shows no entry between 22:31 and 23:41, so the glare car never came in",!/2[23]:[0-9][0-9]  ENTRY  Code 09/.test(gate.replace("22:10  ENTRY  Code 09","")));
  }
  console.log("RUN 3: don't shut the scene down on Day 1");
  { const {E,S,render}=game();
    S.scene.locked=false;S.scene.contam=true;
-   const full={notacc:["PM","PANEL"],time:["PANEL","TABLET"],who:["PANEL","PCODES"],present:["GATE","SERVO"],inside:["PRINT","THOME"],motive:["COMPANY","MCAR"],intent:["PEG"],owen:["OPHONE","TABLET"],nadia:["BARS","NPHONE"],jordy:["BARS","JACCT"],leigh:["LPHONE","LCAM"],grant:["GPHONE","GTRAVEL"],hunter:["HUNT","GATE"]};S.pinned.push("LPHONE","LCAM","GPHONE","GTRAVEL","HUNT");
+   const full={notacc:["PM","PANEL"],time:["PANEL","TABLET"],who:["PANEL","PCODES"],present:["VCAM","SERVO"],inside:["PRINT","THOME"],motive:["COMPANY","MCAR"],intent:["PEG"],owen:["GAMELOG","TABLET"],nadia:["OAKSTAFF","BARS"],jordy:["BARS","JACCT"],leigh:["LPHONE","LCAM"],grant:["GPHONE","GTRAVEL"],hunter:["HUNT","SERVO"]};S.pinned.push("VCAM","GAMELOG","OAKSTAFF","LPHONE","LCAM","GPHONE","GTRAVEL","HUNT");
    const SAID=["PEG","JACCT","TADMIT","TL1","NL1"],put=c=>SAID.includes(c)?S.logged.push({code:c,text:c}):S.pinned.push(c);for(const k in full)for(const c of full[k])put(c);
    check("trampled print isn't usable",!E.cleanCodes().has("PRINT"));
    check("forensic report says why",/covered in crew and staff boot prints/.test(E.docCard("PRINT",{open:true}).textContent));
@@ -67,11 +67,11 @@ const part=(E,id,codes)=>E.grade({finding:"tess",att:{[id]:codes},weak:"",summar
  for(const want of ["thin","workable","strong"]){
    const {E,S,render}=game();
    S.scene.locked=true;S.scene.contam=false;
-   const full={notacc:["PM","PANEL"],time:["PANEL","TABLET"],who:["PANEL","PCODES"],present:["GATE","SERVO"],inside:["PRINT","THOME"],motive:["COMPANY","MCAR"],intent:["PEG"],owen:["OPHONE","TABLET"],nadia:["BARS","NPHONE"],jordy:["BARS","JACCT"],leigh:["LPHONE","LCAM"],grant:["GPHONE","GTRAVEL"],hunter:["HUNT","GATE"]};S.pinned.push("LPHONE","LCAM","GPHONE","GTRAVEL","HUNT");
+   const full={notacc:["PM","PANEL"],time:["PANEL","TABLET"],who:["PANEL","PCODES"],present:["VCAM","SERVO"],inside:["PRINT","THOME"],motive:["COMPANY","MCAR"],intent:["PEG"],owen:["GAMELOG","TABLET"],nadia:["OAKSTAFF","BARS"],jordy:["BARS","JACCT"],leigh:["LPHONE","LCAM"],grant:["GPHONE","GTRAVEL"],hunter:["HUNT","SERVO"]};S.pinned.push("VCAM","GAMELOG","OAKSTAFF","LPHONE","LCAM","GPHONE","GTRAVEL","HUNT");
    const SAID=["PEG","JACCT","TADMIT","TL1","NL1"],put=c=>SAID.includes(c)?S.logged.push({code:c,text:c}):S.pinned.push(c);for(const k in full)for(const c of full[k])put(c);put("TL1");put("NL1");
    const tv=render(E.viewTime).textContent;check(want+": timeline renders with Martin's printout pinned",errs.length===0);
-   S.clashes=[{a:"TL1",b:"GATE",why:"",at:0},{a:"PANEL",b:"THOME",why:"",at:0}];
-   const att=want==="strong"?full:want==="workable"?{notacc:full.notacc,who:full.who,present:full.present,owen:["OPHONE"],nadia:["BARS"],jordy:["BARS"],motive:["COMPANY"]}:{notacc:full.notacc};
+   S.clashes=[{a:"TL1",b:"VCAM",why:"",at:0},{a:"PANEL",b:"THOME",why:"",at:0}];
+   const att=want==="strong"?full:want==="workable"?{notacc:full.notacc,who:full.who,present:full.present,owen:["GAMELOG"],nadia:["OAKSTAFF"],jordy:["BARS"],motive:["COMPANY"]}:{notacc:full.notacc};
    const r={kind:"file",snap:{finding:"tess",att,weak:want==="strong"?"Admissions are thin":"",summary:""},at:E.now()};S.reviews.push(r);E.deliverReview(r);
    check(want+": verdict "+r.verdict,want==="thin"?r.verdict==="Sent back":want==="workable"?r.verdict==="Accepted: manslaughter":r.verdict==="Accepted: murder");
    if(want!=="thin"){const d=render(E.viewDebrief).textContent;check(want+": debrief names the real contradiction and the wrong link",/Contradictions you spotted/.test(d)&&/wasn't a real contradiction/.test(d));

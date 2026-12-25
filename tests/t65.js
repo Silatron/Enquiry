@@ -17,7 +17,7 @@ check("before her phone is restored, the team says what they need",!!(r1&&r1.red
 E.S.orders.push({id:"TDL",status:"landed",landedAt:100});
 const r2=E.localMatch("cloud","Tess Haddon's location history from her cloud account");
 check("once it's restored, the request maps to the export",JSON.stringify(r2)==='{"ids":["TLOC"]}');
-check("the export puts her at the winery from 23:44 to 00:06",/23:44 +Kale Estate, behind the winery/.test(w.CASE.DOCS.TLOC.text)&&/Sat 00:06/.test(w.CASE.DOCS.TLOC.text));
+check("the export puts her on foot at the winery from 23:43 to 00:05",/23:44 +Kale Estate, behind the winery/.test(w.CASE.DOCS.TLOC.text)&&/Sat 00:05/.test(w.CASE.DOCS.TLOC.text));
 check("the export goes to the phone team, through the duty boss",w.CASE.ENQ.find(e=>e.id==="TLOC").ap==="phone");
 check("no page errors",!errs.length);if(errs.length)console.log(errs);
 console.log("ok",ok,"bad",bad);process.exit(0);

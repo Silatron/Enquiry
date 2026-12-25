@@ -4,8 +4,8 @@ const html=fs.readFileSync(path+"index.html","utf8").replace(/<script src="(\w+\
 const errs=[];let ok=0,bad=0;const check=(n,c)=>{if(c){ok++;console.log(" ok  ",n)}else{bad++;console.log(" FAIL",n)}};
 function game(){const dom=new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://example.test/",beforeParse(w){w.onerror=(m)=>errs.push(String(m));}});
  const w=dom.window,E=w.__enquiry;E.sample={json:async()=>({})};E.openEnquiry();return {w,doc:w.document,E,S:E.S};}
-{ const {E,S}=game();S.pinned.push("GATE");
-  const o={id:"TPHONE",n:"Phone records: Tess",h:3,d:24,ap:"phone",who:"tess",cited:["GATE"],decideAt:E.now(),status:"asking"};S.orders.push(o);E.decide(o);
+{ const {E,S}=game();S.pinned.push("GATE","VCAM");
+  const o={id:"TPHONE",n:"Phone records: Tess",h:3,d:24,ap:"phone",who:"tess",cited:["VCAM"],decideAt:E.now(),status:"asking"};S.orders.push(o);E.decide(o);
   check("phone records approval names the production order",o.status==="running"&&S.alerts.some(a=>/production order was granted/.test(JSON.stringify(a))));
   const o2={id:"OPHONE",n:"Phone records: Owen",h:3,d:24,ap:"phone",who:"owen",cited:["CS_1"].filter(()=>false).concat(["PRINTX"]),decideAt:E.now(),status:"asking"};S.orders.push(o2);E.decide(o2);
   check("refused phone records mention the judge",o2.status==="refused"&&S.alerts.some(a=>/court won.t grant/.test(JSON.stringify(a))));

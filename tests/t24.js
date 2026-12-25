@@ -18,11 +18,11 @@ const alerted=(S,re)=>S.alerts.some(a=>re.test(JSON.stringify(a)));
    check("warrant with no grounds refused even with the scene locked",o.status==="refused");
    S.pinned.push("OFFICE");const o2={...o,cited:["OFFICE"],status:"asking"};S.orders.push(o2);E.decide(o2);
    check("warrant with one ground approved",o2.status==="running");
-   S.pinned.push("GATE","MONEY","PRINT");
-   const s1={id:"THOME",n:"Search of Tess's home",h:4,d:10,ap:"search",who:"tess",cited:["GATE","HINE"],decideAt:E.now(),status:"asking"};
+   S.pinned.push("GATE","VCAM","MONEY","PRINT");
+   const s1={id:"THOME",n:"Search of Tess's home",h:4,d:10,ap:"search",who:"tess",cited:["VCAM","HINE"],decideAt:E.now(),status:"asking"};
    S.pinned.push("HINE");S.orders.push(s1);E.decide(s1);
    check("search with grounds but no reason it's at the house refused",s1.status==="refused"&&alerted(S,/what you're after is at the house/));
-   const s2={...s1,cited:["GATE","HINE","PRINT"],status:"asking"};S.orders.push(s2);E.decide(s2);
+   const s2={...s1,cited:["VCAM","HINE","PRINT"],status:"asking"};S.orders.push(s2);E.decide(s2);
    check("search with a nexus approved",s2.status==="running");
    check("Owen's home maps",JSON.stringify(E.localMatch("search","Search Owen's house for the boots"))==='{"ids":["OHOME"]}');
    check("Nadia's home maps",JSON.stringify(E.localMatch("search","Nadia Kerr's place"))==='{"ids":["NHOME"]}');
@@ -57,8 +57,8 @@ const alerted=(S,re)=>S.alerts.some(a=>re.test(JSON.stringify(a)));
    const ph=E.photoHead();check("head close-up photo logged",ph&&ph.key==="head"&&S.scene.photos.length===1);
 
  }
- { const {E,S}=game(false); S.pinned.push("BARS","SERVO","NCAR");
-   check("Nadia ruled out by bar cameras plus servo camera",E.grade({finding:"tess",att:{nadia:["BARS","SERVO"]},weak:"",summary:""}).st.nadia.full);
+ { const {E,S}=game(false); S.pinned.push("BARS","SERVO","NCAR","OAKSTAFF");
+   check("Nadia ruled out by the bar staff plus the bar cameras",E.grade({finding:"tess",att:{nadia:["OAKSTAFF","BARS"]},weak:"",summary:""}).st.nadia.full);
    check("a clean ute alone no longer covers her courtyard gap",!E.grade({finding:"tess",att:{nadia:["BARS","NCAR"]},weak:"",summary:""}).st.nadia.full); }
  console.log("errors",errs);console.log("ok",ok,"bad",bad);process.exit(0);
 })();

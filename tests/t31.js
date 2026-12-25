@@ -2,13 +2,13 @@
 const {JSDOM}=require("jsdom");const fs=require("fs"),os=require("os"),path=require("path"),cp=require("child_process");
 const src=fs.readFileSync(path.join(__dirname,"..","public","app.js"),"utf8");
 let ok=0,bad=0;const check=(n,c)=>{if(c){ok++;console.log(" ok  ",n)}else{bad++;console.log(" FAIL",n)}};
-const t4=new RegExp(src.match(/T_L4: \(P, q\) => [^\n]+/)[0].match(/\/(23\[.*?)\/i/)[1],"i");
+const t4=new RegExp(src.match(/T_L4: \(P, q\) => [^\n]+/)[0].match(/\/(torch.*?)\/i/)[1],"i");
 for(const q of ["What happened around midnight?","You came back after midnight.","just before midnight"])check("Tess layer 4 not moved by a vague time: "+q,!t4.test(q));
-for(const q of ["The gate log has you in at 23:41","you left at eight past twelve"])check("Tess layer 4 still moved by the log's times: "+q,t4.test(q));
+for(const q of ["The camera has someone walking back to your car with a torch","you got back in at eight past twelve"])check("Tess final layer moved by the walk back: "+q,t4.test(q));
 const og=new RegExp(src.match(/const OGAP = \/(.*)\/i;/)[1],"i");
 for(const q of ["You were in for 21 minutes","The log says 22:10 in and 22:31 out","ten past ten to half ten, what were you doing?"])check("Owen gap put: "+q,og.test(q));
 for(const q of ["Tell me about the gate log","Where were you on Friday?"])check("Owen gap not put: "+q,!og.test(q));
-check("Tess 'his code' alone doesn't move layer 2",!/\|his code\|/.test(src.match(/T_L3: [^\n]+/)[0]));
+check("Tess layer 2 needs evidence, not words",!/test\(q\)/.test(src.match(/T_L3: [^\n]+/)[0]));
 const out=path.join(os.tmpdir(),"enquiry-single-t31.html");cp.execFileSync(process.execPath,[path.join(__dirname,"..","tools","build-single.js"),out]);
 const dom=new JSDOM(fs.readFileSync(out,"utf8").replace(/<link[^>]+>/g,""),{runScripts:"dangerously",pretendToBeVisual:true,url:"https://example.test/"});
 const w=dom.window;const sleep=ms=>new Promise(r=>setTimeout(r,ms));

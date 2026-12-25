@@ -41,14 +41,14 @@ const at=(min)=>{E.S.skip+=min-E.now();E.tick(true);};
  await Q("tess","Tell me about Friday night with Martin","OPEN_TEDS",[pk("T_L1")]);
  check("pretext turn in defence note",E.defenceNotes().some(l=>/arrested only for driving/.test(l)));
  // contradictions: player-made, checked only at the debrief
- S.pinned.push("GATE");S.logged.push({id:"t_v1",text:"Tess: drove home and went to bed",code:"TL1",k:"tess",taint:""});
+ S.pinned.push("GATE","VCAM");S.logged.push({id:"t_v1",text:"Tess: drove home and went to bed",code:"TL1",k:"tess",taint:""});
  const b2=render(E.viewBoard).textContent;check("board has the Doesn't add up card",/Doesn't add up/.test(b2)&&/Nothing linked yet/.test(b2));
  E.clashSheet();const host=doc.getElementById("sheetHost");const ss=host.querySelectorAll("select");
- ss[0].value="TL1";ss[1].value="GATE";host.querySelector("textarea").value="Her code at 23:41";
+ ss[0].value="TL1";ss[1].value="VCAM";host.querySelector("textarea").value="Her car on the verge at 23:41";
  [...host.querySelectorAll("button")].find(b=>b.textContent==="Save link").click();
- check("link saved",S.clashes.length===1&&S.clashes[0].why==="Her code at 23:41");
+ check("link saved",S.clashes.length===1&&S.clashes[0].why==="Her car on the verge at 23:41");
  S.clashes.push({a:"GATE",b:"MPHONE",why:""});
- check("real clash found",!!E.realClash("GATE","TL1")&&!E.realClash("GATE","MPHONE"));
+ check("real clash found",!!E.realClash("VCAM","TL1")&&!E.realClash("GATE","MPHONE"));
  const b3=render(E.viewBoard).textContent;check("board shows no verdict on links",!/real contradiction|correct|wrong/i.test(b3.split("Doesn't add up")[1].slice(0,400)));
  S.outcome={kind:"strong",at:E.now(),first:true};S.reviews.push({kind:"file",done:true,verdict:"Accepted: murder",lines:[],defence:E.defenceNotes(),snap:{att:{},finding:"tess"}});
  S.tab="file";const f=render(E.viewFile).textContent;
