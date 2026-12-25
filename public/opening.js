@@ -20,6 +20,9 @@
 .op{position:fixed;inset:0;z-index:80;background:#05060a;color:#e9e1cf;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Manrope,system-ui,sans-serif;transition:opacity 1.4s ease}
 .op.out{opacity:0}
 .op-stars{position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none}
+.op-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2.5s ease;pointer-events:none}
+.op-bg.on{opacity:.75}
+.op-shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 60%,rgba(5,6,10,.15),rgba(5,6,10,.7) 75%),linear-gradient(rgba(5,6,10,.55),rgba(5,6,10,.1) 45%,rgba(5,6,10,.5))}
 .op-start{position:relative;text-align:center;padding:24px;max-width:520px;transition:opacity 1.2s ease}
 .op-start .op-pre{color:#9cc3d5;font-size:15px;letter-spacing:.04em;margin:0 0 28px;opacity:.9}
 .op-start h1{font-size:clamp(30px,8vw,54px);letter-spacing:.32em;margin:0 0 6px;font-weight:800;color:#d9b36a}
@@ -33,7 +36,7 @@
 .op-crawl h2{font-size:1.5em;letter-spacing:.28em;margin:0 0 .15em;color:#d9b36a}
 .op-crawl .op-csub{letter-spacing:.1em;margin:0 0 1.6em;color:#cbbf9f;font-weight:500}
 .op-crawl p{margin:0 0 1.2em;text-align:justify;hyphens:auto}
-.op-stage::after{content:"";position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(#05060a 15%,rgba(5,6,10,0));pointer-events:none}
+.op-stage::after{content:"";position:absolute;left:0;right:0;top:0;height:40%;background:linear-gradient(rgba(5,6,10,.95) 6%,rgba(5,6,10,0));pointer-events:none}
 @media (prefers-reduced-motion:no-preference){
  .op-stage.on .op-crawl{animation:opcrawl ${CRAWL_SECONDS}s linear forwards}
  @keyframes opcrawl{from{top:100%}to{top:-260%}}
@@ -46,7 +49,7 @@
 
   /* ---------- music: a slow, quiet minor pad with a soft low pulse, made in Web Audio ---------- */
   let ac = null, master = null, timer = null, voice = null;
-  const NARRATION = "clips/opening/narration.mp3";
+  const NARRATION = "media/opening/narration.mp3", BACKDROP = "media/opening/background.mp4";
   // the narration, when the recorded file is there; the music sits lower under it
   function startNarration() {
     try {
@@ -121,6 +124,13 @@
     const root = document.createElement("div"); root.className = "op"; root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", "Opening");
     const sky = document.createElement("div"); sky.className = "op-stars"; sky.setAttribute("aria-hidden", "true"); root.append(sky);
     stars(sky);
+    // the night vineyard behind the text: muted, looping; if it can't load, the stars stay
+    const bg = document.createElement("video"); bg.className = "op-bg"; bg.muted = true; bg.defaultMuted = true; bg.loop = true; bg.playsInline = true; bg.autoplay = true; bg.preload = "auto";
+    bg.setAttribute("muted", ""); bg.setAttribute("playsinline", ""); bg.setAttribute("aria-hidden", "true");
+    bg.onloadeddata = () => bg.classList.add("on"); bg.onerror = () => bg.remove(); bg.src = BACKDROP;
+    try { const p = bg.play && bg.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+    const shade = document.createElement("div"); shade.className = "op-shade"; shade.setAttribute("aria-hidden", "true");
+    root.append(bg, shade);
     const start = document.createElement("div"); start.className = "op-start";
     start.innerHTML = '<p class="op-pre">Ashby Valley. Saturday, 07:46.</p><h1></h1><p class="op-sub"></p>';
     start.querySelector("h1").textContent = TEXT.title; start.querySelector(".op-sub").textContent = TEXT.sub;
