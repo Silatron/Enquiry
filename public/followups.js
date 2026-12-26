@@ -290,11 +290,16 @@ jordy: [
       ["J_F_IS_NADIA", "nervous", "what Nadia said at the barbecue", "Something like he'd kill everything they built if he sold to a corporate. She was really wild."],
       ["J_F_IS_OWEN", "plain", "what Martin sorted out for Owen", "Money stuff, I think. I just heard Martin say he'd bailed him out before. Family stuff, eh."],
       ["J_F_IS_TESS", "plain", "how Martin got on with Tess", "Fine, I think. She runs the events and the cellar door. I don't really see them together."] ] },
-    { id: "jf_text", t: "Martin's text on Friday night", from: ["J_COMMS_2"], q: [
+    { id: "jf_text", t: "Martin's text on Friday night", from: ["J_COMMS_2", "J_SHOWTEXT", "PLUNGE_2"], q: [
       ["J_F_TX_WHY", "upset", "why he didn't reply to Martin's text", "(looks at the floor) I didn't want to get told off in front of the boys. I was going to sort it Monday."],
       ["J_F_TX_HOW", "quiet", "how he knows what time he read it", "It says on my phone. Read 11:19. I've looked at it a hundred times since."] ] }
   ] },
   { id: "night", n: "Friday night", pts: [
+    { id: "jf_skip", t: "He skipped the plunge to go to the pub", from: ["PLUNGE_2", "J_SKIP_WHY", "J_FR_FRIDAY_L2"], q: [
+      ["J_F_SKIP_MORN", "upset", "when he was going to do the plunge instead", "First thing Saturday. That's why I went straight to the ferment room.", { plunge: [2, 2]}],
+      ["J_F_SKIP_TELL", "upset", "whether he told anyone he skipped it", "No one. I was hoping no one would notice.", { plunge: [2, 2]}] ] },
+    { id: "jf_road", t: "He takes the back road over the hill", from: ["J_BACKROAD"], q: [
+      ["J_F_ROAD_WHY", "plain", "why he goes that way", "Quicker on the bike. It's a bit twisty for cars."] ] },
     { id: "jf_plunge", t: "He did the half nine plunge", from: ["J_FRI", "PLUNGE_1", "ROSTER", "PLUNGE_YN"], q: [
       ["J_F_PL_HOW", "nervous", "how a plunge is done or to walk through it", "You go up on the platform with the tool and push the cap down. Ten minutes, tops.", { plunge: [1, 1] }],
       ["J_F_PL_LOG", "nervous", "whether he logged it on the tablet", "(hesitates) I think so. Maybe I forgot.", { plunge: [1, 1] }],
@@ -302,18 +307,21 @@ jordy: [
     { id: "jf_left", t: "He headed off just before ten", from: ["J_FRI"], q: [
       ["J_F_LEFT_HOW", "plain", "how he knows the time he left", "I looked at my phone when I was putting my helmet on. Ten to, ish."],
       ["J_F_LEFT_WHO", "plain", "who was still there when he left", "Tess was tidying up. Martin had gone up to the house, I think."] ] },
-    { id: "jf_pub", t: "He was at The Settler's Arms with the rugby boys", from: ["J_PUB"], q: [
-      ["J_F_PUB_WHO", "plain", "who he was with", "The boys from the Ashby seconds. Like six of us.", { plunge: [2, 2] }],
-      ["J_F_PUB_HOW", "plain", "how he knows the times", "Got there for the end of the league on the telly, and stayed till they kicked us out at half one.", { plunge: [2, 2] }],
-      ["J_F_PUB_DRINK", "nervous", "how much he drank", "A couple. I was riding, so not heaps.", { plunge: [2, 2] }] ] }
+    { id: "jf_pub", t: "He was at The Settler's Arms with the rugby boys", from: ["J_PUB", "J_FR_FRIDAY_L2", "J_BARS"], q: [
+      ["J_F_PUB_WHO", "plain", "who he was with", "The boys from the Ashby seconds. Like six of us."],
+      ["J_F_PUB_HOW", "plain", "how he knows the times", "Got there for the end of the league on the telly, and stayed till they kicked us out at half one."],
+      ["J_F_PUB_DRINK", "nervous", "how much he drank", "A couple. I was riding, so not heaps."] ] }
   ] },
   { id: "morning", n: "Saturday morning", pts: [
+    { id: "jf_after", t: "He sat outside and rang Nadia", from: ["J_FR_AFTER", "J_ALARM"], q: [
+      ["J_F_AFTER_WHO", "plain", "who else he rang", "Nadia. Then my mum."],
+      ["J_F_ALARM_DO", "scared", "what he did when the alarm went off", "Got right back from the door. The lady on the phone said stay out."] ] },
     { id: "jf_arrive", t: "He got in about half seven", from: ["J_MORN_1", "J_MORN_FULL"], q: [
       ["J_F_ARR_HOW", "plain", "how he knows it was half seven", "I start at half seven. And my phone said 7:29 when I pulled up, cause I thought, sweet, not late."],
       ["J_F_ARR_GATE", "plain", "how he got in through the gate", "My own code. Same as always."],
       ["J_F_ARR_ANYONE", "plain", "whether anyone else was around", "No one. It was dead quiet."],
       ["J_F_ARR_WHY", "plain", "why he went to the ferment room first", "Pump-overs and plunges first thing. Tank 6 needed doing."] ] },
-    { id: "jf_door", t: "The ferment room door", from: ["J_MORN_1", "DISC_1", "DISC_3", "J_MORN_FULL", "PEG_LOW"], q: [
+    { id: "jf_door", t: "The ferment room door", from: ["J_MORN_1", "DISC_1", "DISC_3", "J_MORN_FULL", "PEG_LOW", "J_CBJORDY", "J_PEG_D3"], q: [
       ["J_F_DOOR_HOW", "nervous", "how he opened the door", "Just pulled it open. It's heavy.", { disc: [1, 2] }],
       ["J_F_DOOR_HOW3", "quiet", "how he opened the door, once he has told you about the peg", "Flicked the peg out and pulled it.", { disc: [3, 3] }],
       ["J_F_DOOR_AIR", "scared", "what it was like inside", "Heavy. Like the air was thick. My chest went tight."],
@@ -344,7 +352,7 @@ jordy: [
       ["J_F_CALL_WHAT", "scared", "what he said on the call", "That my boss wasn't breathing and I thought it was the gas. They told me to stay out of the room."] ] }
   ] },
   { id: "codes", n: "Work and codes", pts: [
-    { id: "jf_code", t: "He has his own gate code", from: ["CODE"], q: [
+    { id: "jf_code", t: "He has his own gate code", from: ["CODE", "J_PF_CODE", "J_TESS_CODE", "J_GATE"], q: [
       ["J_F_CODE_SINCE", "plain", "how long he has had his own code", "Since I started in February. Never lost it."] ] }
   ] }
 ],

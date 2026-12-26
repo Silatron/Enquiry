@@ -1,0 +1,88 @@
+# INTERVIEW 1 (American wording, evidence later)
+hey jordy, i'm detective cole. you doing okay? | J_ST_DAY
+how long you been working at the winery | J_ST_JOB
+what's your job here exactly | J_SHIFT
+who was your boss | J_MJOB J_FR_MARTIN
+walk me through friday | J_FRI J_FR_DAY
+the cookout, what time did that get going | J_BBQ_START
+who showed up | J_BBQ_WHO
+what did nadia say to him | J_F_IS_NADIA J_ROW
+what did martin do after that | J_ROW J_MOFF J_BBQ_ORDER
+what time did you take off | J_F_LEFT_HOW J_BBQ_ORDER
+what happened with the plunge | PLUNGE_1
+how long does that take | J_F_PL_HOW
+did you write it up on the tablet | J_F_PL_LOG
+where'd you go after you left | J_PUB
+what bar | J_PUB J_F_PUB_WHO
+how much did you drink there | J_F_PUB_DRINK
+what time did you get back to your place | J_HOME
+okay. tell me about this morning | J_MORN_1
+did anybody else's car show up | J_ARR_CARS
+was the door open or closed | DISC_1 J_F_DOOR_HOW
+what did it feel like when you opened it | J_F_DOOR_AIR
+was the guy breathing | J_LOOK
+what'd you tell 911 | J_F_CALL_WHAT
+!put SCREEN
+the panel screen says the fan was turned on manually at 7:42. what can you tell me about that | DISC_2
+why'd you hit the fan | J_F_FAN_WHY
+where was he when you first saw him | J_F_FOUND_WHERE2 J_BODY_L2
+why'd you drag him | J_F_MOVE_WHY
+what did you put your hands on in there | J_TOUCH_L2
+!put MPHONE
+martin texted you at 11:06 saying nothing was logged at 9:30 | PLUNGE_2
+why'd you blow it off | J_SKIP_WHY
+how come you never wrote back | J_F_TX_WHY
+appreciate it, we're done for today | J_ST_THANKS
+# INTERVIEW 2 (British wording, kind)
+hello jordy, i'm sorry for what you've been through this morning | J_ST_CONDOL
+are you all right to have a chat | J_ST_GOON
+how did you end up working here | J_ST_JOB
+what was martin like to work for | J_ME_MARTIN
+had he seemed stressed recently | J_MOFF
+who'd have a problem with him | J_ISSUES
+what was the business with owen | J_F_IS_OWEN J_OWEN_MARTIN
+you're not in any bother for missing a shift, so be straight with me, did you do the plunge? | PLUNGE_2
+why did you fib about it | J_WHYLIE_P
+had you missed one before | J_SKIP_BEFORE_2
+do you blame yourself | J_BLAME
+in your own time, take me through this morning from the start | J_MORN_FULL
+what was the door like | J_F_DOOR_PEG DISC_3
+who would peg it normally | J_F_PEG_WHO
+has it ever been pegged with somebody inside | J_F_PEG_WHY
+what happened after you pulled the peg | J_F_DOOR_AIR J_MORN_FULL
+did the alarm sound at all | J_ALARM
+what did you do when it went off | J_F_ALARM_DO
+did you ring anyone after the ambulance | J_FR_AFTER J_F_AFTER_WHO
+who has the code to turn the fan off | J_CODES_WHO J_F_FAN_MUTE
+would martin ever turn it off and go in | J_F_FAN_CODE
+what do you reckon happened to him | J_HOWDIED
+how's your mum taking it | J_ABOUT_MUM
+cheers jordy, that'll do for now | J_ST_THANKS
+# INTERVIEW 3 (blunt, mixed, layer 1)
+jordy | NOD
+what do you get around on | J_BIKE
+do you live by yourself | J_ST_ME
+what's your shoe size | J_BOOTS
+what's tess like | J_ABOUT_TESS
+does tess's code work for you | CODE
+tess told us you lost your gate code | J_TESS_CODE
+how long have you had your own code | J_F_CODE_SINCE
+did owen come along to the barbecue | J_BBQ_OWEN
+how did nadia and martin get along | J_NADIA_MARTIN
+did you hear anything about martin selling up | J_SALE
+was the fan going when you got there | J_FAN_L1
+did you shift him at all | J_MOVED_L1
+was the door pegged | PEG_LOW
+did martin message you on friday | J_TEXT_L1
+did you swing back by the winery later on | J_WENTBACK
+which road do you take into town | J_BACKROAD
+was there a glass anywhere | J_GLASS
+was there any blood on him | J_BLOOD
+what does plunging actually do | J_PL_DEF
+mind if we take a copy of your phone | J_PHONE_YES
+did you hurt martin | J_DENY
+!put GATE
+here's the gate log, can you talk me through it | J_GATE
+!put ROSTER
+your name's on the roster for half nine | ROSTER
+is there anything else you want to tell me | J_ALL_1 J_ALL_2

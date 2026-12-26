@@ -2724,6 +2724,7 @@ const TRIG = {
   O_L3: (P, q) => has(P, "MPHONE", "OCAR") || (has(P, "SHED") && has(P, "GATE")) || (P.rap >= 2 && has(P, "GATE") && OGAP.test(q)),
   PLUNGE_2: P => has(P, "TABLET", "ROSTER", "MPHONE", "JPHONE") || P.rap >= 2,
   DISC_2: P => P.rap >= 2 || has(P, "PANEL", "SCREEN", "PM"),
+  J_CBJORDY: P => has(P, "CB_JORDY"), // his own call about the peg
   DISC_3: P => P.rap >= 2, J_MORN_FULL: P => P.rap >= 2, PEG_YES: () => true
 };
 function needMet(k, id) {
@@ -3000,9 +3001,9 @@ async function ask(q) {
       if (id && c.up && c.up[id]) {
         const [n, v] = Object.entries(c.up[id])[0], curL = P.lay[n];
         const trig = TRIG[id] ? TRIG[id](P, q) : true;
-        const walk = id === "J_MORN_FULL" && P.rap >= 2;
+        const walk = (id === "J_MORN_FULL" || id === "DISC_3" || id === "PEG_YES") && P.rap >= 2;
         if (curL >= v) { }
-        else if ((v - curL === 1 || walk || (id === "T_L3" && v - curL === 2 && has(P, "MPHONE", "TPHONE", "TLOC")) || (id === "O_L3" && v - curL === 2 && has(P, "OCAR"))) && trig) { P.lay[n] = v; if (k === "jordy" && n === "disc" && v === 3) P.lay[n] = 3; }
+        else if ((v - curL === 1 || walk || (id === "T_L3" && v - curL === 2 && has(P, "MPHONE", "TPHONE", "TLOC")) || (id === "O_L3" && v - curL === 2 && has(P, "OCAR")) || (id === "J_CBJORDY" && has(P, "CB_JORDY"))) && trig) { P.lay[n] = v; if (k === "jordy" && n === "disc" && v === 3) P.lay[n] = 3; }
         else { const dn = c.down && c.down[id]; id = dn && needMet(k, dn) ? dn : curClip(k); notes += ""; }
       }
       if (id && CLIP[k][id].on && !stated(k, CLIP[k][id].on)) id = null;

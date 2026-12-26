@@ -1,0 +1,133 @@
+# INTERVIEW 1 (warm, builds rapport)
+hi jordy, i'm so sorry you had to find him | J_ST_CONDOL
+how are you holding up | J_ST_DAY
+how long have you been working here | J_ST_JOB
+do you like the job | J_ST_WORK
+what does a normal shift look like for you | J_SHIFT
+tell me a bit about martin | J_FR_MARTIN
+how did you two get on | J_ME_MARTIN
+take your time, and tell me about friday during the day | J_FR_DAY
+what was the barbecue like | J_FR_BBQ
+who was there | J_BBQ_WHO
+was owen there | J_BBQ_OWEN
+what was the argument about | J_ROW J_F_IS_NADIA
+how did martin seem after that | J_MOFF
+so what did you do on friday night | J_FRI J_FR_FRIDAY_L2
+how do you know it was ten to ten when you left | J_F_LEFT_HOW
+who was still there when you left | J_F_LEFT_WHO J_BBQ_ORDER
+where did you go after | J_PUB
+who were you with | J_F_PUB_WHO
+listen, you're not in trouble for skipping a shift. did you really do the plunge? | PLUNGE_2
+why did you skip it | J_SKIP_WHY
+when were you going to do it | J_F_SKIP_MORN
+why did you tell me you'd done it | J_WHYLIE_P
+did martin text you that night | J_COMMS_2
+why didn't you reply | J_F_TX_WHY
+what time did you get home | J_HOME
+thanks for being honest. now take me through this morning, step by step | J_MORN_FULL
+how did you get the peg out | J_F_DOOR_HOW3
+why isn't that door usually pegged | J_F_PEG_WHY
+why did you switch the fan on | J_F_FAN_WHY
+what did the screen say | J_F_FAN_SCREEN
+who can turn the fan off | J_F_FAN_MUTE J_CODES_WHO
+why did you move him | J_F_MOVE_WHY
+did the alarm go off | J_ALARM
+what did you do after you rang the ambulance | J_FR_AFTER
+who else did you ring | J_F_AFTER_WHO
+thanks jordy, that's all for now | J_ST_THANKS
+# INTERVIEW 2 (evidence led, neutral)
+good morning, i'm detective harris | NOD
+what time did you get in this morning | J_PF_ARRIVE
+how did you get in the gate | J_F_ARR_GATE J_PF_CODE
+was anyone else around | J_F_ARR_ANYONE J_ARR_CARS NOSEE
+what happened when you got to the ferment room | J_MORN_1 DISC_1
+where exactly was he | J_F_FOUND_WHERE J_BODY_L1
+did you touch him | J_F_FOUND_TOUCH J_MOVED_L1 J_TOUCH_L1
+did you turn the fan on | J_FAN_L1
+!put PANEL
+the panel log shows the fan went on by hand at 7:42. was that you? | DISC_2
+where did you drag him from | J_F_MOVE_WHERE J_BODY_L2
+how was he lying | J_F_FOUND_FACE
+was there anything near him | J_F_FOUND_TOOL
+why didn't you tell me you moved him | J_F_MOVE_HIDE J_WHYHIDE_D
+what time did you switch the fan on | J_F_FAN_TIME
+what else does the log show | J_PANEL_L2
+let's go back to friday. what did you do on friday night | J_FRI
+tell me about the plunge | J_F_PL_HOW PLUNGE_1
+did you log it on the tablet | J_F_PL_LOG
+!put TABLET
+there's no entry at nine thirty on the tablet. the last one is martin at 23:05 | PLUNGE_2
+what does the 23:05 entry mean | J_TABLET_L2
+have you skipped plunges before | J_SKIP_BEFORE_2
+did you tell anyone you'd skipped it | J_F_SKIP_TELL
+!put JPHONE
+this is your phone download. what did martin's text say? | J_COMMS_2
+how do you know what time you read it | J_F_TX_HOW
+!put CB_JORDY
+you rang us this morning about the door | J_CBJORDY
+why didn't you mention the peg the first time | J_WHY_PEG
+who usually pegs that door | J_F_PEG_WHO
+what did you touch in there | J_TOUCH_L3
+that's all for now, we'll be in touch | J_ST_THANKS
+# INTERVIEW 3 (blunt, closed questions, stays at layer 1)
+right jordy, sit down | NOD
+how old are you | J_ST_AGE
+do you live on your own | J_ST_ME
+what do you ride | J_BIKE
+did you do the half nine plunge | PLUNGE_YN PLUNGE_1
+did you see martin when you did it | J_PL_MARTIN_L1
+nadia says you skip plunges | J_SKIP_BEFORE_1
+did martin text you friday night | J_TEXT_L1
+when did you last text him | J_LASTTEXT_1
+which way did you go into town | J_BACKROAD
+why that way | J_F_ROAD_WHY
+did you go back to the estate later on | J_WENTBACK
+did you drink at the barbecue | J_BBQ_DRINK
+was the door locked | LOCKED_NO
+was the door pegged | PEG_LOW
+did you use tess's code | CODE
+tess says you lost your code and use hers | J_TESS_CODE
+do you have the panel code | PANEL
+did you see anyone that morning | NOSEE
+was martin breathing | J_LOOK
+did you give him cpr | J_CPR
+did you see any blood | J_BLOOD
+was there a wine glass | J_GLASS
+what size boots do you wear | J_BOOTS
+can i take your boots | J_BOOTS_SEE
+can i look at your phone | J_PHONE_YES
+did you kill martin | J_DENY
+!put PRINT
+this is a size 7 gumboot print from the lees | J_PRINT
+!put WCAM
+the yard camera shows a motorbike leaving at 21:54 | J_WCAM
+!put BARS
+the bar cameras have you at the settler's arms from 22:15 | J_BARS
+# INTERVIEW 4 (people and the barbecue)
+hello jordy, i'm here to find out what happened to martin | J_ST_WHY
+can i ask you some questions | J_ST_GOON
+what did martin do around here | J_MJOB
+did he work on his own much | J_MALONE
+did anyone have problems with him | J_ISSUES
+what did martin sort out for owen | J_F_IS_OWEN J_OWEN_MARTIN
+what's nadia like | J_ABOUT_NADIA
+how did nadia and martin get on | J_NADIA_MARTIN
+what's tess like | J_ABOUT_TESS
+what was tess doing at the barbecue | J_BBQ_TESS
+how did tess and martin get on | J_TESS_MARTIN J_F_IS_TESS
+tell me about owen | J_ABOUT_OWEN
+do you know leigh | J_ABOUT_LEIGH
+who does the accounts | J_ABOUT_PRIYA
+did you know he was selling the place | J_SALE
+what time did the barbecue start | J_BBQ_START
+did martin do a speech | J_SPEECH
+who left first | J_BBQ_ORDER
+when did you last see martin | J_LASTSAW
+what do you think happened to him | J_HOWDIED
+what do you know about the gas in there | J_CO2
+describe the ferment room for me | J_FERM
+what is a plunge exactly | J_PL_WHAT
+who gets the estate now | J_INHERIT
+how is your mum doing | J_ABOUT_MUM
+anything else you can tell me | J_ALL_1 J_ALL_2
+did you watch the cricket last night | J_ST_OFF_1 J_ST_OFF_2 J_ST_OFF_3
