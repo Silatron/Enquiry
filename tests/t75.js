@@ -17,7 +17,7 @@ check("Tess fixes her headlight because her car wasn't searched yet",S.media.fix
 S.orders.push({id:"TCAR",n:"Vehicle exam",h:2,status:"running",due:E.now()+60,who:"tess"});at(E.now()+61);
 E.openCarSearch("TCAR");click("Walk round the outside");click("Switch the headlights on");
 check("both headlights now work",/Both headlights come on/.test(doc.getElementById("sheetHost").textContent));
-click("Back to outside");click("Back to the car");click("Glove box");check("the parts receipt is in the glove box",/Parts receipt/.test(doc.getElementById("sheetHost").textContent));
+click("Back to outside");click("Back to the car");click("Front seats");click("Look in the driver's footwell");check("mat scrubbed after the release",S.media.scrubbed===1&&/has been scrubbed/.test(doc.getElementById("sheetHost").textContent)&&!/Crumpled receipt/.test(doc.getElementById("sheetHost").textContent));click("Back to front seats");click("Back to the car");click("Glove box");check("the parts receipt is in the glove box",/Parts receipt/.test(doc.getElementById("sheetHost").textContent));
 const v=render(E.viewBoard);check("release shown on the board",/Your media release/.test(v.textContent));
 S.outcome={kind:"thin",at:E.now()};const d=render(E.viewDebrief);
 check("debrief explains the headlight",/fitted a new bulb the next morning/.test(d.textContent));

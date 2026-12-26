@@ -289,7 +289,7 @@ const searchDef = id => CARS[id] || HOMES[id];
 const itemsOf = def => def.places.flatMap(p => p.items ? p.items : (p.spots || []).filter(x => x.item).map(x => x.item));
 const placeOfItem = (def, iid) => def.places.find(p => (p.items || (p.spots || []).filter(x => x.item).map(x => x.item)).some(i => i.id === iid));
 function carSt(id) { S.search = S.search || {}; return S.search[id] = S.search[id] || { opened: [], photos: [], seized: [], done: false }; }
-function carPic(id, pl) { return ((window.PHOTO_FILES || {}).search || {})[id.toLowerCase() + "-" + pl.id] || ""; }
+function carPic(id, pl) { return ((window.PHOTO_FILES || {}).search || {})[id.toLowerCase() + "-" + (pl.pic || pl.id)] || ""; }
 function carArt(car, pl) {
   const c = car.colour || "#888", k = pl.id, s = (b) => '<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="#2b2d30"/>' + b + '<rect width="300" height="200" fill="url(#v)" opacity=".0"/></svg>';
   const seat = (x) => '<path d="M' + x + ' 190 v-70 q0 -40 30 -45 h20 q30 5 30 45 v70z" fill="#4a4d52" stroke="#222"/><rect x="' + (x + 12) + '" y="40" width="56" height="34" rx="12" fill="#55585e"/>';
@@ -1188,6 +1188,7 @@ function releaseMedia(text) {
   // whoever did it reads the paper too: what's still out there gets dealt with
   const searched = id => !!((S.search || {})[id] || {}).opened && ((S.search || {})[id] || {}).opened.length;
   if (k.light && !searched("TCAR")) m.fixed = 1;
+  if ((k.light || k.print) && !searched("TCAR")) m.scrubbed = 1;
   if (k.print && !searched("THOME")) m.binned = 1;
   save();
   alert_("Your media release is out. It runs on the radio this evening and in tomorrow's Ashby Times.");
@@ -1195,6 +1196,7 @@ function releaseMedia(text) {
 function mediaView(id, pl) {
   const m = S.media || {};
   if (id === "TCAR" && m.fixed) {
+    if (pl.id === "dwell" && m.scrubbed) return { ...pl, pic: "dwell-clean", x: "The rubber mat under the pedals has been scrubbed. A little dust has settled on it since, but the ridges are clean.", items: [{ id: "lees", n: "Mat under the pedals", x: "Scrubbed, but not well enough. Under the examiner's torch, a few dried purple flecks and a split grape seed are still wedged deep in the ridges at the heel end. Enough for the lab to test.", code: "TLEES" }] };
     if (pl.id === "lights") return { ...pl, x: "The scene examiner switches the lights on. Both headlights come on. The left bulb looks brand new, cleaner than the right one.", items: [{ id: "bulb", n: "Left headlight", x: "A brand new bulb in the left headlight. The old one is gone.", noise: true }] };
     if (pl.id === "glove") { const dn = ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"][(Math.floor(m.at / 1440) + 1) % 7]; return { ...pl, items: pl.items.concat([{ id: "bulbrcpt", n: "Parts receipt", x: "Ashby Auto Parts, " + dn + " 10:14. One headlight bulb, paid in cash.", code: "TBULBR" }]) }; }
   }
@@ -1210,6 +1212,7 @@ function mediaDebrief() {
   const out = [];
   if (m.plea) out.push("Your media release asked the public for help" + (m.intelAt && (m.intelAt.CS_4 || m.intelAt.CB_HINE) ? ", and people who'd seen things on the valley road came forward sooner." : "."));
   if (m.light) out.push(m.fixed ? "You told the press about a car with one headlight before you'd examined Tess's car. She read it and fitted a new bulb the next morning. The parts receipt in her glove box was all that was left of it." : "You mentioned the one-headlight car, but by then you'd already examined Tess's car.");
+  if (m.scrubbed) out.push("Tess cleaned her car after your media release. The driver's mat had been scrubbed, and only a few flecks of lees were left for the lab.");
   if (m.print) out.push(m.binned ? "You told the press about the boot print before you searched Tess's home. Her gumboots went from the back door rack to the wheelie bin." : "You mentioned the boot print after you'd already searched Tess's home.");
   if (m.fan) out.push("Your release gave away how he died: the fan and the alarm. Details like that are usually held back, so that only the person who did it knows them.");
   if (m.money) out.push("Your release mentioned the money. It brought the accountant forward sooner, and it also warned whoever had been taking it.");
