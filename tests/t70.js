@@ -14,7 +14,7 @@ S.orders.push({id:"TCAR",n:"Vehicle exam: Tess's hatchback",h:2,status:"running"
 at(9*60+1);
 const o=S.orders.find(o=>o.id==="TCAR");
 check("car lands as a search, not a text result",o.status==="landed"&&o.search&&!S.pinned.includes("TCAR"));
-let v=render(E.viewBoard);check("board shows the vehicle bay",/In the vehicle bay/.test(v.textContent)&&/Search it/.test(v.textContent));
+let v=render(E.viewBoard);check("board shows the vehicle bay",/Searches to do/.test(v.textContent)&&/Search it/.test(v.textContent));
 check("no TCAR text card in new results",!/Red hatchback: left headlight bulb blown/.test(v.textContent));
 E.openCarSearch("TCAR");
 check("car diagram shows places",/Glove box/.test(sh().textContent)&&/Boot/.test(sh().textContent));
