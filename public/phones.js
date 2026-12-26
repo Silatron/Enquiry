@@ -37,7 +37,7 @@ window.PHONES = {
       { id: "settings", n: "Settings", icon: "⚙️", colour: "#6b7280" }
     ],
     mail: [
-      { from: "Nimbus", addr: "no-reply@nimbus.mail", at: "Sat 07:05", sub: "New sign-in to your Nimbus account", body: "Hi Tess,\n\nYour Nimbus account was just signed in to on a new device.\n\nDevice: NV-7\nWhen: Saturday 12 December, 07:05\nWhere: near Ashby\n\nIf this was you, you don't need to do anything. If it wasn't, secure your account now.\n\nThe Nimbus Accounts team" },
+      { from: "Nimbus", addr: "no-reply@nimbus.mail", at: "Sat 07:05", sub: "New sign-in to your Nimbus account", body: "Hi Tess,\n\nYour Nimbus account was just signed in to on a new device.\n\nDevice: NV-7\nWhen: Saturday 28 March, 07:05\nWhere: near Ashby\n\nIf this was you, you don't need to do anything. If it wasn't, secure your account now.\n\nThe Nimbus Accounts team" },
       { from: "Kiwa Mobile", addr: "hello@kiwa.mobile", at: "Sat 07:02", sub: "Welcome to Kiwa: your SIM is ready", body: "Kia ora Tess,\n\nThanks for choosing Kiwa. Your new SIM is active. Your first bill will arrive on the 1st.\n\nNeed a hand? Reply to this email or call 0800 KIWA.\n\nNga mihi,\nThe Kiwa team" },
       { from: "Facepage", addr: "security@facepage.example", at: "Sat 07:20", sub: "A new device logged in", unread: 1, body: "Hi Tess,\n\nWe noticed a login from a new device: NV-7, Saturday 07:20.\n\nIf this was you, you can ignore this email." },
       { from: "Sophie Henderson", addr: "sophie.h@nimbus.mail", at: "Sat 13:20", sub: "Re: Seating plan v3", unread: 1, body: "Hi Tess,\n\nSo sorry to bother you today of all days, I just heard about Martin. Please don't worry about any of this until you're ready.\n\nWhenever you get a chance: Mum wants Uncle Dave moved away from the speakers, that's all.\n\nThinking of you all.\nSophie x" },
@@ -76,7 +76,7 @@ window.PHONES = {
         { at: "Sat 11:02", from: "them", t: "Just saw it on the news. Thinking of you. Want me to come over?" },
         { at: "Sat 11:40", from: "me", t: "Maybe tomorrow. Thanks Kirst x" } ] },
       { with: "Ashby Vet Clinic", msgs: [
-        { at: "Sat 09:00", from: "them", t: "Reminder: Biscuit is due for her check-up on Tue 15 Dec at 10:00am. Reply Y to confirm or call us to change." } ] }
+        { at: "Sat 09:00", from: "them", t: "Reminder: Biscuit is due for her check-up on Tue 31 Mar at 10:00am. Reply Y to confirm or call us to change." } ] }
     ],
     calls: [
       { at: "Sat 08:31", who: "Nadia", dir: "in", len: "3 min" },
@@ -93,8 +93,8 @@ window.PHONES = {
       { title: "Shopping", at: "Sat", t: "Milk\nDog roll\nBread\nTissues" }
     ],
     pages: [
-      { n: "Nimbus account", locked: true, rows: [["Name", "Tess Haddon"], ["Email", "t.haddon@nimbus.mail"], ["Recovery phone", "This phone"], ["Two-step sign-in", "On. Codes are texted to this phone"], ["Backup", "On. Last backup: Saturday 12 December, 02:00"], ["Location history", "Off. Turned off Saturday 12 December, 06:52"]] },
-      { n: "Backup", rows: [["Cloud account", "t.haddon (signed in)"], ["Cloud backup", "On. Last backup: Saturday 12 December, 02:00"]] },
+      { n: "Nimbus account", locked: true, rows: [["Name", "Tess Haddon"], ["Email", "t.haddon@nimbus.mail"], ["Recovery phone", "This phone"], ["Two-step sign-in", "On. Codes are texted to this phone"], ["Backup", "On. Last backup: Saturday 28 March, 02:00"], ["Location history", "Off. Turned off Saturday 28 March, 06:52"]] },
+      { n: "Backup", rows: [["Cloud account", "t.haddon (signed in)"], ["Cloud backup", "On. Last backup: Saturday 28 March, 02:00"]] },
       { n: "Wi-Fi", rows: [["Wi-Fi", "On"], ["Connected to", "HADDON-HOME"], ["Saved networks", "HADDON-HOME, KaleEstate-Staff"]] },
       { n: "Mobile network", rows: [["Network", "4G"], ["My number", "Unknown"], ["SIM", "Inserted"], ["Roaming", "Off"]] },
       { n: "Battery", rows: [["Battery", "41%"], ["Power saving", "On below 50%. Screen dims after 30 seconds"]] },
@@ -105,9 +105,9 @@ window.PHONES = {
       ["Phone name", "Tess's phone"],
       ["Software", "Up to date"],
       ["IMEI", "35 209611 482713 4"],
-      ["Last reset", "Erase all content and settings, Saturday 12 December, 06:52"],
+      ["Last reset", "Erase all content and settings, Saturday 28 March, 06:52"],
       ["Cloud account", "t.haddon (signed in)"],
-      ["Cloud backup", "On. Last backup: Saturday 12 December, 02:00"],
+      ["Cloud backup", "On. Last backup: Saturday 28 March, 02:00"],
       ["Location history", "Off"]
     ]
   },
@@ -218,7 +218,7 @@ window.PHONES = {
     mail: [
       { from: "Nimbus", addr: "no-reply@nimbus.mail", at: "Sat 02:00", sub: "Your backup is complete", body: "Your phone was backed up to Nimbus at 02:00.\n\nPhotos, messages, notes and settings are included." },
       { from: "Sophie Henderson", addr: "sophie.h@nimbus.mail", at: "Fri 16:12", sub: "Seating plan v3", body: "Hi Tess,\n\nHere's v3! Long tables like we talked about. Can you check it fits the marquee?\n\nSophie x" },
-      { from: "Ashby Party Hire", addr: "bookings@ashbypartyhire.example", at: "Thu 11:05", sub: "Marquee booking confirmed: Tues 8th", body: "Hi Tess,\n\nConfirming the 12 x 24 m marquee for delivery Tuesday 8th, set-up by 2pm.\n\nThanks,\nGav" },
+      { from: "Ashby Party Hire", addr: "bookings@ashbypartyhire.example", at: "Thu 11:05", sub: "Marquee booking confirmed: Tues 7th", body: "Hi Tess,\n\nConfirming the 12 x 24 m marquee for delivery Tuesday 7th, set-up by 2pm.\n\nThanks,\nGav" },
       { from: "Kale Estate (shared calendar)", addr: "calendar@nimbus.mail", at: "Wed 09:00", sub: "Reminder: end-of-vintage barbecue, Fri 5.30pm", body: "Staff barbecue at the cellar door, Friday 5.30pm. All welcome!" },
       { from: "Wordgrid", addr: "hello@wordgrid.example", at: "Tue 08:00", sub: "46 days in a row! 🔥", body: "Keep your streak going: today's puzzle is ready." }
     ],
@@ -245,7 +245,7 @@ window.PHONES = {
         { at: "Fri 09:41", from: "me", t: "I'm doing salads and dessert, don't bring more pav Jordy 😂" },
         { at: "Fri 09:45", from: "Jordy", t: "no promises" } ] },
       { with: "Mum", msgs: [
-        { at: "Thu 19:30", from: "them", t: "Are you and Callum still coming for Christmas lunch? Bring Biscuit x" },
+        { at: "Thu 19:30", from: "them", t: "Are you and Callum still coming for Easter lunch? Bring Biscuit x" },
         { at: "Thu 20:02", from: "me", t: "Yes we'll be there. Might be a bit late, busy week x" } ] },
       { with: "Kirsty", msgs: [
         { at: "Wed 18:05", from: "them", t: "Drinks Saturday?? I need a catch up" },
@@ -280,13 +280,13 @@ window.PHONES = {
       { src: "photos/phone/house.jpg", at: "Sun", cap: "" }
     ],
     notes: [
-      { title: "Henderson wedding", at: "Wed", t: "200 guests. Marquee Tues 8th. Ring caterer re numbers!! Sophie wants the long tables." },
-      { title: "To do", at: "Mon", t: "Ring installer about back camera (still down since March)\nOrder more tasting glasses\nRoster for New Year weekend" },
-      { title: "", at: "Thu", t: "pay back by Xmas\n38.4" }
+      { title: "Henderson wedding", at: "Wed", t: "200 guests. Marquee Tues 7th. Ring caterer re numbers!! Sophie wants the long tables." },
+      { title: "To do", at: "Mon", t: "Ring installer about back camera (still down, two weeks now)\nOrder more tasting glasses\nRoster for Easter weekend" },
+      { title: "", at: "Thu", t: "pay back by June\n38.4" }
     ],
     settings: [
       ["Phone name", "Tess's phone"],
-      ["Restored by", "Digital forensics unit, from the cloud backup of Saturday 12 December, 02:00"],
+      ["Restored by", "Digital forensics unit, from the cloud backup of Saturday 28 March, 02:00"],
       ["Cloud account", "t.haddon (Nimbus)"],
       ["Location history", "On. Saved to your Nimbus account"]
     ]
