@@ -147,5 +147,96 @@ const CARS = {
     ]
   })
 };
-return { CARS };
+/* Homes searched under a warrant, in the same swipe-to-look-around viewer as the winery.
+   Each room is a wide panorama (2400 x 600 units, like the scene). Pictures: public/photos/search/<home>-<room>.jpg,
+   ideally a 360 picture cropped to its middle band (4:1). Spots: dud (a quick look), go (another room), item (open it). */
+const room = (wall, floor, body) => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 600" preserveAspectRatio="none"><rect width="2400" height="420" fill="' + wall + '"/><rect y="420" width="2400" height="180" fill="' + floor + '"/><path d="M0 420H2400" stroke="#0003" stroke-width="4"/>' + body + '</svg>';
+const R = (x, y, w, h, f, extra) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + f + '" ' + (extra || 'stroke="#0005" stroke-width="3"') + '/>';
+const door = (x) => R(x, 110, 170, 310, "#8a6a4a") + '<circle cx="' + (x + 150) + '" cy="270" r="7" fill="#d9c27a"/>';
+const win = (x, w) => R(x, 90, w, 170, "#b9d3e3") + '<path d="M' + (x + w / 2) + ' 90v170" stroke="#fff" stroke-width="6"/>';
+const HOMES = {
+  THOME: {
+    n: "Tess Haddon's home", short: "Tess's home", owner: "tess", mins: 120, finish: "THOME", need: ["HBOOTS", "HSCRIPT"],
+    intro: "14 Kowhai Street, Ashby. The search warrant covers evidence of Martin Kale's death: clothing and footwear worn at the estate, anything from his office, and records about the events deposits. Callum lets the search team in. Look around, open what you want, and photograph anything before you seize it.",
+    places: [
+      { id: "entry", n: "Back door and laundry", art: room("#e8e1d3", "#9a8f80", door(160) + R(420, 300, 260, 120, "#d8d8d8") + R(440, 280, 220, 30, "#c9c9c9") + R(780, 330, 260, 90, "#6b5a46") + '<path d="M820 330 v-60 h30 v60 M900 330 v-55 h30 v55" stroke="#2f5b2f" stroke-width="22"/>' + R(1200, 150, 300, 270, "#f2f2f2") + win(1650, 360) + R(2050, 300, 220, 120, "#5d6b78")),
+        spots: [
+          { r: [130, 100, 230, 330], go: "lounge" },
+          { r: [400, 260, 300, 170], dud: "The laundry tub. Scrubbed clean. It smells of bleach." },
+          { r: [770, 250, 290, 180], item: { id: "gumboots", n: "Gumboots on the rack", x: "A pair of women's green gumboots on the rack by the back door, still damp, with no mud on them at all. Size 7, Fieldmaster. The tread is ribbed, and the left heel is worn down on the outside edge.", code: "HBOOTS" } },
+          { r: [1190, 140, 320, 290], dud: "The washing machine. Empty." },
+          { r: [2040, 290, 240, 140], item: { id: "jackets", n: "Coats on hooks", x: "Two rain jackets and a fleece. Empty pockets apart from a dog biscuit and a tissue.", noise: true } }
+        ] },
+      { id: "lounge", n: "Lounge", art: room("#d9cfc0", "#7d6a55", door(100) + R(380, 300, 520, 140, "#5b6a7a") + R(1000, 330, 180, 90, "#6b4a2e") + R(1300, 160, 420, 240, "#222") + R(1820, 140, 260, 280, "#7a5a3a") + '<ellipse cx="2250" cy="430" rx="110" ry="30" fill="#8b6b4a"/>'),
+        spots: [
+          { r: [80, 100, 210, 330], go: "study" },
+          { r: [370, 280, 540, 170], dud: "A couch with a throw rug. Nothing down the sides but crumbs." },
+          { r: [990, 320, 200, 110], item: { id: "remote", n: "Coffee table", x: "A coffee table with two remotes, a wedding magazine and a mug ring.", noise: true } },
+          { r: [1290, 150, 440, 260], dud: "The television. Off." },
+          { r: [1810, 130, 280, 300], item: { id: "photo", n: "Bookshelf", x: "Paperbacks, a framed wedding photo of Tess and Callum, and a jar of loose change.", noise: true } },
+          { r: [2130, 380, 240, 90], dud: "An old dog bed by the ranch slider, worn flat." }
+        ] },
+      { id: "study", n: "Spare room", art: room("#e3e6e8", "#8d8a84", door(100) + R(500, 270, 600, 30, "#7a5a3a") + R(520, 300, 30, 120, "#6b4a2e") + R(1050, 300, 30, 120, "#6b4a2e") + R(620, 190, 200, 80, "#333") + R(880, 220, 150, 50, "#dcdcdc") + R(1400, 150, 220, 270, "#9aa2a8") + win(1800, 380)),
+        spots: [
+          { r: [80, 100, 210, 330], go: "entry" },
+          { r: [610, 180, 220, 100], item: { id: "laptop", n: "Laptop on the desk", x: "A laptop, closed and locked. The warrant lets you seize it, but getting into it is a digital forensics job.", noise: true } },
+          { r: [870, 200, 170, 80], item: { id: "printer", n: "Printer", x: "A home printer. In its paper tray, under plain paper, a few sheets of letterhead with the Kale Estate logo at the top.", noise: true } },
+          { r: [490, 260, 620, 60], item: { id: "script", n: "Papers on the desk", x: "A pile of papers. Among household bills, a stapled printout: \"Kale Estate winery tour: script for guides\". Page 3, under \"Ferment room\", is highlighted: \"If the fan is ever off, CO2 pools at floor level. A person on the floor can be unconscious in minutes. Never mute the alarm with anyone inside.\"", code: "HSCRIPT" } },
+          { r: [1390, 140, 240, 290], dud: "A filing cabinet: insurance, the car, the mortgage. Nothing about the estate's money." },
+          { r: [1790, 80, 400, 190], dud: "The window looks over the back yard." }
+        ] }
+    ]
+  },
+  OHOME: {
+    n: "Owen Lisle's unit", short: "Owen's unit", owner: "owen", mins: 90, finish: "OHOME", need: [],
+    intro: "A rented unit in Ashby town. The search warrant covers wine taken from Kale Estate and anything linking Owen to Martin's death. Look around, open what you want, and photograph anything before you seize it.",
+    places: [
+      { id: "lounge", n: "Lounge", art: room("#cfd2c8", "#6f6a62", door(100) + R(400, 300, 480, 130, "#3f4a55") + R(1000, 200, 520, 220, "#1c1c1c") + R(1100, 160, 320, 140, "#222") + R(1650, 320, 260, 100, "#6b4a2e") + win(2000, 300)),
+        spots: [
+          { r: [80, 100, 210, 330], go: "bedroom" },
+          { r: [390, 280, 500, 160], dud: "A sagging couch. A blanket and a pizza box." },
+          { r: [990, 150, 540, 280], item: { id: "pc", n: "Gaming setup", x: "A gaming PC, two screens and a headset stand. Energy drink cans lined up along the back of the desk.", noise: true } },
+          { r: [1640, 310, 280, 120], item: { id: "table", n: "Coffee table", x: "A rugby club raffle book, a vape charger and a bank statement in Owen's name showing an overdraft.", noise: true } }
+        ] },
+      { id: "bedroom", n: "Bedroom", art: room("#d6d0c5", "#77706a", door(100) + R(500, 300, 700, 130, "#55606a") + R(1400, 120, 360, 300, "#8a7a66") + R(1900, 300, 200, 120, "#5a4a3a")),
+        spots: [
+          { r: [80, 100, 210, 330], go: "hall" },
+          { r: [490, 280, 720, 160], dud: "An unmade bed. Nothing under it but a sports bag of dirty washing." },
+          { r: [1390, 110, 380, 320], item: { id: "wardrobe", n: "Wardrobe", x: "Work clothes, a rugby jersey, and on the floor a pair of steel cap work boots, size 11. No gumboots.", noise: true } },
+          { r: [1890, 290, 220, 140], dud: "A bedside table. A phone charger and a paperback." }
+        ] },
+      { id: "hall", n: "Hall cupboard", art: room("#e0dbd0", "#7a736a", door(100) + R(900, 100, 600, 320, "#9a8a70") + R(1000, 300, 200, 80, "#c8b08a") + R(1250, 240, 180, 140, "#666")),
+        spots: [
+          { r: [80, 100, 210, 330], go: "lounge" },
+          { r: [990, 290, 220, 100], item: { id: "disks", n: "Shoebox", x: "A shoebox of old floppy disks, labelled in felt pen with game names. Nothing to do with the estate.", noise: true } },
+          { r: [1240, 230, 200, 160], dud: "A vacuum cleaner and a broom." }
+        ] }
+    ]
+  },
+  NHOME: {
+    n: "Nadia Kerr's cottage", short: "Nadia's cottage", owner: "nadia", mins: 90, finish: "NHOME", need: [],
+    intro: "Nadia's cottage on the valley road. The search warrant covers clothing and footwear worn at the estate, and anything about the gas panel or Martin's death. Look around, open what you want, and photograph anything before you seize it.",
+    places: [
+      { id: "entry", n: "Front door", art: room("#efe7d6", "#8a7a66", door(160) + '<circle cx="520" cy="190" r="10" fill="#555"/>' + '<ellipse cx="520" cy="230" rx="60" ry="45" fill="#f4f4f2"/>' + R(800, 360, 260, 60, "#6b4a2e") + R(830, 320, 80, 40, "#6a4e2e") + R(940, 320, 80, 40, "#6a4e2e") + win(1500, 400)),
+        spots: [
+          { r: [130, 100, 230, 330], go: "kitchen" },
+          { r: [450, 170, 140, 120], item: { id: "hat", n: "Hat on the hook", x: "A white fur hat on the hook by the door.", noise: true } },
+          { r: [790, 300, 280, 130], item: { id: "boots", n: "Boots by the door", x: "Size 7 Ridgeline steel cap work boots, chunky lugged soles, heels worn evenly. No gumboots anywhere by the door.", noise: true } }
+        ] },
+      { id: "kitchen", n: "Kitchen table", art: room("#e9e2cf", "#9b8b70", door(100) + R(700, 300, 700, 30, "#7a5a3a") + R(720, 330, 30, 90, "#6b4a2e") + R(1350, 330, 30, 90, "#6b4a2e") + R(900, 270, 240, 30, "#d8c9a0") + R(1700, 160, 400, 260, "#cfd6d0")),
+        spots: [
+          { r: [80, 100, 210, 330], go: "bedroom" },
+          { r: [890, 255, 260, 60], item: { id: "letters", n: "Folder on the table", x: "A folder of letters to and from land agents and a lawyer about selling Nadia's share of Kale Estate. The latest, from last week, asks her to confirm a date for a valuation.", noise: true } },
+          { r: [1690, 150, 420, 280], dud: "The kitchen bench. A coffee plunger and a bowl of lemons." }
+        ] },
+      { id: "bedroom", n: "Bedroom", art: room("#dcd6cc", "#7d756b", door(100) + R(500, 300, 700, 130, "#7a8a96") + R(1400, 120, 360, 300, "#a08a6a")),
+        spots: [
+          { r: [80, 100, 210, 330], go: "entry" },
+          { r: [490, 280, 720, 160], dud: "A made bed. Nothing under it but a suitcase, empty." },
+          { r: [1390, 110, 380, 320], item: { id: "wardrobe", n: "Wardrobe", x: "Clothes, a good coat, walking shoes. No gumboots.", noise: true } }
+        ] }
+    ]
+  }
+};
+return { CARS, HOMES };
 })();

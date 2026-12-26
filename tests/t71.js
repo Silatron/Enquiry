@@ -1,0 +1,34 @@
+// Searching a home by hand under a warrant, in the look-around viewer.
+const {JSDOM}=require("jsdom");const fs=require("fs");const path=(require("path").join(__dirname,"..","public")+"/");
+const html=fs.readFileSync(path+"index.html","utf8").replace(/<script src="(\w+\.js)"><\/script>/g,(m,f)=>"<script>"+fs.readFileSync(path+f,"utf8")+"</script>").replace(/<link[^>]+>/g,"");
+const errs=[];
+const dom=new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://example.test/",beforeParse(w){w.onerror=(m)=>errs.push(String(m));}});
+const w=dom.window,doc=w.document;const E=w.__enquiry;
+let ok=0,bad=0;const check=(n,c)=>{if(c){ok++;console.log(" ok  ",n)}else{bad++;console.log(" FAIL",n)}};
+const render=f=>{const v=doc.createElement("div");f(v);return v};
+const at=(min)=>{E.S.skip+=min-E.now();E.tick(true);};
+const sh=()=>doc.getElementById("sheetHost");
+const click=(t,root)=>{const b=[...(root||doc).querySelectorAll("button")].find(b=>b.textContent===t);if(!b)throw new Error("no button "+t);b.click();};
+E.openEnquiry();const S=E.S;
+S.orders.push({id:"THOME",n:"Search of Tess's home",h:4,status:"running",due:9*60,who:"tess"});
+at(9*60+1);
+check("home lands as a search",S.orders.find(o=>o.id==="THOME").search&&!S.pinned.includes("THOME"));
+let v=render(E.viewBoard);check("board lists it under searches to do",/Searches to do/.test(v.textContent)&&/Tess Haddon's home/.test(v.textContent));
+E.openHomeSearch("THOME");check("warrant briefing first",/warrant covers/.test(sh().textContent));
+click("Go in",sh());check("viewer opens in the first room",!!doc.getElementById("sv")&&/Back door and laundry/.test(doc.getElementById("sv").textContent));
+check("no camera button in a home",doc.querySelector("#sv .cambtn").hidden);
+const place=E.SV.place;const iBoots=place.spots.findIndex(s=>s.item&&s.item.id==="gumboots");
+E.svTap(iBoots);check("item sheet opens",/Fieldmaster/.test(sh().textContent));
+click("Photograph it where it lies",sh());click("Seize it",sh());check("gumboots pinned",S.pinned.includes("HBOOTS"));
+click("Back to the room",sh());
+const iGo=place.spots.findIndex(s=>s.go);E.svTap(iGo);E.svTap(E.SV.place.spots.findIndex(s=>s.go));
+check("walked to the spare room",E.SV.place.id==="study");
+E.svTap(E.SV.place.spots.findIndex(s=>s.item&&s.item.id==="script"));click("Photograph it where it lies",sh());click("Seize it",sh());click("Back to the room",sh());
+check("script pinned and THOME pinned once both found",S.pinned.includes("HSCRIPT")&&S.pinned.includes("THOME"));
+const t0=E.now();click("Finish the search");check("finishing closes the viewer",!doc.getElementById("sv"));check("search took two hours",E.now()-t0>=119);
+// the winery scene still opens on its own places afterwards
+E.openScene();check("winery scene still opens normally",/Grounds|Ferment room|Corridor|Martin's office/.test(doc.getElementById("sv").textContent)&&!/Back door and laundry/.test(doc.getElementById("sv").textContent));
+click("Pause");
+S.outcome={kind:"thin",at:E.now()};v=render(E.viewDebrief);check("debrief mentions the home search",/You searched Tess's home yourself and seized gumboots on the rack, papers on the desk/.test(v.textContent));
+check("no page errors",!errs.length);
+console.log("ok",ok,"bad",bad,"errors",errs);process.exit(0);
