@@ -379,8 +379,9 @@ function grade(snap) {
   if (["notacc", "who", "present"].every(id => st[id].full) && ["owen", "nadia", "jordy", "motive"].every(id => st[id].any)) return { kind: "workable", st, tainted };
   return { kind: "thin", st, tainted };
 }
-const POINTER = { accident: "Read the post-mortem and the panel log before you close a death.", owen: "Martin was logging tank 6 at 23:05. Where was Owen's car by then?", jordy: "Where was he at 23:50?", nadia: "You haven't checked where she actually was.", leigh: "She was at home in the city that night. What puts her at the estate?", callum: "What puts him in the ferment room?" };
-const HINTS = ["Who knew how dangerous that room is with the fan off?", "Whose car has only one headlight?", "Who loses most if the deposit book is opened on Monday?"];
+// The reviewer says what the file fails to show, never where to look next (no hints).
+const POINTER = { accident: "An accident doesn't account for everything in your file. Read it again before you close a death." };
+function pointer(f) { return POINTER[f] || ("Nothing in your file puts " + (C.PEOPLE[f] ? C.PEOPLE[f].short : "them") + " with Martin when he was hurt. That finding doesn't hold up."); }
 function deliverReview(r) {
   r.done = true;
   if (r.kind === "reopen") {
@@ -391,8 +392,7 @@ function deliverReview(r) {
   const lines = [];
   if (g.kind === "wrong") {
     S.wrongNames++;
-    lines.push(POINTER[r.snap.finding] || "That finding doesn't hold up.");
-    if (S.wrongNames >= 2) lines.push(HINTS[Math.min(HINTS.length - 1, S.wrongNames - 2)]);
+    lines.push(pointer(r.snap.finding));
     if (!S.wrongTopUp && left() < 2) { S.wrongTopUp = 1; S.extra += 4; lines.push("The duty boss finds you 4 more team hours to look again."); }
     r.lines = lines; r.verdict = "Sent back";
     alert_("Reviewer: sent back. " + lines.join(" "), { at: r.at }); return;
@@ -1285,29 +1285,17 @@ function lockScene(after) {
 }
 const REASON = [
   { q: "Does that injury fit a man who collapsed from the gas?", o: [
-    ["Yes, people hit their heads when they collapse", 0, "Then you're working an accident. The post-mortem, and where he could have hit his head, will tell you whether that holds."],
-    ["No, I don't think a fall to the floor did that", 1, "Then something in this building made that mark. A forensic exam of the room could find it, and the post-mortem can say what kind of surface it was."],
-    ["I can't say until the post-mortem", 0, "The pathologist will give a view on the injury. Until then the room stays as it is only if you keep it that way."]] },
+    ["Yes, people hit their heads when they collapse", 0], ["No, I don't think a fall to the floor did that", 1], ["I can't say yet", 0]] },
   { q: "Is he lying where he died?", o: [
-    ["Yes, he's where the crew found him", 0, "Then the way he's lying tells you how it happened."],
-    ["Maybe not. He may have been moved", 1, "Then someone moved him, and whoever found him would know. The pathologist can say how he lay after he died."],
-    ["It doesn't matter", 0, "Then you'll go by where he was found."]] },
-  { q: "Which inquiries would tell you more? Pick any.", multi: 1, o: [
-    ["Ask the pathologist to look hard at the head injury and the body", 1, "The post-mortem gets booked when you open an enquiry. You can say what you want answered."],
-    ["Have the room examined for where he was hurt", 1, "A forensic exam costs team hours. It can find blood, hair or marks on surfaces."],
-    ["Find out who found him, and what they did", 1, "Whoever found him can tell you what they touched, if you ask the right way."],
-    ["Have the wine tested in case it was poisoned", 1, "A lab test needs the glass bagged as an exhibit first, and it costs team hours."],
-    ["Find out how the fan and alarm work, and who can use them", 1, "The panel and the people who use it can tell you that."],
-    ["Shut the scene down as a possible homicide", 1, "That keeps the floor and surfaces as they are, at the cost of the room and the staff's morning. You can stand it down later if the post-mortem says accident."],
-    ["Close it as an accident and wait for the post-mortem", 0, "That frees your team's hours. Whatever is on the floor and the surfaces may not be there later if you change your mind."]] }
+    ["Yes, he's where the crew found him", 0], ["Maybe not. He may have been moved", 1], ["I can't say yet", 0]] }
 ];
 function thinkItThrough() {
   S.think = S.think || {};
   sheet(box => {
-    box.append(el("h2", null, "Think it through"), el("p", "muted", "Nothing here orders anything. It's to help you decide what's worth your team's hours."));
+    box.append(el("h2", null, "Think it through"), el("p", "muted", "Nothing here orders anything, and nobody tells you whether you're right. Your calls go in your notes for the debrief."));
     REASON.forEach((t, qi) => {
       const c = el("div", "card"); c.append(el("h3", null, t.q)); const fb = el("div"); const picks = new Set();
-      const show = () => { fb.replaceChildren(); for (const i of [...picks].sort()) { const o = t.o[i]; fb.append(el("p", "sysline", o[2])); } };
+      const show = () => { fb.replaceChildren(); if (picks.size) fb.append(el("p", "sysline", "Noted. You can change your mind.")); };
       t.o.forEach((o, i) => {
         const b = el("button", "chip", o[0]); b.type = "button";
         b.onclick = () => { if (t.multi) { picks.has(i) ? picks.delete(i) : picks.add(i); } else { picks.clear(); picks.add(i); for (const x of c.querySelectorAll(".chip")) x.setAttribute("aria-pressed", "false"); } b.setAttribute("aria-pressed", picks.has(i)); S.think[qi] = [...picks]; save(); show(); };
