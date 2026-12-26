@@ -727,7 +727,7 @@ function phoneFront() {
     eb("right", 260, 110, "side", "Side button"), eb("right", 550, 62, "camctl", "Camera Control"));
   const sc = h("div", { class: "screen" });
   sc.append(...screenContent(), h("div", { class: "island" }),
-    false && h("div", { class: "crack", html: `<svg width="402" height="874"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M40 828 l-9 9 -6 4 -11 13 M40 828 l10 -3 8 -9 14 -4 M40 828 l2 11 -3 9 1 12 M40 828 l-12 -5 -9 -10 M40 828 l13 7 9 2" stroke="rgba(0,0,0,.35)" stroke-width="1.6"/><path d="M40.6 827.4 l-9 9 -6 4 -11 13 M40.6 827.4 l10 -3 8 -9 14 -4 M40.6 827.4 l2 11 -3 9 1 12 M40.6 827.4 l-12 -5 -9 -10 M40.6 827.4 l13 7 9 2" stroke="rgba(235,240,248,.75)" stroke-width=".8"/><circle cx="40" cy="828" r="2.2" fill="rgba(235,240,248,.6)"/></g></svg>` }));
+    h("div", { class: "crack", style: "display:none", html: `<svg width="402" height="874"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M40 828 l-9 9 -6 4 -11 13 M40 828 l10 -3 8 -9 14 -4 M40 828 l2 11 -3 9 1 12 M40 828 l-12 -5 -9 -10 M40 828 l13 7 9 2" stroke="rgba(0,0,0,.35)" stroke-width="1.6"/><path d="M40.6 827.4 l-9 9 -6 4 -11 13 M40.6 827.4 l10 -3 8 -9 14 -4 M40.6 827.4 l2 11 -3 9 1 12 M40.6 827.4 l-12 -5 -9 -10 M40.6 827.4 l13 7 9 2" stroke="rgba(235,240,248,.75)" stroke-width=".8"/><circle cx="40" cy="828" r="2.2" fill="rgba(235,240,248,.6)"/></g></svg>` }));
   if (S.light) sc.append(smudge());
   gestures(sc);
   ph.append(sc);
