@@ -87,7 +87,7 @@ const CARS = {
         { id: "dent", n: "Dented bumper", x: "An old dent with rust in it. Not recent.", noise: true }] },
       { id: "front", n: "Front seats", zone: "front", x: "Energy drink cans in the footwells and a gaming headset on the passenger seat.",
         acts: [["Look under the driver's seat", "udrv"], ["Check the door pockets", "pockets"]], items: [
-        { id: "cans", n: "Energy drink cans", x: "Five empty energy drink cans.", noise: true },
+        { id: "cans", n: "Energy drink cans", x: "A pile of empty energy drink cans, all the same brand.", noise: true },
         { id: "headset", n: "Gaming headset", x: "A wireless gaming headset with a broken ear cushion.", noise: true }] },
       { id: "udrv", n: "Under the driver's seat", under: "front", x: "The examiner slides the seat forward.", items: [
         { id: "raffle", n: "Raffle book", x: "An Ashby Rugby Club raffle book, half sold, with Owen's name on the cover.", noise: true },
