@@ -223,7 +223,7 @@ function startJob() {
 }
 /* A camera frame with no caption: footage when it's been made, otherwise a drawn still. The player decides what they see. */
 function cctvVehicle(L) {
-  const c = L.c || "#888", f = L.dir === "town" ? -1 : 1, x0 = L.dir === "town" ? 210 : 110;
+  const c = L.c || "#888", f = L.dir === "town" ? 1 : -1, x0 = L.dir === "town" ? 210 : 110;
   const g = (inner) => '<g transform="translate(' + x0 + ' 118) scale(' + f + ' 1)">' + inner + '</g>';
   const lights = (n, y, sp) => n === 1 ? '<circle cx="' + sp + '" cy="' + y + '" r="5" fill="#fff7d0"/><path d="M' + sp + ' ' + y + ' l60 -10 v22z" fill="#fff7d0" opacity=".25"/><circle cx="' + (sp - 16) + '" cy="' + y + '" r="4" fill="#3a3a3a"/>' : '<circle cx="' + sp + '" cy="' + y + '" r="5" fill="#fff7d0"/><circle cx="' + (sp - 16) + '" cy="' + y + '" r="4.5" fill="#fff7d0"/><path d="M' + sp + ' ' + y + ' l70 -12 v26z" fill="#fff7d0" opacity=".25"/>';
   const night = L.night, hl = night ? lights(L.l || 2, -6, 44) : "";
