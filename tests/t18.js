@@ -52,10 +52,10 @@ const at=(min)=>{E.S.skip+=min-E.now();E.tick(true);};
  check("Monday job is Martin's ute ("+(S.job&&S.job.id)+")",S.job&&S.job.id==="VEH_MARTIN");
  E.startJob();let sh=doc.getElementById("sheetHost");
  const btn=t=>[...sh.querySelectorAll("button")].filter(b=>b.textContent===t);
- btn("Look").forEach(b=>b.click());btn("Look").forEach(b=>b.click());btn("Look").forEach(b=>b.click());btn("Look").forEach(b=>b.click());btn("Look").forEach(b=>b.click());
- check("all spots looked",S.jobs.VEH_MARTIN.checked.length===5);
- btn("Photograph and seize")[0].click();check("bank printout pinned",S.pinned.includes("MCAR"));
- btn("Finish exam")[0].click();check("vehicle job done",S.jobs.VEH_MARTIN.done);
+ const click=t=>{const b=[...sh.querySelectorAll("button")].find(b=>b.textContent===t);if(!b)throw new Error("no button "+t);b.click();};
+ click("Glovebox");click("Folded bank printout");click("Photograph it where it lies");click("Seize it");check("bank printout pinned",S.pinned.includes("MCAR"));
+ check("glovebox looked",S.jobs.VEH_MARTIN.checked.includes("glovebox"));
+ click("Back to the car");click("Finish the search");check("vehicle job done",S.jobs.VEH_MARTIN.done);
  // grading: MCAR counts for motive's second group
  const g=E.grade({finding:"tess",att:{motive:["MONEY","MCAR"]},weak:"",summary:""});
  S.pinned.push("MONEY","COMPANY");const g2=E.grade({finding:"tess",att:{motive:["COMPANY","MCAR"]},weak:"",summary:""});check("MCAR completes motive",g2.st.motive.full);

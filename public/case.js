@@ -180,7 +180,36 @@ Photos: six at The Settler's Arms from 22:18 to 01:12. Their location data puts 
 No texts or calls with Tess, Nadia or Owen on Friday or Saturday.`, brief: "Jordy's phone: Martin texted him at 23:06 \"Nothing logged on 6 at 9.30. I've done it. We'll talk Monday.\", read 23:19, no reply; six photos at The Settler's Arms 22:18 to 01:12 placing the phone in Ashby town; emergency call 07:44.", tl: [T("Fri 23:06", "Martin texts Jordy: no plunge logged, he's done it"), T("Fri 23:19", "Jordy reads Martin's text at the pub, no reply")] },
   PCODES: { n: "Panel installer's code records", src: "Valley Gas Safety, installer", text: "Codes on the Kale Estate ferment room gas panel:\nManager codes, three live: Martin Kale, Tess Haddon, Nadia Kerr. Issued by Martin in 2023.\nStaff codes: can switch the fan on, can't switch it off or mute the alarm.\nInstaller's technician code: disabled at the yearly service in March. No codes added or reset since.\nThe panel logs that a manager code was used, not whose.", brief: "Installer's records: only three live manager codes (Martin, Tess, Nadia); the technician code was disabled in March; the panel doesn't log whose code.", tl: [] },
   NPHONE: { n: "Nadia's phone records", src: "Phone company", text: "Nadia Kerr's phone: on the Ashby town tower all night.", brief: "Nadia's phone on the town tower all night.", tl: [] },
-  TCAR: { n: "Tess's car exam", src: "Vehicle exam", text: "Red hatchback: left headlight bulb blown. Red ferment lees and grape skins on the driver's mat (tank 6 is the only red ferment running). A dark-green handwritten deposit ledger hidden in the spare wheel well.", brief: "Exam of your red hatchback: left headlight bulb blown; red ferment lees on the driver's mat; the dark-green deposit book found in the spare wheel well.", tl: [] },
+  TCAR: { n: "Tess's car exam", src: "Your search of her car", text: "Red hatchback: left headlight bulb blown. Red ferment lees and grape skins on the driver's mat (tank 6 is the only red ferment running). A dark-green handwritten deposit ledger hidden in the spare wheel well.", brief: "Exam of your red hatchback: left headlight bulb blown; red ferment lees on the driver's mat; the dark-green deposit book found in the spare wheel well.", tl: [] },
+  TBULB: { n: "Tess's car: left headlight", src: "Your search of her car, photographed and seized", text: "Left headlight bulb of Tess Haddon's red hatchback: dead. The filament is broken and the inside of the bulb is blackened. The right headlight works.", brief: "Your car's left headlight bulb is dead; only the right one works.", tl: [] },
+  TLEES: { n: "Tess's car: driver's floor mat", src: "Your search of her car, photographed and seized", text: "Driver's floor mat from Tess Haddon's red hatchback. Dried purple-red sludge pressed into the ridges around the pedals, with grape skins and seeds in it, thickest on the heel side. The lab can say whether it's red ferment lees.", brief: "Your driver's floor mat: purple-red sludge with grape skins and seeds pressed into it around the pedals.", tl: [] },
+  TLEDGER: { n: "Deposit book from Tess's car", src: "Your search of her car: wrapped in a supermarket bag under the spare tyre", text: `Dark-green hardback ledger, "EVENTS DEPOSITS" on the cover in marker. Handwritten, one line per booking. A small pencil dot sits in the margin beside some lines.
+
+Booked  Client            Deposit    Paid     By
+08 Jul  Patel             4,000      12 Jul   TH  •
+15 Jul  Morrison          1,500      16 Jul   TH
+22 Jul  Ngata             1,200      23 Jul   MK
+29 Jul  Fraser            3,500      02 Aug   TH  •
+05 Aug  Ashby Rotary        900      06 Aug   TH
+12 Aug  Liu               3,500      15 Aug   TH  •
+26 Aug  Bayview Dental    2,500      30 Aug   TH  •
+02 Sep  O'Connor          4,000      03 Sep   MK
+09 Sep  Henare            4,000      13 Sep   TH  •
+23 Sep  Sutton            2,000      25 Sep   TH  •
+30 Sep  Tane              1,500      03 Oct   TH  •
+07 Oct  Ashby Golf Club   3,000      08 Oct   TH
+21 Oct  Kaur              3,000      24 Oct   TH  •
+04 Nov  McKenzie          2,500      07 Nov   TH  •
+11 Nov  Valley Realty     1,800      14 Nov   TH  •
+25 Nov  Bishop            3,500      26 Nov   TH
+02 Dec  Hohaia            2,700      05 Dec   TH  •
+09 Dec  Tamati & Rose     3,200      12 Dec   TH  •
+16 Dec  Ashby Tennis      2,500      17 Dec   MK
+13 Jan  Wilkins           2,200      16 Jan   TH  •
+27 Jan  Coromandel Tours  2,000      28 Jan   TH
+10 Feb  Reid              2,000      13 Feb   TH  •
+
+Every line is marked paid. Nothing written inside the back cover.`, brief: "The estate's deposit book, found wrapped in a bag under the spare tyre in your car: every booking marked paid, with a pencil dot beside fourteen of them.", tl: [] },
   OCAR: { n: "Owen's car exam", src: "Vehicle exam", text: "Silver sedan: six cases of 2019 Reserve Syrah in the boot.", brief: "Owen's silver sedan: six cases of 2019 Reserve Syrah in the boot.", tl: [] },
   NCAR: { n: "Nadia's car exam", src: "Vehicle exam", text: "White ute: clean. Nothing from the ferment room. Her work boots are size 7 Ridgeline steel caps, not gumboots.", brief: "Nadia's ute is clean.", tl: [] },
   OHOME: { n: "Search of Owen's home", src: "Search", text: "A rented unit in Ashby town. No wine from the estate. Work boots: size 11 steel caps. No gumboots. Nothing from the ferment room and nothing about Martin. A shoebox of old floppy disks in the hall cupboard.", brief: "Owen's unit: nothing from the estate, no gumboots, nothing linked to Martin.", tl: [] },
@@ -382,7 +411,7 @@ const INTEL = [
   { id: "CS_6", at: D3 + 16 * 60, kind: "tip" }
 ];
 /* Morning briefings. The duty boss gives you a job of your own for the day (no team hours, but it takes your time). */
-const BRIEFINGS = [{ id: "BR2", at: D2 + 8 * 60, order: ["VEH_ATTEND", "CCTV_SERVO", "CCTV_BARS", "VEH_MARTIN"] }, { id: "BR3", at: D3 + 8 * 60, order: ["VEH_ATTEND", "VEH_MARTIN", "CCTV_SERVO", "CCTV_BARS"] }];
+const BRIEFINGS = [{ id: "BR2", at: D2 + 8 * 60, order: ["CCTV_SERVO", "CCTV_BARS", "VEH_MARTIN"] }, { id: "BR3", at: D3 + 8 * 60, order: ["VEH_MARTIN", "CCTV_SERVO", "CCTV_BARS"] }];
 const JOBS = {
   CCTV_SERVO: { n: "Review the valley service station camera", kind: "cctv", code: "SERVO", mins: 120,
     ask: "The service station on the valley road has handed over its camera footage. Go through Friday 16:00 to Saturday 08:00. Track Martin's ute, and anything else heading to or from the estate. Flag what matters.",

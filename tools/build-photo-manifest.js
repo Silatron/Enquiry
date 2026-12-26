@@ -7,7 +7,7 @@ const EXT = /\.(jpe?g|png|webp|avif|mp4|webm)$/i;
 
 function list() {
   const out = {};
-  for (const kind of ["scene", "people", "detective", "evidence"]) {
+  for (const kind of ["scene", "people", "detective", "evidence", "search"]) {
     out[kind] = {};
     let names = [];
     try { names = fs.readdirSync(path.join(DIR, kind)); } catch (e) {}

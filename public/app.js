@@ -191,7 +191,7 @@ function jobFor(b) {
   for (const id of b.order) {
     if (jobDone(id)) continue;
     const j = C.JOBS[id];
-    if (j.kind === "attend") { const o = S.orders.find(x => /^(TCAR|OCAR|NCAR)$/.test(x.id) && x.status === "running" && x.due > b.at + j.mins); if (o) return { id, order: o.id }; continue; }
+    if (j.kind === "attend") continue; // you search cars yourself now, so there is no exam to attend
     if (j.code && (S.pinned.includes(j.code) || S.orders.some(o => o.id === j.code && o.status !== "refused"))) continue;
     return { id };
   }
@@ -250,28 +250,128 @@ function finishCCTV(id, picks) {
   alert_("You've finished the " + (id === "CCTV_SERVO" ? "service station footage" : "bar footage") + " and logged " + fl.length + " frame" + (fl.length === 1 ? "" : "s") + "." + (tooMany ? " You flagged nearly everything, so the log doesn't single anything out." : got ? " It's pinned to the board." : " Your log is on the whiteboard."));
   skip(j.mins);
 }
-function jobVehicle(id) {
-  const j = C.JOBS[id]; S.jobs[id] = S.jobs[id] || { checked: [], seized: [] }; const st = S.jobs[id];
-  const draw = b => {
-    b.replaceChildren();
-    b.append(el("h2", null, j.n)); b.append(el("p", null, j.ask));
-    for (const [sid, n, text, code] of j.spots) {
-      const c = el("div", "card"); c.append(el("h3", null, n));
-      if (!st.checked.includes(sid)) { const lk = el("button", "btn2", "Look"); lk.onclick = () => { st.checked.push(sid); save(); draw(b); }; c.append(lk); }
-      else {
-        c.append(el("p", null, text));
-        if (code) {
-          if (st.seized.includes(code)) { c.append(el("div", "doc", C.DOCS[code].text)); c.append(el("span", "tag ok", "Photographed, seized and on the board")); }
-          else { const sz = el("button", "btn3", "Photograph and seize"); sz.onclick = () => { st.seized.push(code); if (!S.pinned.includes(code)) S.pinned.push(code); markSeen(code); save(); draw(b); }; c.append(sz); }
+function jobVehicle(id) { const cid = Object.keys(CARS).find(k => CARS[k].job === id); if (cid) return openCarSearch(cid); }
+/* ---------- vehicle searches the player does by hand (public/searches.js) ---------- */
+const CARS = (window.SEARCHES || {}).CARS || {};
+function carSt(id) { S.search = S.search || {}; return S.search[id] = S.search[id] || { opened: [], photos: [], seized: [], done: false }; }
+function carPic(id, pl) { return ((window.PHOTO_FILES || {}).search || {})[id.toLowerCase() + "-" + pl.id] || ""; }
+function carArt(car, pl) {
+  const c = car.colour || "#888", k = pl.id, s = (b) => '<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="#2b2d30"/>' + b + '<rect width="300" height="200" fill="url(#v)" opacity=".0"/></svg>';
+  const seat = (x) => '<path d="M' + x + ' 190 v-70 q0 -40 30 -45 h20 q30 5 30 45 v70z" fill="#4a4d52" stroke="#222"/><rect x="' + (x + 12) + '" y="40" width="56" height="34" rx="12" fill="#55585e"/>';
+  if (k === "outside" || k === "lights") return s('<rect y="150" width="300" height="50" fill="#3a3c3f"/><path d="M40 140 q10 -50 60 -55 h80 q40 5 70 50 l10 5 v20 h-230z" fill="' + c + '" stroke="#111"/><path d="M110 92 h60 q25 5 40 40 h-110z" fill="#9fb3c4" opacity=".6"/><circle cx="85" cy="165" r="18" fill="#111"/><circle cx="215" cy="165" r="18" fill="#111"/>' + (k === "lights" ? '<circle cx="262" cy="140" r="7" fill="#fff6c8"/><path d="M262 133 L300 115 V165 L262 147z" fill="#fff6c8" opacity=".35"/><circle cx="246" cy="140" r="6" fill="#333"/>' : ''));
+  if (k === "boot" || k === "cases") return s('<rect x="30" y="40" width="240" height="150" fill="#1e1f21" stroke="#555"/><rect x="40" y="120" width="220" height="70" fill="#3b3d41"/>' + (k === "cases" ? '<g fill="#b8956a" stroke="#6b5232">' + [0, 1, 2].map(i => '<rect x="' + (55 + i * 65) + '" y="95" width="60" height="45"/><rect x="' + (55 + i * 65) + '" y="140" width="60" height="45"/>').join("") + '</g>' : '<rect x="60" y="100" width="70" height="40" fill="#6d5a45"/><rect x="160" y="110" width="80" height="30" fill="#5c6b7a"/>'));
+  if (k === "spare") return s('<rect x="30" y="40" width="240" height="150" fill="#1e1f21"/><circle cx="150" cy="115" r="62" fill="#111" stroke="#444" stroke-width="8"/><circle cx="150" cy="115" r="26" fill="#777"/><rect x="190" y="150" width="70" height="40" rx="6" fill="#ddd" opacity=".55"/>');
+  if (k === "glove" || k === "glovebox") return s('<rect x="20" y="30" width="260" height="70" fill="#3c3e42"/><path d="M60 100 h180 l-15 70 h-150z" fill="#26272a" stroke="#555"/><rect x="85" y="120" width="70" height="35" fill="#cfc8b8"/><rect x="165" y="125" width="50" height="25" fill="#8a8f96"/>');
+  if (k === "console" || k === "cab") return s('<rect x="110" y="40" width="80" height="150" rx="10" fill="#333539" stroke="#555"/><rect x="122" y="60" width="56" height="90" rx="6" fill="#1b1c1e"/>' + seat(20) + seat(200));
+  if (k === "dwell") return s('<rect x="40" y="70" width="220" height="120" rx="8" fill="#151617"/><rect x="120" y="30" width="20" height="70" fill="#555"/><rect x="170" y="40" width="30" height="50" fill="#555"/>' + (car.owner === "tess" ? '<path d="M120 150 q30 -20 70 -5 q20 15 -10 30 q-40 10 -60 -25z" fill="#5a1a33" opacity=".85"/>' : ''));
+  if (k === "back" && car.shape === "ute") return s('<rect x="20" y="70" width="260" height="120" fill="#7c8288" stroke="#444"/><rect x="40" y="110" width="60" height="40" fill="#3d3a33"/><circle cx="200" cy="140" r="30" fill="none" stroke="#2f6b3a" stroke-width="8"/>');
+  if (k === "back") return s('<rect x="20" y="70" width="260" height="110" rx="14" fill="#4a4d52"/><rect x="20" y="40" width="260" height="40" rx="10" fill="#55585e"/><rect x="40" y="95" width="70" height="40" fill="#cfc8b8"/>');
+  if (k === "pockets" || k === "diary") return s('<rect x="20" y="40" width="260" height="140" fill="#3a3c40"/><path d="M40 120 h220 v45 h-220z" fill="#222326" stroke="#555"/>');
+  if (k === "tray") return s('<rect x="20" y="70" width="260" height="120" fill="#7c8288" stroke="#444"/>');
+  return s(seat(40) + seat(180) + '<rect y="185" width="300" height="15" fill="#151617"/>');
+}
+function carDiagram(car, onPick) {
+  const ute = car.shape === "ute", wrap = el("div", "cs-diagram");
+  wrap.innerHTML = '<svg viewBox="0 0 160 300" aria-hidden="true"><rect x="20" y="10" width="120" height="280" rx="40" fill="' + car.colour + '" stroke="#111" stroke-width="3"/><rect x="34" y="56" width="92" height="30" rx="8" fill="#9fb3c4" opacity=".7"/>' + (ute ? '<rect x="28" y="170" width="104" height="112" rx="6" fill="#7c8288" stroke="#333"/>' : '<rect x="38" y="232" width="84" height="22" rx="6" fill="#9fb3c4" opacity=".6"/>') + '</svg>';
+  const Z = ute ? { glove: [26, 31], front: [62, 31], console: [44, 43], back: [50, 76] } : { glove: [26, 33], front: [64, 33], console: [45, 46], back: [50, 64], boot: [50, 86] };
+  for (const pl of car.places.filter(p => p.zone && p.zone !== "outside")) {
+    const pos = Z[pl.zone] || [50, 50]; const b = el("button", "cs-zone", pl.n); b.type = "button";
+    b.style.left = pos[0] + "%"; b.style.top = pos[1] + "%"; b.onclick = () => onPick(pl); wrap.append(b);
+  }
+  return wrap;
+}
+function openCarSearch(id) {
+  const car = CARS[id]; if (!car) return;
+  const st = carSt(id); const itemOf = iid => { for (const p of car.places) for (const it of p.items) if (it.id === iid) return it; return null; };
+  const mark = pl => { if (!st.opened.includes(pl.id)) { st.opened.push(pl.id); save(); } };
+  sheet(box => {
+    const home = () => {
+      box.replaceChildren();
+      box.append(el("h2", null, car.n), el("p", "muted", car.intro));
+      const out = car.places.find(p => p.zone === "outside");
+      box.append(carDiagram(car, place));
+      const r0 = el("div", "row"); if (out) { const ob = el("button", "btn2", "Walk round the outside"); ob.onclick = () => place(out); r0.append(ob); } box.append(r0);
+      const looked = car.places.filter(p => st.opened.includes(p.id)).map(p => p.n);
+      box.append(el("p", "muted", looked.length ? "You've looked at: " + looked.join(", ") + "." : "You haven't opened anything yet."));
+      const sz = st.seized.map(itemOf).filter(Boolean);
+      if (sz.length) { box.append(el("h3", null, "Seized")); const ul = el("ul", "list"); for (const it of sz) ul.append(el("li", null, it.n)); box.append(ul); }
+      const r = el("div", "row"); const fin = el("button", "btn", st.done ? "Done" : "Finish the search"); fin.onclick = () => finishCarSearch(id);
+      const lat = el("button", "btn2", "Leave it for now"); lat.onclick = () => { save(); closeSheet(); renderAll(); }; r.append(fin, lat); box.append(r);
+    };
+    const place = pl => {
+      mark(pl); box.replaceChildren();
+      const fr = el("div", "svclose"); const pic = carPic(id, pl);
+      if (pic) { fr.style.backgroundImage = "url(" + pic + ")"; fr.style.backgroundSize = "cover"; fr.style.backgroundPosition = "50% 50%"; } else fr.innerHTML = carArt(car, pl);
+      box.append(fr, el("h2", null, pl.n), el("div", "doc", pl.x));
+      if (pl.acts && pl.acts.length) { const ar = el("div", "row"); for (const [lab, to] of pl.acts) { const tp = car.places.find(p => p.id === to); if (!tp) continue; const b = el("button", "btn2", lab); b.onclick = () => place(tp); ar.append(b); } box.append(ar); }
+      if (pl.items.length) {
+        const list = el("div", "cs-items"); box.append(list);
+        for (const it of pl.items) {
+          const c = el("div", "card cs-item"); const h = el("button", "cs-name", it.n); h.type = "button"; c.append(h);
+          const body = el("div"); body.hidden = true; c.append(body);
+          const paint = () => {
+            body.replaceChildren(); body.append(el("div", "doc", it.x)); const r = el("div", "row");
+            const shot = st.photos.includes(it.id), took = st.seized.includes(it.id);
+            if (!shot) { const pb = el("button", "btn2", "Photograph it where it lies"); pb.onclick = () => { st.photos.push(it.id); shutter(); save(); paint(); }; r.append(pb); }
+            else r.append(el("span", "tag ok", "Photographed"));
+            if (took) r.append(el("span", "tag ok", it.code ? "Seized, on the board" : "Seized"));
+            else { const sb = el("button", "btn3", "Seize it"); sb.disabled = !shot; sb.title = shot ? "" : "Photograph it where it lies first"; sb.onclick = () => seizeCarItem(id, it, paint); r.append(sb); }
+            if (it.read && took) { const rb = el("button", "btn2", "Read it"); rb.onclick = () => { const d = C.DOCS[it.read]; markSeen(it.read); body.append(el("div", it.read === "TLEDGER" ? "mono" : "doc", d.text)); rb.remove(); }; r.append(rb); }
+            body.append(r);
+          };
+          h.onclick = () => { body.hidden = !body.hidden; if (!body.hidden) paint(); };
+          list.append(c);
         }
-      }
-      b.append(c);
-    }
-    const r = el("div", "row"); const done = el("button", "btn", "Finish exam");
-    done.onclick = () => { st.done = true; st.at = now(); closeSheet(); alert_("Vehicle exam of Martin's ute done." + (st.seized.length ? " What you seized is on the board." : "")); skip(j.mins); };
-    const later = el("button", "btn2", "Later"); later.onclick = () => { save(); closeSheet(); renderAll(); }; r.append(done, later); b.append(r);
-  };
-  sheet(draw);
+      } else if (!pl.acts || !pl.acts.length) box.append(el("p", "muted", "Nothing else here."));
+      const parent = pl.under && car.places.find(p => p.id === pl.under);
+      const r = el("div", "row"); if (parent) { const pb = el("button", "btn2", "Back to " + parent.n.toLowerCase()); pb.onclick = () => place(parent); r.append(pb); }
+      const bb = el("button", "btn", "Back to the car"); bb.onclick = home; r.append(bb); box.append(r);
+      box.scrollTop = 0;
+    };
+    home();
+  });
+}
+function seizeCarItem(id, it, after) {
+  const car = CARS[id], st = carSt(id);
+  if (st.seized.includes(it.id)) return;
+  st.seized.push(it.id);
+  if (it.code && C.DOCS[it.code] && !S.pinned.includes(it.code)) { S.pinned.push(it.code); markSeen(it.code); }
+  const codes = st.seized.map(x => { for (const p of car.places) for (const i of p.items) if (i.id === x) return i.code; return null; }).filter(Boolean);
+  if (car.finish && car.need.length && car.need.every(c => codes.includes(c)) && !S.pinned.includes(car.finish)) { S.pinned.push(car.finish); markSeen(car.finish); }
+  if (car.job) { const j = S.jobs[car.job] = S.jobs[car.job] || { checked: [], seized: [] }; j.seized = codes; j.checked = st.opened.slice(); }
+  toast(it.code ? "Bagged, labelled and logged as an exhibit. It's on the board." : "Bagged and logged as an exhibit.");
+  save(); if (after) after();
+}
+function finishCarSearch(id) {
+  const car = CARS[id], st = carSt(id); const first = !st.done;
+  st.done = true; st.at = st.at || now();
+  if (car.finish && !car.need.length && !S.pinned.includes(car.finish)) { S.pinned.push(car.finish); markSeen(car.finish); }
+  if (car.job) { const j = S.jobs[car.job] = S.jobs[car.job] || { checked: [], seized: [] }; j.checked = st.opened.slice(); j.done = true; j.at = j.at || now(); }
+  closeSheet();
+  if (first) { const n = st.seized.length; alert_("You've finished searching " + car.short + ". " + (n ? n + " item" + (n > 1 ? "s" : "") + " seized and logged as exhibits." : "You didn't seize anything.") + " The car stays in the bay if you want another look."); if (S.phase === "open") skip(car.mins || 60); else renderAll(); }
+  else renderAll();
+}
+function carOrders() { return S.orders.filter(o => CARS[o.id] && o.status === "landed"); }
+function searchExhibits() {
+  const out = [];
+  for (const [cid, st] of Object.entries(S.search || {})) { const car = CARS[cid]; if (!car) continue;
+    for (const iid of st.seized) for (const p of car.places) for (const it of p.items) if (it.id === iid) out.push(it.n + ", seized from " + car.short); }
+  return out;
+}
+function searchDebrief() {
+  const lines = [];
+  for (const id of ["TCAR", "OCAR", "NCAR"]) {
+    const car = CARS[id], st = (S.search || {})[id]; if (!car || !st || !st.opened.length) continue;
+    const ev = []; for (const p of car.places) for (const it of p.items) if (it.code) ev.push([it, p]);
+    const got = ev.filter(([it]) => st.seized.includes(it.id)), miss = ev.filter(([it]) => !st.seized.includes(it.id));
+    const noise = st.seized.filter(x => !ev.some(([it]) => it.id === x)).length;
+    let l = "You searched " + car.short + " yourself" + (got.length ? " and seized " + got.map(([it]) => it.n.toLowerCase()).join(", ") : "") + ".";
+    if (miss.length) l += " You missed " + miss.map(([it, p]) => it.n.toLowerCase() + " (" + p.n.toLowerCase() + ")").join(", ") + ".";
+    if (!ev.length) l += " It was clean, which helped rule " + (C.PEOPLE[car.owner] ? C.PEOPLE[car.owner].short : "them") + " out.";
+    if (noise) l += " " + noise + " thing" + (noise > 1 ? "s" : "") + " you seized had nothing to do with the case.";
+    lines.push(l);
+  }
+  return lines;
 }
 function jobAttend(job) {
   const j = C.JOBS.VEH_ATTEND, o = S.orders.find(x => x.id === job.order);
@@ -291,6 +391,7 @@ function wrap() {
 function land(o) {
   o.status = "landed"; o.landedAt = o.due;
   if (o.nil) { alert_(o.n + ": " + o.nilMsg, { at: o.due }); return; }
+  if (CARS[o.id]) { o.search = 1; alert_(CARS[o.id].n + " is in the police vehicle bay, ready for you to search from the Board.", { at: o.due }); return; }
   if (o.id === "MPHONE_RE") { const po = S.orders.find(x => x.id === "MPHONE" && x.auth === "power"); if (po) { po.auth = o.auth; po.reAuth = true; }
     alert_("Martin's phone has been re-examined " + (o.auth === "consent" ? "with Leigh Morgan's consent" : "under a search warrant") + ". The download now rests on a lawful search.", { at: o.due }); o.status = "done"; return; }
   if (o.id === "LICENCE") { alert_("Licence check back: " + C.DOCS.LICENCE.text.split("\n").slice(0, 2).join(" "), { doc: o.id, at: o.due }); return; }
@@ -929,7 +1030,7 @@ const OPNAME = "Operation Tannin";
 function viewBoard(v) {
   if (S.closedAcc) v.append(el("div", "sysline", "You've treated this as an accident. The post-mortem lands tomorrow at 07:00."));
   const cc = cleanCodes();
-  const inbox = S.orders.filter(o => o.status === "landed" && !o.nil && !S.pinned.includes(o.id) && o.id !== "DOORKNOCK");
+  const inbox = S.orders.filter(o => o.status === "landed" && !o.nil && !CARS[o.id] && !S.pinned.includes(o.id) && o.id !== "DOORKNOCK");
   const dk = S.orders.find(o => o.id === "DOORKNOCK" && o.status === "landed");
   const hd = el("div", "card wb-head"); hd.append(el("h2", null, OPNAME));
   hd.append(el("div", "meta", "Death of Martin Kale, Kale Estate, Ashby Valley. Case officer: " + (S.me ? meName() : "you") + ". " + left() + " of " + total() + " team hours left."));
@@ -940,6 +1041,10 @@ function viewBoard(v) {
     jc.append(el("p", null, S.job.order ? "The scene team is examining the car. Go with them and you'll have the findings straight away." : C.JOBS[S.job.id].ask));
     const go = el("button", "btn", "Start"); go.onclick = startJob; jc.append(el("div", "row")); jc.lastChild.append(go); v.append(jc);
   }
+  { const cars = carOrders(); if (cars.length) { const cc0 = el("div", "card"); cc0.append(el("h3", null, "In the vehicle bay"));
+    for (const o of cars) { const car = CARS[o.id], st = (S.search || {})[o.id]; const r = el("div", "row"); r.append(el("span", null, car.n + (st && st.done ? ": searched" : st && st.opened.length ? ": search started" : ": not searched yet")));
+      const b = el("button", st && st.done ? "btn2" : "btn", st && st.done ? "Look again" : st && st.opened.length ? "Carry on" : "Search it"); b.onclick = () => openCarSearch(o.id); r.append(b); cc0.append(r); }
+    v.append(cc0); } }
   if (inbox.length) { v.append(el("h3", null, "New results")); for (const o of inbox) v.append(docCard(o.id, { isNew: true })); }
   if (dk && !S.seenDocs.includes("DOORKNOCK")) { const c = el("div", "card"); c.append(el("h3", null, "Door-knock is back")); c.append(el("div", "doc", C.DOCS.DOORKNOCK.text)); const b = el("button", "btn3", "Noted"); b.onclick = () => { markSeen("DOORKNOCK"); if (!S.pinned.includes("DOORKNOCK")) S.pinned.push("DOORKNOCK"); save(); renderAll(); }; c.append(el("div", "row")); c.lastChild.append(b); v.append(c); }
   const intelNew = (S.intel || []).filter(i => !S.pinned.includes(i.id) && !S.seenDocs.includes(i.id));
@@ -996,7 +1101,8 @@ function viewBoard(v) {
   // Exhibits: what's physically held in the store
   { const ex = [];
     for (const id of (S.scene.bagged || [])) { const it = C.SCENE.find(x => x.id === id); if (it) ex.push(it.n + (id === "mphone" ? " (Faraday bag)" : "") + ", from the scene" + (contam() ? ", scene not secured when seized" : "")); }
-    for (const [jid, st] of Object.entries(S.jobs || {})) for (const code of (st.seized || [])) if (C.DOCS[code]) ex.push(C.DOCS[code].n + ", seized at " + (jid === "VEH_MARTIN" ? "the exam of Martin's ute" : "a vehicle exam"));
+    for (const t of searchExhibits()) ex.push(t);
+    for (const [jid, st] of Object.entries(S.jobs || {})) if (jid !== "VEH_MARTIN") for (const code of (st.seized || [])) if (C.DOCS[code]) ex.push(C.DOCS[code].n + ", seized at " + (jid === "VEH_MARTIN" ? "the exam of Martin's ute" : "a vehicle exam"));
     const ec = el("details", "card wb-ex"); { const sm = el("summary"); sm.append(el("h3", null, "Exhibits" + (ex.length ? " (" + ex.length + ")" : ""))); ec.append(sm); }
     if (!ex.length) ec.append(el("p", "muted", "Nothing seized yet."));
     else { const ul = el("ul", "list"); ex.forEach((t, i) => ul.append(el("li", null, "EX" + String(i + 1).padStart(2, "0") + ": " + t))); ec.append(ul); }
@@ -1467,7 +1573,7 @@ function viewEnq(v) {
     const r = el("div", "row");
     if (o.status === "running") r.append(el("span", "tag", "Due " + fmt(o.due)));
     else if (o.status === "asking") r.append(el("span", "tag", "With the duty boss"));
-    else if (o.status === "landed") r.append(el("span", o.nil ? "tag" : "tag ok", (o.nil ? "Nothing useful, " : "Back ") + fmt(o.landedAt)));
+    else if (o.status === "landed") r.append(el("span", o.nil ? "tag" : "tag ok", (o.nil ? "Nothing useful, " : CARS[o.id] ? "In the vehicle bay since " : "Back ") + fmt(o.landedAt)));
     else if (o.status === "refused") r.append(el("span", "tag bad", "Refused"));
     c.append(r); v.append(c);
   }
@@ -1798,7 +1904,7 @@ function viewDebrief(v) {
     if (bs && bs.done) f.append(el("li", null, bs.got ? "Your bar footage review put Jordy and Nadia in town." : "Your bar footage review didn't pin down when Jordy and Nadia got to the bars."));
     if (bs && bs.done) f.append(el("li", null, bs.flagged.some(x => /^Fri 23:20/.test(x)) ? "You also caught Nadia going out of camera view from 23:20 to 00:12, so the bar footage alone couldn't clear her." : "Nadia was out of camera view in the courtyard from 23:20 to 00:12, which your review didn't log."));
     if (vm && vm.done) f.append(el("li", null, vm.seized.includes("MCAR") ? "In Martin's ute you found his printout of the 14 deposits to Ashby Events Ltd." : vm.checked.includes("glovebox") ? "You looked in the glovebox of Martin's ute but didn't seize the bank printout of the 14 deposits." : "You examined Martin's ute but didn't open the glovebox, where his printout of the missing deposits was."));
-    if (S.jobs && S.jobs.VEH_ATTEND && S.jobs.VEH_ATTEND.done) f.append(el("li", null, "You went to the vehicle exam yourself and had the findings the same morning.")); }
+    for (const l of searchDebrief()) f.append(el("li", null, l)); }
   if (S.orders.some(o => o.id === "JPHONE" && o.status !== "refused")) f.append(el("li", null, "You built enough rapport for Jordy to consent to a download of his phone while he was still a witness. It backed up his pub alibi and showed Martin's last text to him."));
   else if (S.P.jordy.hist.some(h => h.t === "a" && h.k === "J_PHONE_NO")) f.append(el("li", null, "Jordy declined when you asked for his phone. Witnesses tend to agree once you've built some rapport first."));
   c.append(f); v.append(c);
@@ -3107,7 +3213,7 @@ function start(data) {
   connectClaude();
   if (tryK) { startIV(tryK, "", { wait: true }); toast("Test link: a fresh practice game, straight into this interview. Your real game is kept separately."); }
 }
-window.__enquiry = { get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
+window.__enquiry = { openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) try { hot.snapshot(() => S); } catch (e) {}
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
