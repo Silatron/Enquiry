@@ -1083,6 +1083,58 @@ function teamOf(o) {
   const tm = rt && C.TEAMS.find(t => t.types.includes(rt.id));
   return tm ? tm.id : "intel";
 }
+/* ---------- map of the valley: places, roads, drive times and phone masts. Pins are the player's own. ---------- */
+const VALLEY_MAP = `<svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" class="vmap-svg">
+<rect width="800" height="520" fill="#e9eedf"/>
+<path d="M0 470 C120 440 200 470 300 430 S520 330 800 300" fill="none" stroke="#9ec5e8" stroke-width="10"/><text x="40" y="500" class="vm-l vm-w">Ashby River</text>
+<rect x="30" y="250" width="200" height="150" rx="16" fill="#ddd6c8"/><text x="60" y="275" class="vm-t">ASHBY</text>
+<path d="M40 330 H220 M130 260 V395" stroke="#fff" stroke-width="6"/><text x="150" y="325" class="vm-l">Main St</text><text x="136" y="290" class="vm-l" transform="rotate(90 136 290)">Station Rd</text>
+<path d="M150 360 L225 360" stroke="#fff" stroke-width="5"/><text x="168" y="377" class="vm-l">Kowhai St</text>
+<circle cx="95" cy="320" r="5" class="vm-p"/><text x="48" y="312" class="vm-l">The Oak Room</text>
+<circle cx="190" cy="318" r="5" class="vm-p"/><text x="160" y="310" class="vm-l">Settler's Arms</text>
+<circle cx="120" cy="372" r="5" class="vm-p"/><text x="70" y="390" class="vm-l">Owen's unit</text>
+<circle cx="212" cy="360" r="5" class="vm-p"/><text x="190" y="348" class="vm-l">Tess's home</text>
+<path d="M225 330 C320 320 380 300 450 260 S600 190 760 150" fill="none" stroke="#fff" stroke-width="9"/><path d="M225 330 C320 320 380 300 450 260 S600 190 760 150" fill="none" stroke="#f0c24a" stroke-width="3"/>
+<text x="560" y="140" class="vm-l" transform="rotate(-18 560 140)">Ashby Valley Road</text>
+<rect x="410" y="268" width="22" height="16" fill="#c0392b"/><text x="380" y="300" class="vm-l">Service station (camera)</text>
+<path d="M600 205 L640 250" stroke="#fff" stroke-width="6"/><circle cx="600" cy="205" r="6" fill="#333"/><text x="560" y="196" class="vm-l">Estate gate</text>
+<rect x="615" y="250" width="110" height="80" rx="6" fill="#cfe0bf" stroke="#8aa070"/><text x="628" y="268" class="vm-t2">KALE ESTATE</text>
+<rect x="630" y="280" width="34" height="22" fill="#a7a296"/><text x="628" y="315" class="vm-l">Winery</text><rect x="675" y="282" width="24" height="16" fill="#a7adb0"/><text x="672" y="276" class="vm-l">Bond shed</text>
+<path d="M640 250 C610 275 615 300 632 302" stroke="#b9ad96" stroke-width="3" stroke-dasharray="5 4" fill="none"/><text x="560" y="300" class="vm-l">Side track to rear loading door</text>
+<path d="M615 340 H725" stroke="#7a5a3a" stroke-width="3" stroke-dasharray="8 5"/><text x="640" y="355" class="vm-l">Back boundary (deer fence)</text>
+<rect x="610" y="365" width="130" height="70" fill="#d7e6c4" stroke="#9ab07a"/><text x="640" y="400" class="vm-l">Tuck farm</text>
+<circle cx="588" cy="185" r="5" class="vm-h"/><text x="500" y="178" class="vm-l">1171 (Walker)</text>
+<circle cx="560" cy="212" r="5" class="vm-h"/><text x="500" y="230" class="vm-l">1176</text>
+<circle cx="660" cy="190" r="5" class="vm-h"/><text x="640" y="180" class="vm-l">1192 (Brennan)</text>
+<circle cx="690" cy="178" r="5" class="vm-h"/><text x="696" y="190" class="vm-l">1203</text>
+<circle cx="712" cy="168" r="5" class="vm-h"/><text x="700" y="160" class="vm-l">1218</text>
+<circle cx="742" cy="158" r="5" class="vm-h"/><text x="700" y="140" class="vm-l">1290 (Kerr cottage)</text>
+<g class="vm-mast"><path d="M110 268 l6 -18 l6 18z"/><text x="62" y="248" class="vm-l">Mast ASH-01</text></g>
+<g class="vm-mast"><path d="M222 382 l6 -18 l6 18z"/><text x="236" y="392" class="vm-l">Mast ASH-02</text></g>
+<g class="vm-mast"><path d="M330 330 l6 -18 l6 18z"/><text x="300" y="350" class="vm-l">Mast VLY-01</text></g>
+<g class="vm-mast"><path d="M520 120 l6 -18 l6 18z"/><text x="470" y="96" class="vm-l">Mast VLY-03, Ridge Rd</text></g>
+<path d="M526 110 L760 120 L700 330 Z" fill="#7aa0d0" opacity=".12"/><text x="610" y="236" class="vm-l vm-w" opacity=".9">VLY-03 sector 3</text>
+<text x="240" y="440" class="vm-l">Drive times: Ashby town to the service station 19 min.</text>
+<text x="240" y="456" class="vm-l">Service station to the estate gate 7 min. Ashby town to the gate about 26 min.</text>
+<text x="10" y="20" class="vm-l">← City (Leigh's apartment) about 1 h. Regional airport 40 min.</text>
+<text x="10" y="36" class="vm-l">Scale and masts approximate. Mast coverage overlaps; a phone can use more than one.</text>
+</svg>`;
+function openMap() {
+  S.mapPins = S.mapPins || [];
+  sheet(box => {
+    box.append(el("h2", null, "Map of the valley"), el("p", "muted", "Tap the map to drop your own pin, with a note. Pins are yours: nothing checks them."));
+    const wrap = el("div", "vmap"); wrap.innerHTML = VALLEY_MAP; box.append(wrap);
+    const pins = el("div", "vmap-pins"); wrap.append(pins);
+    const paint = () => { pins.replaceChildren(); S.mapPins.forEach((p, i) => { const d = el("span", "vmap-pin", String(i + 1)); d.style.left = p.x + "%"; d.style.top = p.y + "%"; d.title = p.t; pins.append(d); });
+      list.replaceChildren(); S.mapPins.forEach((p, i) => { const li = el("li", "loe"); li.append(el("span", null, (i + 1) + ". " + p.t)); const rm = el("button", "btn3", "Remove"); rm.onclick = () => { S.mapPins.splice(i, 1); save(); paint(); }; li.append(rm); list.append(li); }); };
+    const form = el("div", "row"); const inp = el("input"); inp.type = "text"; inp.placeholder = "Your note for the pin"; inp.maxLength = 80; inp.setAttribute("aria-label", "Note for the new pin"); form.hidden = true;
+    let at = null; const add = el("button", "btn2", "Drop pin"); add.onclick = () => { if (!at) return; S.mapPins.push({ ...at, t: inp.value.trim() || "Pin" }); inp.value = ""; form.hidden = true; save(); paint(); };
+    form.append(inp, add); box.append(form);
+    wrap.onclick = e => { const r = wrap.getBoundingClientRect(); if (!r.width) return; at = { x: Math.round((e.clientX - r.left) / r.width * 1000) / 10, y: Math.round((e.clientY - r.top) / r.height * 1000) / 10 }; form.hidden = false; inp.focus(); };
+    const list = el("ul", "list"); box.append(list); paint();
+    const rr = el("div", "row"); const b = el("button", "btn", "Close the map"); b.onclick = closeSheet; rr.append(b); box.append(rr);
+  });
+}
 const OPNAME = "Operation Tannin";
 function viewBoard(v) {
   if (S.closedAcc) v.append(el("div", "sysline", "You've treated this as an accident. The post-mortem lands tomorrow at 07:00."));
@@ -1091,6 +1143,7 @@ function viewBoard(v) {
   const dk = S.orders.find(o => o.id === "DOORKNOCK" && o.status === "landed");
   const hd = el("div", "card wb-head"); hd.append(el("h2", null, OPNAME));
   hd.append(el("div", "meta", "Death of Martin Kale, Kale Estate, Ashby Valley. Case officer: " + (S.me ? meName() : "you") + ". " + left() + " of " + total() + " team hours left."));
+  { const mb = el("button", "btn2", "Map of the valley"); mb.onclick = openMap; const mr = el("div", "row"); mr.append(mb); hd.append(mr); }
   v.append(hd);
   if (S.job && !jobDone(S.job.id)) {
     const jc = el("div", "card wb-job"); jc.append(el("h3", null, "Your job: " + jobName(S.job)));
@@ -3273,7 +3326,7 @@ function start(data) {
   connectClaude();
   if (tryK) { startIV(tryK, "", { wait: true }); toast("Test link: a fresh practice game, straight into this interview. Your real game is kept separately."); }
 }
-window.__enquiry = { openHomeSearch, searchItemSheet, openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
+window.__enquiry = { openMap, openHomeSearch, searchItemSheet, openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) try { hot.snapshot(() => S); } catch (e) {}
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
