@@ -505,7 +505,8 @@ const BRIEFINGS = [{ id: "BR2", at: D2 + 8 * 60, order: ["CCTV_SERVO", "CCTV_BAR
 const JOBS = {
   CCTV_SERVO: { n: "Review the valley service station camera", kind: "cctv", code: "SERVO", mins: 120,
     ask: "The service station on the valley road has handed over its camera footage. Go through Friday 16:00 to Saturday 08:00. Track Martin's ute, and anything else heading to or from the estate. Flag what matters.",
-    note: "The camera is 7 minutes from the estate gate. Glare blows out the plates, so go by the vehicles.",
+    note: "The camera is 7 minutes from the estate gate and faces the road: left of the picture is toward Ashby town, right is up the valley toward the estate. Glare blows out the plates, so go by the vehicles.",
+    look: { "Fri 16:52": { v: "ute", c: "#f2f2ee", dir: "estate", sign: 1 }, "Fri 17:18": { v: "convoy", dir: "estate" }, "Fri 19:15": { v: "tanker", c: "#d9d9d9", dir: "town" }, "Fri 21:47": { v: "ute", c: "#f2f2ee", dir: "town" }, "Fri 22:01": { v: "hatch", c: "#2f5d9c", dir: "town" }, "Fri 22:03": { v: "sedan", c: "#a7adb3", dir: "estate" }, "Fri 22:12": { v: "hatch", c: "#b3261e", dir: "town", l: 1 }, "Fri 22:38": { v: "sedan", c: "#a7adb3", dir: "town" }, "Fri 22:51": { v: "4wd", c: "#2b2f33", dir: "estate", bar: 1 }, "Fri 23:02": { v: "bike", c: "#333", dir: "town" }, "Fri 23:12": { v: "sedan", c: "#e8e2cf", dir: "estate", glare: 1 }, "Fri 23:29": { v: "sedan", c: "#e8e2cf", dir: "town", glare: 1 }, "Fri 23:34": { v: "hatch", c: "#b3261e", dir: "estate", l: 1 }, "Sat 00:15": { v: "hatch", c: "#b3261e", dir: "town", l: 1 }, "Sat 01:20": { v: "sedan", c: "#f3f0e8", dir: "estate", taxi: 1 }, "Sat 01:57": { v: "4wd", c: "#2b2f33", dir: "town", bar: 1 }, "Sat 06:40": { v: "tanker", c: "#d9d9d9", dir: "estate" }, "Sat 07:24": { v: "hatch", c: "#2f5d9c", dir: "estate" }, "Sat 07:58": { v: "sedan", c: "#f4f4f4", dir: "estate", police: 1 } },
     frames: [
       ["Fri 16:52", "White ute with \"Kale Estate\" signwriting on the door, heading toward the estate.", "martin"],
       ["Fri 17:18", "Four cars in a row heading toward the estate, a minute apart."],
@@ -529,7 +530,8 @@ const JOBS = {
     ] },
   CCTV_BARS: { n: "Review the town bar cameras", kind: "cctv", code: "BARS", mins: 120,
     ask: "Two bars in Ashby have handed over Friday night's footage. Check who from the estate was there, and when they came and went.",
-    note: "Times are from each bar's own system.",
+    note: "Times are from each bar's own system. Compare faces with the people on your board.",
+    look: { "Fri 21:58": { cam: "oak", who: ["?", "?"] }, "Fri 22:15": { cam: "settlers", who: ["jordy", "?", "?"], door: "in" }, "Fri 22:20": { cam: "oak", who: ["nadia", "ben"], door: "in" }, "Fri 23:10": { cam: "settlers", who: ["?", "?", "?", "jordy"], scuffle: 1 }, "Fri 23:20": { cam: "oak", who: ["nadia", "ben"], door: "back" }, "Sat 00:12": { cam: "oak", who: ["nadia"], door: "back" }, "Sat 00:30": { cam: "oak", who: ["nadia", "ben"], door: "out" }, "Sat 01:30": { cam: "settlers", who: ["jordy", "?", "?"], door: "out" } },
     frames: [
       ["Fri 21:58", "The Oak Room: a couple at the bar, neither from the estate."],
       ["Fri 22:15", "The Settler's Arms: Jordy Mason walks in with two friends.", "must"],

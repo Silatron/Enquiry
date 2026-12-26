@@ -220,31 +220,62 @@ function startJob() {
   if (j.kind === "vehicle") return jobVehicle(job.id);
   if (j.kind === "attend") return jobAttend(job);
 }
+/* A camera frame with no caption: footage when it's been made, otherwise a drawn still. The player decides what they see. */
+function cctvVehicle(L) {
+  const c = L.c || "#888", f = L.dir === "town" ? -1 : 1, x0 = L.dir === "town" ? 210 : 110;
+  const g = (inner) => '<g transform="translate(' + x0 + ' 118) scale(' + f + ' 1)">' + inner + '</g>';
+  const lights = (n, y, sp) => n === 1 ? '<circle cx="' + sp + '" cy="' + y + '" r="5" fill="#fff7d0"/><path d="M' + sp + ' ' + y + ' l60 -10 v22z" fill="#fff7d0" opacity=".25"/><circle cx="' + (sp - 16) + '" cy="' + y + '" r="4" fill="#3a3a3a"/>' : '<circle cx="' + sp + '" cy="' + y + '" r="5" fill="#fff7d0"/><circle cx="' + (sp - 16) + '" cy="' + y + '" r="4.5" fill="#fff7d0"/><path d="M' + sp + ' ' + y + ' l70 -12 v26z" fill="#fff7d0" opacity=".25"/>';
+  const night = L.night, hl = night ? lights(L.l || 2, -6, 44) : "";
+  if (L.v === "convoy") return [0, 1, 2, 3].map(i => '<g transform="translate(' + (40 + i * 70) + ' 120) scale(.55)"><rect x="-40" y="-20" width="80" height="22" rx="8" fill="' + ["#777", "#a33", "#335", "#bbb"][i] + '"/><circle cx="-24" cy="4" r="8" fill="#111"/><circle cx="24" cy="4" r="8" fill="#111"/></g>').join("");
+  if (L.v === "bike") return g('<circle cx="-14" cy="4" r="9" fill="#111"/><circle cx="18" cy="4" r="9" fill="#111"/><path d="M-14 4 L2 -12 L18 4" stroke="' + c + '" stroke-width="5" fill="none"/>' + (night ? '<circle cx="24" cy="-10" r="4" fill="#fff7d0"/>' : ''));
+  if (L.v === "tanker") return g('<rect x="-70" y="-30" width="100" height="30" rx="14" fill="' + c + '"/><rect x="32" y="-30" width="30" height="30" rx="4" fill="#556"/><circle cx="-52" cy="4" r="9" fill="#111"/><circle cx="-20" cy="4" r="9" fill="#111"/><circle cx="46" cy="4" r="9" fill="#111"/>' + hl);
+  const body = L.v === "ute" ? '<path d="M-48 -2 v-14 h46 v-14 h26 l16 14 h8 v14z" fill="' + c + '"/>' + (L.sign ? '<rect x="-2" y="-24" width="20" height="8" fill="#3d6b2f"/>' : '')
+    : L.v === "4wd" ? '<path d="M-50 -2 v-16 h44 v-16 h30 l14 16 h10 v16z" fill="' + c + '"/><rect x="-48" y="-30" width="34" height="14" fill="#555"/>' + (L.bar ? '<rect x="-4" y="-40" width="30" height="5" fill="#aaa"/>' : '')
+    : L.v === "hatch" ? '<path d="M-36 -2 v-14 l14 -14 h34 l14 14 h8 v14z" fill="' + c + '"/>'
+    : '<path d="M-46 -2 v-12 l14 -4 l12 -12 h34 l14 12 h14 v16z" fill="' + c + '"/>' + (L.taxi ? '<rect x="-6" y="-36" width="16" height="6" fill="#e6c02a"/>' : '') + (L.police ? '<rect x="-8" y="-36" width="22" height="6" fill="#2a5bd7"/><rect x="3" y="-36" width="11" height="6" fill="#d72a2a"/>' : '');
+  return g(body + '<circle cx="-26" cy="0" r="8" fill="#111"/><circle cx="22" cy="0" r="8" fill="#111"/>' + hl) + (L.glare ? '<ellipse cx="' + (x0 + 30 * f) + '" cy="110" rx="70" ry="40" fill="#fff" opacity=".55"/>' : '');
+}
+function cctvStill(j, fr) {
+  const L0 = (j.look || {})[fr[0]] || {}, hh = +fr[0].slice(4, 6), night = hh >= 19 || hh < 7, L = { ...L0, night };
+  const w = el("div", "cctv-pic");
+  if (j.code === "SERVO") {
+    w.innerHTML = '<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="' + (night ? "#0d1014" : "#8fa0a8") + '"/><rect y="105" width="320" height="40" fill="' + (night ? "#1b1e22" : "#555b60") + '"/><path d="M0 125 H320" stroke="' + (night ? "#444" : "#ddd") + '" stroke-dasharray="14 10" stroke-width="2"/>' + cctvVehicle(L) + '<rect width="320" height="180" fill="url(#n)" opacity=".15"/></svg>';
+  } else {
+    const pics = (window.PHOTO_FILES || {}).people || {};
+    w.classList.add("cctv-bar");
+    for (const k of L.who || []) { const f = el("div", "cctv-face"); if (k !== "?" && pics[k]) { f.style.backgroundImage = "url(" + pics[k] + ")"; } else f.classList.add("anon"); w.append(f); }
+    if (L.door) w.append(el("span", "cctv-tag", L.door === "back" ? "\u21e5" : L.door === "in" ? "\u2192" : "\u2190"));
+  }
+  w.append(el("span", "cctv-ts", (j.code === "SERVO" ? "VALLEY RD SERVICE CAM3  " : (L.cam === "settlers" ? "SETTLERS ARMS CAM 1  " : "OAK ROOM BAR 2  ")) + fr[0].toUpperCase()));
+  w.setAttribute("role", "img"); w.setAttribute("aria-label", "Camera frame, " + fr[0]);
+  return w;
+}
 function jobCCTV(id) {
-  const j = C.JOBS[id], picks = new Set();
+  const j = C.JOBS[id], picks = new Set(), notes = {};
   sheet(b => {
-    b.append(el("h2", null, j.n)); b.append(el("p", null, j.ask)); b.append(el("p", "muted", j.note + " Tick each frame you want in your log."));
+    b.append(el("h2", null, j.n)); b.append(el("p", null, j.ask)); b.append(el("p", "muted", j.note + " Tick each frame you want in your log, and say what you see."));
     const box = el("div", "cctv");
     j.frames.forEach((f, i) => {
-      const row = el("label", "cctv-frame"); const cb = el("input"); cb.type = "checkbox";
-      cb.onchange = () => { cb.checked ? picks.add(i) : picks.delete(i); };
-      const still = el("div", "cctv-still"); still.append(el("span", "cctv-ts", f[0]), el("span", null, f[1]));
-      row.append(cb, still); box.append(row);
-      // Footage for this frame, if it has been made: photos/evidence/servo-fri2212.mp4 (bars-fri2220.mp4 for the bars).
+      const row = el("div", "cctv-frame"); const lab = el("label", "row"); const cb = el("input"); cb.type = "checkbox";
+      const nt = el("input"); nt.type = "text"; nt.placeholder = "What you see"; nt.maxLength = 120; nt.hidden = true; nt.setAttribute("aria-label", "Your note on the frame at " + f[0]); nt.oninput = () => { notes[i] = nt.value.trim(); };
+      cb.onchange = () => { cb.checked ? picks.add(i) : picks.delete(i); nt.hidden = !cb.checked; if (cb.checked) nt.focus(); };
+      lab.append(cb, el("span", "cctv-time", f[0])); row.append(lab);
       const vk = (j.code === "BARS" ? "bars" : j.code.toLowerCase()) + "-" + f[0].toLowerCase().replace(/[^a-z0-9]/g, "") + "-video";
       const vsrc = ((window.PHOTO_FILES || {}).evidence || {})[vk];
-      if (vsrc) { const vd = el("video"); vd.src = vsrc; vd.className = "cctv-vid"; vd.controls = true; vd.muted = true; vd.playsInline = true; vd.preload = "metadata"; vd.style.cssText = "width:100%;max-width:420px;border-radius:6px;margin:2px 0 10px;background:#000;display:block"; box.append(vd); }
+      if (vsrc) { const vd = el("video"); vd.src = vsrc; vd.className = "cctv-vid"; vd.controls = true; vd.muted = true; vd.playsInline = true; vd.preload = "metadata"; vd.style.cssText = "width:100%;max-width:420px;border-radius:6px;margin:2px 0 6px;background:#000;display:block"; row.append(vd); }
+      else row.append(cctvStill(j, f));
+      row.append(nt); box.append(row);
     });
     b.append(box);
-    const r = el("div", "row"); const done = el("button", "btn", "Finish review"); done.onclick = () => finishCCTV(id, [...picks]);
+    const r = el("div", "row"); const done = el("button", "btn", "Finish review"); done.onclick = () => finishCCTV(id, [...picks], notes);
     const later = el("button", "btn2", "Later"); later.onclick = closeSheet; r.append(done, later); b.append(r);
   });
 }
-function finishCCTV(id, picks) {
-  const j = C.JOBS[id], fl = picks.sort((a, b) => a - b).map(i => j.frames[i]);
+function finishCCTV(id, picks, notes) {
+  notes = notes || {}; picks = picks.slice().sort((a, b) => a - b); const j = C.JOBS[id], fl = picks.map(i => j.frames[i]);
   const must = j.frames.filter(f => f[2] === "must"), noise = fl.filter(f => !f[2]).length;
   const tooMany = noise > 4, got = must.every(f => fl.includes(f)) && !tooMany;
-  S.jobs[id] = { done: true, at: now(), flagged: fl.map(f => f[0] + ": " + f[1]), martin: fl.some(f => f[2] === "martin"), got, tooMany };
+  S.jobs[id] = { done: true, at: now(), flagged: picks.map(i => j.frames[i][0] + ": " + (notes[i] || "flagged, no note")), flaggedAt: fl.map(f => f[0]), martin: fl.some(f => f[2] === "martin"), got, tooMany };
   if (got && !S.pinned.includes(j.code)) { S.pinned.push(j.code); markSeen(j.code); }
   closeSheet();
   alert_("You've finished the " + (id === "CCTV_SERVO" ? "service station footage" : "bar footage") + " and logged " + fl.length + " frame" + (fl.length === 1 ? "" : "s") + "." + (tooMany ? " You flagged nearly everything, so the log doesn't single anything out." : got ? " It's pinned to the board." : " Your log is on the whiteboard."));
@@ -1931,7 +1962,7 @@ function viewDebrief(v) {
   { const cs = S.jobs && S.jobs.CCTV_SERVO, bs = S.jobs && S.jobs.CCTV_BARS, vm = S.jobs && S.jobs.VEH_MARTIN;
     if (cs && cs.done) f.append(el("li", null, cs.got ? "On your service station review you caught the one-headlight red hatchback going back toward the estate at 23:34 and out again at 00:15." : cs.tooMany ? "You flagged nearly every frame of the service station footage, so your log didn't single out the red hatchback going back toward the estate at 23:34." : "On your service station review you missed the one-headlight red hatchback going back toward the estate at 23:34 and out again at 00:15."));
     if (bs && bs.done) f.append(el("li", null, bs.got ? "Your bar footage review put Jordy and Nadia in town." : "Your bar footage review didn't pin down when Jordy and Nadia got to the bars."));
-    if (bs && bs.done) f.append(el("li", null, bs.flagged.some(x => /^Fri 23:20/.test(x)) ? "You also caught Nadia going out of camera view from 23:20 to 00:12, so the bar footage alone couldn't clear her." : "Nadia was out of camera view in the courtyard from 23:20 to 00:12, which your review didn't log."));
+    if (bs && bs.done) f.append(el("li", null, (bs.flaggedAt || bs.flagged).some(x => /^Fri 23:20/.test(x)) ? "You also caught Nadia going out of camera view from 23:20 to 00:12, so the bar footage alone couldn't clear her." : "Nadia was out of camera view in the courtyard from 23:20 to 00:12, which your review didn't log."));
     if (vm && vm.done) f.append(el("li", null, vm.seized.includes("MCAR") ? "In Martin's ute you found his printout of the 14 deposits to Ashby Events Ltd." : vm.checked.includes("glovebox") ? "You looked in the glovebox of Martin's ute but didn't seize the bank printout of the 14 deposits." : "You examined Martin's ute but didn't open the glovebox, where his printout of the missing deposits was."));
     for (const l of searchDebrief()) f.append(el("li", null, l)); }
   if (S.orders.some(o => o.id === "JPHONE" && o.status !== "refused")) f.append(el("li", null, "You built enough rapport for Jordy to consent to a download of his phone while he was still a witness. It backed up his pub alibi and showed Martin's last text to him."));
