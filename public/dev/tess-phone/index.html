@@ -753,7 +753,7 @@ function screenContent() {
   if (S.auth) out.push(authPanel());
   if (S.alert) { const a = S.alert; out.push(h("div", { class: "alert" }, h("div", null, h("h4", null, a.title), h("p", null, a.text), h("button", { onclick: tap(() => S.alert = null) }, "OK")))); }
   if (S.banner) out.push(h("div", { class: "ban" }, S.banner.text));
-  const hi = h("div", { class: "hi" + (darkBar ? " dark" : "") }); hi.onclick = e => { e.stopPropagation(); swipeUp(); }; out.push(hi);
+  const hi = h("div", { class: "hi" + (darkBar ? " dark" : ""), role: "button", "aria-label": "Home bar" }); hi.onclick = e => { e.stopPropagation(); swipeUp(); }; out.push(hi);
   return out;
 }
 function lockScreen() {
