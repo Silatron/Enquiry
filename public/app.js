@@ -741,7 +741,7 @@ function docCard(code, opts = {}) {
   const h = el("h3", null, d.n); if (opts.isNew) h.append(el("span", "tag new", "New")); c.append(h);
   const o = S.orders.find(x => x.id === code);
   c.append(el("div", "meta", d.src + (o && o.landedAt != null ? " · landed " + fmt(o.landedAt) : "")));
-  const body = el("div", /LOG|^KALE/.test(d.text) || code === "PANEL" || code === "GATE" ? "mono" : "doc", d.text);
+  const body = el("div", /LOG|^KALE|^MOBILE SUBSCRIBER|^VALLEY DOOR-KNOCK/.test(d.text) || code === "PANEL" || code === "GATE" || code === "TLEDGER" ? "mono" : "doc", d.text);
   { const ev = ((window.PHOTO_FILES || {}).evidence || {}), vid = ev[code.toLowerCase() + "-video"], pic = ev[code.toLowerCase()];
     if (d !== C.DOCS.WCAMX && (vid || pic)) { const m = vid ? el("video") : el("img"); m.src = vid || pic; m.className = "evmedia"; m.style.cssText = "width:100%;border-radius:8px;margin:6px 0;background:#000"; if (vid) { m.controls = true; m.playsInline = true; m.preload = "metadata"; if (pic) m.poster = pic; } else m.alt = d.n + ", still"; body.prepend(m); } }
   if (code === "TSMUDGE") { const g = evPicture(code); g.style.cssText = "width:160px;height:300px;margin:6px 0"; body.prepend(g); }

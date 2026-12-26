@@ -94,7 +94,7 @@ Fri 23:06 Martin to Jordy: "Nothing logged on 6 at 9.30. I've done it. We'll tal
 Gate alerts: Owen's code 22:10, read 22:36. Tess's code 23:41, unread.
 Calls: Fri 20:04 Martin to Leigh Morgan, 5 minutes. Missed call from Tess at 23:38.
 Last unlock: 23:07.`, brief: "Martin's phone: 21:24 Martin to Grant Whitfield of Te Awa Wine Group \"After tonight it's a no, Grant. I'm not selling.\"; 21:37 Grant \"You'll regret this, Martin. I'm not done with you.\"; 21:58 Martin to Tess \"Bring the deposit book Monday 8am. Priya will be there. Don't make me do this the hard way.\"; 22:03 Tess \"Please can we talk tonight\"; 22:05 Martin \"No. Monday.\"; 22:40 Martin to Owen \"I know you took the Reserve. Bring it back tomorrow or I call the police.\"; 23:06 Martin to Jordy \"Nothing logged on 6 at 9.30. I've done it. We'll talk Monday.\", read 23:19, no reply; gate alert for Owen's code 22:10, read 22:36; missed call from Tess 23:38; gate alert for Tess's code 23:41, unread; last unlock 23:07.", tl: [T("Fri 21:24", "Martin texts the buyer, Grant Whitfield: not selling"), T("Fri 21:37", "Grant Whitfield: \"You'll regret this\""), T("Fri 21:49", "Nadia texts Martin an apology"), T("Fri 21:58", "Martin texts Tess: bring the deposit book Monday"), T("Fri 22:03", "Tess: \"Please can we talk tonight\""), T("Fri 22:05", "Martin: \"No. Monday.\""), T("Fri 22:36", "Martin reads the gate alert for Owen's code"), T("Fri 22:40", "Martin texts Owen about the Reserve"), T("Fri 23:07", "Martin's last phone unlock (alive)"), T("Fri 23:38", "Missed call from Tess"), T("Fri 23:41", "Gate alert for Tess's code, unread")] },
-  DOORKNOCK: { n: "Door-knock", src: "Valley door-knock", text: "Three of the five valley houses saw and heard nothing. The Brennans, two houses down, heard a vehicle idling on the road by the estate's back boundary at about 23:20 on Friday, and saw a spotlight sweeping the paddocks for twenty minutes or so. They never saw the vehicle. Hine Walker, opposite the estate gate, says she saw cars on Friday night. She's happy to talk. One house has a card in the front window, room to let, would suit a quiet churchgoing person, and another owner asks the team if they've seen his black lab, Harvey.", brief: "Door-knock: the Brennans heard a vehicle idling by the estate's back boundary about 23:20 Friday and saw a spotlight sweeping the paddocks for about twenty minutes; they never saw the vehicle. Hine Walker, opposite the gate, saw cars that night.", tl: [T("Fri 23:20", "Vehicle idling by the back boundary, spotlight in the paddocks (Brennans)")] },
+  DOORKNOCK: { n: "Door-knock", src: "Valley door-knock", text: "VALLEY DOOR-KNOCK - Ashby Valley Road, near the Kale Estate gate. Area enquiry team notebook entries, Saturday.\n\n1171 Ashby Valley Rd (opposite the estate gate). Hine WALKER. Says she saw cars on Friday night and wants to talk to \"whoever's in charge\". Didn't want to give it on the doorstep. Kettle on. Follow up: interview.\n\n1176 Ashby Valley Rd. No answer at 14:10 or 15:30. Card left. Card in the front window: \"Room to let. Would suit a quiet, churchgoing person.\"\n\n1192 Ashby Valley Rd. Mr and Mrs BRENNAN, two houses down from the gate, back onto the estate's boundary. In bed by 23:00. Mrs Brennan woke about 23:20 to a vehicle idling on the road by the estate's back boundary, \"a diesel, I think\". Saw a spotlight sweeping the paddocks for about twenty minutes. Never saw the vehicle or its lights on the road. Went back to sleep. Mr Brennan heard nothing.\n\n1203 Ashby Valley Rd. Mr TUI, retired. Asleep by 21:30, heard nothing. Asked if police had seen his black lab, Harvey, missing since Thursday.\n\n1218 Ashby Valley Rd. Young couple, both on night shift at the hospital Friday. Nothing seen or heard.", brief: "Door-knock: the Brennans heard a vehicle idling by the estate's back boundary about 23:20 Friday and saw a spotlight sweeping the paddocks for about twenty minutes; they never saw the vehicle. Hine Walker, opposite the gate, saw cars that night.", tl: [T("Fri 23:20", "Vehicle idling by the back boundary, spotlight in the paddocks (Brennans)")] },
   SERVO: { n: "Service station camera", src: "Valley service station", text: "Camera on the valley road, 7 minutes from the estate gate. Plates are blown out by glare.\nFri 21:47 plain white ute heading toward town\nFri 22:03 silver sedan heading toward the estate\nFri 22:12 red hatchback, left headlight out, heading toward town\nFri 22:38 silver sedan heading toward town\nFri 22:51 dark 4WD with a dog box and a roof light bar, heading toward the estate\nFri 23:12 light-coloured car, make lost in glare, heading toward the estate\nFri 23:29 light-coloured car, make lost in glare, heading toward town\nFri 23:34 red hatchback, left headlight out, heading toward the estate\nSat 00:15 red hatchback, left headlight out, heading toward town\nSat 01:57 dark 4WD with a dog box and a roof light bar, heading toward town", brief: "Service station camera: a dark 4WD with a dog box and light bar toward the estate at 22:51 and back toward town at 01:57; a plain white ute toward town at 21:47; red hatchback with the left headlight out heading toward the estate at 23:34 and back toward town at 00:15; silver sedan toward the estate 22:03 and back 22:38; a light-coloured car, make lost in glare, toward the estate 23:12 and back 23:29. Plates unreadable.", tl: [T("Fri 21:47", "Plain white ute toward town (camera)"), T("Fri 22:03", "Silver sedan toward the estate (camera)"), T("Fri 22:12", "One-headlight red hatchback toward town (camera)"), T("Fri 22:38", "Silver sedan toward town (camera)"), T("Fri 22:51", "Dark 4WD with a dog box toward the estate (camera)"), T("Fri 23:12", "Light-coloured car toward the estate, glare (camera)"), T("Fri 23:29", "Light-coloured car toward town, glare (camera)"), T("Fri 23:34", "One-headlight red hatchback toward the estate (camera)"), T("Sat 00:15", "One-headlight red hatchback toward town (camera)"), T("Sat 01:57", "Dark 4WD with a dog box toward town (camera)")] },
   BARS: { n: "Town bar cameras", src: "Ashby bar cameras", text: "The Oak Room: Nadia Kerr arrives with a man at 22:20. At 23:20 they both go out the back door to the smoking courtyard, which has no camera. She comes back in at 00:12, he follows a minute later, and she leaves at 00:30. The bar's walls are wartime RAF memorabilia, including a framed gas mask and haversack with the service number still stencilled inside.\nThe Settler's Arms: Jordy Mason with friends, 22:15 to 01:30, on camera the whole time.", brief: "Bar cameras: Nadia at The Oak Room with a man from 22:20, out of view in the smoking courtyard 23:20 to 00:12, leaves 00:30; Jordy at The Settler's Arms 22:15 to 01:30.", tl: [T("Fri 22:15", "Jordy on camera at The Settler's Arms until 01:30"), T("Fri 22:20", "Nadia on camera at The Oak Room"), T("Fri 23:20", "Nadia out of camera view in the courtyard"), T("Sat 00:12", "Nadia back on camera at The Oak Room"), T("Sat 00:30", "Nadia leaves The Oak Room")] },
   MONEY: { n: "Estate bank and booking records", src: "Bank and the estate's booking system", text: `KALE ESTATE - EVENT BOOKINGS, July to February (booking system export)
@@ -142,7 +142,34 @@ KALE ESTATE - TRADING ACCOUNT, money in, July to February (bank statement, other
 27 Feb   Cellar door EFTPOS (February)      NZ$12,890
 
 MARTIN KALE - PERSONAL ACCOUNTS: nothing unusual. 3 Oct: his NZ$450,000 life policy changed to make Leigh Morgan the only beneficiary.`, brief: "Estate bank and booking records: 22 event bookings since July with the deposit each client was quoted, and the money that came into the estate's trading account over the same months. Martin's personal accounts: on 3 October he made Leigh Morgan the only beneficiary of his NZ$450,000 life policy.", tl: [T("Oct 3", "Martin makes Leigh the only beneficiary of his NZ$450,000 life policy")] },
-  TPHONE: { n: "Tess's phone records", src: "Phone company", text: "Tess Haddon's phone, Thursday to Saturday. Handset IMEI 35 209611 482713 4 on every call and data session in that time.\nFri 23:35 to 00:12: on the valley cell tower.\nFri 23:38: outbound call to Martin, not answered.\nSat 08:31: incoming call from Nadia Kerr, 3 minutes (same handset).", brief: "Your phone records: on the valley cell tower 23:35 to 00:12, a call to Martin at 23:38, and the same handset (IMEI 35 209611 482713 4) used from Thursday through to Saturday.", tl: [T("Fri 23:35", "Tess's phone on the valley tower until 00:12"), T("Fri 23:38", "Tess's phone calls Martin")] },
+  TPHONE: { n: "Tess's phone records", src: "Phone company", text: `MOBILE SUBSCRIBER RECORDS - returned under production order
+Subscriber: Tess Haddon   Number: 021 448 2190
+Handset IMEI 35 209611 482713 4 (every record below)
+
+Day  Time   Type   Dir  Other party         Duration  Cell
+Thu  17:40  DATA                            14 min    VLY-03
+Thu  20:05  VOICE  out  027 309 1146        22 min    ASH-02
+Fri  17:40  VOICE  in   021 663 0571        1 min     VLY-03
+Fri  20:34  DATA                            3 min     VLY-03
+Fri  22:03  SMS    out  021 552 8034                  VLY-03
+Fri  22:05  SMS    in   021 552 8034                  VLY-01
+Fri  22:44  DATA                            25 min    ASH-02
+Fri  23:35  DATA                            1 min     VLY-03
+Fri  23:38  VOICE  out  021 552 8034        0 (no answer) VLY-03
+Fri  23:52  DATA                            1 min     VLY-03
+Sat  00:12  DATA                            1 min     VLY-03
+Sat  00:41  DATA                            2 min     ASH-02
+Sat  02:00  DATA                            6 min     ASH-02
+Sat  06:52  DATA                            9 min     ASH-02
+Sat  07:05  DATA                            4 min     ASH-02
+Sat  08:31  VOICE  in   021 774 3920        3 min     ASH-02
+
+CELL SITE KEY
+ASH-02  Ashby, Kowhai St (east of town centre), sector 2
+VLY-01  Ashby Valley Rd, lower valley mast, sector 1 (facing up the valley)
+VLY-03  Ridge Rd mast, Ashby Valley, sector 3 (facing north-east, over the valley floor)
+
+Same handset (IMEI 35 209611 482713 4) on every record from Thursday to Saturday.\n\nNumbers the phone team has identified: 021 552 8034 Martin Kale. 021 774 3920 Nadia Kerr. 021 663 0571 Callum Haddon. 027 309 1146 her mother.`, brief: "Your phone records: on the valley cell tower 23:35 to 00:12, a call to Martin at 23:38, and the same handset (IMEI 35 209611 482713 4) used from Thursday through to Saturday.", tl: [T("Fri 23:35", "Tess's phone on the valley tower until 00:12"), T("Fri 23:38", "Tess's phone calls Martin")] },
   TBACK: { n: "Back of Tess's phone (photo)", src: "Your photo, taken while she let you look at the phone", text: "Photo of the back of Tess Haddon's phone. Printed label: Model NV-7, A2219. IMEI 35 209611 482713 4.", brief: "A photo of the label on the back of Tess's phone: IMEI 35 209611 482713 4." },
   TSMUDGE: { n: "Screen of Tess's phone (photo)", src: "Your photo, taken while she let you look at the phone", text: "Photo of Tess Haddon's phone with the screen off, taken at an angle to the light. Faint finger marks, and a greasy swipe trace across the lower part of the glass.", brief: "A photo of the dark screen of Tess's phone, showing finger marks and a swipe trace on the glass." },
   TSIM: { n: "SIM card in Tess's phone (photo)", src: "Your photo, taken while she let you look at the phone", text: "Photo of the SIM card in Tess Haddon's phone. ICCID 89 64 01 0123 4567 8901 2. The phone company can tell you which mobile number this SIM belongs to.", brief: "A photo of the SIM card in Tess's phone: ICCID 89 64 01 0123 4567 8901 2." },
@@ -169,7 +196,22 @@ Sat 00:15            Valley Road, by the service station, driving toward Ashby  
 Sat 00:34 to 06:51   Home (Ashby)                                 within 10 m
 Sat 06:52            Last point from this phone. Location history turned off.`, brief: "Your cloud account's location history: home from 22:31, out again at 23:15, past the service station at 23:34, the estate gate at 23:41, at the winery buildings from 23:44 to 00:06, back out the gate at 00:08 and home at 00:34.", tl: [T("Fri 23:15", "Tess's phone leaves home (location history)"), T("Fri 23:44", "Tess's phone at the winery buildings until 00:06 (location history)"), T("Sat 00:34", "Tess's phone back home (location history)")] },
   TDL: { n: "Tess's phone: restored backup", src: "Digital forensics unit, from her phone and its cloud backup", text: `The digital forensics unit restored Tess Haddon's phone from her cloud backup of Saturday 02:00, from before it was factory reset at 06:52. Look through it.`, brief: "Your restored phone backup (wiped Sat 06:52): Martin's 21:58 text about the deposit book and Monday, your 22:03 plea to talk that night, his 22:05 'No. Monday.', your unanswered call to him at 23:38, and a banking app with an Ashby Events Ltd account.", tl: [T("Fri 21:58", "Martin texts Tess: bring the deposit book Monday 8am"), T("Fri 22:03", "Tess texts Martin: please can we talk tonight"), T("Fri 22:05", "Martin: No. Monday.")] },
-  OPHONE: { n: "Owen's phone records", src: "Phone company", text: "Owen Lisle's phone: on the Ashby town tower from 22:50 onward.", brief: "Owen's phone on the town tower from 22:50 onward.", tl: [T("Fri 22:50", "Owen's phone on the town tower from now on")] },
+  OPHONE: { n: "Owen's phone records", src: "Phone company", text: `MOBILE SUBSCRIBER RECORDS - returned under production order
+Subscriber: Owen Lisle   Number: 022 190 6648
+Handset IMEI 35 448120 905317 2 (every record below)
+
+Day  Time   Type   Dir  Other party         Duration  Cell
+Fri  19:12  DATA                            8 min     ASH-01
+Fri  22:12  DATA                            2 min     VLY-03
+Fri  22:40  SMS    in   021 552 8034                  VLY-01
+Fri  22:50  DATA                            1 h 40 min ASH-01
+Sat  00:31  DATA                            2 h 05 min ASH-01
+Sat  09:14  DATA                            12 min    ASH-01
+
+CELL SITE KEY
+ASH-01  Ashby, Main St water tower, all sectors
+VLY-01  Ashby Valley Rd, lower valley mast, sector 1 (facing up the valley)
+VLY-03  Ridge Rd mast, Ashby Valley, sector 3 (facing north-east, over the valley floor)\n\nNumbers the phone team has identified: 021 552 8034 Martin Kale.`, brief: "Owen's phone on the town tower from 22:50 onward.", tl: [T("Fri 22:50", "Owen's phone on the town tower from now on")] },
   JPHONE: { n: "Jordy's phone", src: "Phone download, with Jordy Mason's signed consent", text: `Texts with Martin, word for word:
 Thu 17:12 Martin to Jordy: "Good work today. You're on the 9.30 plunge on 6 tomorrow, it's on the roster."
 Thu 17:20 Jordy to Martin: "Sweet as"
@@ -179,7 +221,23 @@ Sat 07:44 call to emergency services, 6 minutes.
 Photos: six at The Settler's Arms from 22:18 to 01:12. Their location data puts the phone in Ashby town.
 No texts or calls with Tess, Nadia or Owen on Friday or Saturday.`, brief: "Jordy's phone: Martin texted him at 23:06 \"Nothing logged on 6 at 9.30. I've done it. We'll talk Monday.\", read 23:19, no reply; six photos at The Settler's Arms 22:18 to 01:12 placing the phone in Ashby town; emergency call 07:44.", tl: [T("Fri 23:06", "Martin texts Jordy: no plunge logged, he's done it"), T("Fri 23:19", "Jordy reads Martin's text at the pub, no reply")] },
   PCODES: { n: "Panel installer's code records", src: "Valley Gas Safety, installer", text: "Codes on the Kale Estate ferment room gas panel:\nManager codes, three live: Martin Kale, Tess Haddon, Nadia Kerr. Issued by Martin in 2023.\nStaff codes: can switch the fan on, can't switch it off or mute the alarm.\nInstaller's technician code: disabled at the yearly service in March. No codes added or reset since.\nThe panel logs that a manager code was used, not whose.", brief: "Installer's records: only three live manager codes (Martin, Tess, Nadia); the technician code was disabled in March; the panel doesn't log whose code.", tl: [] },
-  NPHONE: { n: "Nadia's phone records", src: "Phone company", text: "Nadia Kerr's phone: on the Ashby town tower all night.", brief: "Nadia's phone on the town tower all night.", tl: [] },
+  NPHONE: { n: "Nadia's phone records", src: "Phone company", text: `MOBILE SUBSCRIBER RECORDS - returned under production order
+Subscriber: Nadia Kerr   Number: 021 774 3920
+Handset IMEI 35 356711 220845 9 (every record below)
+
+Day  Time   Type   Dir  Other party         Duration  Cell
+Fri  21:49  SMS    out  021 552 8034                  VLY-01
+Fri  21:52  SMS    in   021 552 8034                  ASH-01
+Fri  22:18  DATA                            4 min     ASH-01
+Fri  23:02  DATA                            2 min     ASH-01
+Sat  00:05  DATA                            3 min     ASH-01
+Sat  00:41  DATA                            1 min     ASH-01
+Sat  07:52  DATA                            5 min     ASH-01
+Sat  08:31  VOICE  out  021 448 2190        3 min     ASH-01
+
+CELL SITE KEY
+ASH-01  Ashby, Main St water tower, all sectors
+VLY-01  Ashby Valley Rd, lower valley mast, sector 1 (facing up the valley)\n\nNumbers the phone team has identified: 021 552 8034 Martin Kale. 021 448 2190 Tess Haddon.`, brief: "Nadia's phone on the town tower all night.", tl: [] },
   TCAR: { n: "Tess's car exam", src: "Your search of her car", text: "Red hatchback: left headlight bulb blown. Red ferment lees and grape skins on the driver's mat (tank 6 is the only red ferment running). A dark-green handwritten deposit ledger hidden in the spare wheel well.", brief: "Exam of your red hatchback: left headlight bulb blown; red ferment lees on the driver's mat; the dark-green deposit book found in the spare wheel well.", tl: [] },
   TBULB: { n: "Tess's car: left headlight", src: "Your search of her car, photographed and seized", text: "Left headlight bulb of Tess Haddon's red hatchback: dead. The filament is broken and the inside of the bulb is blackened. The right headlight works.", brief: "Your car's left headlight bulb is dead; only the right one works.", tl: [] },
   TLEES: { n: "Tess's car: driver's floor mat", src: "Your search of her car, photographed and seized", text: "Driver's floor mat from Tess Haddon's red hatchback. Dried purple-red sludge pressed into the ridges around the pedals, with grape skins and seeds in it, thickest on the heel side. The lab can say whether it's red ferment lees.", brief: "Your driver's floor mat: purple-red sludge with grape skins and seeds pressed into it around the pedals.", tl: [] },
@@ -242,9 +300,39 @@ CAM-02, rear loading door by the ferment room corridor: VIDEO LOSS since Sat 14 
 Recorder notes field: "Rear cam out - TH to ring installer".`, brief: "Winery camera: Friday night was recorded over before it was downloaded. CAM-02 (rear loading door) has had no picture since 14 March; recorder note \"Rear cam out - TH to ring installer\".", tl: [] },
   CLIENTS: { n: "Event clients' payment records", src: "The team, from the clients", text: "The team rang the 14 clients whose deposits never reached the estate's account. All 14 paid by bank transfer to account 06-0581-0347712-00, in the name \"Ashby Events\", as their invoice said. The invoices look like the estate's own, with the Kale Estate logo, and were emailed from events@kaleestate.co.nz. Three clients forwarded the emails; each is signed \"Tess, Events & Cellar Door\".", brief: "Event clients' payment records: the 14 clients whose deposits never reached the estate paid account 06-0581-0347712-00, \"Ashby Events\", on estate-style invoices emailed from the events address and signed \"Tess\".", tl: [] },
   COMPANY: { n: "Companies Office: Ashby Events Ltd", src: "Companies Office register", text: "Ashby Events Ltd. Registered 2 July 2025. Sole director and shareholder: Tess Haddon. Registered office and address for service: 14 Kowhai Street, Ashby. No annual return filed yet.", brief: "Companies Office: Ashby Events Ltd, registered 2 July 2025; sole director and shareholder Tess Haddon; registered office 14 Kowhai Street, Ashby.", tl: [T("Jul 2", "Ashby Events Ltd registered (Companies Office)")] },
-  LPHONE: { n: "Leigh's phone records", src: "Phone company", text: "Leigh Morgan's phone: on the city centre tower from 17:50 Friday to 08:45 Saturday, about an hour's drive from the estate. Never on a valley tower. Calls: Martin to her at 20:04, 5 minutes. Texts with her sister until 22:56. First use on Saturday at 07:10.", brief: "Leigh's phone records: on the city centre tower from 17:50 Friday to 08:45 Saturday, never in the valley; Martin rang her at 20:04 for 5 minutes; texts with her sister until 22:56.", tl: [T("Fri 22:56", "Leigh's last text of the night, from the city (her phone records)")] },
+  LPHONE: { n: "Leigh's phone records", src: "Phone company", text: `MOBILE SUBSCRIBER RECORDS - returned under production order
+Subscriber: Leigh Morgan   Number: 021 908 4417
+Handset IMEI 35 351120 774609 1 (every record below)
+
+Day  Time   Type   Dir  Other party         Duration  Cell
+Fri  17:50  DATA                            6 min     CTY-04
+Fri  20:04  VOICE  in   021 552 8034        5 min     CTY-04
+Fri  21:30  SMS    out  027 448 1102                  CTY-04
+Fri  22:56  SMS    in   027 448 1102                  CTY-04
+Sat  07:10  DATA                            3 min     CTY-04
+Sat  08:45  DATA                            1 min     CTY-04
+
+CELL SITE KEY
+CTY-04  City centre, Harbour St rooftop, sector 4
+
+Every record from 17:50 Friday to 08:45 Saturday is on the same city cell. 027 448 1102 is registered to her sister.\n\nNumbers the phone team has identified: 021 552 8034 Martin Kale.`, brief: "Leigh's phone records: on the city centre tower from 17:50 Friday to 08:45 Saturday, never in the valley; Martin rang her at 20:04 for 5 minutes; texts with her sister until 22:56.", tl: [T("Fri 22:56", "Leigh's last text of the night, from the city (her phone records)")] },
   LCAM: { n: "Leigh's apartment cameras", src: "Harbour Street Apartments, building manager", text: "Garage camera: Leigh Morgan's grey Corolla comes in at 18:31 Friday and doesn't move until 09:02 Saturday. The garage has one way in and out, and it's on camera. Lobby camera: she takes a food delivery at the front door at 21:14. Her door fob isn't used again until 08:58 Saturday.", brief: "Leigh's apartment cameras: her car in the garage from 18:31 Friday to 09:02 Saturday; she takes a food delivery at 21:14; her fob isn't used again until 08:58.", tl: [T("Fri 21:14", "Leigh takes a food delivery at her city apartment (camera)")] },
-  GPHONE: { n: "Grant Whitfield's phone records", src: "Phone company", text: "Grant Whitfield's phone: on central Auckland towers from 17:30 Friday to 09:45 Saturday, more than 400 km from the estate. He texted Martin at 21:37, then rang his manager at 21:41 for 18 minutes. No other contact with Martin.", brief: "Grant Whitfield's phone records: on central Auckland towers from 17:30 Friday to 09:45 Saturday; texted Martin at 21:37, then rang his manager for 18 minutes.", tl: [T("Fri 21:41", "Grant Whitfield rings his manager from Auckland (phone records)")] },
+  GPHONE: { n: "Grant Whitfield's phone records", src: "Phone company", text: `MOBILE SUBSCRIBER RECORDS - returned under production order
+Subscriber: Grant Whitfield   Number: 021 330 5582
+Handset IMEI 35 352001 116430 8 (every record below)
+
+Day  Time   Type   Dir  Other party         Duration  Cell
+Fri  17:30  DATA                            3 min     AKL-12
+Fri  21:37  SMS    out  021 552 8034                  AKL-15
+Fri  21:41  VOICE  out  09 377 2201         18 min    AKL-15
+Sat  07:15  DATA                            10 min    AKL-15
+Sat  09:45  DATA                            2 min     AKL-12
+
+CELL SITE KEY
+AKL-12  Auckland CBD, Queen St rooftop, sector 2
+AKL-15  Auckland CBD, Victoria St West rooftop, sector 1
+
+09 377 2201 is Te Awa Wine Group's head office line, put through to his manager's mobile. No other contact with Martin's number.`, brief: "Grant Whitfield's phone records: on central Auckland towers from 17:30 Friday to 09:45 Saturday; texted Martin at 21:37, then rang his manager for 18 minutes.", tl: [T("Fri 21:41", "Grant Whitfield rings his manager from Auckland (phone records)")] },
   GTRAVEL: { n: "Grant Whitfield's travel", src: "Airline and hotel", text: "Grant Whitfield flew from the regional airport to Auckland at 16:10 Friday. The hotel checked him in at 18:05. His room key was used at 22:15 and 23:52. He checked out at 09:40 Saturday and flew to Wellington at 12:30.", brief: "Grant Whitfield's travel: flew to Auckland 16:10 Friday; hotel check-in 18:05; room key used 22:15 and 23:52; checked out 09:40 Saturday.", tl: [T("Fri 23:52", "Grant Whitfield's hotel room key used in Auckland")] },
   HUNT: { n: "Night shooting permit", src: "Regional council", text: "Wade Corrigan holds a council permit for night shooting of rabbits and possums on the Tuck farm, which backs onto Kale Estate. He rang the council's permit line at 22:59 Friday to start and at 01:49 Saturday to finish, from the farm's back gate. His vehicle on the permit: dark green Hilux with a dog box and roof light bar. The Tuck farm has no gate or track into the estate. The boundary is a deer fence.", brief: "Night shooting permit: Wade Corrigan, rabbits and possums on the Tuck farm behind the estate, 22:59 Friday to 01:49 Saturday; dark green Hilux with a dog box and light bar; no gate or track from the farm into the estate, deer fence on the boundary.", tl: [T("Fri 22:59", "Wade Corrigan starts night shooting on the Tuck farm (permit line)"), T("Sat 01:49", "Wade Corrigan finishes shooting (permit line)")] },
   LICENCE: { n: "Licence check", src: "Driver records", text: "Tess Haddon: disqualified from driving since 2 December (speeding).\nOwen Lisle: disqualified from driving since October (drink driving).\nNadia Kerr, Jordy Mason: licences current.", brief: "", tl: [] }
