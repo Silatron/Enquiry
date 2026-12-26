@@ -1080,7 +1080,7 @@ const SP = {
     return [
       { rows: [R_("Name", { v: "Tess’s iPhone", go: "stub:Name" }), R_("iOS Version", { v: "26.1", chev: true }), R_("Model Name", { v: "iPhone 17 Pro" }), R_("Model Number", { v: S.partShown ? "A3256" : "MG8X3NZ/A", fn: () => S.partShown = !S.partShown }), R_("Serial Number", { v: "K7QW2LMX9P" })] },
       { rows: [R_("Limited Warranty", { v: "Expires 14/10/2026", chev: true })] },
-      { rows: [R_("Songs", { v: "212" }), R_("Videos", { v: "312" }), R_("Photos", { v: "4,186" }), R_("Applications", { v: "61" }), R_("Capacity", { v: "256 GB" }), R_("Available", { v: "61.2 GB" })] },
+      { rows: [R_("Songs", { v: "0" }), R_("Videos", { v: "0" }), R_("Photos", { v: "1" }), R_("Applications", { v: "38" }), R_("Capacity", { v: "256 GB" }), R_("Available", { v: "229.6 GB" })] },
       { rows: [R_("Wi-Fi Address", { v: "4C:2E:B8:91:0A:5D" }), R_("Bluetooth", { v: "4C:2E:B8:91:0A:5E" }), R_("Modem Firmware", { v: "1.10.02" }), R_("SEID", { chev: true })].concat(SIM().esim ? [R_("EID", { sub: "8904 9032 0042 7100 0000 0612 3456 7891" })] : []) },
       { rows: [R_("Carrier Lock", { v: "No SIM restrictions" })] }].concat(sims);
   },
