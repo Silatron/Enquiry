@@ -1,0 +1,132 @@
+# INTERVIEW 1
+you're not in any bother lad, just help us make sense of things | J_ST_WHY
+how are you holding up after this morning? | J_ST_DAY
+what does a normal shift look like for you at the estate? | J_SHIFT
+who puts the names on that night roster? | J_F_SH_ROSTER
+what happens if someone misses their night plunge? | J_F_SH_LATE
+right, and on friday night you were meant to do tank 6? | PLUNGE_1
+did you see martin down in the ferment room when you did it? | J_PL_MARTIN_L1
+have you ever skipped a plunge before? | J_SKIP_BEFORE_1
+!put TABLET
+the tablet shows nothing at half nine and martin logging it at five past eleven, care to explain? | PLUNGE_2
+why did you tell me earlier that you'd done it? | J_WHYLIE_P
+do you feel guilty about missing it? | J_BLAME
+you went out on the lash with the rugby boys instead? | J_PUB
+how do you know the pub times? | J_F_PUB_HOW
+and you got martin's text while you were there? | J_COMMS_2
+why didn't you answer his mobile? | J_F_TX_WHY
+!put MPHONE
+martin's phone has that message at 23 06, did you read it? | J_SHOWTEXT
+now let's talk about 999 this morning, what happened when you went in? | J_MORN_1
+where was martin lying when you found him? | J_BODY_L1
+did you touch him at all? | J_MOVED_L1
+!put PANEL
+the panel log shows the fan switched on manually at 7 42, did you touch it? | DISC_2
+where did you drag him from? | J_F_MOVE_WHERE
+why did you leave that out when we started? | J_WHYHIDE_D
+was the door pegged shut when you arrived? | PEG_LOW
+!put CB_JORDY
+you rang in on monday about a peg, was it through the hasp? | J_CBJORDY
+how did you get the peg out? | J_F_DOOR_HOW3
+who usually pegs it? | J_F_PEG_WHO
+what did you tell the 999 operator? | J_F_CALL_WHAT
+who else did you ring after that? | J_F_AFTER_WHO
+is your mum doing alright? | J_ABOUT_MUM
+thanks for your time lad, we'll leave it there | J_ST_THANKS
+# INTERVIEW 2
+fair dinkum mate, chucking a sickie on a plunge is one thing, just tell me straight | J_ST_WHY
+what do you reckon happens if you skip a night plunge? | J_F_SH_LATE
+so on friday arvo you were at the barbecue, right? | J_FR_BBQ
+then you reckon you did the nine thirty plunge? | PLUNGE_YN
+how long does a plunge even take? | J_F_PL_HOW
+!put ROSTER
+you're down on the roster for tank 6, so why wasn't it logged? | J_F_PL_LOG
+!put TABLET
+nothing on the tablet at half nine, mate, did you chuck a sickie on the plunge? | PLUNGE_2
+why skip it to go on the grog? | J_SKIP_WHY
+who was on the grog with you? | J_F_PUB_WHO
+how much did you have at the pub? | J_F_PUB_DRINK
+!put MPHONE
+martin's text says he did it himself at 23 06, what do you reckon to that? | J_COMMS_2
+why didn't you text him back? | J_F_TX_WHY
+when were you planning to do it then? | J_F_SKIP_MORN
+right, so this morning you rock up at half seven? | J_PF_ARRIVE
+was anyone else's ute or car in the yard? | J_ARR_CARS
+what did you find when you opened the ferment room door? | DISC_1
+did you move him at all? | J_MOVED_L1
+!put PANEL
+panel says the fan went on by hand at 7 42, mate | DISC_2
+why drag him out to the doorway? | J_F_MOVE_WHY
+was the door pegged from outside? | PEG_LOW
+did you hear the alarm go off? | J_ALARM
+what did you do when the alarm went off? | J_F_ALARM_DO
+who did you ring after 000? | J_FR_AFTER
+what's the gas like down there? | J_CO2
+who has the code for the panel? | J_CODES_WHO
+do you ride a bike to the servo? | J_BIKE
+what size gumboots are you in? | J_BOOTS
+can we grab your phone? | J_PHONE_YES
+how's your mum holding up? | J_ABOUT_MUM
+cheers mate, that'll do | J_ST_THANKS
+# INTERVIEW 3
+wat time did u get in friday & did u sign the book? | J_PF_SIGNIN J_PF_SIGNIN
+did u do the plunger on tank 6 at 930? | PLUNGE_1
+wat is a plunger anyway? | J_PL_DEF
+did u see martin down in ferment rm? | J_PL_MARTIN_L1
+was the pig in the door when u arrived this morning? | PEG_LOW
+!put DOOR
+look at the door photo, was the pig through the hasp? | J_DOOR_PHOTO
+did u touch martin or move him at all? | J_MOVED_L1
+!put PANEL
+panel log says fan on 0742, did u hit the button? | DISC_2
+wat did the screen say & who can mute it? | J_F_FAN_SCREEN J_F_FAN_MUTE
+did u do the 930 plunge or skip it? | PLUNGE_YN
+!put TABLET
+tablet has nothing at 2130, explain | PLUNGE_2
+did u read martins text at 1119? | J_SHOWTEXT
+why didnt u reply to him? | J_F_TX_WHY
+who were u with at settlers & how much did u drink? | J_F_PUB_WHO J_F_PUB_DRINK
+wat time did u ring 111 & who else did u call? | J_F_CALL_WHEN J_F_AFTER_WHO
+was anything else on the bench? | J_GLASS
+did u see any blood? | J_BLOOD
+how old r u & who do u live with? | J_ST_AGE J_ST_ME
+can we take ur boots? | J_BOOTS_SEE
+is ur mum ok? | J_ABOUT_MUM
+thanks jordys | J_ST_THANKS
+# INTERVIEW 4
+you hurt martin, didn't you? | J_DENY
+you went back to the estate after the pub, didn't you? | J_WENTBACK
+earlier you said you did the nine thirty plunge, still sticking to that? | PLUNGE_1
+and you said you left just before ten, how do you know the time? | J_F_LEFT_HOW
+who was still there when you left? | J_F_LEFT_WHO
+you said you didn't see anyone after you left, what about on the way home? | NOSEE
+!put BARS
+the town bar cameras have you at the settler's from 22 15 to 01 30, explain the gap before that | J_BARS
+!put GATE
+the gate log shows a vehicle out at 21 55 and your code in at 07 31, what's your story? | J_GATE
+!put WCAM
+the front camera shows a bike leaving at 21 54 and pulling back in at 07 32, your bike? | J_WCAM
+!put SERVO
+no bike on the service station camera around ten, how do you explain that? | J_SERVO
+earlier you said the door was just shut, still saying that? | DISC_1
+when you found him, was he breathing? | J_LOOK
+why didn't you give him cpr? | J_CPR
+!put PRINT
+there's a women's size 7 gumboot print in the lees by tank 6, yours? | J_PRINT
+what size boots do you wear? | J_BOOTS
+did you use tess's gate code? | CODE
+who muted the gas panel at 23 50? | STOCK
+what was nadia doing after she left the barbecue? | STOCK
+did you ever skip a plunge before? | J_SKIP_BEFORE_1
+when did you last text martin? | J_LASTTEXT_1
+!put MPHONE
+martin's phone has a text at 23 06 saying he did the plunge himself, lie about that too? | PLUNGE_2
+how did you know what time you read it? | J_F_TX_HOW
+why did you lie about the plunge? | J_WHYLIE_P
+did you try to hide moving him? | J_WHYHIDE_D
+what did you see when you rolled him over? | J_F_FOUND_FACE
+was the plunging tool next to him? | J_F_FOUND_TOOL
+do you blame yourself for what happened? | J_BLAME
+who do you think killed him? | J_HOWDIED
+can we download your phone? | J_PHONE_YES
+that's all for now | J_ST_THANKS

@@ -126,7 +126,7 @@ when did you last see martin | J_LASTSAW
 what do you think happened to him | J_HOWDIED
 what do you know about the gas in there | J_CO2
 describe the ferment room for me | J_FERM
-what is a plunge exactly | J_PL_WHAT
+what is a plunge exactly | J_PL_DEF
 who gets the estate now | J_INHERIT
 how is your mum doing | J_ABOUT_MUM
 anything else you can tell me | J_ALL_1 J_ALL_2

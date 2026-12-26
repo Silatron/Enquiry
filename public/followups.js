@@ -277,7 +277,7 @@ owen: [
 ],
 jordy: [
   { id: "work", n: "The job and Martin", pts: [
-    { id: "jf_shift", t: "Vintage shifts and the night roster", from: ["J_SHIFT"], q: [
+    { id: "jf_shift", t: "Vintage shifts and the night roster", from: ["J_SHIFT", "J_PL_DEF", "PLUNGE_1", "J_FRI", "J_SKIP_BEFORE_1"], q: [
       ["J_F_SH_ROSTER", "plain", "who writes the roster or where it is", "Nadia does it. It's on the wall by the ferment room door, with a pen on a string."],
       ["J_F_SH_LATE", "nervous", "what happens if a night plunge gets missed", "(looks down) Someone does it first thing. Martin gets grumpy, but the wine's usually fine."] ] },
     { id: "jf_mjob", t: "Martin checked every tank and logged it", from: ["J_MJOB"], q: [
@@ -286,7 +286,7 @@ jordy: [
     { id: "jf_malone", t: "Martin did the tank rounds alone at night", from: ["J_MALONE"], q: [
       ["J_F_MA_GAS", "plain", "whether people are careful about gas when alone in the ferment room", "Fan on, check the panel. Martin drilled that into me on day one."],
       ["J_F_MA_WHEN", "plain", "when Martin usually did his rounds", "After dinner, I think. I'm not there that late usually."] ] },
-    { id: "jf_issues", t: "Nadia and Owen", from: ["J_ISSUES"], q: [
+    { id: "jf_issues", t: "Nadia and Owen", from: ["J_ISSUES", "J_FR_BBQ", "J_ROW"], q: [
       ["J_F_IS_NADIA", "nervous", "what Nadia said at the barbecue", "Something like he'd kill everything they built if he sold to a corporate. She was really wild."],
       ["J_F_IS_OWEN", "plain", "what Martin sorted out for Owen", "Money stuff, I think. I just heard Martin say he'd bailed him out before. Family stuff, eh."],
       ["J_F_IS_TESS", "plain", "how Martin got on with Tess", "Fine, I think. She runs the events and the cellar door. I don't really see them together."] ] },
@@ -304,10 +304,10 @@ jordy: [
       ["J_F_PL_HOW", "nervous", "how a plunge is done or to walk through it", "You go up on the platform with the tool and push the cap down. Ten minutes, tops.", { plunge: [1, 1] }],
       ["J_F_PL_LOG", "nervous", "whether he logged it on the tablet", "(hesitates) I think so. Maybe I forgot.", { plunge: [1, 1] }],
       ["J_F_PL_TIME", "nervous", "how he knows it was half nine", "It's on the roster. Half nine, tank 6.", { plunge: [1, 1] }] ] },
-    { id: "jf_left", t: "He headed off just before ten", from: ["J_FRI"], q: [
+    { id: "jf_left", t: "He headed off just before ten", from: ["J_FRI", "J_BBQ_ORDER"], q: [
       ["J_F_LEFT_HOW", "plain", "how he knows the time he left", "I looked at my phone when I was putting my helmet on. Ten to, ish."],
       ["J_F_LEFT_WHO", "plain", "who was still there when he left", "Tess was tidying up. Martin had gone up to the house, I think."] ] },
-    { id: "jf_pub", t: "He was at The Settler's Arms with the rugby boys", from: ["J_PUB", "J_FR_FRIDAY_L2", "J_BARS"], q: [
+    { id: "jf_pub", t: "He was at The Settler's Arms with the rugby boys", from: ["J_PUB", "J_FR_FRIDAY_L2", "J_BARS", "PLUNGE_2", "J_SKIP_WHY"], q: [
       ["J_F_PUB_WHO", "plain", "who he was with", "The boys from the Ashby seconds. Like six of us."],
       ["J_F_PUB_HOW", "plain", "how he knows the times", "Got there for the end of the league on the telly, and stayed till they kicked us out at half one."],
       ["J_F_PUB_DRINK", "nervous", "how much he drank", "A couple. I was riding, so not heaps."] ] }

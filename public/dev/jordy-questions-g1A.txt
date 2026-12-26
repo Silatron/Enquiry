@@ -1,0 +1,140 @@
+# INTERVIEW 1
+sorry you had to find him like that | J_ST_CONDOL
+you're not in any trouble for missing a shift or anything like that, just take your time | J_ST_WHY
+how are you holding up right now? | J_ST_DAY
+when you say you keep seeing him, what was your day like on friday before things got heavy? | J_FR_DAY
+you mentioned setting up tables for the barbecue, how did that evening go? | J_FR_BBQ
+did you see anyone else having a rough time with martin besides nadia? | J_ISSUES
+you said martin was teaching you everything, how did you go on the half nine plunge? | PLUNGE_1
+!put ROSTER
+that's your name down for tank 6 at half nine, right? | ROSTER
+walk me through doing that plunge on friday night | J_F_PL_HOW
+did you put it on the tablet when you finished? | J_F_PL_LOG
+you sounded a bit unsure there, mate, and we did see the log | NOD
+!put TABLET
+the tablet's empty at half nine and shows martin logged it at five past eleven, what happened? | PLUNGE_2
+you don't need to beat yourself up over it, so what did that text from him say? | J_COMMS_2
+why didn't you text him back while you were at the pub? | J_F_TX_WHY
+and you were planning to do the plunge first thing this morning? | J_F_SKIP_MORN
+fair enough, thanks for being straight with me about friday, now take me through this morning | J_MORN_FULL
+you mentioned the peg was through the hasp, how did you get it out? | J_F_DOOR_HOW3
+who normally pegs that steel door? | J_F_PEG_WHO
+and when you left on friday night, was it pegged then? | J_F_PEG_FRI
+you said you hit the big green button on the panel, what time was that? | J_F_FAN_TIME
+who else has the code to mute the alarm or kill the fan? | J_F_FAN_MUTE
+!put PANEL
+the log shows the fan went on manually at 7 42, does that match what you did? | J_PANEL_L2
+when you rolled him over, what did you notice? | J_F_FOUND_FACE
+was anything lying near him on the floor? | J_F_FOUND_TOOL
+why didn't you mention dragging him out at the very start? | J_F_MOVE_HIDE
+!put JPHONE
+we've got your phone download here with your consent, is there anything else on it about the call? | J_F_CALL_WHEN
+what did the operator tell you after you rang? | J_F_CALL_WHAT
+who did you ring after you came off the line? | J_F_AFTER_WHO
+how is your mum coping with all this? | J_ABOUT_MUM
+that's really helpful jordy, can I get you anything else before we wrap? | J_ST_THANKS
+# INTERVIEW 2
+hey buddy, appreciate you sitting down with us | NOD
+you're not under arrest, just want to get the facts straight | J_ST_WHY
+walk me through it from when you clocked in friday morning | J_FR_DAY
+sounds like a long shift, how was the cookout after? | J_FR_BBQ
+did you catch what nadia was yelling at him about? | J_F_IS_NADIA
+so after that argument, when did you head out on your motorcycle? | J_BBQ_ORDER
+did you actually hit tank 6 for the nine thirty plunge before you left? | PLUNGE_YN
+!put ROSTER
+this sheet has your name right next to nine thirty | ROSTER
+how do you know for sure it was nine thirty? | J_F_PL_TIME
+where did you take off to after leaving the cookout? | J_PUB
+who was hanging out with you at the bar? | J_F_PUB_WHO
+how many beers did you have on your motorcycle? | J_F_PUB_DRINK
+!put MPHONE
+martin's cell phone shows he texted you at 11 06 saying nothing was logged, explain that | PLUNGE_2
+can you show me that message on your cell phone? | J_SHOWTEXT
+how do you know you read it at 11 19? | J_F_TX_HOW
+did you tell anybody at the bar that you skipped your plunge? | J_F_SKIP_TELL
+okay, let's switch to 911 morning, walk me through what happened when you got to the winery | J_MORN_FULL
+was the door locked when you walked up to it? | LOCKED_NO
+what does that peg look like on the outside? | J_F_DOOR_PEG
+did you leave the peg sitting on the ground after you pulled it? | J_F_PEG_TOUCH
+what did the display on the wall say before you hit the fan? | J_F_FAN_SCREEN
+where did you drag him from? | J_F_MOVE_WHERE
+why did you pull him out of there? | J_F_MOVE_WHY
+!put TABLET
+the tablet log backs up what you said about martin logging it late | J_TABLET_L2
+!put PANEL
+the panel log shows the fan came back on at 7 42, anything to add? | J_PANEL_L2
+!put JPHONE
+your cell phone confirms the 911 call at 7 44, did you call anyone else right after? | J_F_AFTER_WHO
+what did you see on the bench when you were in there? | J_GLASS
+can we check out your boots? | J_BOOTS_SEE
+who lives with you at your apartment? | J_ST_ME
+all set for now buddy, thanks for your time | J_ST_THANKS
+# INTERVIEW 3
+can we start with how you got in on friday? | J_PF_SIGNIN
+!put ROSTER
+that's the roster, confirm your name is on it | ROSTER
+did you do the plunge on tank 6? | PLUNGE_1
+what does plunging actually do to the wine? | J_PL_DEF
+that's the roster, now the tablet | NOD
+!put TABLET
+there is no entry at 21 30 and martin's entry is at 23 05, why? | PLUNGE_2
+did you talk to martin by phone that night? | J_COMMS_2
+did anyone else know you missed it? | J_F_SKIP_TELL
+that's the tablet, now the panel | NOD
+!put PANEL
+the log shows manual fan on at 07 42 and mute off at 07 50, what's your response? | J_PANEL_L2
+did you move martin after finding him? | J_MOVED_L2
+where did you drag him? | J_F_MOVE_WHERE
+why did you leave that out earlier? | J_WHYHIDE_D
+what did the screen show? | J_F_FAN_SCREEN
+who can turn the fan off? | J_F_FAN_MUTE
+that's the panel, now your phone | NOD
+!put JPHONE
+your phone shows the read receipt at 23 19 and six bar photos, anything else? | J_F_TX_HOW
+when did you get home? | J_HOME
+did you go back to the estate later? | J_WENTBACK
+what route did you ride? | J_BACKROAD
+why take that road? | J_F_ROAD_WHY
+who owns the gate code you used this morning? | J_F_ARR_GATE
+did you see anyone when you arrived? | J_F_ARR_ANYONE
+was anything odd when you pulled in? | J_ARR_ODD
+what did you hear inside the room? | J_SOUND
+did you check if he was breathing? | J_LOOK
+did you try cpr? | J_CPR
+was the gas alarm sounding? | J_ALARM
+what did you do when it went off? | J_F_ALARM_DO
+did you see blood? | J_BLOOD
+what size boots do you wear? | J_BOOTS
+do you consent to us taking your phone? | J_PHONE_YES
+that's everything for now | J_ST_THANKS
+# INTERVIEW 4
+who all turned up to the barbecue on friday? | J_BBQ_WHO
+was owen there? | J_BBQ_OWEN
+why doesn't owen come to work events? | J_BBQ_OWEN
+what did nadia and martin argue about? | J_ROW
+how did martin react to her? | J_ROW
+who cleared out first after that? | J_BBQ_ORDER
+was tess still there when you rode off? | J_BBQ_TESS
+what was tess doing all night? | J_BBQ_TESS
+how would you describe tess normally? | J_ABOUT_TESS
+how did tess and martin get along? | J_TESS_MARTIN
+do you know tess's husband? | J_ABOUT_CALLUM
+tess claims you lost your gate code and use hers, what's going on there? | J_TESS_CODE
+how long have you had your own gate code? | J_F_CODE_SINCE
+who else holds the manager code for the gas panel? | J_CODES_WHO
+do you have the panel code yourself? | PANEL
+did you ever use someone else's code? | CODE
+who writes the night plunge roster? | J_F_SH_ROSTER
+who did martin usually work with at night? | J_MALONE
+when did he normally do his rounds? | J_F_MA_WHEN
+do you know who martin's partner is? | J_ABOUT_LEIGH
+who handles the accounts for the estate? | J_ABOUT_PRIYA
+what about the neighbour across the road? | J_ABOUT_HINE
+do you know grant whitfield or wade corrigan? | J_ABOUT_OTHERS
+who inherits the estate now? | J_INHERIT
+did you hear what nadia did after she left the barbecue? | STOCK
+did owen have a fight with martin over money? | J_OWEN_MARTIN
+did martin mention selling the place before friday? | J_SALE
+when you left the barbecue, who was still around? | J_F_LEFT_WHO
+did you see martin again after that? | J_LASTSAW
+cheers for that jordy | J_ST_THANKS

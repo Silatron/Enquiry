@@ -2722,7 +2722,7 @@ const TRIG = {
   O_L2: P => has(P, "GATE", "MPHONE", "CB_OWEN"), // his own call puts him near the gate
   O_CBOWEN_L1: P => has(P, "CB_OWEN"),
   O_L3: (P, q) => has(P, "MPHONE", "OCAR") || (has(P, "SHED") && has(P, "GATE")) || (P.rap >= 2 && has(P, "GATE") && OGAP.test(q)),
-  PLUNGE_2: P => has(P, "TABLET", "ROSTER", "MPHONE", "JPHONE") || P.rap >= 2,
+  PLUNGE_2: P => has(P, "TABLET", "MPHONE", "JPHONE") || P.rap >= 2,
   DISC_2: P => P.rap >= 2 || has(P, "PANEL", "SCREEN", "PM"),
   J_CBJORDY: P => has(P, "CB_JORDY"), // his own call about the peg
   DISC_3: P => P.rap >= 2, J_MORN_FULL: P => P.rap >= 2, PEG_YES: () => true
@@ -2748,7 +2748,7 @@ function curClip(k) { const c = C.PEOPLE[k], P = S.P[k]; for (const n of Object.
 function family(id) { if (/_F_/.test(id)) return null; if (/DUNNO/.test(id)) return "dunno"; if (/NOTSURE/.test(id)) return "notsure"; if (/NOREM|DIDNT/.test(id)) return "norem"; if (/TOLD/.test(id)) return "told"; if (/WHAT/.test(id)) return "what"; if (/_ALL_/.test(id)) return "all"; if (/_OFF_/.test(id)) return "off"; return null; }
 const REPEAT_ASK = /again|go over|repeat|from the (start|top)|once more|one more time/i;
 const JPLUNGE = /^(J_FRI|PLUNGE_1|ROSTER|PLUNGE_YN|J_F_PL_.*)$/;
-const JCLAIM = /^(J_FRI|PLUNGE_1|ROSTER|PLUNGE_YN|J_PRESS_PL)$/;
+const JCLAIM = /^(J_FRI|PLUNGE_1|PLUNGE_YN|J_PRESS_PL)$/;
 function words(t) { return new Set(String(t).toLowerCase().replace(/[^a-z0-9' ]/g, " ").split(/\s+/).filter(w => w.length > 2)); }
 function maxOverlap(q, qs) { const a = words(q); let m = 0; for (const x of qs) { const b = words(x); const inter = [...a].filter(w => b.has(w)).length, uni = new Set([...a, ...b]).size; if (uni) m = Math.max(m, inter / uni); } return m; }
 function pickStock(k, fam) {
