@@ -552,7 +552,7 @@ function appArt(id) {
     settings: ["linear-gradient(#a8a8ad,#6c6c71)", '<svg width="50" height="50" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#e5e5ea" stroke-width="2.6" stroke-dasharray="2.2 1.6"/><circle cx="12" cy="12" r="5.2" fill="#d1d1d6"/><circle cx="12" cy="12" r="2.2" fill="#8e8e93"/></svg>'],
     camera: ["linear-gradient(#e5e5ea,#9b9ba0)", '<svg width="46" height="46" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="12" rx="3" fill="#2c2c2e"/><circle cx="12" cy="12.5" r="4.2" fill="#636366" stroke="#d1d1d6" stroke-width="1.2"/><circle cx="18.5" cy="9" r=".9" fill="#ffd60a"/></svg>'],
     photos: ["#fff", '<svg width="50" height="50" viewBox="0 0 24 24">' + ["#ff9f0a", "#ffd60a", "#30d158", "#40c8e0", "#0a84ff", "#bf5af2", "#ff375f", "#ff453a"].map((c, i) => `<circle cx="${12 + 5.2 * Math.cos(i * Math.PI / 4)}" cy="${12 + 5.2 * Math.sin(i * Math.PI / 4)}" r="3.2" fill="${c}" opacity=".85"/>`).join("") + '</svg>'],
-    calendar: ["#fff", '<div style="text-align:center;line-height:1"><div style="color:#ff3b30;font-size:11px;font-weight:600">SAT</div><div style="color:#000;font-size:34px;font-weight:300">26</div></div>'],
+    calendar: ["#fff", '<div style="text-align:center;line-height:1"><div style="color:#ff3b30;font-size:11px;font-weight:600">SUN</div><div style="color:#000;font-size:34px;font-weight:300">13</div></div>'],
     clock: ["#000", '<svg width="54" height="54" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M12 12V5.5M12 12l4 2.5" stroke="#000" stroke-width="1.4" stroke-linecap="round"/><path d="M12 12l-3 6" stroke="#ff9500" stroke-width=".8"/></svg>'],
     notes: ["linear-gradient(#ffd60a 26%,#fdfdfd 26%)", '<svg width="44" height="44" viewBox="0 0 24 24"><path d="M4 13h16M4 17h16M4 21h11" stroke="#d1d1d6" stroke-width="1"/></svg>']
   };
@@ -727,7 +727,7 @@ function phoneFront() {
     eb("right", 260, 110, "side", "Side button"), eb("right", 550, 62, "camctl", "Camera Control"));
   const sc = h("div", { class: "screen" });
   sc.append(...screenContent(), h("div", { class: "island" }),
-    h("div", { class: "crack", html: `<svg width="402" height="874"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M40 828 l-9 9 -6 4 -11 13 M40 828 l10 -3 8 -9 14 -4 M40 828 l2 11 -3 9 1 12 M40 828 l-12 -5 -9 -10 M40 828 l13 7 9 2" stroke="rgba(0,0,0,.35)" stroke-width="1.6"/><path d="M40.6 827.4 l-9 9 -6 4 -11 13 M40.6 827.4 l10 -3 8 -9 14 -4 M40.6 827.4 l2 11 -3 9 1 12 M40.6 827.4 l-12 -5 -9 -10 M40.6 827.4 l13 7 9 2" stroke="rgba(235,240,248,.75)" stroke-width=".8"/><circle cx="40" cy="828" r="2.2" fill="rgba(235,240,248,.6)"/></g></svg>` }));
+    false && h("div", { class: "crack", html: `<svg width="402" height="874"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M40 828 l-9 9 -6 4 -11 13 M40 828 l10 -3 8 -9 14 -4 M40 828 l2 11 -3 9 1 12 M40 828 l-12 -5 -9 -10 M40 828 l13 7 9 2" stroke="rgba(0,0,0,.35)" stroke-width="1.6"/><path d="M40.6 827.4 l-9 9 -6 4 -11 13 M40.6 827.4 l10 -3 8 -9 14 -4 M40.6 827.4 l2 11 -3 9 1 12 M40.6 827.4 l-12 -5 -9 -10 M40.6 827.4 l13 7 9 2" stroke="rgba(235,240,248,.75)" stroke-width=".8"/><circle cx="40" cy="828" r="2.2" fill="rgba(235,240,248,.6)"/></g></svg>` }));
   if (S.light) sc.append(smudge());
   gestures(sc);
   ph.append(sc);
@@ -934,9 +934,9 @@ function homeScreen() {
   const pg = S.page, A = id => appIcon([id, appName(id)]);
   const today = h("div", { class: "hp today" }, h("div", { class: "srch2", html: svg("mag", 15) + "Search" }),
     h("div", { class: "wd wide" }, h("div", { class: "wt" }, "Ashby"), h("div", { style: "font-size:40px;font-weight:300" }, "14\u00b0"), h("div", { class: "ws" }, "Clear · H:23\u00b0 L:11\u00b0")),
-    h("div", { class: "wd" }, h("div", { class: "wt", style: "color:#ff3b30" }, "SATURDAY"), h("div", { style: "font-size:34px;font-weight:300" }, "26"), h("div", { class: "ws" }, "No more events today")),
+    h("div", { class: "wd" }, h("div", { class: "wt", style: "color:#ff3b30" }, "SUNDAY"), h("div", { style: "font-size:34px;font-weight:300" }, "13"), h("div", { class: "ws" }, "No more events today")),
     h("div", { class: "wd" }, h("div", { class: "wt" }, "Batteries"), h("div", { class: "ws" }, "iPhone " + Math.round(S.battery) + "%"), h("div", { class: "ws" }, "AirPods Pro 40%")),
-    h("div", { class: "wd wide" }, h("div", { class: "wt" }, "Screen Time"), h("div", { class: "ws" }, "4h 12m today · Snapchat 1h 48m · Facebook 52m · Trade Me 31m")));
+    h("div", { class: "wd wide" }, h("div", { class: "wt" }, "Screen Time"), h("div", { class: "ws" }, "1h 06m today · WhatsApp 24m · Snapchat 19m")));
   const lib = h("div", { class: "hp lib" }, h("div", { class: "srch2", html: svg("mag", 15) + "App Library" }),
     h("div", { class: "lgrid" }, LIB.map(([n, ids]) => h("div", { class: "lcat" }, h("div", { class: "lbox" }, ids.slice(0, 4).map(id => { const b = h("button", { class: "lmini", html: appArt(id), title: appName(id) }); b.onclick = tap(() => openApp(id)); return b; })), h("div", { class: "lname" }, n)))));
   const track = h("div", { class: "hp-track", style: `transform:translateX(${-(pg + 1) * 402}px)` }, today,
@@ -1040,7 +1040,7 @@ const SP = {
     { node: h("div", { class: "big" }, h("div", { class: "av", style: "width:90px;height:90px;font-size:34px" }, "TH"), h("div", { style: "font-size:24px;font-weight:600;margin-top:8px" }, O.name), h("div", { style: "font-size:15px;color:#8e8e93" }, O.email)) },
     { rows: [R_("Personal Information", { go: "stub:Personal Information" }), R_("Sign-In & Security", { go: "signin" }), R_("Payment & Shipping", { v: "Visa", go: "stub:Payment & Shipping" }), R_("Subscriptions", { go: "stub:Subscriptions" })] },
     { rows: [R_("iCloud", { v: "200 GB", go: "stub:iCloud" }), R_("Family", { v: "Set Up", go: "stub:Family" }), R_("Find My", { go: "findmy" }), R_("Media & Purchases", { go: "stub:Media & Purchases" }), R_("Sign in with Apple", { go: "stub:Sign in with Apple" })] },
-    { h: "Devices", rows: [R_("Tess’s iPhone", { sub: "This iPhone 17 Pro", go: "stub:Tess’s iPhone" }), R_("Tess’s MacBook Air", { sub: "MacBook Air 13-inch", go: "stub:Tess’s MacBook Air" })] },
+    { h: "Devices", rows: [R_("Tess’s iPhone", { sub: "This iPhone 17 Pro", go: "stub:Tess’s iPhone" })] },
     { rows: [R_("Sign Out", { cls: "red ctr", fn: () => S.alert = { title: "Not in this training", text: "Signing out isn’t part of this training. At a real scene, leave the account signed in." } })] }],
   signin: () => [
     { h: "Email & Phone Numbers", rows: [R_(O.email, { sub: "Primary email" }), R_(O.phone, { sub: "Trusted phone number" }), R_("Edit", { cls: "blue dis" })], f: "These are used to sign in to his Apple Account and to reach him." },
@@ -1662,9 +1662,9 @@ function tmApp() {
 
 /* ---------- WhatsApp ---------- */
 const WACH = [
-  { who: "Kirsty", un: 0, msgs: [["them", "Just saw it on the news. Thinking of you. Want me to come over?", "Sat 11:02"], ["me", "Maybe tomorrow. Thanks Kirst x", "Sat 11:40"]] },
-  { who: "Sophie Henderson", un: 1, msgs: [["them", "Hi Tess! Just checking in about the marquee numbers for the 10th 😊 no rush!", "Sat 13:05"]] },
   { who: "Callum", un: 0, msgs: [["them", "Getting milk. Need anything else?", "Sat 12:10"], ["me", "No x", "Sat 12:11"], ["them", "Took Biscuit round the block. She's knackered, lying on the deck like a queen", "Sat 16:20"]] },
+  { who: "Sophie Henderson", un: 1, msgs: [["them", "Hi Tess! Just checking in about the marquee numbers for the 10th 😊 no rush!", "Sat 13:05"]] },
+  { who: "Kirsty", un: 0, msgs: [["them", "Just saw it on the news. Thinking of you. Want me to come over?", "Sat 11:02"], ["me", "Maybe tomorrow. Thanks Kirst x", "Sat 11:40"]] },
   { who: "Priya Nair", un: 1, msgs: [["them", "Tess, I've just heard. I'm so sorry. Can you call me when you're up to it? There are a couple of things we need to talk about.", "Sat 10:47"]] },
   { who: "Mum", un: 0, msgs: [["them", "Just heard about Martin from Aunty Jan. Are you ok love? Ring me.", "Sat 09:41"], ["me", "I'm ok. Can't really talk. Will ring tonight x", "Sat 10:15"]] },
   { who: "Kale Estate crew", grp: true, mem: "Nadia, Owen, Jordy, You", un: 1, msgs: [["Jordy", "is it true?? someone said martin", "Sat 09:02"], ["Owen", "Can't believe it. Nadia what happened", "Sat 09:15"], ["Nadia", "Police have asked us all to stay away from the estate today. Please don't post anything online. I'll let you know more when I can.", "Sat 09:30"], ["Jordy", "ok 💔", "Sat 09:31"]] },
@@ -1986,7 +1986,7 @@ function screenDesc(keys) {
   if (S.overlay === "cc") { keys.push("cc"); return "Control Centre: Airplane Mode " + (S.airplane ? "on" : "off") + ", Wi-Fi " + (S.wifiOn ? (S.wifiTemp ? "disconnected" : "on") : "off") + ", Bluetooth " + (S.btOn ? (S.btTemp ? "disconnected" : "on") : "off"); }
   if (S.screen === "lock") return "Lock Screen at " + fmtT(simNow()) + ", " + S.notes.length + " notifications, " + (S.unlocked ? "unlocked" : "locked");
   if (S.screen === "passcode") return "passcode screen";
-  if (S.screen === "home") { keys.push("home"); if (S.page === 1) { keys.push("home2"); return "Home Screen page 2: Spotify, Podcasts, Files and Ledger Wallet"; } if (S.page === 2) { keys.push("applib"); return "App Library: Social, Finance (Ledger Wallet), Utilities, Productivity, Travel, Shopping and more"; } if (S.page === -1) return "Today View widgets: weather, calendar, batteries, Screen Time (Snapchat 1h 48m today)"; return "Home Screen page 1 with apps including Facebook, Messenger, Instagram, Snapchat, WhatsApp, Gmail, Google Maps and Trade Me"; }
+  if (S.screen === "home") { keys.push("home"); if (S.page === 1) { keys.push("home2"); return "Home Screen page 2: Spotify, Podcasts, Files and Ledger Wallet"; } if (S.page === 2) { keys.push("applib"); return "App Library: Social, Finance (Ledger Wallet), Utilities, Productivity, Travel, Shopping and more"; } if (S.page === -1) return "Today View widgets: weather, calendar, batteries, Screen Time (WhatsApp 24m today)"; return "Home Screen page 1 with apps including Facebook, Messenger, Instagram, Snapchat, WhatsApp, Gmail, Google Maps and Trade Me"; }
   if (S.screen !== "app") return S.screen;
   const a = S.app, c = cur(a, "");
   if (a === "settings") {
