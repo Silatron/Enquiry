@@ -11,6 +11,8 @@ const car = (o) => o;
 const CARS = {
   TCAR: car({
     n: "Tess Haddon's red hatchback", short: "Tess's hatchback", owner: "tess", shape: "hatch", colour: "#b3261e", mins: 60,
+    cutSound: "siren",
+    cut: "Ashby's main street, mid-morning. A patrol car pulls Tess Haddon's red hatchback over to the kerb. A tow truck takes it to the police vehicle bay.",
     intro: "Tess Haddon's red hatchback is in the police vehicle bay under the duty boss's authority. The scene examiner is with you with a camera and exhibit bags. Search it however you like. Photograph anything where it lies before you seize it.",
     finish: "TCAR", need: ["TLEDGER", "TLEES"],
     places: [
@@ -80,6 +82,8 @@ const CARS = {
   }),
   OCAR: car({
     n: "Owen Lisle's silver sedan", short: "Owen's sedan", owner: "owen", shape: "sedan", colour: "#a7adb3", mins: 60,
+    cutSound: "winch",
+    cut: "Early morning outside Owen Lisle's unit in Ashby town. A tow truck winches his silver sedan onto its deck while a constable watches.",
     intro: "Owen Lisle's silver sedan is in the police vehicle bay under the duty boss's authority. The scene examiner is with you. Search it however you like. Photograph anything where it lies before you seize it.",
     finish: "OCAR", need: ["OCAR"],
     places: [
@@ -110,6 +114,8 @@ const CARS = {
   }),
   NCAR: car({
     n: "Nadia Kerr's white ute", short: "Nadia's ute", owner: "nadia", shape: "ute", colour: "#e9ebe8", mins: 60,
+    cutSound: "siren",
+    cut: "The valley road, morning. A patrol car follows Nadia Kerr's white ute and pulls it over beside the vines. It goes to the police vehicle bay.",
     intro: "Nadia Kerr's white ute is in the police vehicle bay under the duty boss's authority. The scene examiner is with you. Search it however you like. Photograph anything where it lies before you seize it.",
     finish: "NCAR", need: [],
     places: [
@@ -135,6 +141,8 @@ const CARS = {
   }),
   MUTE: car({
     n: "Martin's white ute", short: "Martin's ute", owner: "martin", shape: "ute", colour: "#f2f2ee", mins: 90, job: "VEH_MARTIN",
+    cutSound: "gravel",
+    cut: "First light at Martin's house. A patrol car and the scene examiner's van pull up beside his white ute.",
     intro: "Martin's white ute is parked up at the house. Do a vehicle exam: when it last moved, and anything inside that matters.",
     need: [],
     places: [

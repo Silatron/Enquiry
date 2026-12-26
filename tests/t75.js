@@ -15,7 +15,7 @@ check("light, fan and plea read from the player's words",S.media.light&&S.media.
 check("the Crime Stoppers tip comes sooner",S.media.intelAt.CS_4<w.CASE.INTEL.find(i=>i.id==="CS_4").at);
 check("Tess fixes her headlight because her car wasn't searched yet",S.media.fixed===1);
 S.orders.push({id:"TCAR",n:"Vehicle exam",h:2,status:"running",due:E.now()+60,who:"tess"});at(E.now()+61);
-E.openCarSearch("TCAR");click("Walk round the outside");click("Switch the headlights on");
+E.openCarSearch("TCAR");click("Continue");click("Walk round the outside");click("Switch the headlights on");
 check("both headlights now work",/Both headlights come on/.test(doc.getElementById("sheetHost").textContent));
 click("Back to outside");click("Back to the car");click("Front seats");click("Look in the driver's footwell");check("mat scrubbed after the release",S.media.scrubbed===1&&/has been scrubbed/.test(doc.getElementById("sheetHost").textContent)&&!/Crumpled receipt/.test(doc.getElementById("sheetHost").textContent));click("Back to front seats");click("Back to the car");click("Glove box");check("the parts receipt is in the glove box",/Parts receipt/.test(doc.getElementById("sheetHost").textContent));
 const v=render(E.viewBoard);check("release shown on the board",/Your media release/.test(v.textContent));

@@ -53,7 +53,7 @@ const at=(min)=>{E.S.skip+=min-E.now();E.tick(true);};
  E.startJob();let sh=doc.getElementById("sheetHost");
  const btn=t=>[...sh.querySelectorAll("button")].filter(b=>b.textContent===t);
  const click=t=>{const b=[...sh.querySelectorAll("button")].find(b=>b.textContent===t);if(!b)throw new Error("no button "+t);b.click();};
- click("Glovebox");click("Folded bank printout");click("Photograph it where it lies");click("Seize it");check("bank printout pinned",S.pinned.includes("MCAR"));
+ click("Continue");click("Glovebox");click("Folded bank printout");click("Photograph it where it lies");click("Seize it");check("bank printout pinned",S.pinned.includes("MCAR"));
  check("glovebox looked",S.jobs.VEH_MARTIN.checked.includes("glovebox"));
  click("Back to the car");click("Finish the search");check("vehicle job done",S.jobs.VEH_MARTIN.done);
  // grading: MCAR counts for motive's second group

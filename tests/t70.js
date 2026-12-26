@@ -17,6 +17,8 @@ check("car lands as a search, not a text result",o.status==="landed"&&o.search&&
 let v=render(E.viewBoard);check("board shows the vehicle bay",/Searches to do/.test(v.textContent)&&/Search it/.test(v.textContent));
 check("no TCAR text card in new results",!/Red hatchback: left headlight bulb blown/.test(v.textContent));
 E.openCarSearch("TCAR");
+check("cut scene plays first",/patrol car pulls Tess Haddon's red hatchback/.test(sh().textContent));click("Continue");
+check("cut scene seen once",S.search.TCAR.cut===1);
 check("car diagram shows places",/Glove box/.test(sh().textContent)&&/Boot/.test(sh().textContent));
 check("spare wheel well not listed until you lift the floor",!/Spare wheel well/.test(sh().textContent));
 click("Boot");click("Lift the boot floor");check("spare wheel well opens",/Spare wheel well/.test(sh().textContent));
@@ -36,7 +38,7 @@ S.outcome={kind:"thin",at:E.now()};v=render(E.viewDebrief);
 check("debrief: missed headlight named",/You missed left headlight \(headlights, switched on\)/.test(v.textContent));
 check("debrief: noise counted",/1 thing you seized had nothing to do with the case/.test(v.textContent));
 // Nadia's ute: clean record pinned on finish
-S.outcome=null;E.openCarSearch("NCAR");click("Glove box");click("Back to the car");click("Finish the search");check("clean record for Nadia's ute",S.pinned.includes("NCAR"));
+S.outcome=null;E.openCarSearch("NCAR");click("Continue");click("Glove box");click("Back to the car");click("Finish the search");check("clean record for Nadia's ute",S.pinned.includes("NCAR"));
 // exhibits list
 v=render(E.viewBoard);check("exhibits list the ledger",/Book in a supermarket bag, seized from Tess's hatchback/.test(v.textContent));
 check("no page errors",!errs.length);

@@ -315,8 +315,36 @@ function carDiagram(car, onPick) {
   }
   return wrap;
 }
+/* A short cut scene the first time a car is opened. Uses, in order: a video (public/clips/cutscene/<CAR>.mp4),
+   a still made for it (public/photos/search/<car>-cut.jpg), or the car's own outside picture. A still gets a slow
+   push-in and a made-up sound (siren, tow winch or gravel), so it costs nothing to make. */
+function cutSound(kind) {
+  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const t0 = actx.currentTime, out = actx.createGain(); out.gain.value = 0.18; out.connect(actx.destination);
+    const noise = (dur, f, q, vol, at) => { const n = Math.floor(actx.sampleRate * dur), b = actx.createBuffer(1, n, actx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; const src = actx.createBufferSource(); src.buffer = b; const bp = actx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = f; bp.Q.value = q; const g = actx.createGain(); g.gain.setValueAtTime(0, t0 + at); g.gain.linearRampToValueAtTime(vol, t0 + at + 0.05); g.gain.linearRampToValueAtTime(0, t0 + at + dur); src.connect(bp); bp.connect(g); g.connect(out); src.start(t0 + at); };
+    const thump = at => noise(0.18, 120, 0.8, 1.2, at);
+    if (kind === "siren") { const o = actx.createOscillator(), g = actx.createGain(); o.type = "sawtooth"; for (let k = 0; k < 3; k++) { o.frequency.setValueAtTime(650, t0 + k * 0.5); o.frequency.linearRampToValueAtTime(1350, t0 + k * 0.5 + 0.25); o.frequency.linearRampToValueAtTime(650, t0 + k * 0.5 + 0.5); } g.gain.setValueAtTime(0.25, t0); g.gain.linearRampToValueAtTime(0, t0 + 1.6); o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + 1.7); noise(2.2, 400, 0.5, 0.35, 0.6); thump(3.1); }
+    else if (kind === "winch") { const o = actx.createOscillator(), g = actx.createGain(); o.type = "square"; o.frequency.setValueAtTime(90, t0); o.frequency.linearRampToValueAtTime(140, t0 + 4); g.gain.setValueAtTime(0.0, t0); g.gain.linearRampToValueAtTime(0.12, t0 + 0.4); g.gain.linearRampToValueAtTime(0, t0 + 4.2); o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + 4.3); thump(4.6); }
+    else { noise(2.5, 2500, 0.7, 0.5, 0); thump(2.9); thump(3.6); }
+  } catch (e) {}
+}
+function carCutScene(id, then) {
+  const car = CARS[id], st = carSt(id); if (!car || !car.cut || st.cut) return then();
+  st.cut = 1; save();
+  const v = ((((window.PHOTO_FILES || {}).clips || {}).cutscene || {})[id] || {}).v;
+  sheet(box => {
+    const go = () => { const m = box.querySelector("video"); if (m) try { m.pause(); } catch (e) {} closeSheet(); then(); };
+    if (v) { const m = el("video", "cut-vid"); m.src = v; m.playsInline = true; m.setAttribute("playsinline", ""); m.autoplay = true; m.onended = go; m.style.cssText = "width:100%;border-radius:8px;background:#000;display:block"; box.append(m); }
+    else { const out = car.places.find(p => p.zone === "outside"), pic = carPic(id, { id: "cut" }) || (out && carPic(id, out)); const f = el("div", "cut-ph");
+      if (pic) { const im = el("img", "cut-push"); im.src = pic; im.alt = car.n; f.append(im); } else if (out) f.innerHTML = carArt(car, out);
+      box.append(f); cutSound(car.cutSound); }
+    box.append(el("p", "muted", car.cut));
+    const r = el("div", "row"); const b = el("button", "btn", v ? "Skip" : "Continue"); b.onclick = go; r.append(b); box.append(r);
+  });
+}
 function openCarSearch(id) {
-  const car = CARS[id]; if (!car) return;
+  const car0 = CARS[id]; if (!car0) return;
+  if (car0.cut && !carSt(id).cut) return carCutScene(id, () => openCarSearch(id));
+  const car = car0;
   const st = carSt(id); const itemOf = iid => { for (const p of car.places) for (const it of p.items) if (it.id === iid) return it; return null; };
   const mark = pl => { if (!st.opened.includes(pl.id)) { st.opened.push(pl.id); save(); } };
   sheet(box => {
@@ -1113,6 +1141,13 @@ function teamOf(o) {
 }
 /* ---------- the ending: the charge, what happened after, and a replay of the night on the valley map ---------- */
 const REPLAY_AT = { "Thu 16:00": [645, 290, "Martin's office"], "Fri 21:00": [640, 262, "Cellar door"], "Fri 21:30": [645, 290, "Ferment room"], "Fri 21:40": [600, 205, "Estate gate"], "Fri 21:55": [190, 318, "Settler's Arms"], "Fri 21:58": [645, 290, "Winery"], "Fri 22:05": [212, 360, "Tess's home"], "Fri 22:10": [687, 290, "Bond shed"], "Fri 22:40": [120, 372, "Owen's unit"], "Fri 23:01": [645, 290, "Winery"], "Fri 23:05": [645, 290, "Ferment room"], "Fri 23:15": [421, 276, "Service station"], "Fri 23:38": [520, 230, "Valley road"], "Fri 23:41": [632, 302, "Rear loading door"], "Fri 23:46": [645, 290, "Ferment room"], "Fri 23:50": [645, 290, "Gas panel"], "Fri 23:53": [645, 290, "Ferment room door"], "Fri 23:58": [645, 290, "Martin's office"], "Sat 00:08": [212, 360, "Tess's home"], "Sat 00:45": [645, 290, "Ferment room"], "Sat 07:31": [645, 290, "Ferment room"], "Sat 08:00": [212, 360, "Tess's home"] };
+/* Recorded narration for the ending: public/clips/narrator/<ID>.mp3 (R01..R22 for the replay, E_* for Months later).
+   Until the files exist, the ending works silently. */
+let narEl = null;
+const narration = () => ((window.PHOTO_FILES || {}).clips || {}).narrator || {};
+function stopNarration() { if (narEl) { try { narEl.onended = null; narEl.pause(); } catch (e) {} narEl = null; } }
+function playNarration(src, done) { stopNarration(); try { narEl = new Audio(src); narEl.onended = () => { narEl = null; if (done) done(); }; const pr = narEl.play(); if (pr && pr.catch) pr.catch(() => { narEl = null; if (done) setTimeout(done, 4500); }); } catch (e) { if (done) setTimeout(done, 4500); } }
+function playChain(list, box) { let k = 0; const go = () => { if (k >= list.length || !document.body.contains(box)) return; playNarration(list[k++], () => setTimeout(go, 700)); }; go(); }
 function openReplay() {
   sheet(box => {
     box.append(el("h2", null, "What really happened"));
@@ -1121,12 +1156,18 @@ function openReplay() {
     let i = 0, tm = 0; const steps = C.TRUTH;
     const show = () => { const [t, x] = steps[i]; cap.replaceChildren(el("div", "meta", t + "  (" + (i + 1) + " of " + steps.length + ")"), el("p", null, x));
       const p = REPLAY_AT[t]; if (p) { dot.hidden = lab.hidden = false; dot.style.left = (p[0] / 8) + "%"; dot.style.top = (p[1] / 5.2) + "%"; lab.style.left = (p[0] / 8) + "%"; lab.style.top = (p[1] / 5.2) + "%"; lab.textContent = p[2]; } else dot.hidden = lab.hidden = true;
-      const nar = ((window.PHOTO_FILES || {}).clips || {}).replay; const f = nar && nar["R" + String(i + 1).padStart(2, "0")]; if (f && f.a && play.textContent === "Pause") { try { const a = new Audio(f.a); a.play(); } catch (e) {} } };
+    };
+    const fileFor = k => narration()["R" + String(k + 1).padStart(2, "0")];
     const r = el("div", "row"); const back = el("button", "btn2", "Back"); const play = el("button", "btn", "Play"); const next = el("button", "btn2", "Next");
-    back.onclick = () => { if (i > 0) { i--; show(); } }; next.onclick = () => { if (i < steps.length - 1) { i++; show(); } };
-    play.onclick = () => { if (tm) { clearInterval(tm); tm = 0; play.textContent = "Play"; return; } play.textContent = "Pause"; show(); tm = setInterval(() => { if (i >= steps.length - 1 || !document.body.contains(box)) { clearInterval(tm); tm = 0; play.textContent = "Play"; return; } i++; show(); }, 4500); };
+    let on = false;
+    const halt = () => { on = false; clearTimeout(tm); tm = 0; stopNarration(); play.textContent = "Play"; };
+    const step = () => { if (!on || !document.body.contains(box)) { halt(); return; } show(); const f = fileFor(i);
+      const after = () => { if (!on) return; if (i >= steps.length - 1) { halt(); return; } i++; step(); };
+      if (f && f.a) playNarration(f.a, () => { tm = setTimeout(after, 700); }); else tm = setTimeout(after, 4500); };
+    back.onclick = () => { halt(); if (i > 0) { i--; show(); } }; next.onclick = () => { halt(); if (i < steps.length - 1) { i++; show(); } };
+    play.onclick = () => { if (on) { halt(); return; } on = true; play.textContent = "Pause"; step(); };
     r.append(back, play, next); box.append(r);
-    const rr = el("div", "row"); const cl = el("button", "btn3", "Close"); cl.onclick = () => { clearInterval(tm); closeSheet(); }; rr.append(cl); box.append(rr);
+    const rr = el("div", "row"); const cl = el("button", "btn3", "Close"); cl.onclick = () => { halt(); closeSheet(); }; rr.append(cl); box.append(rr);
     show();
   });
 }
@@ -1137,9 +1178,11 @@ function chargeSheet() {
     box.append(el("p", "muted", "The custody suite at Ashby station. Tess Haddon is brought to the counter. Her lawyer stands beside her. You read the charge."));
     box.append(el("p", "doc", "\u201cTess Haddon, you are charged that on the night of Friday into Saturday, at Kale Estate, Ashby Valley, you " + (murder ? "murdered Martin Kale" : "killed Martin Kale, and so committed manslaughter") + ". You're not obliged to say anything, but anything you do say will be written down and may be given in evidence. Do you understand?\u201d"));
     const said = heardCode("tess", "TADMIT");
+    const tc = (((window.PHOTO_FILES || {}).clips || {}).tess || {})[said ? "T_CHARGE_ADMIT" : "T_CHARGE_NC"];
+    if (tc && tc.a) { const l = el("button", "btn2", "Hear her answer"); l.onclick = () => playNarration(tc.a); box.append(l); }
     box.append(el("p", "doc", said ? "(She looks at the floor for a long time.) \u201cI only wanted him to listen. I didn't think he'd...\u201d Her lawyer puts a hand on her arm, and she stops." : "(She stares past you at the wall.) \u201cNo comment.\u201d Her lawyer asks for a copy of the charge sheet."));
     box.append(el("p", "muted", "She's held in custody to appear in the Ashby District Court in the morning."));
-    const r = el("div", "row"); const b = el("button", "btn", "Months later"); b.onclick = () => { S.chargeSeen = 1; save(); closeSheet(); epilogueSheet(); }; r.append(b); box.append(r);
+    const r = el("div", "row"); const b = el("button", "btn", "Months later"); b.onclick = () => { stopNarration(); S.chargeSeen = 1; save(); closeSheet(); epilogueSheet(); }; r.append(b); box.append(r);
   });
 }
 function epilogueSheet() {
@@ -1147,15 +1190,18 @@ function epilogueSheet() {
   sheet(box => {
     box.append(el("h2", null, "Months later"));
     const ps = [];
-    if (o.kind === "strong") ps.push("At trial, the jury hears the gate log, the gas panel, the phone on the valley mast and the deposit book from her spare wheel well. It's out for a day. Guilty of murder.");
-    else if (o.kind === "workable") ps.push("The Crown can't show she meant him to die. Tess pleads guilty to manslaughter. The judge calls muting the alarm and pegging the door \u201ccold and deliberate\u201d.");
-    else ps.push("No one is charged. The file sits open on a shelf in the CIB office. Martin's death is still listed as unexplained.");
-    if (cc.has("COMPANY") || cc.has("CLIENTS") || cc.has("TLEDGER")) ps.push("The court orders reparation from what's left in the Ashby Events account. Most of the fourteen couples and clubs get some of their deposits back.");
-    if (cc.has("OCAR") || cc.has("SHED")) ps.push("Owen Lisle pleads guilty to stealing six cases of Reserve. He gets community work, and he no longer works at the estate.");
-    ps.push("Nadia Kerr runs the next vintage. The ferment room has a new gas panel, and the alarm can't be muted for more than ten minutes.");
-    ps.push("Jordy Mason still works the vintage. He never misses a plunge.");
-    for (const p of ps) box.append(el("p", null, p));
-    const r = el("div", "row"); const b = el("button", "btn", "Watch what really happened"); b.onclick = () => { closeSheet(); openReplay(); }; const c = el("button", "btn2", "Back to the debrief"); c.onclick = closeSheet; r.append(b, c); box.append(r);
+    if (o.kind === "strong") ps.push(["E_STRONG", "At trial, the jury hears the gate log, the gas panel, the valley phone mast and the deposit book from her spare wheel well. Guilty of murder."]);
+    else if (o.kind === "workable") ps.push(["E_WORK", "The Crown can't show she meant him to die. Tess pleads guilty to manslaughter. The judge calls muting the alarm and pegging the door \u201ccold and deliberate\u201d."]);
+    else ps.push(["E_NONE", "No one is charged. The file sits open in the CIB office. Martin's death is still listed as unexplained."]);
+    if (cc.has("COMPANY") || cc.has("CLIENTS") || cc.has("TLEDGER")) ps.push(["E_REPAR", "The court orders reparation from what's left in the Ashby Events account. Most of the fourteen couples and clubs get some of their deposits back."]);
+    if (cc.has("OCAR") || cc.has("SHED")) ps.push(["E_OWEN", "Owen Lisle admits stealing six cases of Reserve. He gets community work and leaves the estate."]);
+    ps.push(["E_NADIA", "Nadia Kerr runs the next vintage. The ferment room has a new gas panel. Its alarm can't be muted for more than ten minutes."]);
+    ps.push(["E_JORDY", "Jordy Mason still works the vintage. He never misses a plunge."]);
+    for (const p of ps) box.append(el("p", null, p[1]));
+    const nar = narration(), files = ps.map(p => nar[p[0]]).filter(Boolean);
+    const r = el("div", "row");
+    if (files.length) { const l = el("button", "btn2", "Listen"); l.onclick = () => playChain(files.map(f => f.a), box); r.append(l); }
+    const b = el("button", "btn", "Watch what really happened"); b.onclick = () => { stopNarration(); closeSheet(); openReplay(); }; const c = el("button", "btn2", "Back to the debrief"); c.onclick = () => { stopNarration(); closeSheet(); }; r.append(b, c); box.append(r);
   });
 }
 /* ---------- the press: a media release in your own words. What you put out can bring people forward, and can warn the person you're after. ---------- */
@@ -3469,7 +3515,7 @@ function start(data) {
   if (INTRO && window.Opening && !window.Opening.active) window.Opening.play();
   if (tryK) { startIV(tryK, "", { wait: true }); toast("Test link: a fresh practice game, straight into this interview. Your real game is kept separately."); }
 }
-window.__enquiry = { chargeSheet, epilogueSheet, openReplay, releaseMedia, mediaSheet, addToTimeline, openMap, openHomeSearch, searchItemSheet, openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
+window.__enquiry = { carCutScene, chargeSheet, epilogueSheet, openReplay, releaseMedia, mediaSheet, addToTimeline, openMap, openHomeSearch, searchItemSheet, openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) try { hot.snapshot(() => S); } catch (e) {}
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
