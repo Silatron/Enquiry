@@ -767,6 +767,29 @@ function viewIntro(v) {
   if (!S.scene.locked) { const b = el("button", "btn2", "Write it off as an accident"); b.onclick = closeAccident; r.append(b); }
   if (r.children.length) v.append(r);
 }
+/* Tap a line with a time in it to put it on your own timeline, with its source filled in. You still choose what goes on. */
+const TIMED = /\b([01]\d|2[0-3])[:.][0-5]\d\b/;
+function timedLine(line, code) {
+  const m = line.match(TIMED); if (!m) return document.createTextNode(line);
+  const b = el("button", "tl-line", line); b.type = "button"; b.title = "Add this to your timeline";
+  b.onclick = e => { e.stopPropagation(); addToTimeline(line, code); };
+  return b;
+}
+function addToTimeline(line, code) {
+  const tm = (line.match(TIMED) || [""])[0].replace(".", ":"), dm = line.match(/\b(Thu|Fri|Sat|Sun|Mon)\b/), h = +tm.slice(0, 2);
+  const day = dm ? dm[1] : h >= 12 ? "Fri" : "Sat";
+  sheet(box => {
+    box.append(el("h2", null, "Add to your timeline"), el("div", "meta", "From: " + itemName(code)));
+    const dsel = el("select"); dsel.setAttribute("aria-label", "Day"); for (const dd of TL_DAYS) { const o = el("option", null, dd); o.value = dd; dsel.append(o); } dsel.value = day;
+    const ti = el("input"); ti.type = "text"; ti.value = tm; ti.maxLength = 5; ti.setAttribute("aria-label", "Time, 24-hour");
+    const tx = el("input"); tx.type = "text"; tx.value = line.replace(/\s+/g, " ").trim().slice(0, 120); tx.maxLength = 120; tx.className = "full"; tx.setAttribute("aria-label", "What happened");
+    const r1 = el("div", "row"); r1.append(dsel, ti); box.append(r1, el("p", "muted", "Say what happened in your own words, or keep the line as it is."), tx);
+    const r = el("div", "row"); const go = el("button", "btn", "Add"); const no = el("button", "btn2", "Cancel"); no.onclick = closeSheet;
+    go.onclick = () => { const m = /^(\d{1,2})[:.]?(\d{2})$/.exec(ti.value.trim()); if (!m || +m[1] > 23 || +m[2] > 59) return toast("Give the time as 24-hour, like 23:41."); if (!tx.value.trim()) return toast("Say what happened.");
+      S.mytl = S.mytl || []; S.mytl.push({ t: dsel.value + " " + m[1].padStart(2, "0") + ":" + m[2], x: tx.value.trim(), src: code }); save(); closeSheet(); toast("Added to your timeline."); renderAll(); };
+    r.append(go, no); box.append(r);
+  });
+}
 function docCard(code, opts = {}) {
   const d = docOf(code), c = el("div", "card");
   const h = el("h3", null, d.n); if (opts.isNew) h.append(el("span", "tag new", "New")); c.append(h);
@@ -776,6 +799,7 @@ function docCard(code, opts = {}) {
   { const ev = ((window.PHOTO_FILES || {}).evidence || {}), vid = ev[code.toLowerCase() + "-video"], pic = ev[code.toLowerCase()];
     if (d !== C.DOCS.WCAMX && (vid || pic)) { const m = vid ? el("video") : el("img"); m.src = vid || pic; m.className = "evmedia"; m.style.cssText = "width:100%;border-radius:8px;margin:6px 0;background:#000"; if (vid) { m.controls = true; m.playsInline = true; m.preload = "metadata"; if (pic) m.poster = pic; } else m.alt = d.n + ", still"; body.prepend(m); } }
   if (code === "TSMUDGE") { const g = evPicture(code); g.style.cssText = "width:160px;height:300px;margin:6px 0"; body.prepend(g); }
+  if (TIMED.test(d.text)) { const media = body.querySelector("video,img"); body.textContent = ""; if (media) body.append(media); for (const line of d.text.split("\n")) body.append(timedLine(line, code), "\n"); }
   if (!opts.open) { body.hidden = true; }
   const r = el("div", "row");
   const t = el("button", "btn2", opts.open ? "Hide" : "Read"); t.onclick = () => { body.hidden = !body.hidden; t.textContent = body.hidden ? "Read" : "Hide"; markSeen(code); };
@@ -1879,7 +1903,7 @@ function tlKey(t) { const m = /^(\w{3}) (\d\d):(\d\d)/.exec(t); return m ? (DAYI
 const TL_DAYS = ["Thu", "Fri", "Sat", "Sun", "Mon"];
 function viewTime(v) {
   v.append(el("h2", null, "Timeline"));
-  v.append(el("p", "muted", "Your own timeline. Read your evidence and add each moment you think matters, with the time and where it comes from. Nothing goes on here unless you put it here."));
+  v.append(el("p", "muted", "Your own timeline. Read your evidence and add each moment you think matters, with the time and where it comes from. Nothing goes on here unless you put it here. In any document, tap a line with a time in it to add it with its source filled in."));
   S.mytl = S.mytl || [];
   const rows = S.mytl.map((e, i) => ({ ...e, i })).sort((a, b) => tlKey(a.t) - tlKey(b.t));
   if (!rows.length) v.append(el("p", null, "Nothing yet."));
@@ -3326,7 +3350,7 @@ function start(data) {
   connectClaude();
   if (tryK) { startIV(tryK, "", { wait: true }); toast("Test link: a fresh practice game, straight into this interview. Your real game is kept separately."); }
 }
-window.__enquiry = { openMap, openHomeSearch, searchItemSheet, openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
+window.__enquiry = { addToTimeline, openMap, openHomeSearch, searchItemSheet, openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) try { hot.snapshot(() => S); } catch (e) {}
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
