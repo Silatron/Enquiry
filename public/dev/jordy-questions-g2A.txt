@@ -1,0 +1,139 @@
+# INTERVIEW 1
+kia ora mate, sorry you had to walk into that this morning | J_ST_CONDOL
+close your eyes and picture pulling up at the gate at seven thirty, what does the yard look like | J_ARR_CARS
+keep that picture there for a second, what could you hear before you even reached the ferment room door | J_SOUND
+walk me mentally from the corridor up to the hasp, what did the steel door look like | J_DOOR_PHOTO
+stay with that moment at the door, how did you get it open | J_F_DOOR_HOW
+picture stepping across the threshold, what did the air feel like on your face | J_F_DOOR_AIR
+replay what you saw next in slow motion, where was martin lying | J_BODY_L1
+!put PANEL
+before we go any further, the panel log shows the fan was switched on by hand at 07:42, so bring that back into your picture | DISC_2
+you mentioned earlier you just pulled him to the doorway, replay how you moved him | J_F_MOVE_WHERE
+freeze the frame on the corridor wall, what did the panel screen show when you looked | J_F_FAN_SCREEN
+stay in that memory a bit longer, what did you do the instant the alarm went off | J_F_ALARM_DO
+step outside in your mind and sit on the step, who did you ring after emergency services | J_F_AFTER_WHO
+rewind to friday afternoon and picture setting up the barbecue tables, what happened around nine | J_FR_BBQ
+hold that scene of the row, how did nadia's voice sound when she came at martin | J_F_IS_NADIA
+move forward to when you left the barbecue, what made you sure of the time | J_F_LEFT_HOW
+you said you did the nine thirty plunge on tank 6, replay what you did up on the platform | J_F_PL_HOW
+!put TABLET
+picture the tank tablet next, there's no entry at half nine and martin logged 23:05 himself | PLUNGE_2
+stay with that feeling of seeing his text at the pub, how do you know the exact read time | J_F_TX_HOW
+rewind back to the boys at the settler's, who else was in that group | J_F_PUB_WHO
+picture your ride in on saturday, did anyone wave or cross your path on the back road | NOSEE
+check your memory of your gear from that morning, could we photograph your gumboots | J_BOOTS_SEE
+!put JPHONE
+look at the download from your own device, six photos at the bar and the call at 07:44, anything you want to add | J_ALL_1
+go back to the gate code you mentioned earlier, has anyone else had access to it | J_F_CODE_SINCE
+if tess claims you lost yours and borrowed hers, what comes to mind | J_TESS_CODE
+wind the clock back to your very first week, what did martin drill into you about co2 | J_CO2
+picture the bench inside the room one last time, was anything else sitting there | J_GLASS
+you've been really straight with us about the fan now, do you still blame yourself for skipping the plunge | J_BLAME
+check how your head feels right now compared to when we started | J_ST_DAY_2
+is there any detail about martin's final afternoon you haven't pictured yet | J_ALL_2
+cheers for walking through all that with me | J_ST_THANKS
+# INTERVIEW 2
+grand to meet you jordy, terrible thing to come across on a Saturday | J_ST_CONDOL
+so you're a wee bit new to the vintages, aye? | YES
+tell me the craic with a normal shift here before the sky fell in | J_SHIFT
+and yer man martin, was he fair enough with you when things got hectic? | J_ME_MARTIN
+right, Friday night's barbecue sounded lively till nadia kicked off, what was the row about? | J_ROW
+you slipped away before ten on the motor, did you leave any of the others behind? | J_F_LEFT_WHO
+no bother heading out for the league, which pub were you on the bevvy at? | J_PUB
+!put BARS
+the polis had a look at the town cameras and you're grand on there till half one, fair play | J_BARS
+now your name's down for the half nine plunge on tank 6, did you actually climb up and do it? | PLUNGE_YN
+!put MPHONE
+ah, only martin's phone has a 23:06 message saying he had to do tank 6 himself | PLUNGE_2
+that must have stung reading it with yer mates, why didn't you send a quick reply? | J_F_TX_WHY
+do you reckon you've ever dodged a night plunge before this one? | J_SKIP_BEFORE_2
+fair enough, we're not here to lecture you about missing a shift, so what happened when you rolled in at half seven? | J_MORN_1
+!put SCREEN
+the corridor display still had 07:42 fan ON manual and the mute expired at 07:50, explain that one for me | DISC_2
+you dragged him out of the gas yourself, why keep quiet about moving him at first? | J_F_MOVE_HIDE
+right, and what about the big green button, how does that work on the panel? | J_F_FAN_HOW
+who else around the estate has the boss code to knock the fan off? | J_CODES_WHO
+did you spot any other motors in the yard when you pulled up? | J_ARR_CARS
+!put SERVO
+no sign of a bike near the servo around ten, which way did you cut across? | J_BACKROAD
+and what about tess's story that you lost your gate code? | J_TESS_CODE
+!put PRINT
+the forensic lads pulled a women's size 7 print out of the lees, nothing to do with your feet I take it? | J_PRINT
+when you rang emergency services, what did the operator tell you to do? | J_F_CALL_WHAT
+who did you ring after you hung up, and is your mum coping alright? | J_F_AFTER_WHO J_ABOUT_MUM
+!put CB_JORDY
+you rang the enquiry on monday saying the door was pegged from outside, why wait till then? | J_WHY_PEG
+if it was pegged shut on saturday morning, was it pegged when you left friday? | J_F_PEG_FRI
+no need to beat yourself up over it, you did the right thing calling it in | NOD
+what's the weather like outside for your ride home, by the way? | J_ST_OFF_1
+any other bits about owen or the family money you haven't mentioned? | J_F_IS_OWEN
+right, you're grand to head off once we sort your gear | J_ST_THANKS
+# INTERVIEW 3
+morning jordy, sorry about martin | J_ST_CONDOL
+shift? | J_SHIFT
+hours? | J_ST_JOB
+friday? | J_FR_DAY
+barbecue? | J_FR_BBQ
+who? | J_BBQ_WHO
+owen? | J_BBQ_OWEN
+left? | J_BBQ_ORDER
+plunge? | PLUNGE_1
+!put ROSTER
+name? | ROSTER
+why? | J_F_PL_LOG
+pub? | J_PUB
+how long? | J_F_PUB_HOW
+drinks? | J_F_PUB_DRINK
+saturday? | J_MORN_1
+where? | J_BODY_L1
+!put PM
+moved? | DISC_2
+why? | J_F_MOVE_WHY
+fan? | J_F_FAN_WHY
+who? | J_F_FAN_MUTE
+alarm? | J_ALARM
+call? | J_F_CALL_WHAT
+after? | J_F_AFTER_WHO
+gate? | J_PF_CODE
+tess? | J_TESS_CODE
+!put DOOR
+peg? | PEG_LOW
+boots? | J_BOOTS
+mum? | J_ABOUT_MUM
+anything? | J_ALL_1
+done | J_ST_THANKS
+# INTERVIEW 4
+thanks for sitting down with us jordy, we just need your straight account of friday and this morning | J_ST_WHY
+walk me through friday night and how you left the estate | J_FRI
+and this morning when you got to the ferment room, what did you find? | J_MORN_1
+!put CB_JORDY
+you told us on monday the door was pegged from outside, which contradicts saying it was just shut a minute ago | J_CBJORDY
+earlier you said martin was by the door, so which is it now? | J_BODY_L2
+!put PANEL
+now the gas panel log shows the fan was switched on by hand at 07:42, after you just told me you only checked on him | DISC_2
+you also said earlier you didn't know if you touched the fan, so why did you hit it at 07:42? | J_F_FAN_WHY
+and who muted the alarm at 23:50 and turned the fan off at 23:51? | STOCK
+check the time you said you called the ambulance against the panel log | J_F_CALL_WHEN
+!put JPHONE
+your phone shows martin's 23:06 text was read at 23:19 with no reply, which clashes with saying you didn't see texts that night | PLUNGE_2
+earlier you claimed you did the half nine plunge, so explain why you didn't answer him at the pub | J_F_TX_WHY
+who were the rugby boys you were with from 22:15 to 01:30? | J_F_PUB_WHO
+you said earlier you never lost your gate code, did you use it at 07:31? | J_F_ARR_GATE
+!put WCAM
+the front camera shows your bike leaving at 21:54 and coming back at 07:32, matching what you told me | J_WCAM
+was the door pegged shut when you left on friday night? | J_F_PEG_FRI
+earlier you said you hadn't skipped plunges before, so is that still true? | J_SKIP_BEFORE_2
+who usually pegs that door when the room's empty? | J_F_PEG_WHO
+did you touch the peg itself when you opened up? | J_F_PEG_TOUCH
+when you dragged martin out, what did you notice on his face? | J_F_FOUND_FACE
+you told me earlier you didn't see any blood, does that forehead mark change anything? | J_BLOOD
+what did you tell the operator when you rang? | J_F_CALL_WHAT
+after you sat on the step, who did you call? | J_F_AFTER_WHO
+what did martin say about selling to a corporate? | J_F_IS_NADIA
+was owen ever in the ferment room with martin? | STOCK
+what's your boot size? | J_BOOTS
+do you know who owns the size 7 print in the lees? | STOCK
+if you had to explain the caution in your own words right now, what would you say? | J_CAUT_EXPLAIN
+do you blame yourself for skipping that plunge? | J_BLAME
+anything else before we finish? | J_ALL_2
+right, we'll let you go | J_ST_THANKS

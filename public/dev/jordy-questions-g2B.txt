@@ -1,0 +1,141 @@
+# INTERVIEW 1
+good morning jordy, thank you for sitting down with us | J_ST_CONDOL
+you are looking quite shaken, how are you coping just now | J_ST_DAY
+since it is your first vintage, what does a typical shift look like here | J_SHIFT
+who puts the night plunge names on the roster, and where is it kept | J_F_SH_ROSTER
+you mentioned martin checked every tank—how late does he usually stay | J_F_MJ_LATE
+and did he normally walk the tanks alone after dark | J_MALONE
+is it safe for someone alone in the cellar with the gas | J_F_MA_GAS
+walk me through your friday daytime work before the barbecue | J_FR_DAY
+how was the mood at the barbecue before things turned | J_FR_BBQ
+after nadia had that go at him, when did you head out | J_BBQ_ORDER
+how are you certain it was ten to ten when you put your helmet on | J_F_LEFT_HOW
+you told us you did the half nine plunge on tank six—walk me through it | PLUNGE_1
+did you record that plunge on the tablet afterwards | J_F_PL_LOG
+!put TABLET
+there is no entry at half nine on the tablet, only martin at eleven—can you explain | PLUNGE_2
+why did you not tell us straight away that you skipped it | J_WHYLIE_P
+did you mention to any of the rugby boys that you missed your plunge | J_F_SKIP_TELL
+what did martin's message say when you saw it at the pub | J_COMMS_2
+!put JPHONE
+your phone shows you read it at eleven nineteen—why leave him hanging | J_F_TX_WHY
+!put BARS
+the settler's arms cameras show you with the mates—how much did you drink on the bike | J_F_PUB_DRINK
+do you know what nadia was doing after she left the barbecue | STOCK
+!put GATE
+your keypad code eleven shows you arriving saturday morning—how did you get in | J_GATE
+once you were past the gate, talk me through finding martin | J_MORN_1
+!put PANEL
+the gas log shows manual fan start at seven forty-two—did you touch it | DISC_2
+why did you drag him to the doorway instead of leaving him where he fell | J_F_MOVE_WHY
+!put DOOR
+kindly look at this photograph—was that steel peg through the hasp | J_DOOR_PHOTO3
+who normally pegs that door shut after cleaning | J_F_PEG_WHO
+after you rang the emergency line, who else did you phone | J_F_AFTER_WHO
+!put PRINT
+this forensic print is a size seven—are you knowing whose gumboot made it | STOCK
+if you had to explain the caution back to me in your own words, what does it mean | J_CAUT_EXPLAIN
+is there anything else you want to add before we close | STOCK J_ALL_1
+# INTERVIEW 2
+you left at eleven, didn't you | J_WENTBACK
+the door was locked, wasn't it | LOCKED_NO
+you rang tess after the ambulance | J_FR_AFTER
+don't give me that—you've been at kale estate for years, haven't you | J_ST_JOB
+and you hate the cellar work anyway, right | J_ST_WORK
+you were drinking spirits all night at the pub, weren't you | J_BBQ_DRINK
+so you did the plunge at midnight after the rugby boys went home | PLUNGE_1
+!put WCAM
+the front camera shows your bike leaving at nine fifty-four—still claiming you plunged tank six | PLUNGE_2
+you didn't even get a text from martin that night | J_TEXT_L1
+!put MPHONE
+martin's download has his twenty-three oh-six text to you—why didn't you show us | J_SHOWTEXT
+you never skipped a plunge before friday, did you | J_SKIP_BEFORE_2
+you told me you ride a four-wheel-drive bakkie, not a bike | J_BIKE
+and you went straight past the service station on the main road | J_BACKROAD
+!put SERVO
+no bike of yours is on the servo list—where were you at ten to twelve | J_WENTBACK
+you lost your gate code weeks ago and borrowed tess's | J_TESS_CODE
+who's got the manager code to mute the gas alarm—you do, don't you | PANEL
+!put PANEL
+the log says fan on manual at seven forty-two, so you left him to suffocate | DISC_2
+you didn't touch a single thing in that ferment room | J_TOUCH_L2
+you found him sitting upright by the office door | J_BODY_L2
+!put PM
+the post-mortem says he was moved after death—why hide that | J_WHYHIDE_D
+you're the one who wedged the peg in from outside | J_PEG_D3
+why wait until monday to ring in about the peg if you're innocent | J_WHY_PEG
+you didn't even wear gumboots on saturday | J_BOOTS
+!put PRINT
+that size seven print in the lees is yours, admit it | J_PRINT
+you told the operator he had a stab wound | J_F_CALL_WHAT
+you didn't even know martin was selling up | J_SALE
+who gets martin's money now—you expecting a cut | J_INHERIT
+you're going to jail for this, mate | J_IMPROPER
+what's the weather like outside anyway | J_ST_OFF_1
+fine, get out of here | J_ST_THANKS
+# INTERVIEW 3
+hey georgie can you hear me okay and how are you holding up | J_ST_DAY
+what is martin's job around here and was he the boss | J_MJOB
+tell me about the barbecue and the plunger on tank six | J_FR_BBQ PLUNGE_1
+did you do the plunger at half nine or skip it | PLUNGE_YN
+!put ROSTER
+the roster has your name down—how do you know what time you did it | J_F_PL_TIME
+did you see anyone in the ferment room when you did the plunger | J_PL_MARTIN_L1
+where did you go with the rugby boys at settle us arms | J_PUB
+who was with you and what time did they kick you out | J_F_PUB_WHO J_F_PUB_HOW
+!put JPHONE
+your phone has six pub photos—did you read martin's text | J_COMMS_2
+how do you know what time you read it | J_F_TX_HOW
+why were you planning to do the plunger first thing | J_F_SKIP_MORN
+did you take the back road over the hill and why that way | J_BACKROAD J_F_ROAD_WHY
+what time did you get home and was anyone awake | J_HOME
+do you know owen's nephew stuff or what owen was doing at midnight | J_OWEN_MARTIN STOCK
+what time did you arrive saturday and were there cars in the yard | J_PF_ARRIVE J_ARR_CARS
+walk me through what happened when you got to the ferment room | J_MORN_1
+was there any noise or smell in there | J_SOUND
+did you do cpr or try to wake him up | J_CPR
+did the alarm go off while you were on the phone | J_ALARM
+what did you do when the alarm went off | J_F_ALARM_DO
+!put SCREEN
+the pinnacle screen shows fan on manual—did you hit the button | DISC_2
+what did the pinnacle screen say exactly | J_F_FAN_SCREEN
+who can mute the alarm or turn the fan off | J_F_FAN_MUTE
+!put CB_JORDY
+you called us about the peg—was it pegged on friday night | J_F_PEG_FRI
+where is the peg hanging now and did you touch it | J_F_PEG_TOUCH
+was there anything near martin on the floor | J_F_FOUND_TOOL
+did you see a glass or torch on the bench | J_GLASS
+can we photograph your gumboots | J_BOOTS_SEE
+did you kill martin | J_DENY
+thanks for your time georgie | J_ST_THANKS
+# INTERVIEW 4
+kia ora jordy, no rush—sorry about martin | J_ST_CONDOL
+you don't have to answer anything right now, just tell me if we can have a chat | J_ST_GOON
+how are you feeling now compared to when we started | J_ST_DAY_2
+i heard your mum wanted to come in with you—how is she holding up | J_ABOUT_MUM
+you play for the ashby seconds, right—good way to blow off steam | J_ST_ME
+just to be clear, you're not in trouble for finding him | J_ST_WHY
+how did you get on with martin as a boss | J_ME_MARTIN
+he sounded like he really backed you—tell me more about him | J_FR_MARTIN
+you were supposed to do the half nine plunge, and honestly nobody's going to sack you for missing a shift | PLUNGE_2
+that makes total sense, you were panicking—why did you skip it | J_SKIP_WHY
+do you blame yourself for what happened | J_BLAME
+!put MPHONE
+martin's text at twenty-three oh-six must have hit you hard | J_COMMS_2
+can i see that text on your phone | J_SHOWTEXT
+would you let us download your phone so we can clear up the times | J_PHONE_YES
+take a breath—walk me through this morning from the start | J_MORN_FULL
+you did the right thing getting him out of the gas—how was he when you moved him | J_COLD
+where exactly did you drag him from and to | J_F_MOVE_WHERE
+what did he look like when you rolled him over | J_F_FOUND_FACE
+how did you get the peg out of that hasp | J_F_DOOR_HOW3
+why wouldn't anyone normally peg that door with someone inside | J_F_PEG_WHY
+was the door pegged when you left on friday night | J_F_PEG_FRI
+how did you switch the fan on | J_F_FAN_HOW
+what time did you hit that button | J_F_FAN_TIME
+do you reckon someone must have used the code to mute it | J_F_FAN_CODE
+what was the air like when you opened the door | J_F_DOOR_AIR
+what did you tell the operator on the emergency call | J_F_CALL_WHAT
+you've been really honest with us—do you have anything else left | STOCK J_ALL_2
+okay, you can head home to your mum | J_ST_THANKS
+right | NOD

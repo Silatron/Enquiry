@@ -280,10 +280,10 @@ jordy: [
     { id: "jf_shift", t: "Vintage shifts and the night roster", from: ["J_SHIFT", "J_PL_DEF", "PLUNGE_1", "J_FRI", "J_SKIP_BEFORE_1"], q: [
       ["J_F_SH_ROSTER", "plain", "who writes the roster or where it is", "Nadia does it. It's on the wall by the ferment room door, with a pen on a string."],
       ["J_F_SH_LATE", "nervous", "what happens if a night plunge gets missed", "(looks down) Someone does it first thing. Martin gets grumpy, but the wine's usually fine."] ] },
-    { id: "jf_mjob", t: "Martin checked every tank and logged it", from: ["J_MJOB"], q: [
+    { id: "jf_mjob", t: "Martin checked every tank and logged it", from: ["J_MJOB", "J_MALONE", "J_SHIFT", "J_FR_MARTIN", "J_ME_MARTIN"], q: [
       ["J_F_MJ_TAB", "plain", "what gets written on the tablet", "Temp, sugar, who did the plunge and when. Everyone's meant to put their bit in."],
       ["J_F_MJ_LATE", "plain", "how late Martin usually worked", "Ten, eleven at night sometimes. His house is just up the hill."] ] },
-    { id: "jf_malone", t: "Martin did the tank rounds alone at night", from: ["J_MALONE"], q: [
+    { id: "jf_malone", t: "Martin did the tank rounds alone at night", from: ["J_MALONE", "J_CO2", "J_MJOB", "J_F_MJ_LATE"], q: [
       ["J_F_MA_GAS", "plain", "whether people are careful about gas when alone in the ferment room", "Fan on, check the panel. Martin drilled that into me on day one."],
       ["J_F_MA_WHEN", "plain", "when Martin usually did his rounds", "After dinner, I think. I'm not there that late usually."] ] },
     { id: "jf_issues", t: "Nadia and Owen", from: ["J_ISSUES", "J_FR_BBQ", "J_ROW"], q: [
@@ -298,7 +298,7 @@ jordy: [
     { id: "jf_skip", t: "He skipped the plunge to go to the pub", from: ["PLUNGE_2", "J_SKIP_WHY", "J_FR_FRIDAY_L2"], q: [
       ["J_F_SKIP_MORN", "upset", "when he was going to do the plunge instead", "First thing Saturday. That's why I went straight to the ferment room.", { plunge: [2, 2]}],
       ["J_F_SKIP_TELL", "upset", "whether he told anyone he skipped it", "No one. I was hoping no one would notice.", { plunge: [2, 2]}] ] },
-    { id: "jf_road", t: "He takes the back road over the hill", from: ["J_BACKROAD"], q: [
+    { id: "jf_road", t: "He takes the back road over the hill", from: ["J_BACKROAD", "J_SERVO"], q: [
       ["J_F_ROAD_WHY", "plain", "why he goes that way", "Quicker on the bike. It's a bit twisty for cars."] ] },
     { id: "jf_plunge", t: "He did the half nine plunge", from: ["J_FRI", "PLUNGE_1", "ROSTER", "PLUNGE_YN"], q: [
       ["J_F_PL_HOW", "nervous", "how a plunge is done or to walk through it", "You go up on the platform with the tool and push the cap down. Ten minutes, tops.", { plunge: [1, 1] }],
@@ -313,15 +313,15 @@ jordy: [
       ["J_F_PUB_DRINK", "nervous", "how much he drank", "A couple. I was riding, so not heaps."] ] }
   ] },
   { id: "morning", n: "Saturday morning", pts: [
-    { id: "jf_after", t: "He sat outside and rang Nadia", from: ["J_FR_AFTER", "J_ALARM"], q: [
+    { id: "jf_after", t: "He sat outside and rang Nadia", from: ["J_FR_AFTER", "J_ALARM", "J_F_CALL_WHAT", "J_F_CALL_WHEN", "DISC_2"], q: [
       ["J_F_AFTER_WHO", "plain", "who else he rang", "Nadia. Then my mum."],
       ["J_F_ALARM_DO", "scared", "what he did when the alarm went off", "Got right back from the door. The lady on the phone said stay out."] ] },
-    { id: "jf_arrive", t: "He got in about half seven", from: ["J_MORN_1", "J_MORN_FULL"], q: [
+    { id: "jf_arrive", t: "He got in about half seven", from: ["J_MORN_1", "J_MORN_FULL", "J_PF_ARRIVE", "J_ARR_CARS", "DISC_1"], q: [
       ["J_F_ARR_HOW", "plain", "how he knows it was half seven", "I start at half seven. And my phone said 7:29 when I pulled up, cause I thought, sweet, not late."],
       ["J_F_ARR_GATE", "plain", "how he got in through the gate", "My own code. Same as always."],
       ["J_F_ARR_ANYONE", "plain", "whether anyone else was around", "No one. It was dead quiet."],
       ["J_F_ARR_WHY", "plain", "why he went to the ferment room first", "Pump-overs and plunges first thing. Tank 6 needed doing."] ] },
-    { id: "jf_door", t: "The ferment room door", from: ["J_MORN_1", "DISC_1", "DISC_3", "J_MORN_FULL", "PEG_LOW", "J_CBJORDY", "J_PEG_D3"], q: [
+    { id: "jf_door", t: "The ferment room door", from: ["J_MORN_1", "DISC_1", "DISC_3", "J_MORN_FULL", "PEG_LOW", "J_CBJORDY", "J_PEG_D3", "DISC_2", "J_BODY_L1"], q: [
       ["J_F_DOOR_HOW", "nervous", "how he opened the door", "Just pulled it open. It's heavy.", { disc: [1, 2] }],
       ["J_F_DOOR_HOW3", "quiet", "how he opened the door, once he has told you about the peg", "Flicked the peg out and pulled it.", { disc: [3, 3] }],
       ["J_F_DOOR_AIR", "scared", "what it was like inside", "Heavy. Like the air was thick. My chest went tight."],
@@ -331,7 +331,7 @@ jordy: [
       ["J_F_PEG_TOUCH", "nervous", "whether he touched the peg, or where it is now", "Yeah, I pulled it out with my hand. It's just hanging on its chain.", { disc: [3, 3] }],
       ["J_F_PEG_FRI", "upset", "whether the door was pegged on Friday night, once he has admitted skipping the plunge", "I don't know. I never went down there Friday night. That's the whole thing.", { disc: [3, 3], plunge: [2, 2] }],
       ["J_F_PEG_FRI1", "nervous", "whether the door was pegged on Friday night, while he still says he did the plunge", "(hesitates) It was open. When I... yeah, it was open.", { disc: [3, 3], plunge: [1, 1] }] ] },
-    { id: "jf_found", t: "He found Martin", from: ["J_MORN_1", "DISC_1", "DISC_2", "J_MORN_FULL"], q: [
+    { id: "jf_found", t: "He found Martin", from: ["J_MORN_1", "DISC_1", "DISC_2", "J_MORN_FULL", "DISC_3", "J_BODY_L1", "J_BODY_L2"], q: [
       ["J_F_FOUND_WHERE", "nervous", "where exactly Martin was", "By the door.", { disc: [1, 1] }],
       ["J_F_FOUND_WHERE2", "quiet", "where exactly Martin was, once he has told you he moved him", "Face down by tank 6, near the platform.", { disc: [2, 3] }],
       ["J_F_FOUND_TOOL", "quiet", "whether anything was near Martin", "The plunging tool was on the floor. Like he'd dropped it.", { disc: [2, 3] }],
@@ -340,14 +340,14 @@ jordy: [
       ["J_F_MOVE_WHY", "upset", "why he moved Martin", "(voice wobbles) I thought if I got him out of the gas he might be okay. I wasn't thinking about anything else.", { disc: [2, 3] }],
       ["J_F_MOVE_HIDE", "upset", "why he didn't say at first that he moved him", "(looks down) I thought I'd wrecked everything. That you'd think it was me.", { disc: [2, 3] }],
       ["J_F_FOUND_FACE", "quiet", "how Martin was lying or what he looked like", "Face down, arms sort of under him. When I rolled him over there was a red mark on his forehead.", { disc: [2, 3] }] ] },
-    { id: "jf_fan", t: "He switched the fan on", from: ["DISC_2", "J_MORN_FULL"], q: [
+    { id: "jf_fan", t: "He switched the fan on", from: ["DISC_2", "J_MORN_FULL", "J_FAN_L2", "J_PANEL_L2"], q: [
       ["J_F_FAN_WHY", "quiet", "why he switched the fan on", "The screen said the fan was off and the alarm was muted. You don't go in there without the fan.", { disc: [2, 3] }],
       ["J_F_FAN_HOW", "plain", "how the fan is switched on", "Big green button. Anyone can turn it on. Only the code turns it off.", { disc: [2, 3] }],
       ["J_F_FAN_SCREEN", "quiet", "what the panel screen said exactly", "Fan off. Alarm muted. I didn't read the rest.", { disc: [2, 3] }],
       ["J_F_FAN_MUTE", "plain", "how the alarm gets muted or the fan turned off, or who can do it", "You need the manager code for that. The bosses have it. Martin, Nadia, maybe Tess. Not me.", { disc: [2, 3] }],
       ["J_F_FAN_CODE", "quiet", "whether someone must have used the code, or who would turn the fan off", "(nods slowly) Yeah, someone must have. Martin was always on at us about the fan. He'd never turn it off and go in.", { disc: [2, 3] }],
       ["J_F_FAN_TIME", "plain", "what time he switched the fan on", "Just before quarter to eight. Right before I rang.", { disc: [2, 3] }] ] },
-    { id: "jf_call", t: "He rang the ambulance", from: ["J_MORN_1", "DISC_1", "J_MORN_FULL"], q: [
+    { id: "jf_call", t: "He rang the ambulance", from: ["J_MORN_1", "DISC_1", "J_MORN_FULL", "DISC_2", "DISC_3", "J_FR_AFTER", "J_ALARM", "J_BODY_L1", "J_BODY_L2", "J_F_FOUND_WHERE", "J_PF_ARRIVE"], q: [
       ["J_F_CALL_WHEN", "plain", "what time he rang", "Straight after. Quarter to eight, ish. It'll be on my phone."],
       ["J_F_CALL_WHAT", "scared", "what he said on the call", "That my boss wasn't breathing and I thought it was the gas. They told me to stay out of the room."] ] }
   ] },

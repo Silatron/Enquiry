@@ -624,7 +624,7 @@ window.CASE_DATA={"clips":{"tess":[
 {"id": "J_GATE", "mood": "plain", "line": "That's my code, eleven, every morning. And Saturday at half seven, that's me coming in.", "when": "GATE put: the gate keypad log", "added": 1},
 {"id": "J_WCAM", "mood": "plain", "line": "That's my bike. Leaving Friday night, and pulling in Saturday morning.", "when": "WCAM put: the winery's front yard camera", "added": 1},
 {"id": "J_BARS", "mood": "plain", "line": "Yeah, that's me at the Settler's with the boys.", "when": "BARS put: the town bar cameras", "added": 1},
-{"id": "J_SERVO", "mood": "plain", "line": "(shrugs) I don't know those cars. I wasn't looking.", "when": "SERVO put: the service station camera", "added": 1},
+{"id": "J_SERVO", "mood": "plain", "line": "(shrugs) You won't see me on that. I didn't go past the servo, I went the back road over the hill.", "when": "SERVO put: the service station camera", "added": 1},
 {"id": "J_PRINT", "mood": "plain", "line": "That's not mine. I'm an eleven.", "when": "PRINT put: the size 7 women's gumboot print", "added": 1},
 {"id": "J_DOOR_PHOTO", "mood": "nervous", "line": "(glances at it, then away) That's the ferment room door.", "when": "DOOR put: the photo of the ferment room door, discovery layers 1 to 2", "added": 1},
 {"id": "J_DOOR_PHOTO3", "mood": "quiet", "line": "That's the peg I pulled out. It was right through the hasp.", "when": "DOOR put: the photo of the ferment room door, discovery layer 3", "added": 1},
