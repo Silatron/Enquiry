@@ -1,0 +1,26 @@
+// The media release: the player's own words decide what gets out, and what the killer can act on.
+const {JSDOM}=require("jsdom");const fs=require("fs");const path=(require("path").join(__dirname,"..","public")+"/");
+const html=fs.readFileSync(path+"index.html","utf8").replace(/<script src="(\w+\.js)"><\/script>/g,(m,f)=>"<script>"+fs.readFileSync(path+f,"utf8")+"</script>").replace(/<link[^>]+>/g,"");
+const errs=[];
+const dom=new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://example.test/",beforeParse(w){w.onerror=(m)=>errs.push(String(m));}});
+const w=dom.window,doc=w.document;const E=w.__enquiry;
+let ok=0,bad=0;const check=(n,c)=>{if(c){ok++;console.log(" ok  ",n)}else{bad++;console.log(" FAIL",n)}};
+const render=f=>{const v=doc.createElement("div");f(v);return v};
+const at=(min)=>{E.S.skip+=min-E.now();E.tick(true);};
+const click=t=>{const b=[...doc.getElementById("sheetHost").querySelectorAll("button")].find(b=>b.textContent===t);if(!b)throw new Error("no button "+t);b.click();};
+E.openEnquiry();const S=E.S;
+check("board offers a media release",/Write a media release/.test(render(E.viewBoard).textContent));
+E.releaseMedia("Police are investigating the death of Martin Kale. A small car with only one headlight was seen near the estate gate late on Friday night. Anyone who saw it is asked to contact police. The fan in the room had been switched off.");
+check("light, fan and plea read from the player's words",S.media.light&&S.media.fan&&S.media.plea&&!S.media.print);
+check("the Crime Stoppers tip comes sooner",S.media.intelAt.CS_4<w.CASE.INTEL.find(i=>i.id==="CS_4").at);
+check("Tess fixes her headlight because her car wasn't searched yet",S.media.fixed===1);
+S.orders.push({id:"TCAR",n:"Vehicle exam",h:2,status:"running",due:E.now()+60,who:"tess"});at(E.now()+61);
+E.openCarSearch("TCAR");click("Walk round the outside");click("Switch the headlights on");
+check("both headlights now work",/Both headlights come on/.test(doc.getElementById("sheetHost").textContent));
+click("Back to outside");click("Back to the car");click("Glove box");check("the parts receipt is in the glove box",/Parts receipt/.test(doc.getElementById("sheetHost").textContent));
+const v=render(E.viewBoard);check("release shown on the board",/Your media release/.test(v.textContent));
+S.outcome={kind:"thin",at:E.now()};const d=render(E.viewDebrief);
+check("debrief explains the headlight",/fitted a new bulb the next morning/.test(d.textContent));
+check("debrief explains held-back detail",/usually held back/.test(d.textContent));
+check("no page errors",!errs.length);
+console.log("ok",ok,"bad",bad,"errors",errs);process.exit(0);

@@ -156,7 +156,7 @@ function tick(silent) {
   S.intel = S.intel || []; S.intelDone = S.intelDone || [];
   S.briefDone = S.briefDone || []; S.jobs = S.jobs || {}; S.poiMarks = S.poiMarks || [];
   if (S.phase === "open") for (const b of C.BRIEFINGS) if (!S.briefDone.includes(b.id) && b.at <= t) ev.push([b.at, () => briefing(b)]);
-  if (S.phase === "open") for (const it of C.INTEL) if (!S.intelDone.includes(it.id) && it.at <= t) ev.push([it.at, () => intel(it)]);
+  if (S.phase === "open") for (const it0 of C.INTEL) { const at = ((S.media || {}).intelAt || {})[it0.id] ?? it0.at, it = { ...it0, at }; if (!S.intelDone.includes(it.id) && it.at <= t) ev.push([it.at, () => intel(it)]); }
   if (S.phase === "open" && !S.lowHrs && !S.outcome && left() < 2 && !S.reviews.some(r => r.kind === "file")) { S.lowHrs = 1; ev.push([t, () => alert_("Duty boss: the team is almost out of hours. Put your file to the reviewer with what you've got. If it comes back, you'll get more time to close the gaps.", { at: t })]); }
   if (S.bonusDays > 0 && S.bonusAt && S.bonusAt <= t) ev.push([S.bonusAt, () => { S.extra += 8; S.bonusDays--; S.bonusAt = S.bonusDays > 0 ? S.bonusAt + 1440 : 0; alert_("Duty boss: you have 8 more team hours today to work through the reviewer's list.", { at: S.bonusAt || t }); }]);
   ev.sort((a, b) => a[0] - b[0]);
@@ -332,8 +332,8 @@ function openCarSearch(id) {
       const r = el("div", "row"); const fin = el("button", "btn", st.done ? "Done" : "Finish the search"); fin.onclick = () => finishCarSearch(id);
       const lat = el("button", "btn2", "Leave it for now"); lat.onclick = () => { save(); closeSheet(); renderAll(); }; r.append(fin, lat); box.append(r);
     };
-    const place = pl => {
-      mark(pl); box.replaceChildren();
+    const place = pl0 => {
+      const pl = mediaView(id, pl0); mark(pl); box.replaceChildren();
       const fr = el("div", "svclose"); const pic = carPic(id, pl);
       if (pic) { fr.style.backgroundImage = "url(" + pic + ")"; fr.style.backgroundSize = "cover"; fr.style.backgroundPosition = "50% 50%"; } else fr.innerHTML = carArt(car, pl);
       box.append(fr, el("h2", null, pl.n), el("div", "doc", pl.x));
@@ -1107,6 +1107,64 @@ function teamOf(o) {
   const tm = rt && C.TEAMS.find(t => t.types.includes(rt.id));
   return tm ? tm.id : "intel";
 }
+/* ---------- the press: a media release in your own words. What you put out can bring people forward, and can warn the person you're after. ---------- */
+const MEDIA_KEYS = { light: /head ?light|one (front )?light|one-eyed|single light|light (was |is )?out/i, fan: /\bfan\b|alarm|gas panel|extract|ventilat|co2|carbon dioxide|muted/i, print: /boot|foot ?print|footwear|gumboot|tread/i, money: /deposit|money|accounts?|fraud|bank|ashby events/i, time: /\b(1[01]|2[23])[:.]?\d{2}\b|11 ?pm|midnight|friday night|late (on )?friday/i, plea: /anyone|contact|call|ring|information|come forward|seen|saw|appeal/i };
+function mediaCard(v) {
+  if (S.closedAcc || S.outcome) return;
+  const c = el("div", "card"); c.append(el("h3", null, "The press"));
+  const m = S.media;
+  if (!m) { c.append(el("p", "muted", "The Ashby Times and the local radio want something for the news. You can put out a media release in your own words, or say nothing for now.")); const b = el("button", "btn2", "Write a media release"); b.onclick = mediaSheet; const r = el("div", "row"); r.append(b); c.append(r); }
+  else { c.append(el("div", "meta", "Your media release, " + fmt(m.at))); c.append(el("p", "doc", "\u201c" + m.text + "\u201d")); }
+  v.append(c);
+}
+function mediaSheet() {
+  sheet(box => {
+    box.append(el("h2", null, "Media release"), el("p", "muted", "Write what you want the public to know, and what you want from them. Once it's out, everyone reads it, including whoever did this. You get one."));
+    const ta = el("textarea"); ta.rows = 6; ta.style.width = "100%"; ta.placeholder = "Police are investigating the death of..."; ta.setAttribute("aria-label", "Your media release"); box.append(ta);
+    const note = el("p", "sysline"); note.hidden = true; box.append(note);
+    const r = el("div", "row"); const go = el("button", "btn", "Send it to the press"); const no = el("button", "btn2", "Not now"); no.onclick = closeSheet;
+    go.onclick = () => { const t = ta.value.trim(); if (t.length < 20) { note.hidden = false; note.textContent = "Write a little more than that."; return; } releaseMedia(t); closeSheet(); renderAll(); };
+    r.append(go, no); box.append(r);
+  });
+}
+function releaseMedia(text) {
+  const t = now(), k = {}; for (const [key, re] of Object.entries(MEDIA_KEYS)) k[key] = re.test(text);
+  const m = S.media = { at: t, text: text.slice(0, 1200), ...k, intelAt: {} };
+  const soon = x => Math.max(t + x, 8 * 60);
+  // an appeal that asks for help brings people forward sooner
+  if (k.plea && (k.light || k.time)) { m.intelAt.CS_4 = Math.min(C.INTEL.find(i => i.id === "CS_4").at, soon(5 * 60)); m.intelAt.CB_HINE = Math.min(C.INTEL.find(i => i.id === "CB_HINE").at, soon(3 * 60)); }
+  if (k.money) m.intelAt.CB_PRIYA = Math.min(C.INTEL.find(i => i.id === "CB_PRIYA").at, soon(4 * 60));
+  // whoever did it reads the paper too: what's still out there gets dealt with
+  const searched = id => !!((S.search || {})[id] || {}).opened && ((S.search || {})[id] || {}).opened.length;
+  if (k.light && !searched("TCAR")) m.fixed = 1;
+  if (k.print && !searched("THOME")) m.binned = 1;
+  save();
+  alert_("Your media release is out. It runs on the radio this evening and in tomorrow's Ashby Times.");
+}
+function mediaView(id, pl) {
+  const m = S.media || {};
+  if (id === "TCAR" && m.fixed) {
+    if (pl.id === "lights") return { ...pl, x: "The scene examiner switches the lights on. Both headlights come on. The left bulb looks brand new, cleaner than the right one.", items: [{ id: "bulb", n: "Left headlight", x: "A brand new bulb in the left headlight. The old one is gone.", noise: true }] };
+    if (pl.id === "glove") { const dn = ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"][(Math.floor(m.at / 1440) + 1) % 7]; return { ...pl, items: pl.items.concat([{ id: "bulbrcpt", n: "Parts receipt", x: "Ashby Auto Parts, " + dn + " 10:14. One headlight bulb, paid in cash.", code: "TBULBR" }]) }; }
+  }
+  return pl;
+}
+function mediaItem(id, it) {
+  const m = S.media || {};
+  if (id === "THOME" && m.binned && it.id === "gumboots") return { ...it, n: "Wheelie bin by the back door", x: "No gumboots on the rack by the back door. In the wheelie bin outside, under a bag of kitchen rubbish: a pair of women's green gumboots, freshly washed. Size 7, Fieldmaster. Ribbed tread; the left heel is worn down on the outside edge." };
+  return it;
+}
+function mediaDebrief() {
+  const m = S.media; if (!m) return ["You never put out a media release. That kept every detail back, but nobody came forward because of an appeal."];
+  const out = [];
+  if (m.plea) out.push("Your media release asked the public for help" + (m.intelAt && (m.intelAt.CS_4 || m.intelAt.CB_HINE) ? ", and people who'd seen things on the valley road came forward sooner." : "."));
+  if (m.light) out.push(m.fixed ? "You told the press about a car with one headlight before you'd examined Tess's car. She read it and fitted a new bulb the next morning. The parts receipt in her glove box was all that was left of it." : "You mentioned the one-headlight car, but by then you'd already examined Tess's car.");
+  if (m.print) out.push(m.binned ? "You told the press about the boot print before you searched Tess's home. Her gumboots went from the back door rack to the wheelie bin." : "You mentioned the boot print after you'd already searched Tess's home.");
+  if (m.fan) out.push("Your release gave away how he died: the fan and the alarm. Details like that are usually held back, so that only the person who did it knows them.");
+  if (m.money) out.push("Your release mentioned the money. It brought the accountant forward sooner, and it also warned whoever had been taking it.");
+  if (!out.length) out.push("Your media release gave nothing away that the person you were after could use.");
+  return out;
+}
 /* ---------- map of the valley: places, roads, drive times and phone masts. Pins are the player's own. ---------- */
 const VALLEY_MAP = `<svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" class="vmap-svg">
 <rect width="800" height="520" fill="#e9eedf"/>
@@ -1168,6 +1226,7 @@ function viewBoard(v) {
   const hd = el("div", "card wb-head"); hd.append(el("h2", null, OPNAME));
   hd.append(el("div", "meta", "Death of Martin Kale, Kale Estate, Ashby Valley. Case officer: " + (S.me ? meName() : "you") + ". " + left() + " of " + total() + " team hours left."));
   { const mb = el("button", "btn2", "Map of the valley"); mb.onclick = openMap; const mr = el("div", "row"); mr.append(mb); hd.append(mr); }
+  if (S.phase === "open") mediaCard(v);
   v.append(hd);
   if (S.job && !jobDone(S.job.id)) {
     const jc = el("div", "card wb-job"); jc.append(el("h3", null, "Your job: " + jobName(S.job)));
@@ -1426,7 +1485,7 @@ function svUp(e) {
 function svTap(i, btn) {
   const p = SV.place, s = p.spots[i]; if (!s) return;
   if (s.go) return goPlace(s.go);
-  if (SV.set && SV.set.home) { SV.looked.add(p.id + ":" + i); for (const b of SV.els.track.querySelectorAll('.svspot[data-spot="' + i + '"]')) b.classList.add("looked"); if (s.dud) return toast(s.dud); if (s.item) return searchItemSheet(SV.set.home, s.item, p); return; }
+  if (SV.set && SV.set.home) { SV.looked.add(p.id + ":" + i); for (const b of SV.els.track.querySelectorAll('.svspot[data-spot="' + i + '"]')) b.classList.add("looked"); if (s.dud) return toast(s.dud); if (s.item) return searchItemSheet(SV.set.home, mediaItem(SV.set.home, s.item), p); return; }
   SV.looked.add(p.id + ":" + i); S.scene.looks = (S.scene.looks || 0) + 1;
   for (const b of SV.els.track.querySelectorAll('.svspot[data-spot="' + i + '"]')) b.classList.add("looked");
   if (SV.cam) return takePhoto(p, s, i);
@@ -1832,6 +1891,7 @@ function defenceNotes() {
   if (contam()) out.push("The scene wasn't shut down straight away. Expect questions about who walked through it.");
   { const st = {}, att = S.file.att || {}, clean = cleanCodes(); for (const p of C.PARTS) st[p.id] = partStatus(p, new Set((att[p.id] || []).filter(c => clean.has(c))));
     for (const id of openHerrings(st)) { const p = C.PARTS.find(x => x.id === id); out.push("They'll point at " + (p.rn ? p.rn.replace(/^The /, "the ") : C.PEOPLE[id].short) + ": " + p.fail.replace(/ (Where was (she|he)|Who, and could they have got in)\?$/, "") + " Nothing in your file rules that out."); } }
+  if (S.media && S.media.fan) out.push("The way he died (the fan and the alarm) was in your media release, so knowing it proves nothing about who did it.");
   out.push("Everything you gathered goes to the defence, including the Crime Stoppers tips, the call-backs and anything that pointed at someone else.");
   return out;
 }
@@ -2041,7 +2101,8 @@ function viewDebrief(v) {
     if (bs && bs.done) f.append(el("li", null, bs.got ? "Your bar footage review put Jordy and Nadia in town." : "Your bar footage review didn't pin down when Jordy and Nadia got to the bars."));
     if (bs && bs.done) f.append(el("li", null, (bs.flaggedAt || bs.flagged).some(x => /^Fri 23:20/.test(x)) ? "You also caught Nadia going out of camera view from 23:20 to 00:12, so the bar footage alone couldn't clear her." : "Nadia was out of camera view in the courtyard from 23:20 to 00:12, which your review didn't log."));
     if (vm && vm.done) f.append(el("li", null, vm.seized.includes("MCAR") ? "In Martin's ute you found his printout of the 14 deposits to Ashby Events Ltd." : vm.checked.includes("glovebox") ? "You looked in the glovebox of Martin's ute but didn't seize the bank printout of the 14 deposits." : "You examined Martin's ute but didn't open the glovebox, where his printout of the missing deposits was."));
-    for (const l of searchDebrief()) f.append(el("li", null, l)); }
+    for (const l of searchDebrief()) f.append(el("li", null, l));
+    for (const l of mediaDebrief()) f.append(el("li", null, l)); }
   if (S.orders.some(o => o.id === "JPHONE" && o.status !== "refused")) f.append(el("li", null, "You built enough rapport for Jordy to consent to a download of his phone while he was still a witness. It backed up his pub alibi and showed Martin's last text to him."));
   else if (S.P.jordy.hist.some(h => h.t === "a" && h.k === "J_PHONE_NO")) f.append(el("li", null, "Jordy declined when you asked for his phone. Witnesses tend to agree once you've built some rapport first."));
   c.append(f); v.append(c);
@@ -3350,7 +3411,7 @@ function start(data) {
   connectClaude();
   if (tryK) { startIV(tryK, "", { wait: true }); toast("Test link: a fresh practice game, straight into this interview. Your real game is kept separately."); }
 }
-window.__enquiry = { addToTimeline, openMap, openHomeSearch, searchItemSheet, openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
+window.__enquiry = { releaseMedia, mediaSheet, addToTimeline, openMap, openHomeSearch, searchItemSheet, openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) try { hot.snapshot(() => S); } catch (e) {}
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
