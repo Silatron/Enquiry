@@ -618,10 +618,10 @@ function setup() {
     box.replaceChildren(
       h("h2", null, "Set up the training phone"),
       h("p", { class: "muted" }, "Pick how the phone is found. Each mix gives different training, and the debrief scores what matters for that mix."),
-      pick("Phone as found", "found", [["locked", "Locked"], ["unlocked", "Unlocked"]]),
-      pick("Passcode", "pin", [["unknown", "Not known"], ["known", "Known"]]),
-      pick("eSIM", "esim", [["yes", "Has an eSIM"], ["no", "Physical SIM only"]], "With an eSIM: Spark physical SIM plus a 2degrees eSIM. Without: One NZ physical SIM."),
-      pick("Stolen Device Protection", "sdp", [["on", "On"], ["off", "Off"]]),
+      ...[].concat(pick("Phone as found", "found", [["locked", "Locked"], ["unlocked", "Unlocked"]])),
+      ...[].concat(pick("Passcode", "pin", [["unknown", "Not known"], ["known", "Known"]])),
+      ...[].concat(pick("eSIM", "esim", [["yes", "Has an eSIM"], ["no", "Physical SIM only"]], "With an eSIM: Spark physical SIM plus a 2degrees eSIM. Without: One NZ physical SIM.")),
+      ...[].concat(pick("Stolen Device Protection", "sdp", [["on", "On"], ["off", "Off"]])),
       adv,
       h("div", { class: "row" }, h("button", { class: "btn", onclick: brief }, "Next")));
   }
@@ -629,15 +629,15 @@ function setup() {
   sheet(box, { full: true, noClose: true });
 }
 function brief() {
-  const found = OPT.found === "locked" ? "It lights up with notifications as you reach it, then goes dark. It’s locked." : "He was using it when you reached him. It’s unlocked, open on his messages, and it will lock itself after a minute if nobody touches it.";
-  const pin = OPT.pin === "known" ? "He’s told you his passcode: " + PASS + ". He’ll also unlock it with his face if you ask." : "He says he’ll unlock it with his face if you ask, but he won’t tell you his passcode.";
+  const found = OPT.found === "locked" ? "It lights up with notifications as you reach it, then goes dark. It’s locked." : "She has unlocked it and handed it to you. It will lock itself after a minute if nobody touches it.";
+  const pin = OPT.pin === "known" ? "She has told you her passcode: " + PASS + ". She’ll also unlock it with her face if you ask." : "She says she’ll unlock it with her face if you ask, but she won’t tell you her passcode.";
   sheet(h("div",
-    h("h2", null, "Roadside arrest"),
+    h("h2", null, "Interview room"),
     h("p", null, "10:20, Sunday 13 December. You’re interviewing Tess Haddon, 36, about the death of Martin Kale. She has agreed to let you look through her iPhone. " + found),
-    h("p", null, "He’s beside you and calm. " + pin),
+    h("p", null, "She’s across the table from you. " + pin),
     h("p", null, "Your kit has gloves, a SIM pin, a power bank and cable, a Faraday bag and exhibit bags."),
     h("p", null, h("b", null, "Your job: "), "get the phone to the lab unlocked, isolated, charged and properly recorded. It works like a real iPhone. Swipe down from the top right for Control Centre, from the top left for notifications, and up from the bottom to go home. Use the Camera button to photograph what you need to record."),
-    h("p", { class: "muted" }, "Everything about the owner is made up: his accounts, numbers, posts, wallet and seed phrase."),
+    h("p", { class: "muted" }, "Everything about the owner is made up."),
     h("div", { class: "row" }, h("button", { class: "btn2", onclick: setup }, "Back"), h("button", { class: "btn", onclick: start }, "Start"))), { full: true, noClose: true });
 }
 function start() {
