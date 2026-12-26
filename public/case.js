@@ -146,23 +146,23 @@ MARTIN KALE - PERSONAL ACCOUNTS: nothing unusual. 3 Oct: his NZ$450,000 life pol
 Subscriber: Tess Haddon   Number: 021 448 2190
 Handset IMEI 35 209611 482713 4 (every record below)
 
-Day  Time   Type   Dir  Other party         Duration  Cell
-Thu  17:40  DATA                            14 min    VLY-03
-Thu  20:05  VOICE  out  027 309 1146        22 min    ASH-02
-Fri  17:40  VOICE  in   021 663 0571        1 min     VLY-03
-Fri  20:34  DATA                            3 min     VLY-03
-Fri  22:03  SMS    out  021 552 8034                  VLY-03
-Fri  22:05  SMS    in   021 552 8034                  VLY-01
-Fri  22:44  DATA                            25 min    ASH-02
-Fri  23:35  DATA                            1 min     VLY-03
-Fri  23:38  VOICE  out  021 552 8034        0 (no answer) VLY-03
-Fri  23:52  DATA                            1 min     VLY-03
-Sat  00:12  DATA                            1 min     VLY-03
-Sat  00:41  DATA                            2 min     ASH-02
-Sat  02:00  DATA                            6 min     ASH-02
-Sat  06:52  DATA                            9 min     ASH-02
-Sat  07:05  DATA                            4 min     ASH-02
-Sat  08:31  VOICE  in   021 774 3920        3 min     ASH-02
+Day Time   Type   Dir  Other party         Duration  Cell
+Thu 17:40   DATA                            14 min    VLY-03
+Thu 20:05   VOICE  out  027 309 1146        22 min    ASH-02
+Fri 17:40   VOICE  in   021 663 0571        1 min     VLY-03
+Fri 20:34   DATA                            3 min     VLY-03
+Fri 22:03   SMS    out  021 552 8034                  VLY-03
+Fri 22:05   SMS    in   021 552 8034                  VLY-01
+Fri 22:44   DATA                            25 min    ASH-02
+Fri 23:35   DATA                            1 min     VLY-03
+Fri 23:38   VOICE  out  021 552 8034        0 (no answer) VLY-03
+Fri 23:52   DATA                            1 min     VLY-03
+Sat 00:12   DATA                            1 min     VLY-03
+Sat 00:41   DATA                            2 min     ASH-02
+Sat 02:00   DATA                            6 min     ASH-02
+Sat 06:52   DATA                            9 min     ASH-02
+Sat 07:05   DATA                            4 min     ASH-02
+Sat 08:31   VOICE  in   021 774 3920        3 min     ASH-02
 
 CELL SITE KEY
 ASH-02  Ashby, Kowhai St (east of town centre), sector 2
@@ -200,13 +200,13 @@ Sat 06:52            Last point from this phone. Location history turned off.`, 
 Subscriber: Owen Lisle   Number: 022 190 6648
 Handset IMEI 35 448120 905317 2 (every record below)
 
-Day  Time   Type   Dir  Other party         Duration  Cell
-Fri  19:12  DATA                            8 min     ASH-01
-Fri  22:12  DATA                            2 min     VLY-03
-Fri  22:40  SMS    in   021 552 8034                  VLY-01
-Fri  22:50  DATA                            1 h 40 min ASH-01
-Sat  00:31  DATA                            2 h 05 min ASH-01
-Sat  09:14  DATA                            12 min    ASH-01
+Day Time   Type   Dir  Other party         Duration  Cell
+Fri 19:12   DATA                            8 min     ASH-01
+Fri 22:12   DATA                            2 min     VLY-03
+Fri 22:40   SMS    in   021 552 8034                  VLY-01
+Fri 22:50   DATA                            1 h 40 min ASH-01
+Sat 00:31   DATA                            2 h 05 min ASH-01
+Sat 09:14   DATA                            12 min    ASH-01
 
 CELL SITE KEY
 ASH-01  Ashby, Main St water tower, all sectors
@@ -225,15 +225,15 @@ No texts or calls with Tess, Nadia or Owen on Friday or Saturday.`, brief: "Jord
 Subscriber: Nadia Kerr   Number: 021 774 3920
 Handset IMEI 35 356711 220845 9 (every record below)
 
-Day  Time   Type   Dir  Other party         Duration  Cell
-Fri  21:49  SMS    out  021 552 8034                  VLY-01
-Fri  21:52  SMS    in   021 552 8034                  ASH-01
-Fri  22:18  DATA                            4 min     ASH-01
-Fri  23:02  DATA                            2 min     ASH-01
-Sat  00:05  DATA                            3 min     ASH-01
-Sat  00:41  DATA                            1 min     ASH-01
-Sat  07:52  DATA                            5 min     ASH-01
-Sat  08:31  VOICE  out  021 448 2190        3 min     ASH-01
+Day Time   Type   Dir  Other party         Duration  Cell
+Fri 21:49   SMS    out  021 552 8034                  VLY-01
+Fri 21:52   SMS    in   021 552 8034                  ASH-01
+Fri 22:18   DATA                            4 min     ASH-01
+Fri 23:02   DATA                            2 min     ASH-01
+Sat 00:05   DATA                            3 min     ASH-01
+Sat 00:41   DATA                            1 min     ASH-01
+Sat 07:52   DATA                            5 min     ASH-01
+Sat 08:31   VOICE  out  021 448 2190        3 min     ASH-01
 
 CELL SITE KEY
 ASH-01  Ashby, Main St water tower, all sectors
@@ -304,13 +304,13 @@ Recorder notes field: "Rear cam out - TH to ring installer".`, brief: "Winery ca
 Subscriber: Leigh Morgan   Number: 021 908 4417
 Handset IMEI 35 351120 774609 1 (every record below)
 
-Day  Time   Type   Dir  Other party         Duration  Cell
-Fri  17:50  DATA                            6 min     CTY-04
-Fri  20:04  VOICE  in   021 552 8034        5 min     CTY-04
-Fri  21:30  SMS    out  027 448 1102                  CTY-04
-Fri  22:56  SMS    in   027 448 1102                  CTY-04
-Sat  07:10  DATA                            3 min     CTY-04
-Sat  08:45  DATA                            1 min     CTY-04
+Day Time   Type   Dir  Other party         Duration  Cell
+Fri 17:50   DATA                            6 min     CTY-04
+Fri 20:04   VOICE  in   021 552 8034        5 min     CTY-04
+Fri 21:30   SMS    out  027 448 1102                  CTY-04
+Fri 22:56   SMS    in   027 448 1102                  CTY-04
+Sat 07:10   DATA                            3 min     CTY-04
+Sat 08:45   DATA                            1 min     CTY-04
 
 CELL SITE KEY
 CTY-04  City centre, Harbour St rooftop, sector 4
@@ -321,12 +321,12 @@ Every record from 17:50 Friday to 08:45 Saturday is on the same city cell. 027 4
 Subscriber: Grant Whitfield   Number: 021 330 5582
 Handset IMEI 35 352001 116430 8 (every record below)
 
-Day  Time   Type   Dir  Other party         Duration  Cell
-Fri  17:30  DATA                            3 min     AKL-12
-Fri  21:37  SMS    out  021 552 8034                  AKL-15
-Fri  21:41  VOICE  out  09 377 2201         18 min    AKL-15
-Sat  07:15  DATA                            10 min    AKL-15
-Sat  09:45  DATA                            2 min     AKL-12
+Day Time   Type   Dir  Other party         Duration  Cell
+Fri 17:30   DATA                            3 min     AKL-12
+Fri 21:37   SMS    out  021 552 8034                  AKL-15
+Fri 21:41   VOICE  out  09 377 2201         18 min    AKL-15
+Sat 07:15   DATA                            10 min    AKL-15
+Sat 09:45   DATA                            2 min     AKL-12
 
 CELL SITE KEY
 AKL-12  Auckland CBD, Queen St rooftop, sector 2
