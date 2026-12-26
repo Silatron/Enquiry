@@ -138,12 +138,12 @@ const CARS = {
     intro: "Martin's white ute is parked up at the house. Do a vehicle exam: when it last moved, and anything inside that matters.",
     need: [],
     places: [
-      { id: "outside", n: "Outside", zone: "outside", x: "Parked nose-in by the house. Dew on the windscreen, undisturbed. Bonnet stone cold. \"Kale Estate\" signwriting on the doors.", items: [] },
+      { id: "outside", n: "Outside", zone: "outside", x: "Parked beside the house. Dew on the windscreen, undisturbed. Bonnet stone cold. \"Kale Estate\" signwriting on the doors.", items: [] },
       { id: "diary", n: "Logbook in the door pocket", zone: "front", x: "The estate's vehicle logbook. Last entry, in Martin's writing: \"Fri. Town, parts. 62 km.\" Odometer matches it.", items: [] },
       { id: "cab", n: "Cab", zone: "console", x: "Phone charger, sunglasses, a hi-vis vest. Tidy. Nothing out of place.", items: [] },
       { id: "glovebox", n: "Glovebox", zone: "glove", x: "Registration papers, a tyre gauge, and a folded bank printout with yellow highlighter on it.", items: [
         { id: "printout", n: "Folded bank printout", x: "The accountant's printout of the events bookings, printed Thursday, with yellow highlighter and handwriting on it.", code: "MCAR", read: "MCAR" }] },
-      { id: "tray", n: "Tray", zone: "back", x: "Irrigation fittings and a spade. Nothing from the winery.", items: [] }
+      { id: "tray", n: "Tray", zone: "back", x: "Irrigation fittings, a coil of black pipe and a spade. Nothing from the winery.", items: [] }
     ]
   })
 };

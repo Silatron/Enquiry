@@ -546,11 +546,11 @@ const JOBS = {
   VEH_MARTIN: { n: "Examine Martin's ute", kind: "vehicle", mins: 90,
     ask: "Martin's white ute is parked up at the house. Do a vehicle exam: when it last moved, and anything inside that matters.",
     spots: [
-      ["outside", "Outside", "Parked nose-in by the house. Dew on the windscreen, undisturbed. Bonnet stone cold."],
+      ["outside", "Outside", "Parked beside the house. Dew on the windscreen, undisturbed. Bonnet stone cold."],
       ["diary", "Logbook in the door pocket", "The estate's vehicle logbook. Last entry, in Martin's writing: \"Fri. Town, parts. 62 km.\" Odometer matches it."],
       ["cab", "Cab", "Phone charger, sunglasses, a hi-vis vest. Tidy. Nothing out of place."],
       ["glovebox", "Glovebox", "A folded bank printout with yellow highlighter on it.", "MCAR"],
-      ["tray", "Tray", "Irrigation fittings and a spade. Nothing from the winery."]
+      ["tray", "Tray", "Irrigation fittings, a coil of black pipe and a spade. Nothing from the winery."]
     ] },
   VEH_ATTEND: { n: "Attend a vehicle exam", kind: "attend", mins: 120 }
 };
