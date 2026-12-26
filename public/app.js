@@ -1178,7 +1178,7 @@ function chargeSheet() {
     box.append(el("p", "muted", "The custody suite at Ashby station. Tess Haddon is brought to the counter. Her lawyer stands beside her. You read the charge."));
     box.append(el("p", "doc", "\u201cTess Haddon, you are charged that on the night of Friday into Saturday, at Kale Estate, Ashby Valley, you " + (murder ? "murdered Martin Kale" : "killed Martin Kale, and so committed manslaughter") + ". You're not obliged to say anything, but anything you do say will be written down and may be given in evidence. Do you understand?\u201d"));
     const said = heardCode("tess", "TADMIT");
-    const tc = (((window.PHOTO_FILES || {}).clips || {}).tess || {})[said ? "T_CHARGE_ADMIT" : "T_CHARGE_NC"];
+    const tc = (((window.PHOTO_FILES || {}).clips || {}).ending || {})[said ? "T_CHARGE_ADMIT" : "T_CHARGE_NC"];
     if (tc && tc.a) { const l = el("button", "btn2", "Hear her answer"); l.onclick = () => playNarration(tc.a); box.append(l); }
     box.append(el("p", "doc", said ? "(She looks at the floor for a long time.) \u201cI only wanted him to listen. I didn't think he'd...\u201d Her lawyer puts a hand on her arm, and she stops." : "(She stares past you at the wall.) \u201cNo comment.\u201d Her lawyer asks for a copy of the charge sheet."));
     box.append(el("p", "muted", "She's held in custody to appear in the Ashby District Court in the morning."));
