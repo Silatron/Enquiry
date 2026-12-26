@@ -763,7 +763,7 @@ function docCard(code, opts = {}) {
 }
 const TRIAGE = [["follow", "Follow up"], ["check", "Needs checking"], ["noise", "Noise"]];
 /* ---------- a phone the player looks through themselves ---------- */
-const PHONE_OF = { TNOW: "tess_now", TDL: "tess_restored" };
+const PHONE_OF = { TNOW: "tess_now", TDL: "tess_restored", MPHONE: "martin" };
 function openPhone(id) {
   const ph0 = (window.PHONES || {})[id]; if (!ph0) return;
   if (id === "tess_now") { if ((S.tphone || {}).withdrawn) { toast("Tess took her phone back. You'd need her consent again, or a warrant."); return; } tessPhoneLooked(); }
@@ -943,7 +943,7 @@ function openPhone(id) {
     const thread = (th, a) => {
       seen("msg:" + th.with); scr.replaceChildren(); scr.append(top(th.with, () => openApp(a)));
       const l = el("div", "ph-thread");
-      for (const m of th.msgs) { const w = el("div", "ph-msg " + (m.from === "me" ? "ph-me" : "ph-them")); if (m.from !== "me" && m.from !== "them") w.append(el("span", "ph-from", m.from)); w.append(el("span", "ph-bubble", m.t), el("span", "ph-time", m.at)); l.append(w); }
+      for (const m of th.msgs) { const w = el("div", "ph-msg " + (m.from === "me" ? "ph-me" : "ph-them")); if (m.from !== "me" && m.from !== "them") w.append(el("span", "ph-from", m.from)); w.append(el("span", "ph-bubble", m.t), el("span", "ph-time", m.at + (m.read ? " · " + m.read : ""))); l.append(w); }
       scr.append(l);
     };
     if (id === "tess_restored" && !unlocked()) lockScreen(); else home();

@@ -113,6 +113,72 @@ window.PHONES = {
   },
 
   /* The digital forensics unit restores the phone from that 02:00 Saturday backup. */
+  /* Martin's own phone, downloaded by the phone and tech team. A snapshot of the phone as it was found:
+     nothing summarised, the player opens the apps and reads. Matches the MPHONE download word for word. */
+  martin: {
+    owner: "Martin Kale", label: "Martin Kale's phone, downloaded", time: "07:46", wallpaper: "#2f4a3a",
+    apps: [
+      { id: "messages", n: "Messages", icon: "💬", colour: "#2e9d5b", badge: "1" },
+      { id: "calls", n: "Phone", icon: "📞", colour: "#2e7d32", badge: "1" },
+      { id: "gate", n: "GateKeeper", icon: "🚧", colour: "#c77d14", badge: "1", tabs: ["Kale Estate gate"], empty: "No alerts", feed: [
+        { who: "Kale Estate gate", t: "Code 07 (T. Haddon) opened the gate · Unread", at: "Fri 23:41" },
+        { who: "Kale Estate gate", t: "Code 09 (O. Lisle) opened the gate · Read 22:36", at: "Fri 22:10" },
+        { who: "Kale Estate gate", t: "Event mode off. The gate is closed", at: "Fri 21:45" },
+        { who: "Kale Estate gate", t: "Event mode on. The gate is held open", at: "Fri 17:00" },
+        { who: "Kale Estate gate", t: "Code 04 (N. Kerr) opened the gate · Read 08:20", at: "Fri 08:12" },
+        { who: "Kale Estate gate", t: "Code 07 (T. Haddon) opened the gate · Read 08:20", at: "Fri 07:55" },
+        { who: "Kale Estate gate", t: "Code 11 (J. Mason) opened the gate · Read 08:20", at: "Fri 07:26" } ] },
+      { id: "notes", n: "Notes", icon: "📝", colour: "#d4a017" },
+      { id: "clock", n: "Clock", icon: "⏰", colour: "#222", stub: ["Alarms", "05:45  Every day  Vintage"] },
+      { id: "weather", n: "Weather", icon: "⛅", colour: "#3a8dde", stub: ["Ashby Valley", "Frost risk: low", "High 24°  Low 9°"] },
+      { id: "calc", n: "Calculator", icon: "🧮", colour: "#ff9500", stub: ["14.2"] },
+      { id: "camera", n: "Camera", icon: "📷", colour: "#444", stub: ["The camera opens to a dark lens. Nothing to see."] },
+      { id: "settings", n: "Settings", icon: "⚙️", colour: "#6b7280" }
+    ],
+    messages: [
+      { with: "Tess", msgs: [
+        { at: "Thu 16:38", from: "me", t: "Can you pop into the office before you head off?" },
+        { at: "Thu 16:39", from: "them", t: "Sorry already left! First thing tomorrow?" },
+        { at: "Thu 16:52", from: "me", t: "Fine." },
+        { at: "Fri 21:58", from: "me", t: "Bring the deposit book Monday 8am. Priya will be there. Don't make me do this the hard way." },
+        { at: "Fri 22:03", from: "them", t: "Please can we talk tonight" },
+        { at: "Fri 22:05", from: "me", t: "No. Monday." } ] },
+      { with: "Owen", msgs: [
+        { at: "Wed 07:15", from: "them", t: "running late sorry be there by 9" },
+        { at: "Fri 22:40", from: "me", t: "I know you took the Reserve. Bring it back tomorrow or I call the police." } ] },
+      { with: "Jordy", msgs: [
+        { at: "Thu 17:12", from: "me", t: "Good work today. You're on the 9.30 plunge on 6 tomorrow, it's on the roster." },
+        { at: "Thu 17:20", from: "them", t: "Sweet as" },
+        { at: "Fri 23:06", from: "me", t: "Nothing logged on 6 at 9.30. I've done it. We'll talk Monday.", read: "Read 23:19" } ] },
+      { with: "Nadia", msgs: [
+        { at: "Fri 21:49", from: "them", t: "I shouldn't have said that in front of everyone. Still think the sale is wrong. I'll be in at 9 to do the pump-overs." },
+        { at: "Fri 21:52", from: "me", t: "Noted. Get some sleep." } ] },
+      { with: "Grant Whitfield (Te Awa)", msgs: [
+        { at: "Thu 10:02", from: "them", t: "Good to see you yesterday Martin. Board is keen. Can we sign Monday?" },
+        { at: "Thu 10:30", from: "me", t: "One thing to sort on the events side first. Will let you know." },
+        { at: "Fri 21:24", from: "me", t: "After tonight it's a no, Grant. I'm not selling. Sorry." },
+        { at: "Fri 21:37", from: "them", t: "You'll regret this, Martin. I'm not done with you." } ] },
+      { with: "Priya Nair", msgs: [
+        { at: "Thu 16:24", from: "me", t: "Thanks for today. Mon 8am in my office. Bring everything." },
+        { at: "Thu 16:26", from: "them", t: "Will do. You've got the printout. I'll bring the statements." } ] },
+      { with: "Leigh ❤️", msgs: [
+        { at: "Fri 17:58", from: "them", t: "Have a good night with the crew. Call me later?" },
+        { at: "Fri 18:01", from: "me", t: "Will do x" } ] }
+    ],
+    calls: [
+      { at: "Fri 23:38", who: "Tess", dir: "missed", len: "" },
+      { at: "Fri 20:04", who: "Leigh ❤️", dir: "out", len: "5 min" },
+      { at: "Thu 15:40", who: "Priya Nair", dir: "in", len: "4 min" }
+    ],
+    notes: [
+      { title: "Vintage", at: "Fri", t: "T6 Syrah going well, plunge 3x a day\nT4 T5 sealed\nBond: count Reserve after vintage" }
+    ],
+    settings: [
+      ["Phone name", "Martin's phone"],
+      ["Last unlocked", "Friday 23:07"],
+      ["Downloaded by", "Phone and tech team, from the phone seized in Martin's office"]
+    ]
+  },
   tess_restored: {
     owner: "Tess Haddon", label: "Tess Haddon's phone, restored from her cloud backup", time: "02:00", wallpaper: "#5a2a3e", photo: "photos/phone/biscuit.jpg",
     apps: [
@@ -200,7 +266,7 @@ window.PHONES = {
           ["Mon", "Ashby Fresh supermarket", "-$186.40"] ] },
         { n: "Ashby Events Ltd", bal: "$1,206.40", tx: [
           ["Thu", "Transfer to Everyday (T Haddon)", "-$2,000.00"],
-          ["Sep", "O'CONNOR  wedding deposit", "+$4,000.00"],
+          ["Sep", "HENARE  wedding deposit", "+$4,000.00"],
           ["2 wks ago", "Transfer to Everyday (T Haddon)", "-$3,500.00"],
           ["Sep", "SUTTON  engagement deposit", "+$2,000.00"],
           ["Aug", "LIU M  wedding deposit", "+$3,500.00"] ] }
