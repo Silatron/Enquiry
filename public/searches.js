@@ -114,14 +114,14 @@ const CARS = {
     finish: "NCAR", need: [],
     places: [
       { id: "outside", n: "Outside", zone: "outside", x: "A white work ute with a steel tray. Both headlights work. Mud on the tyres.", items: [] },
-      { id: "front", n: "Cab", zone: "front", x: "A tidy cab. A clipboard on the passenger seat and sunglasses on the dash.",
-        acts: [["Look under the seat", "useat"], ["Check the door pockets", "pockets"]], items: [
+      { id: "front", n: "Cab", zone: "front", x: "A worn single cab with a muddy floor mat. A clipboard and a hydrometer on the bench seat, sunglasses on the dash.",
+        acts: [["Look behind the seat", "useat"], ["Check the door pockets", "pockets"]], items: [
         { id: "clip", n: "Clipboard", x: "A clipboard of ferment readings in Nadia's writing: sugar and temperature for each tank, twice a day. The last line is Friday 17:40, tank 6, 15.1 Brix, 27C.", noise: true },
         { id: "hydro", n: "Hydrometer", x: "A glass hydrometer in a plastic tube.", noise: true }] },
-      { id: "useat", n: "Under the seat", under: "front", x: "The bench seat tips forward.", items: [
+      { id: "useat", n: "Behind the seat", under: "front", x: "The seat back tips forward. A narrow gap behind it, with dirt and cable ties on the floor.", items: [
         { id: "canister", n: "Small gas canister", x: "A small canister labelled ARGON, for a wine preserver: it squirts a layer of gas into an opened bottle to keep the wine fresh. Every winery has one.", noise: true },
         { id: "torch", n: "Torch", x: "A heavy work torch. It works.", noise: true }] },
-      { id: "pockets", n: "Door pockets", under: "front", x: "Both door pockets.", items: [
+      { id: "pockets", n: "Door pocket", under: "front", x: "The door pocket.", items: [
         { id: "pens", n: "Pens and a pocketknife", x: "A handful of pens and a small pocketknife.", noise: true }] },
       { id: "glove", n: "Glove box", zone: "glove", x: "The glove box drops open.", items: [
         { id: "letter", n: "Folded letter", x: "A letter from a land agent in Ashby, dated three weeks ago: \"Further to our conversation about your share in Kale Estate...\" It invites her to call to discuss a valuation.", noise: true },
