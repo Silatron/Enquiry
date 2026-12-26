@@ -1,0 +1,92 @@
+# INTERVIEW 1
+good morning, sorry about your uncle, is it? | O_ST_CONDOL
+kindly tell me how you're holding up today | O_ST_DAY
+and your good name is Owen, yes—how long have you been at the estate? | O_ST_JOB
+why did you skip the staff barbecue on Friday, is it? | O_PF_BBQ_WHY
+Earlier you mentioned Uncle Martin gave you a chance—did you ask him for a loan recently? | O_PF_LOAN_0
+do you drive a bakkie or a sedan out there? | O_PF_CAR
+tell me about the top gate off Ridge Road—is it locked? | O_PF_TOPGATE
+do you have a key for the bond shed too? | O_PF_SHEDKEY
+!put GATE
+your code 09 shows at the gate at 22:10, is it—so you did pop out for that jacket? | O_L2
+which gate did you use on Friday night? | O_PF_TOPGATE_FRI
+where did you park the car? | O_PF_PARK
+was anyone else in the motor with you? | O_PF_ALONE
+what did you see at the winery when you got there? | O_DARK
+were there other cars parked in the yard? | O_F_DARK_CARS
+did anyone come out of the ferment room while you were there? | STOCK
+!put MPHONE
+Martin read the gate alert at 22:36 and texted you at 22:40—what really happened in that shed? | O_L3
+what did you do when you read his message? | O_TEXT
+why didn't you reply to him? | O_F_TEXT_WHY
+why lie at the start about being home all night? | O_WHYLIE_L3
+!put OHOME
+we found size 11 steel caps in the flat—kindly explain those | O_PF_BOOTS11
+and what's with that shoebox of old floppy disks? | O_PF_DISKS
+did you tell your mum about the wine? | O_ANYONE_KNOWS
+could Tess have turned back toward the estate after you passed her? | STOCK
+who has been inside the ferment room this week? | STOCK
+you're swearing you didn't hurt Martin? | O_ACCUSED_L3
+thank you for your time, Owen | O_ST_THANKS
+# INTERVIEW 2
+You left at eleven, didn't you? | O_FRI_L1
+Your boots are a size 9, right? | O_SHOES
+You went to the barbecue and got into a fight, didn't you? | O_PF_BBQ
+You asked Martin for ten grand last week, didn't you? | O_PF_LOAN_0
+You took the tractor out the top gate, right? | O_PF_TOPGATE
+You don't even have a shed key, do you? | O_PF_SHEDKEY
+!put GATE
+You came in at midnight, didn't you? | O_L2
+You parked right in front of the tasting room, right? | O_PF_PARK
+You had your mate in the passenger seat, didn't you? | O_PF_ALONE
+The winery was lit up like a stadium, wasn't it? | O_DARK
+!put MPHONE
+Martin texted you at midnight saying you're fired, right? | O_L3
+You replied saying you'd sell them to the cops, didn't you? | O_TEXT
+You lied because you wanted to frame Nadia, right? | O_WHYLIE_L3
+!put OHOME
+Those size 11 boots are brand new, aren't they? | O_PF_BOOTS11
+Those floppy disks have Martin's bank passwords, right? | O_PF_DISKS
+You told Jordy about the wine, didn't you? | O_ANYONE_KNOWS
+You killed him because he caught you, didn't you? | O_ACCUSED_L3
+We're done here | O_ST_THANKS
+# INTERVIEW 3
+sorry about own in mate | O_ST_CONDOL
+how are you holding up today and did you go to the barbecue | O_ST_DAY O_PF_BBQ
+did you ask martin for a loan and what car do you drive | O_PF_LOAN_0 O_PF_CAR
+tell me about the top gate and do you have a bond said key | O_PF_TOPGATE O_PF_SHEDKEY
+!put GATE
+gate long shows code 09 at 22:10 so why were you out there | O_L2
+where did you park and were you alone | O_PF_PARK O_PF_ALONE
+what did you see at the winery and were there other cars | O_DARK O_F_DARK_CARS
+!put MPHONE
+martin texted you at 22:40 so did you take the wine and what did you do | O_L3 O_TEXT
+why did you lie about being home and why didnt you reply | O_WHYLIE_L3 O_F_TEXT_WHY
+!put OHOME
+size 11 boots and floppy disks in the flat what are those | O_PF_BOOTS11 O_PF_DISKS
+did you tell your mum and did tess come back | O_ANYONE_KNOWS STOCK
+cheers | O_ST_THANKS
+# INTERVIEW 4
+sorry about Martin, mate—take your time | O_ST_CONDOL
+how are you holding up today? | O_ST_DAY
+yeah, tough week; did you end up skipping the barbecue? | O_PF_BBQ
+fair enough; why didn't you go? | O_PF_BBQ_WHY2
+I get that—did you ask Martin for a loan recently? | O_PF_LOAN
+no shame in asking family; you've got the top gate and the shed key, right? | O_PF_TOPGATE O_PF_SHEDKEY
+!put GATE
+look, code 09's on the gate at 22:10 and out at 22:31—21 minutes is a long time for a jacket | O_L3
+how did you get six cases out to the car in the dark? | O_F_CASES_HOW
+which wine was it? | O_F_CASES_WHAT
+where are they now? | O_CASES
+how much do you owe your mate? | O_F_CASES_OWE
+what was the debt for? | O_F_CASES_DEBT
+did you see Martin's 22:40 text? | O_TEXT
+what did it say? | O_F_TEXT_WHAT
+why didn't you reply? | O_F_TEXT_WHY
+why lie about the jacket at first? | O_WHYLIE_L3
+!put OHOME
+we saw the size 11 boots and the floppy disks—what's the story there? | O_PF_BOOTS11 O_PF_DISKS
+did you tell anyone else about taking the wine? | O_ANYONE_KNOWS
+why didn't you take it back Saturday? | O_F_CASES_BACK
+and you never went into the ferment room? | O_ROOM
+cheers, Owen | O_ST_THANKS

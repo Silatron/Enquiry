@@ -1,0 +1,123 @@
+# INTERVIEW 1
+good to see you, sorry about Martin | O_ST_CONDOL
+picture Friday morning for me—how did you actually get onto the property? | O_PF_TOPWAY
+you mentioned the top blocks earlier; what were you doing up there before lunch? | O_FR_DAY
+stay with that picture—when did Martin come past and what was his manner? | O_PF_LASTSAW
+close your eyes on Friday night now: walk me through the room and the headset | O_FRI_L1
+who was on the other end of that headset with you? | O_F_GAME_WHO
+what could you hear in the background while you were playing? | STOCK
+Earlier you said you were gaming till one—which squad shooter was it? | O_F_GAME_WHAT
+would your mates' logs back up your timing? | O_F_GAME_PROOF
+picture your car sitting outside—how do you normally get around with that disqualification? | O_DRIVE_L1
+!put CB_OWEN
+picture that drive out toward the gate just before ten—you rang our hotline about Tess's car, remember? | O_CBOWEN_L1
+Earlier you said you didn't go anywhere; now you're saying you went for a jacket—where was it hanging? | O_F_SHED_WHERE
+what did you hear in the bond shed when you opened the door? | STOCK
+how long were you inside the shed looking for that black puffer? | O_F_SHED_LONG
+picture the valley road as you passed her—which way was the red hatch pointed? | O_F_TESS_DIR
+which headlight was out on her car? | O_F_TESS_WHICH
+!put OPHONE
+your phone didn't hit the Ashby tower till 22:50—where was it on the drive out? | O_OPHONE_L2
+did you go back toward the winery after you got on charge? | O_WENTBACK
+what could you see from the shed looking back toward the estate? | O_DARK
+could you see anyone inside Martin's house from up there? | O_F_DARK_HOW
+!put OCAR
+we found six cases of 2019 Reserve Syrah in your boot—picture loading those, not a jacket | O_L3
+how did you haul six cases out to the car in the dark? | O_F_CASES_HOW
+Earlier you said the car park was empty—did anyone spot you? | O_F_CASES_SEEN
+who was going to buy those cases off you? | O_F_CASES_SELL
+what ran up that four-grand debt in the first place? | O_F_CASES_DEBT
+did you tell your mum about taking the wine? | O_ANYONE_KNOWS
+when Martin's 22:40 text came through, why didn't you ring him? | O_F_TEXT_WHY
+why make up the jacket story at the start? | O_WHYLIE_L3
+did you ever step inside the ferment room that night? | O_ROOM
+cheers for being straight with us at the end | O_ST_THANKS
+# INTERVIEW 2
+grand to meet you, Owen—awful news about yer uncle | O_ST_CONDOL
+so how's the head today, any sleep at all? | O_ST_DAY
+grand, and how long have you been a wee part-time hand for Martin? | O_ST_JOB
+right, so tell me about the motor—how do you get about with no licence? | O_DRIVE_L1
+aye, and what's the craic with Friday night, were you in the flat all evening? | O_FRI_L1
+who are these boys you were gaming with till one? | O_F_GAME_WHO
+any chance the polis could verify you were online before eleven? | O_F_GAME_PROOF
+!put GATE
+ah, except yer code 09 clicked the gate at 22:10—explain that one for me | O_L2
+right, so just a quick pop out for the jacket, aye? | O_F_SHED_WHY
+did you use yer own key for the bond shed? | O_F_SHED_KEY
+and you're sure you didn't see Nadia or Jordy while you were out? | O_NOSEE
+who was it you passed on the road then? | O_TESS
+how fast was she going? | O_F_TESS_FAST
+did you catch a look at who was behind the wheel? | O_F_TESS_DRIVER
+!put WCAM
+the front camera misses the side track—how'd you stay off it? | O_WCAM_L2
+was that camera angle something you already knew about? | STOCK
+!put CS_5
+we've heard a whisper you've been flogging estate bottles down at the rugby club | O_CS5_L1
+!put MPHONE
+Martin read the gate alert at 22:36 and texted you at 22:40—what's your story now? | O_L3
+what wine was in those cases? | O_F_CASES_WHAT
+where are they sitting right now? | O_CASES
+how much are you into yer mate for? | O_F_CASES_OWE
+did Martin's text say what he'd do if you didn't bring them back? | O_F_TEXT_WHAT
+why didn't you drop the cases back on Saturday morning? | O_F_CASES_BACK
+who else knows you nicked them? | O_ANYONE_KNOWS
+did you ever touch Martin or go near the tanks? | O_NOMARTIN
+you're swearing on yer mum you didn't hurt him? | O_ACCUSED_L3
+fair enough, we'll leave it there for now | O_ST_THANKS
+# INTERVIEW 3
+morning | NOD
+Friday night | O_FRI_L1
+Who? | O_F_GAME_WHO
+What game? | O_F_GAME_WHAT
+How long? | O_F_GAME_START
+Proof? | O_F_GAME_PROOF
+Licence? | O_DRIVE_L1
+!put CB_OWEN
+Why? | O_F_SHED_WHY
+Key? | O_F_SHED_KEY
+How long? | O_F_SHED_LONG
+Tess? | O_TESS_WHEN
+Which way? | O_F_TESS_DIR
+!put OPHONE
+Why? | O_OPHONE_L2
+Charger? | O_PF_CAR
+!put OCAR
+How many? | O_L3
+Which? | O_F_CASES_WHAT
+Where? | O_CASES
+How? | O_F_CASES_HOW
+Buyer? | O_F_CASES_SELL
+Debt? | O_F_CASES_DEBT
+Who? | O_F_CASES_MATE
+Text? | O_TEXT
+Why? | O_F_TEXT_WHY
+Mum? | O_ANYONE_KNOWS
+Ferment room? | O_ROOM
+Martin? | O_NOMARTIN
+Done? | O_ST_THANKS
+# INTERVIEW 4
+sorry about your uncle, Owen | O_ST_CONDOL
+walk me through your Friday evening from knocking off | O_FRI_L1
+who were the boys you were playing with? | O_F_GAME_WHO
+!put CB_OWEN
+Earlier you said you didn't go anywhere—your own call puts you near the gate passing Tess | O_CBOWEN_L1
+when did you pass her? | O_TESS_WHEN
+what jacket were you going back for? | O_F_SHED_JACKET
+!put OPHONE
+that doesn't quite line up with your phone being dead till 22:50—did you have it on you? | O_OPHONE_L2
+you told me earlier you were home before eleven; when did you actually get back on the headset? | O_F_GAME_START2
+and you're still saying you never went back out after eleven? | O_WENTBACK
+!put SERVO
+the servo camera caught a silver sedan at 22:03 and 22:38—that matches the trip you just gave me | O_SERVO_L2
+!put OCAR
+Earlier you said it was only a jacket, yet we've got six cases of Reserve in your boot | O_L3
+so the jacket story from ten minutes ago was completely made up? | O_F_CASES_JACKET
+how did you manage six trips to the car without anyone seeing? | O_F_CASES_HOW O_F_CASES_SEEN
+how did Martin know it was you? | O_F_CASES_HOWKNEW
+what did his 22:40 text say? | O_F_TEXT_WHAT
+Earlier you said you owed a mate—how much? | O_F_CASES_OWE
+is this the first time you've stolen from him? | O_F_CASES_BEFORE
+did you tell anyone else? | O_ANYONE_KNOWS
+why didn't you return them Saturday? | O_F_CASES_BACK
+and you didn't go near the tanks? | O_ROOM
+thanks for answering all that | O_ST_THANKS

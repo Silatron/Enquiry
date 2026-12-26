@@ -61,7 +61,7 @@ Do you know who has the manager code? | O_PF_CODES
 !put PRINT
 Forensics found a women's size 7 boot print in the lees. | O_PRINT
 !put OHOME
-We searched your apartment and found size 11 steel-toes and old floppy disks. | O_OHOME
+We searched your apartment and found size 11 steel-toes and old floppy disks. | O_OHOME O_PF_DISKS O_PF_BOOTS11
 What's with the floppy disks? | O_PF_DISKS
 Let's read you Miranda before we go any further. | O_CAUT_REACT
 You're still with me? | O_CAUT_PROC
