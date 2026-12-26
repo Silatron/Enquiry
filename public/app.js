@@ -1107,6 +1107,53 @@ function teamOf(o) {
   const tm = rt && C.TEAMS.find(t => t.types.includes(rt.id));
   return tm ? tm.id : "intel";
 }
+/* ---------- the ending: the charge, what happened after, and a replay of the night on the valley map ---------- */
+const REPLAY_AT = { "Thu 16:00": [645, 290, "Martin's office"], "Fri 21:00": [640, 262, "Cellar door"], "Fri 21:30": [645, 290, "Ferment room"], "Fri 21:40": [600, 205, "Estate gate"], "Fri 21:55": [190, 318, "Settler's Arms"], "Fri 21:58": [645, 290, "Winery"], "Fri 22:05": [212, 360, "Tess's home"], "Fri 22:10": [687, 290, "Bond shed"], "Fri 22:40": [120, 372, "Owen's unit"], "Fri 23:01": [645, 290, "Winery"], "Fri 23:05": [645, 290, "Ferment room"], "Fri 23:15": [421, 276, "Service station"], "Fri 23:38": [520, 230, "Valley road"], "Fri 23:41": [632, 302, "Rear loading door"], "Fri 23:46": [645, 290, "Ferment room"], "Fri 23:50": [645, 290, "Gas panel"], "Fri 23:53": [645, 290, "Ferment room door"], "Fri 23:58": [645, 290, "Martin's office"], "Sat 00:08": [212, 360, "Tess's home"], "Sat 00:45": [645, 290, "Ferment room"], "Sat 07:31": [645, 290, "Ferment room"], "Sat 08:00": [212, 360, "Tess's home"] };
+function openReplay() {
+  sheet(box => {
+    box.append(el("h2", null, "What really happened"));
+    const wrap = el("div", "vmap"); wrap.innerHTML = VALLEY_MAP; const dot = el("span", "rp-dot"); const lab = el("span", "rp-lab"); wrap.append(dot, lab); box.append(wrap);
+    const cap = el("div", "card rp-cap"); box.append(cap);
+    let i = 0, tm = 0; const steps = C.TRUTH;
+    const show = () => { const [t, x] = steps[i]; cap.replaceChildren(el("div", "meta", t + "  (" + (i + 1) + " of " + steps.length + ")"), el("p", null, x));
+      const p = REPLAY_AT[t]; if (p) { dot.hidden = lab.hidden = false; dot.style.left = (p[0] / 8) + "%"; dot.style.top = (p[1] / 5.2) + "%"; lab.style.left = (p[0] / 8) + "%"; lab.style.top = (p[1] / 5.2) + "%"; lab.textContent = p[2]; } else dot.hidden = lab.hidden = true;
+      const nar = ((window.PHOTO_FILES || {}).clips || {}).replay; const f = nar && nar["R" + String(i + 1).padStart(2, "0")]; if (f && f.a && play.textContent === "Pause") { try { const a = new Audio(f.a); a.play(); } catch (e) {} } };
+    const r = el("div", "row"); const back = el("button", "btn2", "Back"); const play = el("button", "btn", "Play"); const next = el("button", "btn2", "Next");
+    back.onclick = () => { if (i > 0) { i--; show(); } }; next.onclick = () => { if (i < steps.length - 1) { i++; show(); } };
+    play.onclick = () => { if (tm) { clearInterval(tm); tm = 0; play.textContent = "Play"; return; } play.textContent = "Pause"; show(); tm = setInterval(() => { if (i >= steps.length - 1 || !document.body.contains(box)) { clearInterval(tm); tm = 0; play.textContent = "Play"; return; } i++; show(); }, 4500); };
+    r.append(back, play, next); box.append(r);
+    const rr = el("div", "row"); const cl = el("button", "btn3", "Close"); cl.onclick = () => { clearInterval(tm); closeSheet(); }; rr.append(cl); box.append(rr);
+    show();
+  });
+}
+function chargeSheet() {
+  const o = S.outcome, murder = o.kind === "strong";
+  sheet(box => {
+    box.append(el("h2", null, "The charge"));
+    box.append(el("p", "muted", "The custody suite at Ashby station. Tess Haddon is brought to the counter. Her lawyer stands beside her. You read the charge."));
+    box.append(el("p", "doc", "\u201cTess Haddon, you are charged that on the night of Friday into Saturday, at Kale Estate, Ashby Valley, you " + (murder ? "murdered Martin Kale" : "killed Martin Kale, and so committed manslaughter") + ". You're not obliged to say anything, but anything you do say will be written down and may be given in evidence. Do you understand?\u201d"));
+    const said = heardCode("tess", "TADMIT");
+    box.append(el("p", "doc", said ? "(She looks at the floor for a long time.) \u201cI only wanted him to listen. I didn't think he'd...\u201d Her lawyer puts a hand on her arm, and she stops." : "(She stares past you at the wall.) \u201cNo comment.\u201d Her lawyer asks for a copy of the charge sheet."));
+    box.append(el("p", "muted", "She's held in custody to appear in the Ashby District Court in the morning."));
+    const r = el("div", "row"); const b = el("button", "btn", "Months later"); b.onclick = () => { S.chargeSeen = 1; save(); closeSheet(); epilogueSheet(); }; r.append(b); box.append(r);
+  });
+}
+function epilogueSheet() {
+  const o = S.outcome, cc = cleanCodes();
+  sheet(box => {
+    box.append(el("h2", null, "Months later"));
+    const ps = [];
+    if (o.kind === "strong") ps.push("At trial, the jury hears the gate log, the gas panel, the phone on the valley mast and the deposit book from her spare wheel well. It's out for a day. Guilty of murder.");
+    else if (o.kind === "workable") ps.push("The Crown can't show she meant him to die. Tess pleads guilty to manslaughter. The judge calls muting the alarm and pegging the door \u201ccold and deliberate\u201d.");
+    else ps.push("No one is charged. The file sits open on a shelf in the CIB office. Martin's death is still listed as unexplained.");
+    if (cc.has("COMPANY") || cc.has("CLIENTS") || cc.has("TLEDGER")) ps.push("The court orders reparation from what's left in the Ashby Events account. Most of the fourteen couples and clubs get some of their deposits back.");
+    if (cc.has("OCAR") || cc.has("SHED")) ps.push("Owen Lisle pleads guilty to stealing six cases of Reserve. He gets community work, and he no longer works at the estate.");
+    ps.push("Nadia Kerr runs the next vintage. The ferment room has a new gas panel, and the alarm can't be muted for more than ten minutes.");
+    ps.push("Jordy Mason still works the vintage. He never misses a plunge.");
+    for (const p of ps) box.append(el("p", null, p));
+    const r = el("div", "row"); const b = el("button", "btn", "Watch what really happened"); b.onclick = () => { closeSheet(); openReplay(); }; const c = el("button", "btn2", "Back to the debrief"); c.onclick = closeSheet; r.append(b, c); box.append(r);
+  });
+}
 /* ---------- the press: a media release in your own words. What you put out can bring people forward, and can warn the person you're after. ---------- */
 const MEDIA_KEYS = { light: /head ?light|one (front )?light|one-eyed|single light|light (was |is )?out/i, fan: /\bfan\b|alarm|gas panel|extract|ventilat|co2|carbon dioxide|muted/i, print: /boot|foot ?print|footwear|gumboot|tread/i, money: /deposit|money|accounts?|fraud|bank|ashby events/i, time: /\b(1[01]|2[23])[:.]?\d{2}\b|11 ?pm|midnight|friday night|late (on )?friday/i, plea: /anyone|contact|call|ring|information|come forward|seen|saw|appeal/i };
 function mediaCard(v) {
@@ -2056,6 +2103,8 @@ function viewFile(v) {
 function viewDebrief(v) {
   const o = S.outcome;
   v.append(el("h2", null, S.me ? "Result for " + meName() : "Result"));
+  { const er = el("div", "row"); if (o.kind !== "nocharge") { const cb = el("button", S.chargeSeen ? "btn2" : "btn", S.chargeSeen ? "The charge" : "Charge Tess Haddon"); cb.onclick = chargeSheet; er.append(cb); }
+    const eb = el("button", "btn2", "Months later"); eb.onclick = epilogueSheet; const rb = el("button", "btn2", "Watch what really happened"); rb.onclick = openReplay; er.append(eb, rb); v.append(er); }
   const c = el("div", "card");
   c.append(el("div", "grade", o.kind === "strong" ? "Murder: strong file" : o.kind === "workable" ? "Manslaughter: workable file" : "No charge"));
   const eff = used();
@@ -3411,7 +3460,7 @@ function start(data) {
   connectClaude();
   if (tryK) { startIV(tryK, "", { wait: true }); toast("Test link: a fresh practice game, straight into this interview. Your real game is kept separately."); }
 }
-window.__enquiry = { releaseMedia, mediaSheet, addToTimeline, openMap, openHomeSearch, searchItemSheet, openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
+window.__enquiry = { chargeSheet, epilogueSheet, openReplay, releaseMedia, mediaSheet, addToTimeline, openMap, openHomeSearch, searchItemSheet, openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) try { hot.snapshot(() => S); } catch (e) {}
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
