@@ -16,7 +16,9 @@ check("alert card no longer lists the rules",!/42 team hours/.test(v.textContent
 check("rules behind a button",[...v.querySelectorAll("button")].some(b=>b.textContent==="How the case works"));
 E.howItWorks();check("how it works sheet",/42 team hours/.test(doc.getElementById("sheetHost").textContent));
 // meeting at the tape
+w.PHOTO_FILES=w.PHOTO_FILES||{};w.PHOTO_FILES.people=Object.assign({},w.PHOTO_FILES.people,{constable:"photos/people/constable.jpg"});
 S.scene.walking=true;S.scene.walks=1;E.openScene();
+check("constable shows his photo",!!doc.querySelector(".sv-meet-face img[src$='constable.jpg']"));
 const card=doc.querySelector(".sv-meet");check("constable meets you at the tape",!!card&&/Jordy Mason/.test(card.textContent)&&/blanket/.test(card.textContent));
 check("handover gives no clue away",!/peg|door was|fan|23:|alarm/i.test(card.textContent));
 [...card.querySelectorAll("button")].find(b=>b.textContent==="Thanks").click();
