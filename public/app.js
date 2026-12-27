@@ -72,7 +72,7 @@ function save() { try { checkNewPeople(); localStorage.setItem(KEY, JSON.stringi
    or from something you've found that names them; Leigh once police have told her as next of kin. */
 const gotDoc = c => S.pinned.includes(c) || S.seenDocs.includes(c) || S.orders.some(o => o.id === c && (o.status === "landed" || o.status === "done"));
 const LATER = {
-  jordy: { n: "Jordy Mason, the cellar hand", ok: () => gotDoc("STAFF") || gotDoc("GATE") || gotDoc("ROSTER") || S.scene.seen.includes("roster") },
+  jordy: { n: "Jordy Mason, the cellar hand", ok: () => !!(S.scene && S.scene.met) || gotDoc("STAFF") || gotDoc("GATE") || gotDoc("ROSTER") || S.scene.seen.includes("roster") },
   tess: { n: "Tess Haddon, the events and cellar door manager", ok: () => gotDoc("STAFF") || gotDoc("GATE") || gotDoc("PCODES") },
   nadia: { n: "Nadia Kerr, the winemaker", ok: () => gotDoc("STAFF") || gotDoc("PCODES") },
   owen: { n: "Owen Lisle, the part-time vineyard hand", ok: () => gotDoc("STAFF") || gotDoc("GATE") },
@@ -89,6 +89,7 @@ function checkNewPeople() {
   const first = !S.known; S.known = S.known || [];
   const fresh = [];
   for (const k in LATER) if (!S.known.includes(k) && LATER[k].ok()) { S.known.push(k); fresh.push(LATER[k].n); }
+  if (!first && fresh.includes(LATER.leigh.n)) { fresh.splice(fresh.indexOf(LATER.leigh.n), 1); setTimeout(() => alert_("Leigh Morgan, Martin's partner, has driven down from the city. She's been told, and she's at the estate gate asking to speak to whoever is in charge."), 0); }
   if (!first && fresh.length) setTimeout(() => toast("You can now interview " + (fresh.length > 1 ? fresh.slice(0, -1).join(", ") + " and " + fresh[fresh.length - 1] : fresh[0]) + "."), 0);
 }
 
@@ -146,6 +147,7 @@ function toast(t) { const h = $("toastHost"); h.replaceChildren(); const d = el(
 /* ---------- event loop: lands results, approvals, reviews ---------- */
 function tick(silent) {
   if (!S || S.phase === "intro") return;
+  checkNewPeople();
   const t = now(); let changed = false;
   const ev = [];
   for (const o of S.orders) {
@@ -746,7 +748,7 @@ async function playRadio(mode) {
 }
 function endRadio() { RADIO.tok++; try { if (RADIO.audio) RADIO.audio.pause(); } catch (e) {} try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {} S.radio = 1; save(); renderAll(); }
 // plain meanings of police terms, for players anywhere in the world. Only opened when the player chooses to.
-const GLOSS = [["HBI01", "The call sign of the detectives' car"], ["Comms", "The police control room"], ["1S", "A sudden death"], ["10-2", "On my way"], ["7, or 10/7", "At the scene"], ["Sitrep", "A situation report"],
+const GLOSS = [["HBI01", "The call sign of the patrol car sent to the job"], ["Comms", "The police control room"], ["1S", "A sudden death"], ["10-2", "On my way"], ["7, or 10/7", "At the scene"], ["Sitrep", "A situation report"],
   ["CIB", "Criminal Investigation Branch: the detectives"], ["Caution", "Telling someone their rights before you question them as a suspect (the Miranda warning in the US)"], ["Bill of Rights", "New Zealand's law on a suspect's rights, which the caution comes from"],
   ["Production order", "A court order that makes a company, like a phone company or bank, hand over records"], ["Search warrant", "A judge's permission to search a place or a device"], ["Warrantless power", "A search the law allows without a warrant, in set urgent situations"],
   ["Post-mortem", "The examination of the body that finds the cause of death"], ["Scene examiner", "The forensic specialist who examines and records the scene"]];
@@ -768,14 +770,23 @@ function viewRadio(v) {
   v.append(r);
   { const g = el("details", "glossary"); g.append(el("summary", null, "Radio codes"), glossList(GLOSS.slice(0, 6))); v.append(g); }
 }
+function howItWorks() {
+  sheet(box => {
+    box.append(el("h2", null, "How the case works"));
+    for (const t of ["You lead a small team with 42 team hours for the whole case. Every enquiry costs hours, and its result arrives hours later, like a real investigation.",
+      "Interviews are spoken: tap Talk and ask your questions out loud, or type them. Notes from an interview count as evidence only once you tap a point and then follow it up with a question.",
+      "The clock runs in real time from 08:00 on Saturday. The Skip buttons at the top move time on, so you don't have to wait real days.",
+      "When you think you can prove what happened, put your case file to the reviewer."]) box.append(el("p", null, t));
+    const r = el("div", "row"); const c = el("button", "btn", "Close"); c.onclick = closeSheet; r.append(c); box.append(r);
+  });
+}
 function viewIntro(v) {
   if (!S.me && !S.scene.walks) return viewSetup(v);
   if (!S.radio && !S.scene.walks) return viewRadio(v);
   v.append(el("h2", null, "Alert, Day 1, Saturday 08:00"));
   { const L = LOOKS.find(x => x.id === (S.me && S.me.look)); if (L) { const who = el("div", "row mehead"); const f = el("span"); f.innerHTML = lookSvg(L); who.append(f, el("strong", null, meName() + " (" + S.me.first + " " + S.me.last + ")")); v.append(who); } }
   const c = el("div", "card"); c.append(el("p", null, "\u201c" + (S.me ? meName() + ", CIB" : "CIB") + " attendance requested at Kale Estate, 1184 Ashby Valley Road. Sudden death: the owner, Martin Kale, found in the ferment room by a staff member. Patrol unit HBI01 is at the scene and Fire have made it safe. Attending crew think it's a CO2 accident. Please attend and decide whether this needs an enquiry.\u201d")); v.append(c);
-  v.append(el("p", "muted", "You lead a small team with 42 team hours for the whole case. Every enquiry costs hours and its result arrives hours later, like a real investigation. Interviews are spoken: tap Talk and ask your questions out loud, or type. Notes from an interview count as evidence only once you tap a point and then follow it up with a question."));
-  v.append(el("p", "muted", "The clock runs in real time from 08:00 today. For testing, the Skip buttons at the top move time on so you don't wait real days."));
+  { const hr = el("div", "row"); const hb = el("button", "btn3", "How the case works"); hb.onclick = howItWorks; hr.append(hb); v.append(hr); }
   if (!S.scene.walks) {
     v.append(el("p", null, "Look at the scene before you decide. You arrive outside, so start there and work your way in. It doesn't cost team hours."));
     const g = el("button", "btn", "Go to the scene"); g.onclick = () => { S.scene.walking = true; S.scene.walks = 1; save(); renderAll(); openScene(); };
@@ -1351,6 +1362,8 @@ function viewBoard(v) {
   vl.append(el("li", null, "Martin Kale, 58. Owner and winemaker, Kale Estate."));
   vl.append(el("li", null, "Found Saturday morning by Jordy Mason, in the ferment room doorway."));
   vl.append(el("li", null, "Next of kin: Leigh Morgan, his partner."));
+  if (S.scene.seen.includes("cellar")) vl.append(el("li", null, "Ran the estate from its first vintage in March 2011 (the slate sign at the cellar door)."));
+  if (S.scene.seen.includes("house")) vl.append(el("li", null, "His bed hadn't been slept in."));
   { const vm = S.jobs && S.jobs.VEH_MARTIN, cs = S.jobs && S.jobs.CCTV_SERVO, bits = [];
     if (vm && vm.checked.includes("diary")) bits.push("logbook shows his last trip was to town for parts on Friday");
     if (cs && cs.done && cs.martin) bits.push("camera shows it heading home at 16:52 Friday and not again");
@@ -1480,6 +1493,8 @@ function viewScene(v) {
 /* ---------- look-around scene ---------- */
 const SV = { place: null, x: 0, y: 0, zoom: 1, gyro: false, a0: 0, b0: 0, x0: 0, y0: 0, tx: 0, ty: 0, raf: 0, looked: new Set(), drag: null, onOri: null };
 function placeById(id) { return (SV.set || window.SCENEART).places.find(p => p.id === id); }
+/* The constable who meets you at the tape. A drawn face until a photo is saved as public/photos/people/constable.jpg. */
+const CONSTABLE_SVG = '<svg viewBox="0 0 120 132" width="84" height="92" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="120" height="132" rx="14" fill="#cfd8dc"/><path d="M18 132c2-26 18-38 42-38s40 12 42 38z" fill="#1f2a44"/><path d="M30 132l6-30 24 8 24-8 6 30z" fill="#d8f02a"/><path d="M36 112h48v6H36z" fill="#c9cfd6"/><text x="60" y="126" text-anchor="middle" font-size="9" font-weight="700" fill="#1f2a44">POLICE</text><circle cx="60" cy="62" r="22" fill="#b98863"/><path d="M36 48h48v-8c0-8-10-14-24-14s-24 6-24 14z" fill="#1f2a44"/><path d="M36 46h48v6H36z" fill="#fff"/><g fill="#1f2a44"><rect x="36" y="46" width="6" height="3"/><rect x="48" y="46" width="6" height="3"/><rect x="60" y="46" width="6" height="3"/><rect x="72" y="46" width="6" height="3"/><rect x="42" y="49" width="6" height="3"/><rect x="54" y="49" width="6" height="3"/><rect x="66" y="49" width="6" height="3"/><rect x="78" y="49" width="6" height="3"/></g><path d="M32 52h56l-4 4H36z" fill="#111"/><circle cx="52" cy="64" r="2.4" fill="#222"/><circle cx="68" cy="64" r="2.4" fill="#222"/><path d="M53 74q7 4 14 0" stroke="#5a3a28" stroke-width="2" fill="none"/></svg>';
 function openScene(placeId, set) {
   SV.set = set || null; if (!set && SV.place && !window.SCENEART.places.includes(SV.place)) SV.place = null;
   const A = set || window.SCENEART; if (!A) return toast("The scene didn't load.");
@@ -1503,6 +1518,20 @@ function openScene(placeId, set) {
   bar.append(zr, pr);
   host.append(head, stage, bar); document.body.append(host);
   SV.els = { host, stage, track, nm, sub, hint, pr, gy, cam };
+  if (!set && !S.scene.met) {
+    const card = el("div", "sv-meet"); card.setAttribute("role", "dialog"); card.setAttribute("aria-label", "At the tape");
+    const ph = ((window.PHOTO_FILES || {}).people || {}).constable, face = el("div", "sv-meet-face");
+    face.innerHTML = ph ? '<img src="' + ph + '" alt="Constable Rhys Tamatea" width="84" height="92">' : CONSTABLE_SVG;
+    const who = el("div", "sv-meet-who"); who.append(face, el("div", null, ""));
+    who.lastChild.append(el("h3", null, "At the tape"), el("p", "muted", "Constable Rhys Tamatea, from the patrol car, meets you at the cordon tape by the cellar door."));
+    card.append(who);
+    for (const t of ["Morning. We got the job at quarter to eight and were here just before eight. Fire were already setting up. They went in with breathing gear, ventilated the building and told us the air was safe.",
+      "I went in with the ambulance crew. He was on the floor just inside the ferment room door, face up. They checked him over and confirmed he's dead. We didn't move him.",
+      "The young fella who found him is Jordy Mason, the cellar hand. He's the one who rang it in. He's sitting in the back of our car with a blanket round him, pretty shaken. I've got his details, but I haven't taken a statement.",
+      "I've put tape across the front so nobody new comes in. Fire and the ambulance crew have been in and out of that room."]) card.append(el("p", "doc", "\u201c" + t + "\u201d"));
+    const ok = el("button", "btn", "Thanks"); ok.onclick = () => { S.scene.met = 1; save(); card.remove(); checkNewPeople(); toast("You can now speak to Jordy Mason. He's on your People list."); };
+    const r = el("div", "row"); r.append(ok); card.append(r); stage.append(card);
+  }
   setCam(false);
   stage.addEventListener("pointerdown", svDown); stage.addEventListener("pointermove", svMove); stage.addEventListener("pointerup", svUp); stage.addEventListener("pointercancel", svUp); stage.addEventListener("wheel", svWheel, { passive: false }); SV.pts.clear(); SV.pinch = null;
   host.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { SV.x -= 60; svPaint(); } if (e.key === "ArrowRight") { SV.x += 60; svPaint(); } if (e.key === "Escape") closeScene(false); });
@@ -3515,7 +3544,7 @@ function start(data) {
   if (INTRO && window.Opening && !window.Opening.active) window.Opening.play();
   if (tryK) { startIV(tryK, "", { wait: true }); toast("Test link: a fresh practice game, straight into this interview. Your real game is kept separately."); }
 }
-window.__enquiry = { carCutScene, chargeSheet, epilogueSheet, openReplay, releaseMedia, mediaSheet, addToTimeline, openMap, openHomeSearch, searchItemSheet, openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
+window.__enquiry = { howItWorks, carCutScene, chargeSheet, epilogueSheet, openReplay, releaseMedia, mediaSheet, addToTimeline, openMap, openHomeSearch, searchItemSheet, openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) try { hot.snapshot(() => S); } catch (e) {}
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
