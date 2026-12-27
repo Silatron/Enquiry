@@ -272,6 +272,8 @@ Booked  Client            Deposit    Paid     By
 10 Feb  Reid              2,000      13 Feb   TH  •
 
 Every line is marked paid. Nothing written inside the back cover.`, brief: "The estate's deposit book, found wrapped in a bag under the spare tyre in your car: every booking marked paid, with a pencil dot beside fourteen of them.", tl: [] },
+  HBANK: { n: "Bank letter from Tess's kitchen", src: "Your search of her home, photographed and seized", text: "A letter from the bank dated 16 March, addressed to Tess and Callum Haddon, 14 Kowhai Street. \"Arrears notice. Your home loan has been in arrears since November. Amount now overdue: NZ$9,640. If this is not paid by 31 March, we will issue a formal notice that could lead to the sale of your home.\" Folded in three, as if it had been opened and put away again.", brief: "The arrears notice from the bank in your kitchen drawer: NZ$9,640 overdue on your home loan, to be paid by 31 March.", tl: [] },
+  TBILLS: { n: "Tess: bills like anyone", brief: "Tess says she's got bills like anyone: the mortgage, the power." },
   HBOOTS: { n: "Gumboots from Tess's home", src: "Your search of her home, photographed and seized", text: "A pair of women's green Fieldmaster gumboots, size 7, from the rack by Tess Haddon's back door. Freshly washed and still damp, with no mud on them. Ribbed tread; the left heel is worn down on the outside edge.", brief: "The gumboots from your back door: size 7 Fieldmaster, freshly washed, left heel worn on the outside edge.", tl: [] },
   HSCRIPT: { n: "Tour script from Tess's home", src: "Your search of her home, photographed and seized", text: "Kale Estate winery tour: script for guides. Page 3, \"Ferment room\", highlighted: \"If the fan is ever off, CO2 pools at floor level. A person on the floor can be unconscious in minutes. Never mute the alarm with anyone inside.\"", brief: "The tour script from your spare room, with the ferment room gas safety talk highlighted.", tl: [] },
   TBULBR: { n: "Headlight bulb receipt from Tess's car", src: "Your search of her car, photographed and seized", text: "Receipt from Ashby Auto Parts, the morning after the media release: one headlight bulb, paid in cash. Found in the glove box of Tess Haddon's red hatchback, whose left headlight bulb is brand new.", brief: "A receipt from your glove box: one headlight bulb from Ashby Auto Parts, paid in cash the morning after the police appeal; your left headlight bulb is brand new.", tl: [] },
@@ -581,7 +583,7 @@ const PARTS = [
   { id: "who", n: "How it was done", q: "How was it done, and who had the means to do it that way?", src: [["PANEL"], ["NCODES", "CB_NADIA", "PCODES"]], fail: "You haven't shown how it was done, or who could have done it that way." },
   { id: "present", acc: 1, n: "{who} had the opportunity", q: "What puts {who} there at the time?", src: [["GATE", "TLOC"], ["MPHONE", "TPHONE", "SERVO", "HINE", "CB_HINE", "TCAR", "LMAT", "OSAW", "CB_OWEN", "CLIGHT", "TLIGHT", "WCAR", "TLOC"]], fail: "Nothing independent puts your suspect there at the time." },
   { id: "inside", acc: 1, n: "{who} linked to the act", q: "What links {who} to the act itself, not just the place?", src: [["PRINT", "TCAR+TADMIT"], ["THOME", "LBOOT", "TCAR", "TADMIT"]], fail: "Being on the property isn't the same as doing it." },
-  { id: "motive", acc: 1, n: "Motive", q: "Why would {who} do it?", src: [["COMPANY", "TMONEY", "CLIENTS"], ["MPHONE", "TCAR", "MCAR"]], fail: "Why would they?" },
+  { id: "motive", acc: 1, n: "Motive", q: "Why would {who} do it?", src: [["COMPANY", "TMONEY", "CLIENTS"], ["MPHONE", "TCAR", "MCAR", "HBANK"]], fail: "Why would they?" },
   { id: "intent", acc: 1, opt: "Optional, needed for murder.", n: "Intent", q: "What shows {who} meant Martin to die, or knew he would?", src: [["PEG", "CB_JORDY", "THOME+PANEL"]], fail: "" },
   { id: "lies", acc: 1, opt: "Optional.", n: "{who}'s accounts", q: "Each version {who} gave, and which you accept", src: [["TL1", "TL2", "TL3", "TADMIT"]], fail: "Which of their accounts do you accept, and why?" },
   { id: "tess", rule: "tess", n: "Tess ruled out", q: "Why it wasn't Tess", src: [["NONE"]], fail: "" },
@@ -621,6 +623,7 @@ const POINTS = {
   T_PM: [["t_grab", "Tess: grabbed his arms to make him listen", "TADMIT"]],
   T_PANEL: [["t_panel", "Tess: knows nothing about the fan, Nadia has the code"]],
   T_PANEL_L4: [["t_panel4", "Tess: doesn't remember touching anything in the ferment room"]],
+  T_PF_OWN_MONEY: [["t_bills", "Tess: bills like anyone, the mortgage and the power", "TBILLS"]],
   T_MONEY_1: [["t_mknew", "Tess: the events account was above board and Martin knew about it", "TMKNEW"]],
   T_MONEY_2: [["t_money", "Tess: admits the money, meant to pay it back", "TMONEY"]],
   T_SIL_MONEY: [["t_priya", "Tess: knew Priya would be at Monday's meeting", "TMONEY"]],
@@ -829,6 +832,7 @@ Nobody saw the shove, the panel or the peg. Characters know only their own brief
 const CLASHES = [
   { a: ["TMKNEW"], b: ["MPHONE", "MCAR", "CLIENTS", "COMPANY", "PRIYA", "CB_PRIYA"], n: "Tess said Martin knew about the events account, but on Friday night he told her to bring the deposit book to a meeting with the accountant, and the clients' money went to her own company." },
   { a: ["TL1"], b: ["GATE", "HINE", "CB_HINE", "SERVO", "CALLUM", "TPHONE", "MPHONE", "TLOC"], n: "Tess said she drove home and went to bed, but the gate, the cameras, the phones, Hine and Callum put her back at the estate around midnight." },
+  { a: ["TBILLS"], b: ["HBANK"], n: "Tess said her bills were the same as anyone's, but the bank had written to say her home loan was months behind, with NZ$9,640 to find by 31 March." },
   { a: ["TNEWPH"], b: ["TPHONE"], n: "Tess said she lost her old phone at the barbecue and set up a new one on Saturday, but the phone records show the same handset (same IMEI) on Friday night and Saturday morning." },
   { a: ["TL2"], b: ["BARS"], n: "Tess said Jordy used her gate code, but the bar cameras have Jordy in town all night." },
   { a: ["OL1"], b: ["GATE", "SERVO", "SHED", "OCAR", "OTHEFT"], n: "Owen said he was home gaming all night, but his code opened the gate at 22:10 and the Reserve turned up in his boot." },

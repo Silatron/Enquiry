@@ -22,6 +22,10 @@ E.svTap(iBoots);check("item sheet opens",/Fieldmaster/.test(sh().textContent));
 click("Photograph it where it lies",sh());click("Seize it",sh());check("gumboots pinned",S.pinned.includes("HBOOTS"));
 click("Back to the room",sh());
 const iGo=place.spots.findIndex(s=>s.go);E.svTap(iGo);E.svTap(E.SV.place.spots.findIndex(s=>s.go));
+check("lounge leads to the kitchen",E.SV.place.id==="kitchen");
+E.svTap(E.SV.place.spots.findIndex(s=>s.item&&s.item.id==="bankletter"));check("bank letter in the drawer",/arrears notice/.test(sh().textContent));
+click("Photograph it where it lies",sh());click("Seize it",sh());check("bank letter pinned",S.pinned.includes("HBANK"));click("Back to the room",sh());
+E.svTap(E.SV.place.spots.findIndex(s=>s.go));
 check("walked to the spare room",E.SV.place.id==="study");
 E.svTap(E.SV.place.spots.findIndex(s=>s.item&&s.item.id==="script"));click("Photograph it where it lies",sh());click("Seize it",sh());click("Back to the room",sh());
 check("script pinned and THOME pinned once both found",S.pinned.includes("HSCRIPT")&&S.pinned.includes("THOME"));
@@ -29,6 +33,6 @@ const t0=E.now();click("Finish the search");check("finishing closes the viewer",
 // the winery scene still opens on its own places afterwards
 E.openScene();check("winery scene still opens normally",/Grounds|Ferment room|Corridor|Martin's office/.test(doc.getElementById("sv").textContent)&&!/Back door and laundry/.test(doc.getElementById("sv").textContent));
 click("Pause");
-S.outcome={kind:"thin",at:E.now()};v=render(E.viewDebrief);check("debrief mentions the home search",/You searched Tess's home yourself and seized gumboots on the rack, papers on the desk/.test(v.textContent));
+S.outcome={kind:"thin",at:E.now()};v=render(E.viewDebrief);check("debrief mentions the home search",/You searched Tess.s home yourself and seized gumboots on the rack, papers in the kitchen drawer, papers on the desk/.test(v.textContent));
 check("no page errors",!errs.length);
 console.log("ok",ok,"bad",bad,"errors",errs);process.exit(0);

@@ -26,5 +26,10 @@ check("fingernail scrapings come from the post-mortem",/only Martin's own DNA/.t
 check("seized phone goes to a download",/phone download/.test(m("lab","Martin's phone for DNA").redirect||""));
 check("the lees result puts her there",E.grade({finding:"tess",att:{present:["GATE","LMAT"]},weak:"",summary:""}).st.present!==undefined);
 check("lab docs read without errors",["LMAT","LBULB","LTOOL","LBOOT"].every(k=>/Lab test/.test(E.docCard(k,{open:true}).textContent)));
+// the bank letter in Tess's kitchen
+const H=E.S;check("Tess's home has a kitchen with the bank letter",true);
+check("bank letter doc",/NZ\$9,640/.test(E.docCard("HBANK",{open:true}).textContent));
+S.pinned.push("HBANK","TBILLS","COMPANY");check("her bills line against the letter is a real contradiction",!!E.realClash("TBILLS","HBANK"));
+check("the letter supports motive",E.grade({finding:"tess",att:{motive:["COMPANY","HBANK"]},weak:"",summary:""}).st.motive.full);
 check("no page errors",!errs.length);
 console.log("ok",ok,"bad",bad);setTimeout(()=>process.exit(0),10);

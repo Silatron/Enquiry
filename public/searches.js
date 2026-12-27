@@ -165,7 +165,7 @@ const win = (x, w) => R(x, 90, w, 170, "#b9d3e3") + '<path d="M' + (x + w / 2) +
 const HOMES = {
   THOME: {
     n: "Tess Haddon's home", short: "Tess's home", owner: "tess", mins: 120, finish: "THOME", need: ["HBOOTS", "HSCRIPT"],
-    intro: "14 Kowhai Street, Ashby. The search warrant covers evidence of Martin Kale's death: clothing and footwear worn at the estate, anything from his office, and records about the events deposits. Callum lets the search team in. Look around, open what you want, and photograph anything before you seize it.",
+    intro: "14 Kowhai Street, Ashby. The search warrant covers evidence of Martin Kale's death: clothing and footwear worn at the estate, anything from his office, and records about the events deposits and her own finances. Callum lets the search team in. Look around, open what you want, and photograph anything before you seize it.",
     places: [
       { id: "entry", n: "Back door and laundry", art: room("#e8e1d3", "#9a8f80", door(160) + R(420, 300, 260, 120, "#d8d8d8") + R(440, 280, 220, 30, "#c9c9c9") + R(780, 330, 260, 90, "#6b5a46") + '<path d="M820 330 v-60 h30 v60 M900 330 v-55 h30 v55" stroke="#2f5b2f" stroke-width="22"/>' + R(1200, 150, 300, 270, "#f2f2f2") + win(1650, 360) + R(2050, 300, 220, 120, "#5d6b78")),
         spots: [
@@ -177,12 +177,20 @@ const HOMES = {
         ] },
       { id: "lounge", n: "Lounge", art: room("#d9cfc0", "#7d6a55", door(100) + R(380, 300, 520, 140, "#5b6a7a") + R(1000, 330, 180, 90, "#6b4a2e") + R(1300, 160, 420, 240, "#222") + R(1820, 140, 260, 280, "#7a5a3a") + '<ellipse cx="2250" cy="430" rx="110" ry="30" fill="#8b6b4a"/>'),
         spots: [
-          { r: [80, 100, 210, 330], go: "study" },
+          { r: [80, 100, 210, 330], go: "kitchen" },
           { r: [370, 280, 540, 170], dud: "A couch with a throw rug. Nothing down the sides but crumbs." },
           { r: [990, 320, 200, 110], item: { id: "remote", n: "Coffee table", x: "A coffee table with two remotes, a wedding magazine and a mug ring.", noise: true } },
           { r: [1290, 150, 440, 260], dud: "The television. Off." },
           { r: [1810, 130, 280, 300], item: { id: "photo", n: "Bookshelf", x: "Paperbacks, a framed wedding photo of Tess and Callum, and a jar of loose change.", noise: true } },
           { r: [2130, 380, 240, 90], dud: "An old dog bed by the ranch slider, worn flat." }
+        ] },
+      { id: "kitchen", n: "Kitchen", art: room("#ece6d6", "#8f8270", door(100) + R(420, 300, 900, 120, "#c9b79a") + R(420, 290, 900, 14, "#b7a68a") + R(1440, 120, 120, 120, "#efefef") + R(1450, 250, 100, 40, "#9a8a70") + R(1700, 110, 300, 280, "#f4f4f2") + win(600, 300)),
+        spots: [
+          { r: [80, 100, 210, 330], go: "study" },
+          { r: [410, 280, 600, 150], dud: "The bench. A coffee plunger, a fruit bowl and a stack of clean dishes on the rack." },
+          { r: [1430, 110, 140, 190], item: { id: "bankletter", n: "Papers in the kitchen drawer", x: "The drawer under the wall phone. Takeaway menus, batteries, and on top a folded letter from the bank, addressed to Tess and Callum Haddon: an arrears notice on their home loan.", code: "HBANK" } },
+          { r: [1690, 100, 320, 300], dud: "The fridge. A school newsletter and a dentist's appointment card under magnets." },
+          { r: [590, 80, 320, 190], dud: "The window over the sink looks onto the back yard." }
         ] },
       { id: "study", n: "Spare room", art: room("#e3e6e8", "#8d8a84", door(100) + R(500, 270, 600, 30, "#7a5a3a") + R(520, 300, 30, 120, "#6b4a2e") + R(1050, 300, 30, 120, "#6b4a2e") + R(620, 190, 200, 80, "#333") + R(880, 220, 150, 50, "#dcdcdc") + R(1400, 150, 220, 270, "#9aa2a8") + win(1800, 380)),
         spots: [
