@@ -1772,7 +1772,7 @@ const RTYPES = [
   { id: "phonerec", n: "Phone records", h: 3, d: 24, ap: "phone", ph: "Whose phone, and why? The duty boss applies to the court for a production order.", c: ["TPHONE", "OPHONE", "NPHONE", "LPHONE", "GPHONE"] },
   { id: "download", n: "Phone download", h: 4, d: 30, ph: "Whose phone, and what are you looking for?", c: ["MPHONE", "JPHONE", "TDL"] },
   { id: "cloud", n: "Online account data", h: 2, d: 36, ap: "phone", ph: "Whose account, with which company, and what data? The duty boss applies to the court for a production order.", c: ["TLOC"] },
-  { id: "lab", n: "Lab test on an exhibit", h: 2, d: 30, ph: "Which exhibit, and what should the lab test it for?", c: ["GLASS", "LBOOT"] },
+  { id: "lab", n: "Lab test on an exhibit", h: 2, d: 30, ph: "Which exhibit, and what should the lab test it for?", c: ["GLASS", "LBOOT", "LMAT", "LBULB", "LTOOL"] },
   { id: "forensic", n: "Forensic examination", h: 6, d: 24, ph: "What should the scene examiner look at?", c: ["PRINT"] },
   { id: "vehicle", n: "Vehicle examination", h: 2, d: 10, ap: "car", ph: "Which vehicle, and why?", c: ["TCAR", "OCAR", "NCAR"] },
   { id: "search", n: "Search warrant", h: 4, d: 10, ap: "search", ph: "Whose address, and what are you looking for?", c: ["THOME", "OHOME", "NHOME"] },
@@ -1829,6 +1829,14 @@ function localMatch(type, txt) {
       if (who.length) return { redirect: "You don't hold their phone. To see who they called, ask the duty boss for phone records." };
       return { vague: "Whose phone do you want downloaded?" };
     case "lab":
+      { const sz = id => (((S.search || {})[id] || {}).seized || []), bag = id => (S.scene.bagged || []).includes(id);
+        if (has(/\bmats?\b|floor ?mat|\blees\b|sludge|pedal/i)) return sz("TCAR").includes("lees") ? { ids: ["LMAT"] } : { redirect: "There's no exhibit like that in the store. Seize it first." };
+        if (has(/bulb|headlight|head light|filament/i)) return sz("TCAR").includes("bulb") ? { ids: ["LBULB"] } : { redirect: "There's no exhibit like that in the store. Seize it first." };
+        if (has(/ledger|deposit book|\bbook\b/i)) return sz("TCAR").includes("ledger") ? { nil: "The lab looked over the deposit book. It adds nothing to what the book itself shows." } : { redirect: "There's no exhibit like that in the store. Seize it first." };
+        if (has(/plung|\btool\b|paddle/i)) return bag("tool") ? { ids: ["LTOOL"] } : { redirect: "There's no exhibit of that. Someone has to bag it at the scene before the lab can test it." };
+        if (has(/\bnails?\b|scraping/i)) return { redirect: "The pathologist takes fingernail scrapings at the post-mortem as a matter of course. The lab found only Martin's own DNA under his nails." };
+        if (has(/phone/i) && bag("mphone")) return { redirect: "For what's on Martin's phone, ask for a phone download." };
+        if (has(/script|papers/i)) return sz("THOME").includes("script") ? { nil: "The lab looked over the tour script. It adds nothing to what the papers themselves show." } : { redirect: "There's no exhibit like that in the store. Seize it first." }; }
       if (has(/glass|wine|drink|cup/i)) return (S.scene.bagged || []).includes("glass") ? { ids: ["GLASS"] } : { redirect: "There's no exhibit of that. Someone has to bag it at the scene before the lab can test it." };
       if (has(/boots?\b|gumboots?|footwear|shoes?\b|tread/i)) return ((S.search || {}).THOME || { seized: [] }).seized.includes("gumboots") ? { ids: ["LBOOT"] } : { redirect: "There's no footwear in the exhibit store to test. Seize it first." };
       if (has(/cloth|clothes|shirt|jacket|trousers|jeans|fibre|fiber/i) && (who.includes("martin") || has(/\bhis\b|body|victim/i))) return { redirect: "Martin's clothes went with his body to the post-mortem, so the pathologist deals with them." };

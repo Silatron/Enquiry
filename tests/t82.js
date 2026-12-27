@@ -14,5 +14,17 @@ check("boots not seized: seize first",/Seize it first/.test(m("lab","the gumboot
 E.carSt("THOME").seized.push("gumboots");
 check("seized gumboots can go to the lab",(m("lab","compare the gumboots with the print").ids||[]).includes("LBOOT"));
 S.pinned.push("PRINT","LBOOT");check("the lab result counts as linking her to the act",E.grade({finding:"tess",att:{inside:["PRINT","LBOOT"]},weak:"",summary:""}).st.inside.full);
+check("mat not seized: seize first",/Seize it first/.test(m("lab","the floor mat lees").redirect||""));
+E.carSt("TCAR").seized.push("lees","bulb","ledger");
+check("wine lees on the mat go to the mat test, not the glass",(m("lab","test the wine lees on the floor mat").ids||[]).includes("LMAT"));
+check("headlight bulb test",(m("lab","the headlight bulb, when did it fail").ids||[]).includes("LBULB"));
+check("deposit book: honest nothing",/adds nothing/.test(m("lab","fingerprints on the deposit book").nil||""));
+check("tool must be bagged first",/bag it at the scene/.test(m("lab","DNA on the plunging tool").redirect||""));
+S.scene.bagged=(S.scene.bagged||[]).concat(["tool","mphone"]);
+check("bagged tool can be tested",(m("lab","DNA on the plunging tool").ids||[]).includes("LTOOL"));
+check("fingernail scrapings come from the post-mortem",/only Martin's own DNA/.test(m("lab","fingernail scrapings from Martin").redirect||""));
+check("seized phone goes to a download",/phone download/.test(m("lab","Martin's phone for DNA").redirect||""));
+check("the lees result puts her there",E.grade({finding:"tess",att:{present:["GATE","LMAT"]},weak:"",summary:""}).st.present!==undefined);
+check("lab docs read without errors",["LMAT","LBULB","LTOOL","LBOOT"].every(k=>/Lab test/.test(E.docCard(k,{open:true}).textContent)));
 check("no page errors",!errs.length);
 console.log("ok",ok,"bad",bad);setTimeout(()=>process.exit(0),10);
