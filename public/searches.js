@@ -83,7 +83,7 @@ const CARS = {
   OCAR: car({
     n: "Owen Lisle's silver sedan", short: "Owen's sedan", owner: "owen", shape: "sedan", colour: "#a7adb3", mins: 60,
     cutSound: "winch",
-    cut: "Early morning outside Owen Lisle's unit in Ashby town. A tow truck winches his silver sedan onto its deck while a constable watches.",
+    cut: "Early morning outside Owen Lisle's unit in Ashby town. A tow truck takes his silver sedan away while a constable watches.",
     intro: "Owen Lisle's silver sedan is in the police vehicle bay under the duty boss's authority. The scene examiner is with you. Search it however you like. Photograph anything where it lies before you seize it.",
     finish: "OCAR", need: ["OCAR"],
     places: [

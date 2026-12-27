@@ -41,5 +41,9 @@ check("debrief: noise counted",/1 thing you seized had nothing to do with the ca
 S.outcome=null;E.openCarSearch("NCAR");click("Continue");click("Glove box");click("Back to the car");click("Finish the search");check("clean record for Nadia's ute",S.pinned.includes("NCAR"));
 // exhibits list
 v=render(E.viewBoard);check("exhibits list the ledger",/Book in a supermarket bag, seized from Tess's hatchback/.test(v.textContent));
+// a recorded cut scene plays in place of the still
+w.PHOTO_FILES=w.PHOTO_FILES||{};w.PHOTO_FILES.clips=w.PHOTO_FILES.clips||{};w.PHOTO_FILES.clips.cutscene={OCAR:{v:"clips/cutscene/OCAR.mp4"}};
+E.openCarSearch("OCAR");{const vd=sh().querySelector("video");check("Owen's cut scene plays the clip",!!vd&&/OCAR\.mp4$/.test(vd.getAttribute("src")||vd.src)&&/takes his silver sedan away/.test(sh().textContent));}
+click("Skip");check("skip goes into Owen's car search",/Glove box/.test(sh().textContent));
 check("no page errors",!errs.length);
 console.log("ok",ok,"bad",bad,"errors",errs);process.exit(0);
