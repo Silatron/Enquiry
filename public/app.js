@@ -2106,7 +2106,7 @@ function viewTime(v) {
   v.append(ul);
   const c = el("div", "card"); c.append(el("h3", null, "Add a moment"));
   const day = el("select"); day.setAttribute("aria-label", "Day"); for (const dd of TL_DAYS) { const o = el("option", null, dd); o.value = dd; day.append(o); } day.value = "Fri";
-  const tm = el("input"); tm.type = "text"; tm.placeholder = "23:41"; tm.maxLength = 5; tm.setAttribute("aria-label", "Time, 24-hour");
+  const tm = el("input"); tm.type = "text"; tm.placeholder = "14:05"; tm.maxLength = 5; tm.setAttribute("aria-label", "Time, 24-hour");
   const tx = el("input"); tx.type = "text"; tx.placeholder = "What happened"; tx.maxLength = 120; tx.setAttribute("aria-label", "What happened"); tx.className = "full";
   const src = el("select", "full"); src.setAttribute("aria-label", "Where it comes from"); { const o = el("option", null, "Your own reasoning"); o.value = ""; src.append(o); }
   for (const it of boardItems()) { const o = el("option", null, it.n); o.value = it.code; src.append(o); }
@@ -2177,7 +2177,7 @@ function viewFile(v) {
   const fc = el("div", "card"); fc.append(el("h3", null, "Weak points and summary"));
   fc.append(el("p", "muted", "Weak points: what the file can't prove and why it still holds."));
   const wk = el("textarea"); wk.value = S.file.weak; wk.oninput = () => { S.file.weak = wk.value; save(); }; wk.disabled = !!pend; wk.setAttribute("aria-label", "Weak points"); fc.append(wk);
-  fc.append(el("p", "muted", "What happened, in your words (optional in the demo)."));
+  fc.append(el("p", "muted", "What happened, in your words (optional)."));
   const sm = el("textarea"); sm.value = S.file.summary; sm.oninput = () => { S.file.summary = sm.value; save(); }; sm.disabled = !!pend; sm.setAttribute("aria-label", "Summary"); fc.append(sm);
   const r = el("div", "row"); const go = el("button", "btn", "Submit to the reviewer"); go.disabled = !!pend || !f; go.onclick = submitFile; r.append(go); fc.append(r);
   v.append(fc);
@@ -2264,7 +2264,7 @@ function openMenu() {
     sel.onchange = () => { S.rules = sel.value; save(); legalBtns(); }; rl.append(sel); box.append(rl);
     if (window.Opening) { const wo = el("button", "btn3", "Watch the opening"); wo.type = "button"; wo.onclick = () => { closeSheet(); window.Opening.play(); }; box.append(el("div", "row")); box.lastChild.append(wo); }
     const r = el("div", "row"); r.append(al, rs, cl); box.append(r);
-    box.append(el("p", "muted", "Demo notes: real phone alerts aren't possible from a web page, so alerts show here while the page is open. Faces are placeholders until the AI-face clips are made; the words are the recorded-clip scripts."));
+    box.append(el("p", "muted", "Alerts show here while the game is open."));
   });
 }
 function openAlerts() {
