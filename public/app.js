@@ -1772,7 +1772,7 @@ const RTYPES = [
   { id: "phonerec", n: "Phone records", h: 3, d: 24, ap: "phone", ph: "Whose phone, and why? The duty boss applies to the court for a production order.", c: ["TPHONE", "OPHONE", "NPHONE", "LPHONE", "GPHONE"] },
   { id: "download", n: "Phone download", h: 4, d: 30, ph: "Whose phone, and what are you looking for?", c: ["MPHONE", "JPHONE", "TDL"] },
   { id: "cloud", n: "Online account data", h: 2, d: 36, ap: "phone", ph: "Whose account, with which company, and what data? The duty boss applies to the court for a production order.", c: ["TLOC"] },
-  { id: "lab", n: "Lab test on an exhibit", h: 2, d: 30, ph: "Which exhibit, and what should the lab test it for?", c: ["GLASS"] },
+  { id: "lab", n: "Lab test on an exhibit", h: 2, d: 30, ph: "Which exhibit, and what should the lab test it for?", c: ["GLASS", "LBOOT"] },
   { id: "forensic", n: "Forensic examination", h: 6, d: 24, ph: "What should the scene examiner look at?", c: ["PRINT"] },
   { id: "vehicle", n: "Vehicle examination", h: 2, d: 10, ap: "car", ph: "Which vehicle, and why?", c: ["TCAR", "OCAR", "NCAR"] },
   { id: "search", n: "Search warrant", h: 4, d: 10, ap: "search", ph: "Whose address, and what are you looking for?", c: ["THOME", "OHOME", "NHOME"] },
@@ -1830,6 +1830,8 @@ function localMatch(type, txt) {
       return { vague: "Whose phone do you want downloaded?" };
     case "lab":
       if (has(/glass|wine|drink|cup/i)) return (S.scene.bagged || []).includes("glass") ? { ids: ["GLASS"] } : { redirect: "There's no exhibit of that. Someone has to bag it at the scene before the lab can test it." };
+      if (has(/boots?\b|gumboots?|footwear|shoes?\b|tread/i)) return ((S.search || {}).THOME || { seized: [] }).seized.includes("gumboots") ? { ids: ["LBOOT"] } : { redirect: "There's no footwear in the exhibit store to test. Seize it first." };
+      if (has(/cloth|clothes|shirt|jacket|trousers|jeans|fibre|fiber/i) && (who.includes("martin") || has(/\bhis\b|body|victim/i))) return { redirect: "Martin's clothes went with his body to the post-mortem, so the pathologist deals with them." };
       if (has(/body|blood alcohol|toxicolog|stomach/i) || (who.includes("martin") && !has(/glass|wine/i))) return { redirect: "The pathologist does toxicology on the body as part of the post-mortem." };
       if (has(/blood|boot|print|foot|hair|fibre|fiber|dna|platform|tool|peg/i)) return { redirect: "For marks and traces at the scene, ask for a forensic examination." };
       if (who.length || has(/knife|weapon|bottle|clothes|clothing|phone|book|ledger|cloth/i)) return { redirect: "There's no exhibit like that in the store. Bag it at the scene first." };
@@ -1840,11 +1842,14 @@ function localMatch(type, txt) {
       if (has(/scene|room|ferment|winery|door|peg|platform|tank|floor|boot|print|foot|blood|tool|body|corridor|panel|office|drawer|lees|dna|finger/i)) return { ids: ["PRINT"] };
       return { vague: "Where should the scene examiner focus?" };
     case "vehicle": {
-      const ids = []; if (has(/hatchback|red car/i)) ids.push("TCAR"); if (has(/sedan|silver/i)) ids.push("OCAR"); if (has(/\bute\b|white/i)) ids.push("NCAR");
+      if (who.includes("martin") && !who.some(k => ["tess", "owen", "nadia"].includes(k))) return { redirect: "Martin's ute is his own, parked at his house, so it needs no duty boss. The team puts it on the whiteboard as a job at the next morning briefing." };
+      const ids = []; if (has(/hatchback|red car/i)) ids.push("TCAR"); if (has(/sedan|silver/i)) ids.push("OCAR"); if (has(/\bute\b|white/i) && who.includes("nadia")) ids.push("NCAR");
+      if (!ids.length && has(/\bute\b|white/i) && !who.length) return { vague: "Whose ute do you mean?" };
       if (ids.length) return { ids: [...new Set(ids)] };
       return one({ tess: "TCAR", owen: "OCAR", nadia: "NCAR", martin: null, jordy: null, callum: null, hine: null, priya: null }, "Which vehicle? Say whose it is.", "");
     }
-    case "search": return one({ tess: "THOME", callum: "THOME", owen: "OHOME", nadia: "NHOME", jordy: null, hine: null, priya: null, martin: null }, "Whose address do you want to search?", "");
+    case "search": if (who.includes("martin") && !who.some(k => ["tess", "owen", "nadia", "callum"].includes(k))) return { redirect: "Martin's house is on the estate and inside your scene, so no warrant is needed. Walk it from the scene." };
+      return one({ tess: "THOME", callum: "THOME", owen: "OHOME", nadia: "NHOME", jordy: null, hine: null, priya: null, martin: null }, "Whose address do you want to search?", "");
     case "finance":
       { const ids = [];
         if (has(/client|customer|couple|receipt|invoice|who (they|the clients|people) paid|payee|where (the |did the )?(deposits|money) (go|went)|paid (to|into)|account 06|0347712/i)) ids.push("CLIENTS");
