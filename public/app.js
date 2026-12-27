@@ -1521,7 +1521,8 @@ function openScene(placeId, set) {
   if (!set && !S.scene.met) {
     const card = el("div", "sv-meet"); card.setAttribute("role", "dialog"); card.setAttribute("aria-label", "At the tape");
     const ph = ((window.PHOTO_FILES || {}).people || {}).constable, face = el("div", "sv-meet-face");
-    face.innerHTML = ph ? '<img src="' + ph + '" alt="Constable Rhys Tamatea" width="84" height="92">' : CONSTABLE_SVG;
+    const hv = ((((window.PHOTO_FILES || {}).clips || {}).constable || {}).C_HANDOVER || {}).v;
+    face.innerHTML = hv ? '<video src="' + hv + '" playsinline preload="auto" width="112" height="140"' + (ph ? ' poster="' + ph + '"' : '') + ' aria-label="Constable Rhys Tamatea"></video>' : ph ? '<img src="' + ph + '" alt="Constable Rhys Tamatea" width="84" height="92">' : CONSTABLE_SVG;
     const who = el("div", "sv-meet-who"); who.append(face, el("div", null, ""));
     who.lastChild.append(el("h3", null, "At the tape"), el("p", "muted", "Constable Rhys Tamatea, from the patrol car, meets you at the cordon tape by the cellar door."));
     card.append(who);
@@ -1529,8 +1530,16 @@ function openScene(placeId, set) {
       "I went in with the ambulance crew. He was on the floor just inside the ferment room door, face up. They checked him over and confirmed he's dead. We didn't move him.",
       "The young fella who found him is Jordy Mason, the cellar hand. He's the one who rang it in. He's sitting in the back of our car with a blanket round him, pretty shaken. I've got his details, but I haven't taken a statement.",
       "I've put tape across the front so nobody new comes in. Fire and the ambulance crew have been in and out of that room."]) card.append(el("p", "doc", "\u201c" + t + "\u201d"));
-    const ok = el("button", "btn", "Thanks"); ok.onclick = () => { S.scene.met = 1; save(); card.remove(); checkNewPeople(); toast("You can now speak to Jordy Mason. He's on your People list."); };
-    const r = el("div", "row"); r.append(ok); card.append(r); stage.append(card);
+    const vid = face.querySelector("video"), r = el("div", "row");
+    if (vid) {
+      const hear = el("button", "btn3", "Hear him"); hear.dataset.handover = "1";
+      hear.onclick = () => { if (vid.paused) { vid.currentTime = vid.ended ? 0 : vid.currentTime; const pp = vid.play(); if (pp && pp.catch) pp.catch(() => {}); hear.textContent = "Pause"; } else { vid.pause(); hear.textContent = "Hear him"; } };
+      vid.onended = () => { hear.textContent = "Hear him again"; };
+      r.append(hear);
+      setTimeout(() => { try { const pp = vid.play(); if (pp && pp.then) pp.then(() => { hear.textContent = "Pause"; }).catch(() => {}); } catch (e) {} }, 300);
+    }
+    const ok = el("button", "btn", "Thanks"); ok.onclick = () => { if (vid) vid.pause(); S.scene.met = 1; save(); card.remove(); checkNewPeople(); toast("You can now speak to Jordy Mason. He's on your People list."); };
+    r.append(ok); card.append(r); stage.append(card);
   }
   setCam(false);
   stage.addEventListener("pointerdown", svDown); stage.addEventListener("pointermove", svMove); stage.addEventListener("pointerup", svUp); stage.addEventListener("pointercancel", svUp); stage.addEventListener("wheel", svWheel, { passive: false }); SV.pts.clear(); SV.pinch = null;

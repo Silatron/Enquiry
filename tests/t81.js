@@ -25,6 +25,13 @@ check("handover gives no clue away",!/peg|door was|fan|23:|alarm/i.test(card.tex
 check("card closes and is remembered",!doc.querySelector(".sv-meet")&&S.scene.met===1);
 check("Jordy is on the People list",S.known.includes("jordy"));
 E.openScene();check("card only shows once",!doc.querySelector(".sv-meet"));
+// with a talking clip, the face is a video with a Hear him button
+w.PHOTO_FILES.clips=Object.assign({},w.PHOTO_FILES.clips,{constable:{C_HANDOVER:{v:"clips/constable/C_HANDOVER.mp4"}}});
+S.scene.met=0;w.HTMLMediaElement.prototype.play=function(){return Promise.resolve()};w.HTMLMediaElement.prototype.pause=function(){};
+E.openScene();const vc=doc.querySelector(".sv-meet-face video[src$='C_HANDOVER.mp4']");
+check("talking clip shows when there is one",!!vc&&/constable\.jpg/.test(vc.getAttribute("poster")||""));
+const hb=doc.querySelector(".sv-meet button[data-handover]");check("Hear him button",!!hb);
+[...doc.querySelectorAll(".sv-meet button")].find(b=>b.textContent==="Thanks").click();check("closes again",!doc.querySelector(".sv-meet")&&S.scene.met===1);
 // Martin's card fills in
 S.scene.seen.push("cellar","house");E.openEnquiry();v=render(E.viewBoard);
 check("Martin's card: first vintage",/first vintage in March 2011/.test(v.textContent));
