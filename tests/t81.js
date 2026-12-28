@@ -11,8 +11,9 @@ const S=E.S;S.me={first:"Sam",last:"Reid",look:"a"};
 const rv=render(E.viewIntro);check("radio glossary: HBI01 is the patrol car",/HBI01The call sign of the patrol car sent to the job/.test(rv.textContent));
 S.radio=1;
 let v=render(E.viewIntro);
-check("alert card has the job",/attendance requested at Kale Estate/.test(v.textContent));
-check("alert card no longer lists the rules",!/42 team hours/.test(v.textContent)&&!/For testing/.test(v.textContent));
+check("supervisor rings with the job",/Detective Sergeant Megan Rowe/.test(v.textContent)&&/Morning, Sam/.test(v.textContent)&&/1184 Ashby Valley Road/.test(v.textContent)&&/write it off as an accident, or open an enquiry/.test(v.textContent));
+check("supervisor gives nothing away",!/Tess|Nadia|Owen|peg|fan|alarm|panel|murder|homicide|23:|money/i.test(v.querySelector(".sup-call").textContent));
+check("alert card no longer lists the rules",!/Skip buttons/.test(v.textContent)&&!/For testing/.test(v.textContent));
 check("rules behind a button",[...v.querySelectorAll("button")].some(b=>b.textContent==="How the case works"));
 E.howItWorks();check("how it works sheet",/42 team hours/.test(doc.getElementById("sheetHost").textContent));
 // meeting at the tape

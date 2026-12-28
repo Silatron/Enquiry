@@ -713,11 +713,29 @@ function squelch(len) {
 function radioSay(line, id) {
   return new Promise(res => {
     const file = clipFile("radio", id);
-    if (file && file.a) {
+    /* Through Web Audio, which the Listen tap wakes once. A new sound player started by a timer, long
+       after the tap, is refused on iPhones, so the call used to go quiet after "10-2" (Steve, 28 Dec). */
+    if (file && file.a && actx && actx.state === "running" && window.fetch) {
+      let done = false; const fin = () => { if (!done) { done = true; RADIO.src = null; res(); } };
+      setTimeout(fin, 4000 + line.x.length * 90);
+      voiceBuffer(file.a).then(buf => { if (done) return; const src = actx.createBufferSource(); src.buffer = buf; src.connect(actx.destination); RADIO.src = src; src.onended = fin; src.start(0); }).catch(() => { if (!done) { done = true; radioPlain(file, line).then(res); } });
+      return;
+    }
+    if (file && file.a) return radioPlain(file, line).then(res);
+    return radioSpeak(line).then(res);
+  });
+}
+function radioPlain(file, line) {
+  return new Promise(res => {
+    {
       const a = new Audio(file.a); RADIO.audio = a; let done = false; const fin = () => { if (!done) { done = true; res(); } };
       a.onended = a.onerror = fin; setTimeout(fin, 4000 + line.x.length * 90);
       const pr = a.play(); if (pr && pr.catch) pr.catch(fin); return;
     }
+  });
+}
+function radioSpeak(line) {
+  return new Promise(res => {
     if (!("speechSynthesis" in window)) return setTimeout(res, 900 + line.x.length * 45);
     const u = new SpeechSynthesisUtterance(line.x.replace(/\bHBI01\b/g, "H B I zero one").replace(/\b1S\b/g, "one S").replace(/10-2/, "ten two").replace(/going 7/, "going seven").replace(/10\/7, time 07:53/, "ten seven, time seven fifty-three"));
     const pv = phoneVoiceFor(line.g); if (pv) { u.voice = pv; u.lang = pv.lang; } else u.lang = "en-NZ";
@@ -746,7 +764,7 @@ async function playRadio(mode) {
   }
   RADIO.mode = "done"; renderAll();
 }
-function endRadio() { RADIO.tok++; try { if (RADIO.audio) RADIO.audio.pause(); } catch (e) {} try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {} S.radio = 1; save(); renderAll(); }
+function endRadio() { RADIO.tok++; try { if (RADIO.audio) RADIO.audio.pause(); } catch (e) {} try { if (RADIO.src) RADIO.src.stop(); } catch (e) {} try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {} S.radio = 1; save(); renderAll(); }
 // plain meanings of police terms, for players anywhere in the world. Only opened when the player chooses to.
 const GLOSS = [["HBI01", "The call sign of the patrol car sent to the job"], ["Comms", "The police control room"], ["1S", "A sudden death"], ["10-2", "On my way"], ["7, or 10/7", "At the scene"], ["Sitrep", "A situation report"],
   ["CIB", "Criminal Investigation Branch: the detectives"], ["Caution", "Telling someone their rights before you question them as a suspect (the Miranda warning in the US)"], ["Bill of Rights", "New Zealand's law on a suspect's rights, which the caution comes from"],
@@ -761,7 +779,7 @@ function viewRadio(v) {
   box.append(log); v.append(box);
   const r = el("div", "row");
   if (!RADIO.mode) {
-    const a = el("button", "btn", "Listen"); a.onclick = () => { unlockPhoneVoice(); squelch(0.05); playRadio("sound"); };
+    const a = el("button", "btn", "Listen"); a.onclick = () => { unlockPhoneVoice(); wakeAudio(); squelch(0.05); if (actx && window.fetch) for (let i = 1; i <= RADIO_LINES.length; i++) { const f = clipFile("radio", "RADIO_" + String(i).padStart(2, "0")); if (f && f.a) voiceBuffer(f.a).catch(() => {}); } playRadio("sound"); };
     const b = el("button", "btn2", "Read it instead"); b.onclick = () => playRadio("text");
     r.append(a, b);
   }
@@ -770,6 +788,12 @@ function viewRadio(v) {
   v.append(r);
   { const g = el("details", "glossary"); g.append(el("summary", null, "Radio codes"), glossList(GLOSS.slice(0, 6))); v.append(g); }
 }
+const SUP_BRIEF = () => [
+  "Morning" + (S.me ? ", " + S.me.first : "") + ". Sorry to wreck your Saturday. Comms has just had a sudden death come in, and I want CIB to look at it before anyone calls it.",
+  "It's at Kale Estate, the winery at 1184 Ashby Valley Road. The owner, Martin Kale, 58, was found in the ferment room this morning by one of his staff. HBI01 is there, that's Constable Rhys Tamatea. Fire went in with breathing gear, vented the building and say it's safe.",
+  "The crew think it's carbon dioxide from the ferments, an accident. They might be right. Go and look for yourself, then make the call: write it off as an accident, or open an enquiry. If you open one, it's yours.",
+  "If you do, you've got a small team on call for the weekend, 42 team hours across the whole job, so spend them carefully. Phone records, warrants and vehicle exams come through me. I'll run a briefing at 8 tomorrow morning. Ring me if you need me."
+];
 function howItWorks() {
   sheet(box => {
     box.append(el("h2", null, "How the case works"));
@@ -785,7 +809,10 @@ function viewIntro(v) {
   if (!S.radio && !S.scene.walks) return viewRadio(v);
   v.append(el("h2", null, "Alert, Day 1, Saturday 08:00"));
   { const L = LOOKS.find(x => x.id === (S.me && S.me.look)); if (L) { const who = el("div", "row mehead"); const f = el("span"); f.innerHTML = lookSvg(L); who.append(f, el("strong", null, meName() + " (" + S.me.first + " " + S.me.last + ")")); v.append(who); } }
-  const c = el("div", "card"); c.append(el("p", null, "\u201c" + (S.me ? meName() + ", CIB" : "CIB") + " attendance requested at Kale Estate, 1184 Ashby Valley Road. Sudden death: the owner, Martin Kale, found in the ferment room by a staff member. Patrol unit HBI01 is at the scene and Fire have made it safe. Attending crew think it's a CO2 accident. Please attend and decide whether this needs an enquiry.\u201d")); v.append(c);
+  { // the supervisor's call with the job: what's known, the decision that's theirs, and how the team works. Nothing about what happened.
+    const c = el("div", "card sup-call"); c.append(el("h3", null, "Phone call: Detective Sergeant Megan Rowe"), el("p", "muted", "Your supervisor, and the duty boss this weekend."));
+    for (const t of SUP_BRIEF()) c.append(el("p", "doc", "\u201c" + t + "\u201d"));
+    v.append(c); }
   { const hr = el("div", "row"); const hb = el("button", "btn3", "How the case works"); hb.onclick = howItWorks; hr.append(hb); v.append(hr); }
   if (!S.scene.walks) {
     v.append(el("p", null, "Look at the scene before you decide. You arrive outside, so start there and work your way in. It doesn't cost team hours."));
