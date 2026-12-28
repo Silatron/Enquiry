@@ -160,8 +160,8 @@ function tick(silent) {
   S.briefDone = S.briefDone || []; S.jobs = S.jobs || {}; S.poiMarks = S.poiMarks || [];
   if (S.phase === "open") for (const b of C.BRIEFINGS) if (!S.briefDone.includes(b.id) && b.at <= t) ev.push([b.at, () => briefing(b)]);
   if (S.phase === "open") for (const it0 of C.INTEL) { const at = ((S.media || {}).intelAt || {})[it0.id] ?? it0.at, it = { ...it0, at }; if (!S.intelDone.includes(it.id) && it.at <= t) ev.push([it.at, () => intel(it)]); }
-  if (S.phase === "open" && !S.lowHrs && !S.outcome && left() < 2 && !S.reviews.some(r => r.kind === "file")) { S.lowHrs = 1; ev.push([t, () => alert_("Duty boss: the team is almost out of hours. Put your file to the reviewer with what you've got. If it comes back, you'll get more time to close the gaps.", { at: t })]); }
-  if (S.bonusDays > 0 && S.bonusAt && S.bonusAt <= t) ev.push([S.bonusAt, () => { S.extra += 8; S.bonusDays--; S.bonusAt = S.bonusDays > 0 ? S.bonusAt + 1440 : 0; alert_("Duty boss: you have 8 more team hours today to work through the reviewer's list.", { at: S.bonusAt || t }); }]);
+  if (S.phase === "open" && !S.lowHrs && !S.outcome && left() < 2 && !S.reviews.some(r => r.kind === "file")) { S.lowHrs = 1; ev.push([t, () => alert_("Duty boss: the team is almost out of hours. Put your file to DS Rowe with what you've got. If it comes back, you'll get more time to close the gaps.", { at: t })]); }
+  if (S.bonusDays > 0 && S.bonusAt && S.bonusAt <= t) ev.push([S.bonusAt, () => { S.extra += 8; S.bonusDays--; S.bonusAt = S.bonusDays > 0 ? S.bonusAt + 1440 : 0; alert_("Duty boss: you have 8 more team hours today to work through DS Rower's list.", { at: S.bonusAt || t }); }]);
   ev.sort((a, b) => a[0] - b[0]);
   for (const [, f] of ev) { f(); changed = true; }
   if (changed) { save(); if (!silent) renderAll(); }
@@ -551,9 +551,9 @@ function partStatus(p, att) {
 function submitFile() {
   const f = S.file, t = now();
   if (!f.finding) { toast("Choose your finding first."); return; }
-  if (S.reviews.some(r => !r.done && r.kind === "file")) { toast("The reviewer already has your file."); return; }
+  if (S.reviews.some(r => !r.done && r.kind === "file")) { toast("DS Rowe already has your file."); return; }
   S.reviews.push({ at: night(t + 60 + Math.round(Math.random() * 60)), kind: "file", snap: JSON.parse(JSON.stringify(f)), sentAt: t });
-  alert_("Case file sent to the reviewer. Expect an answer in an hour or two.");
+  alert_("Case file sent to DS Rowe, your supervisor. If it holds up, she puts it to the Crown prosecutor. Expect an answer in an hour or two.");
   save(); renderAll();
 }
 function grade(snap) {
@@ -584,16 +584,16 @@ function deliverReview(r) {
     lines.push(pointer(r.snap.finding));
     if (!S.wrongTopUp && left() < 2) { S.wrongTopUp = 1; S.extra += 4; lines.push("The duty boss finds you 4 more team hours to look again."); }
     r.lines = lines; r.verdict = "Sent back";
-    alert_("Reviewer: sent back. " + lines.join(" "), { at: r.at }); return;
+    alert_("DS Rowe: sent back. " + lines.join(" "), { at: r.at }); return;
   }
   if (g.kind === "thin") {
     S.sendBacks++;
-    if (S.sendBacks >= 2) { S.outcome = { kind: "nocharge", at: r.at }; r.verdict = "No charge"; r.lines = ["The file still doesn't hold together. No charge is laid. The case stays open."]; alert_("Reviewer: no charge. The case stays open. Your debrief is ready on the File tab.", { at: r.at }); S.tab = "file"; return; }
+    if (S.sendBacks >= 2) { S.outcome = { kind: "nocharge", at: r.at }; r.verdict = "No charge"; r.lines = ["The file still doesn't hold together. No charge is laid. The case stays open."]; alert_("Crown prosecutor: no charge. The case stays open. Your debrief is ready on the File tab.", { at: r.at }); S.tab = "file"; return; }
     const gaps = C.PARTS.filter(p => p.fail && !g.st[p.id].any && p.id !== "intent").slice(0, 3).map(p => p.fail);
     const half = C.PARTS.filter(p => p.fail && g.st[p.id].any && !g.st[p.id].full && p.id !== "intent").slice(0, 3 - gaps.length).map(p => p.fail);
     r.lines = [...gaps, ...half]; r.verdict = "Sent back";
     S.bonusDays = 2; S.bonusAt = nextMorning(r.at);
-    alert_("Reviewer: sent back. " + r.lines.join(" ") + " You get 8 more team hours on each of the next two days.", { at: r.at }); return;
+    alert_("DS Rowe: sent back. " + r.lines.join(" ") + " You get 8 more team hours on each of the next two days.", { at: r.at }); return;
   }
   const notes = [];
   if (g.tainted.length) notes.push("I've left out " + g.tainted.length + " item" + (g.tainted.length > 1 ? "s" : "") + " that came from a leading question, a threat or promise, or an answer with no caution.");
@@ -603,7 +603,7 @@ function deliverReview(r) {
   r.lines = notes; r.defence = defenceNotes(); r.verdict = g.kind === "strong" ? "Accepted: murder" : "Accepted: manslaughter";
   S.outcome = { kind: g.kind, at: r.at, first: S.sendBacks === 0 && S.wrongNames === 0 };
   S.tab = "file";
-  alert_("Reviewer: " + r.verdict + ". " + (g.kind === "strong" ? "Tess Haddon is charged with murder." : "Tess Haddon is charged with manslaughter.") + " Your ratings and debrief are on the File tab.", { at: r.at });
+  alert_("Crown prosecutor: " + r.verdict + ". " + (g.kind === "strong" ? "Tess Haddon is charged with murder." : "Tess Haddon is charged with manslaughter.") + " Your ratings and debrief are on the File tab.", { at: r.at });
 }
 
 /* ---------- views ---------- */
@@ -800,7 +800,7 @@ function howItWorks() {
     for (const t of ["You lead a small team with 42 team hours for the whole case. Every enquiry costs hours, and its result arrives hours later, like a real investigation.",
       "Interviews are spoken: tap Talk and ask your questions out loud, or type them. Notes from an interview count as evidence only once you tap a point and then follow it up with a question.",
       "The clock runs in real time from 08:00 on Saturday. The Skip buttons at the top move time on, so you don't have to wait real days.",
-      "When you think you can prove what happened, put your case file to the reviewer."]) box.append(el("p", null, t));
+      "When you think you can prove what happened, put your case file to your supervisor, DS Megan Rowe. If it holds up, she takes it to the Crown prosecutor, who decides the charge."]) box.append(el("p", null, t));
     const r = el("div", "row"); const c = el("button", "btn", "Close"); c.onclick = closeSheet; r.append(c); box.append(r);
   });
 }
@@ -2187,10 +2187,10 @@ function viewFile(v) {
   v.append(el("h2", null, "Case file"));
   const pend = S.reviews.find(r => !r.done && r.kind === "file");
   const last = [...S.reviews].reverse().find(r => r.done && r.kind === "file");
-  if (last) { const c = el("div", "card"); c.append(el("h3", null, "Reviewer: " + last.verdict)); for (const l of last.lines) c.append(el("p", null, "\u201c" + l + "\u201d")); v.append(c); }
-  if (pend) { v.append(el("div", "sysline", "The reviewer has your file. Answer due by about " + fmt(pend.at) + ".")); }
+  if (last) { const c = el("div", "card"); c.append(el("h3", null, (/^Sent back/i.test(last.verdict || "") ? "DS Rowe: " : "Crown prosecutor: ") + last.verdict)); for (const l of last.lines) c.append(el("p", null, "\u201c" + l + "\u201d")); v.append(c); }
+  if (pend) { v.append(el("div", "sysline", "DS Rowe has your file. Answer due by about " + fmt(pend.at) + ".")); }
   const fc0 = el("div", "card"); fc0.append(el("h3", null, "Your finding"));
-  fc0.append(el("p", "muted", "Who are you putting forward for Martin's death? The file then shows what the reviewer will want about them, and who else you need to rule out."));
+  fc0.append(el("p", "muted", "Who are you putting forward for Martin's death? The file then shows what DS Rowe and the prosecutor will want about them, and who else you need to rule out."));
   const sel = el("select", "full");
   const opts = [["", "Choose"]];
   for (const k of ACCUSABLE) if (!personAvail(k).unknown) opts.push([k, C.PEOPLE[k].n + " caused his death"]);
@@ -2201,8 +2201,8 @@ function viewFile(v) {
   const f = S.file.finding;
   S.file.rule = S.file.rule || [];
   if (!f) { v.append(el("p", "muted", "Work the case first. Once you choose a finding, the file shows the points any homicide file has to prove. It won't tell you where to look.")); }
-  else if (f === "accident") v.append(el("p", "muted", "The reviewer will test an accident finding against everything you've found. Say why in your summary."));
-  else v.append(el("p", "muted", "For each point, tap the evidence that proves it. The reviewer only credits what you attach, and wants two independent sources for each point."));
+  else if (f === "accident") v.append(el("p", "muted", "DS Rowe will test an accident finding against everything you've found. Say why in your summary."));
+  else v.append(el("p", "muted", "For each point, tap the evidence that proves it. DS Rowe and the prosecutor only credit what you attach, and wants two independent sources for each point."));
   const items = boardItems();
   const card = p => {
     const c = el("div", "card"); c.append(el("h3", null, partLabel(p.n, f))); c.append(el("div", "meta", partLabel(p.q, f) + (p.opt ? " " + p.opt : "")));
@@ -2228,7 +2228,7 @@ function viewFile(v) {
   const wk = el("textarea"); wk.value = S.file.weak; wk.oninput = () => { S.file.weak = wk.value; save(); }; wk.disabled = !!pend; wk.setAttribute("aria-label", "Weak points"); fc.append(wk);
   fc.append(el("p", "muted", "What happened, in your words (optional)."));
   const sm = el("textarea"); sm.value = S.file.summary; sm.oninput = () => { S.file.summary = sm.value; save(); }; sm.disabled = !!pend; sm.setAttribute("aria-label", "Summary"); fc.append(sm);
-  const r = el("div", "row"); const go = el("button", "btn", "Submit to the reviewer"); go.disabled = !!pend || !f; go.onclick = submitFile; r.append(go); fc.append(r);
+  const r = el("div", "row"); const go = el("button", "btn", "Submit to DS Rowe"); go.disabled = !!pend || !f; go.onclick = submitFile; r.append(go); fc.append(r);
   v.append(fc);
 }
 function viewDebrief(v) {
@@ -2287,7 +2287,7 @@ function viewDebrief(v) {
   else if (S.P.jordy.hist.some(h => h.t === "a" && h.k === "J_PHONE_NO")) f.append(el("li", null, "Jordy declined when you asked for his phone. Witnesses tend to agree once you've built some rapport first."));
   c.append(f); v.append(c);
   const last = [...S.reviews].reverse().find(r => r.done && r.kind === "file");
-  if (last && last.lines && last.lines.length) { const n = el("div", "card"); n.append(el("h3", null, "Reviewer's notes")); for (const l of last.lines) n.append(el("p", null, "\u201c" + l + "\u201d")); v.append(n); }
+  if (last && last.lines && last.lines.length) { const n = el("div", "card"); n.append(el("h3", null, "Notes on your file")); for (const l of last.lines) n.append(el("p", null, "\u201c" + l + "\u201d")); v.append(n); }
   if (last && last.defence && last.defence.length) { const n = el("div", "card"); n.append(el("h3", null, "Defence and disclosure")); n.append(el("p", "muted", "What the defence will see, and what they're likely to challenge.")); const ul = el("ul", "list"); for (const l of last.defence) ul.append(el("li", null, l)); n.append(ul); v.append(n); }
   v.append(el("h3", null, "What really happened"));
   const have = cleanCodes(); for (const l of S.logged) if (l.code) have.add(l.code);
@@ -3516,7 +3516,7 @@ async function ask(q) {
     if (wasReq && !P.cautionGiven && P.mode !== "pretext") { P.uncaut++; ex = P.uncaut > 2 ? "serious" : "minor"; if (P.uncaut === 1) { S.craft -= 2; S.craftLog.push([c.short, "No caution when needed", -2]); } fl.add("IMPROPER_NO_CAUTION"); }
     if (!wasReq && needCaution(k) && P.status !== "SUSPECT") { P.status = "SUSPECT"; /* no prompt to caution: knowing when is the player's job */ }
     const taint = fl.has("LED") ? "came from a leading question" : fl.has("IMPROPER") ? "after a threat or promise" : ex === "serious" || P.mode === "pretext" ? "no caution" : "";
-    if (k === "jordy" && P.lay.disc === 3 && layB.disc < 3 && !S.pegSet) { S.pegSet = taint ? "tainted" : "clean"; notes += taint ? " The peg came out in a way the reviewer won't use. The case is still winnable." : " Peg told cleanly: it counts toward a strong file."; }
+    if (k === "jordy" && P.lay.disc === 3 && layB.disc < 3 && !S.pegSet) { S.pegSet = taint ? "tainted" : "clean"; notes += taint ? " The peg came out in a way the prosecutor won't use. The case is still winnable." : " Peg told cleanly: it counts toward a strong file."; }
     addPoints(k, chosen, qn, taint);
     if (taint) for (const m of P.mentioned) if (C.POINTS[chosen] && C.POINTS[chosen].some(x => x[0] === m.id) && m.q === qn) m.taint = taint;
     // follow-up logs a noted point
@@ -3524,7 +3524,7 @@ async function ask(q) {
       S.marked = S.marked.filter(m => m.id !== fp.id);
       const tn = fp.taint || (ex === "serious" ? "no caution" : "");
       S.logged.push({ id: fp.id, text: fp.text, code: fp.code, time: fp.time && fp.code === "HINE" && P.clock ? "Fri 23:41" : fp.time, k, q: qn, taint: tn, ex });
-      notes += " Followed up, so \u201c" + fp.text + "\u201d is now on the case board" + (tn ? ", but the reviewer won't count it" : "") + ".";
+      notes += " Followed up, so \u201c" + fp.text + "\u201d is now on the case board" + (tn ? ", but the prosecutor won't count it" : "") + ".";
     }
     const moved = Object.keys(P.lay).some(n => P.lay[n] > layB[n]);
     if (!pts) pts = craftPoints(tag, { prevTag, rapBefore, putN: putNow.length, moved, closedRun: P.closedRun, k });
@@ -3532,7 +3532,7 @@ async function ask(q) {
     S.craft += pts; if (pts) S.craftLog.push([c.short, TAGNAME[tag], pts]); P.lastTag = tag;
     for (const f of fl) P.flags.push(f + " (Q" + qn + ")");
     const p = TAGNAME[tag] + ": " + (pts > 0 ? "+" : "") + pts + " craft" + (t && t.reason ? " (" + String(t.reason).slice(0, 90) + ")" : "") + ".";
-    P.hist.push({ t: "a", x: said, k: chosen, p, c: String((r && r.coach) || "").slice(0, 220) + notes + (ex === "minor" ? " Asked with no caution after they became a suspect. A short slip like this is usually weighed, not thrown out." : ex === "serious" ? " Still no caution, several questions in. The reviewer is likely to leave this out." : ""), taint });
+    P.hist.push({ t: "a", x: said, k: chosen, p, c: String((r && r.coach) || "").slice(0, 220) + notes + (ex === "minor" ? " Asked with no caution after they became a suspect. A short slip like this is usually weighed, not thrown out." : ex === "serious" ? " Still no caution, several questions in. The prosecutor is likely to leave this out." : ""), taint });
     // a fuller answer: clips that carry on from this one, or answer the other parts of the question
     chainIds = [];
     // asking for her phone and, in the same breath, giving her the consent form or telling her she can withdraw
