@@ -115,14 +115,21 @@ tess: [
 ],
 nadia: [
   { id: "bbq", n: "The barbecue", pts: [
-    { id: "nf_sale", t: "Martin told everyone he was selling", from: ["N_BBQ"], q: [
+    { id: "nf_salewhy", t: "She was against the sale", from: ["N_GREET", "N_GREET_LAW", "N_BBQ", "N_FR_BBQ", "N_FR_FRIDAY", "N_F_SALE_WHO", "N_F_SALE_WHEN", "N_PF_SALE_WHO", "N_KILL"], q: [
+      ["N_F_SALE_WHY", "tight", "why she was so against the sale", "Because a company like that buys the name, trucks the fruit to their own plant and turns this place into a tasting room with a gift shop. Nine years of work, gone in a spreadsheet."],
+      ["N_F_SALE_JOB", "dry", "what would have happened to her job if it sold", "They'd have kept me on for a year to make it look good. After that, who knows."],
+      ["N_F_SALE_KNEW", "tight", "when she first knew Martin meant to sell", "He told me privately a week before. I thought I'd talked him out of it. Then he stood up and announced it."],
+      ["N_F_SALE_MARTIN", "thinking", "what made Martin want to sell, or his reasons for selling", "He said it was a price he'd never see again. (pause) And I think he was tired. He'd carried this place on his own for a long time."] ] },
+    { id: "nf_textwhere", t: "She texted Martin after she left", from: ["N_F_TEXT", "N_MPHONE_TEXT"], q: [
+      ["N_F_TEXT_WHERE", "quiet", "where she was when she texted him", "In the ute, outside the cottage. I'd only just pulled up. I didn't want to go in still angry."] ] },
+    { id: "nf_sale", t: "Martin told everyone he was selling", from: ["N_GREET", "N_GREET_LAW", "N_BBQ", "N_FR_FRIDAY"], q: [
       ["N_F_SALE_WHEN", "tight", "when Martin announced it", "During his speech, about half eight. He said it like it was good news."],
       ["N_F_SALE_WHO", "tight", "who he was selling to", "A bigger outfit. He didn't name them, but we all knew it was one of the big wine companies."] ] },
-    { id: "nf_shout", t: "She lost her temper in front of everyone", from: ["N_BBQ", "N_KILL", "N_KILL_2"], q: [
+    { id: "nf_shout", t: "She lost her temper in front of everyone", from: ["N_GREET", "N_GREET_LAW", "N_BBQ", "N_KILL", "N_KILL_2", "N_FR_FRIDAY"], q: [
       ["N_F_SHOUT_WHAT", "ashamed", "what she said exactly", "I said if he sold to a corporate he'd kill everything we built. (closes her eyes) Those words."],
       ["N_F_SHOUT_TIME", "dry", "how she knows what time it was", "Not long after the speech. Nine, maybe. I wasn't checking my watch while I was yelling."],
       ["N_F_SHOUT_REACT", "upset", "how Martin reacted", "He said \"Noted.\" That's what he always said when he was done arguing."] ] },
-    { id: "nf_left", t: "She left about twenty to ten", from: ["N_BBQ", "N_LEFT"], q: [
+    { id: "nf_left", t: "She left about twenty to ten", from: ["N_GREET", "N_GREET_LAW", "N_BBQ", "N_LEFT", "N_FR_FRIDAY", "N_FR_FRIDAY_L2"], q: [
       ["N_F_LEFT_HOW", "plain", "how she knows it was twenty to ten", "I looked at the clock in the ute when I got in. Nine-forty. I thought, I'll be home by ten."],
       ["N_F_LEFT_GATE", "plain", "whether she used her gate code", "The gate was open. They held it open for the barbecue."],
       ["N_F_LEFT_WHO", "plain", "who was still there when she left", "Martin, Tess, Jordy, a couple of the casuals. I didn't do a headcount."],
@@ -131,11 +138,24 @@ nadia: [
       ["N_F_TEXT_SHOW", "upset", "whether the detective can see the texts or the exact times", "(turns her phone round) Nine forty-nine. His reply's nine fifty-two."] ] }
   ] },
   { id: "after", n: "After she left", pts: [
-    { id: "nf_home", t: "She went home, had a glass of wine and went to bed", from: ["N_L1"], q: [
+    { id: "nf_oak2", t: "She was at The Oak Room with Ben Arlo", from: ["N_L2", "N_L2_TIMES", "N_FR_FRIDAY_L2"], q: [
+      ["N_F_OAK_WHAT", "tired", "what she and Ben talked about", "The job. Head winemaker at Arlo. Money, start date, what I'd have to bring. And Martin, the sale. I was in a state.", { main: [2, 2]}],
+      ["N_F_OAK_COURT", "plain", "what she was doing out in the courtyard, or how long she was out there", "Ben smokes, so we went out to the courtyard for most of an hour. Just talking. It's walled in. You can only go back through the bar.", { main: [2, 2]}],
+      ["N_F_OAK_PHONE", "plain", "whether she used her phone at the bar or in the courtyard", "Not out there. I texted my sister when I sat down, then it went in my bag. I didn't want to look at it after what I'd said to Martin.", { main: [2, 2]}],
+      ["N_F_OAK_PAY", "plain", "who paid at The Oak Room, or how they paid", "Ben paid. He insisted. I didn't argue.", { main: [2, 2]}],
+      ["N_F_OAK_COURTWHO", "plain", "whether anyone else saw her in the courtyard", "The bar manager. He brought a drink out to us at some point and came back later for the glasses.", { main: [2, 2]}],
+      ["N_F_OAK_KNEW", "quiet", "whether anyone else knew she was meeting Ben", "Only my sister, Ruth. Nobody at the estate. That was the whole point.", { main: [2, 2]}],
+      ["N_F_OAK_HOME", "plain", "what time she got home from The Oak Room, or how she got home", "Drove home after last drinks. Home by about quarter to one, straight to bed.", { main: [2, 2]}],
+      ["N_F_OAK_DECIDE", "tired", "whether she took the job", "I said I'd think about it. Then Saturday happened. I haven't thought about anything since.", { main: [2, 2]}],
+      ["N_F_OAK_WHEN", "plain", "when Ben first approached her about the job", "A coffee a few weeks back. Friday was the first time we talked it through properly.", { main: [2, 2]}],
+      ["N_F_OAK_ARRANGE", "plain", "how and when the meeting was arranged", "He texted me on Thursday. Friday after ten, The Oak Room. After the barbecue I nearly didn't go.", { main: [2, 2]}] ] },
+    { id: "nf_phonewhy", t: "She won't hand over her phone", from: ["N_PHONE_L1"], q: [
+      ["N_F_PHONE_WHY", "guarded", "why she won't hand over her phone, or what she doesn't want seen", "Because there's personal stuff on it that's got nothing to do with Martin. I'd like to keep it that way.", { main: [1, 1]}] ] },
+    { id: "nf_home", t: "She went home, had a glass of wine and went to bed", from: ["N_GREET", "N_GREET_LAW", "N_L1", "N_FR_FRIDAY", "N_NEVER_BACK"], q: [
       ["N_F_HOME_TIME", "guarded", "what time she got home", "Just after ten.", { main: [1, 1] }],
       ["N_F_HOME_WHO", "guarded", "whether anyone was with her", "No. I live alone.", { main: [1, 1] }],
       ["N_F_HOME_BED", "guarded", "what time she went to bed", "Late. I don't know. I haven't been sleeping well.", { main: [1, 1] }] ] },
-    { id: "nf_oak", t: "She was at The Oak Room with Ben Arlo", from: ["N_L2", "N_L2_TIMES"], q: [
+    { id: "nf_oak", t: "She was at The Oak Room with Ben Arlo", from: ["N_L2", "N_L2_TIMES", "N_FR_FRIDAY_L2"], q: [
       ["N_F_OAK_HOW", "plain", "how she knows the times", "The band was packing up when I got in, so after ten. And they call last drinks at half twelve.", { main: [2, 2] }],
       ["N_F_OAK_GOT", "plain", "how she got there", "Drove. I went home first, changed, then drove in.", { main: [2, 2] }],
       ["N_F_OAK_WHO", "plain", "who else saw her there", "The bar staff. Ben, obviously. It was busy for a Friday.", { main: [2, 2] }],
@@ -143,37 +163,79 @@ nadia: [
       ["N_F_OAK_BEN", "tight", "whether Ben can confirm it", "Yes. I'd rather you were discreet about it.", { main: [2, 2] }] ] }
   ] },
   { id: "panel", n: "The gas panel and the ferment room", pts: [
-    { id: "nf_codes", t: "Only Martin, Tess and she hold the manager code", from: ["N_CODES"], q: [
+    { id: "nf_cams", t: "The back camera has been dead for weeks", from: ["N_PF_CAMS"], q: [
+      ["N_F_CAMS_WHEN", "plain", "when the back camera stopped working", "Middle of March, roughly. It just stopped one day."],
+      ["N_F_CAMS_WHO", "plain", "who was meant to get the camera fixed", "Tess deals with the contractors. I'd assumed it was on her list."] ] },
+    { id: "nf_lane", t: "Vineyard staff know the top gate on Ridge Road", from: ["N_LANE", "N_F_START_WAY"], q: [
+      ["N_F_LANE_LOG", "plain", "whether the top gate logs who comes in, or has a camera", "No. It's a chain and a padlock, not a keypad. No camera either. Nothing's recorded."],
+      ["N_F_LANE_USE", "plain", "how often she uses the top gate", "Most mornings in vintage. I come in the top way to look at the blocks before anyone's about."],
+      ["N_F_LANE_TIME", "plain", "how long it takes to get to the estate by the top gate, or how far it is from the winery", "From town, round by Ridge Road? A quarter of an hour, maybe a bit more. Then it's a walk down the track past Martin's house to the winery."],
+      ["N_F_LANE_FRI", "firm", "whether she used the top gate on Friday night", "No. I didn't go anywhere near the estate after I left."] ] },
+    { id: "nf_codes", t: "Only Martin, Tess and she hold the manager code", from: ["N_GREET", "N_GREET_LAW", "N_CODES"], q: [
       ["N_F_CODES_HOW", "plain", "how she knows who holds the code", "Martin set them up himself. He told me who had them when he gave me mine."],
       ["N_F_CODES_SHARE", "plain", "whether anyone shares or passes on codes", "Not that one. Martin would have sacked anyone who passed it on."],
       ["N_F_CODES_TECH", "unsure", "whether there are any other codes, like an installer's", "There was an installer's code when it went in. I think they turned it off at a service, but I couldn't swear to it. You'd have to ask them."] ] },
     { id: "nf_fan", t: "The fan runs day and night in vintage", from: ["N_FAN", "N_PANEL_M"], q: [
       ["N_F_FAN_WHY", "plain", "why the fan matters", "Ferments give off CO2. You can't smell it or see it. Without the fan that room fills up in a few hours."],
       ["N_F_FAN_ALARM", "plain", "what the alarm does", "It sounds when the CO2 gets high. Loud. You'd hear it from the car park."] ] },
-    { id: "nf_peg", t: "The door is only pegged when the room is empty", from: ["N_PEG"], q: [
+    { id: "nf_peg", t: "The door is only pegged when the room is empty", from: ["N_GREET", "N_GREET_LAW", "N_PEG"], q: [
       ["N_F_PEG_WHO", "plain", "who pegs the door", "Whoever's cleaning. Usually Jordy or me."] ] },
     { id: "nf_tours", t: "Tess runs the tours and knows the panel", from: ["N_TOURS"], q: [
       ["N_F_TOURS_HOW", "dry", "how she knows Tess knows the panel", "I've heard her do the talk a dozen times. She shows them the panel and explains the mute."] ] }
   ] },
   { id: "people", n: "Martin and the team", pts: [
-    { id: "nf_martin", t: "Martin was difficult, and she loved working for him", from: ["N_MARTIN"], q: [
+    { id: "nf_share", t: "Martin gave her a two percent share", from: ["N_PF_SHARE", "N_NHOME_L1", "N_NHOME_L2"], q: [
+      ["N_F_SHARE_WORTH", "dry", "what her share is worth, or whether she'd have been paid out in a sale", "On paper, a couple of hundred thousand, at the price they were talking. I'd rather have had the vineyard."],
+      ["N_F_SHARE_SALE", "sharp", "why she'd oppose a sale that would have paid her", "Yes, I'd have been paid out. Think what you like about that. I still didn't want it."] ] },
+    { id: "nf_owen", t: "Owen keeps making bad calls", from: ["N_GREET", "N_GREET_LAW", "N_OWEN"], q: [
+      ["N_F_OWEN_CALLS", "dry", "what bad calls Owen has made", "Lost his licence last year for drink driving. Owes money round town, so I hear. Martin bailed him out at least once."],
+      ["N_F_OWEN_WORK", "fond", "what Owen is like at work", "When he turns up, he works hard. It's the turning up."] ] },
+    { id: "nf_martin", t: "Martin was difficult, and she loved working for him", from: ["N_MARTIN", "N_FR_MARTIN"], q: [
       ["N_F_MARTIN_DIFF", "upset", "what she means by difficult", "Stubborn. Wanted things his way. But he backed his people."] ] },
     { id: "nf_books", t: "Martin had been going through the events books", from: ["N_BOOKS"], q: [
       ["N_F_BOOKS_HOW", "plain", "how she knows about the books", "He had them spread over his desk every time I went in. That's not like him. He hates paperwork."],
       ["N_F_BOOKS_TESS", "plain", "how she noticed he barely spoke to Tess", "She brought him a plate and he just nodded. Normally they're thick as thieves."] ] },
-    { id: "nf_jordy", t: "Jordy skips plunges", from: ["N_JORDY"], q: [
+    { id: "nf_jordy", t: "Jordy skips plunges", from: ["N_JORDY", "N_ABOUT_JORDY"], q: [
       ["N_F_JORDY_HOW", "dry", "how she caught Jordy or knows he skips", "Twice in the last fortnight. There's a gap in the tablet log and the cap's dry."] ] }
+  ] },
+  { id: "sat", n: "Saturday and her working day", pts: [
+    { id: "nf_sat", t: "Jordy rang her on Saturday morning and she rang Tess", from: ["N_FR_SAT"], q: [
+      ["N_F_SAT_WHO", "grieving", "who told her, or who rang her", "Jordy. Just after eight. He'd rung the ambulance and then me."],
+      ["N_F_SAT_TESS", "quiet", "how Tess sounded or reacted when she rang her", "Like I'd woken her. She went very quiet, then said she'd have to ring me back."],
+      ["N_F_SAT_WHAT", "grieving", "what she did after Jordy rang, or where she went", "Sat in the ute on the road for an hour. Then one of your people told me to go home."] ] },
+    { id: "nf_start", t: "She got in at quarter to seven on Friday", from: ["N_GREET", "N_GREET_LAW", "N_PF_FRISTART", "N_PF_SIGNED_IN", "N_FR_DAY"], q: [
+      ["N_F_START_WAY", "plain", "how she got in that early, or why the gate has her later", "I came in the top gate off Ridge Road, to walk the Syrah block before anyone was about. Then I went out to town for yeast nutrient and came back through the front gate about eight."] ] },
+  ] },
+  { id: "phone", n: "Her phone", pts: [
+    { id: "nf_nphone", t: "Her phone records show her in town", from: ["N_NPHONE_L2", "N_L2", "N_L2_TIMES", "N_FR_FRIDAY_L2"], q: [
+      ["N_F_NPHONE_SMS", "plain", "who she texted at 22:22, or whose the other number is", "My sister, Ruth, in Nelson. I told her I was meeting Ben about a job. She's the only person I told.", { main: [2, 2]}] ] },
   ] }
 ],
 owen: [
   { id: "night", n: "Friday night", pts: [
+    { id: "of_game2", t: "He was gaming online with his mates", from: ["O_FRI_L1", "O_L1", "O_FR_FRIDAY_L2", "O_FR_FRIDAY_L3", "O_WENTBACK"], q: [
+      ["O_F_GAME_PROOF", "shifty", "whether the game or his mates can show he was online", "(hesitates) Probably. Ask the boys.", { main: [1, 1]}],
+      ["O_F_GAME_PROOF2", "plain", "whether the game or his mates can show he was online, once he has admitted going out", "From about eleven, yeah. Ask the boys.", { main: [2, 3]}] ] },
+    { id: "of_shed2", t: "He popped out to the shed for his jacket", from: ["O_L2", "O_FR_FRIDAY_L2", "O_CBOWEN_L1"], q: [
+      ["O_F_SHED_WHERE", "shifty", "where the jacket was", "On the hook inside the bond shed door. Where I always leave it.", { main: [2, 2]}],
+      ["O_F_SHED_JACKET", "shifty", "what jacket, or where the jacket is now", "Black puffer. It's around here somewhere.", { main: [2, 2]}] ] },
+    { id: "of_cases2", t: "He took six cases of wine", from: ["O_L3", "O_CASES", "O_FR_FRIDAY_L3"], q: [
+      ["O_F_CASES_WHEN", "ashamed", "when he took the wine", "Friday night. I got there about ten past ten.", { main: [3, 3]}],
+      ["O_F_CASES_HOW", "ashamed", "how he carried them, or why it took 21 minutes", "One at a time. Six trips to the car in the dark. That's why it took so long.", { main: [3, 3]}],
+      ["O_F_CASES_SELL", "ashamed", "who he was going to sell them to", "A guy at the rugby club said he'd take them. Never got that far.", { main: [3, 3]}],
+      ["O_F_CASES_HOWKNEW", "plain", "how Martin knew he'd taken them", "Must've got the ping off the gate. He gets a text every time someone comes in after hours. I forgot about that.", { main: [3, 3]}],
+      ["O_F_CASES_DEBT", "ashamed", "what the debt is for, or how he got into debt", "Bets. The league, mostly. I borrowed off him to cover it and lost that too.", { main: [3, 3]}],
+      ["O_F_CASES_BEFORE", "ashamed", "whether he has stolen from Martin before", "(shakes his head) Never. That was the first time.", { main: [3, 3]}],
+      ["O_F_CASES_CAM", "ashamed", "whether he knew the camera wouldn't see him", "Yeah. Everyone knows the front camera only does the yard. That's why I went round the side.", { main: [3, 3]}],
+      ["O_F_CASES_BACK", "ashamed", "why he didn't take the wine back on Saturday", "I was going to. Then your lot turned up and said he was dead, and I just panicked.", { main: [3, 3]}],
+      ["O_F_CASES_JACKET", "ashamed", "about the jacket, once he has admitted taking the wine", "There was no jacket. I made that up.", { main: [3, 3]}] ] },
     { id: "of_game", t: "He was at his flat gaming online till about one", from: ["O_FRI_L1", "O_L1"], q: [
       ["O_F_GAME_WHO", "casual", "who he was gaming with", "The boys. Same crew every Friday."],
       ["O_F_GAME_WHAT", "casual", "what game", "Just a shooter. We run squads."],
       ["O_F_GAME_HOW", "casual", "how he knows it was about one", "That's when Deano logged off and the rest of us gave up."],
       ["O_F_GAME_START", "shifty", "what time he started gaming", "Early. After tea.", { main: [1, 1] }],
       ["O_F_GAME_START2", "plain", "what time he started gaming, once he has admitted going out", "About eleven, when I got back.", { main: [2, 3] }] ] },
-    { id: "of_shed", t: "He popped out to the shed for his jacket", from: ["O_L2"], q: [
+    { id: "of_shed", t: "He popped out to the shed for his jacket", from: ["O_L2", "O_CBOWEN_L1"], q: [
       ["O_F_SHED_WHEN", "shifty", "what time he went out", "About ten, I guess.", { main: [2, 3] }],
       ["O_F_SHED_WHY", "shifty", "why he needed the jacket that night", "It's my good one. I left it there Thursday.", { main: [2, 2] }],
       ["O_F_SHED_KEY", "plain", "how he got into the shed", "I've got a key to the bond shed. Uncle Martin gave me one for the pallets.", { main: [2, 3] }],
@@ -186,7 +248,13 @@ owen: [
       ["O_F_CASES_SEEN", "ashamed", "whether anyone saw him take them", "(shakes his head) No one. The winery was dark. I didn't think anyone saw me.", { main: [3, 3] }] ] }
   ] },
   { id: "road", n: "What he saw out there", pts: [
-    { id: "of_tess", t: "He passed Tess's car with one headlight", from: ["O_TESS", "O_TESS_WHEN"], q: [
+    { id: "of_tess2", t: "He passed Tess's car with one headlight", from: ["O_TESS", "O_TESS_WHEN", "O_CBOWEN", "O_CBOWEN_L1"], q: [
+      ["O_F_TESS_DIR", "plain", "which way she was heading", "Towards town. Away from the estate."],
+      ["O_F_TESS_FAST", "plain", "how fast she was going", "Pretty quick. She was flying, eh."],
+      ["O_F_TESS_SURE", "plain", "whether he's sure it was her car", "Pretty sure. Red hatch, one light out. Can't think of anyone else's like that."],
+      ["O_F_TESS_WHYSAY", "plain", "why he didn't mention it sooner, or why he rang it in", "Didn't think it mattered. She was going home from the barbecue, wasn't she?"],
+      ["O_F_TESS_LATER", "plain", "whether he saw her or her car again later", "Nah. I was home by then."] ] },
+    { id: "of_tess", t: "He passed Tess's car with one headlight", from: ["O_TESS", "O_TESS_WHEN", "O_CBOWEN", "O_CBOWEN_L1"], q: [
       ["O_F_TESS_HOW", "plain", "how he knows it was Tess", "Red hatchback, one light out. Everyone at work knows that car. She's been saying she'll fix it for weeks."],
       ["O_F_TESS_WHICH", "plain", "which headlight was out", "The left one. It's been out for ages."],
       ["O_F_TESS_DRIVER", "plain", "whether he could see who was driving", "Not really. Just the car. It was dark."] ] },
@@ -195,6 +263,11 @@ owen: [
       ["O_F_DARK_CARS", "plain", "whether there were other cars there", "Not that I saw. The car park was empty."] ] }
   ] },
   { id: "martin", n: "Him and Martin", pts: [
+    { id: "of_martin2", t: "He talks about Martin", from: ["O_FR_MARTIN", "O_BAILOUT", "O_ST_JOB"], q: [
+      ["O_F_MARTIN_JOB", "rueful", "how he came to work at the estate", "When he paid off my car loan. I had to work it back, and I just never left."],
+      ["O_F_MARTIN_SORRY", "quiet", "what he let Martin down over", "Turning up late. Money. The licence. Take your pick."] ] },
+    { id: "of_sat2", t: "Police told him on Saturday", from: ["O_FR_SAT"], q: [
+      ["O_F_SAT_WHAT", "low", "what he did after the police told him", "Rang Mum. Then sat here. Didn't know what else to do."] ] },
     { id: "of_bail", t: "Martin bailed him out once before", from: ["O_BAILOUT"], q: [
       ["O_F_BAIL_WHEN", "rueful", "when or what for", "Couple of years ago. Car loan. He paid it off and made me work it back."] ] },
     { id: "of_text", t: "He saw Martin's text and didn't reply", from: ["O_TEXT"], q: [

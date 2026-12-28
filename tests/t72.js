@@ -1,0 +1,21 @@
+// CCTV review with no captions: the player sees the frame and writes what they see.
+const {JSDOM}=require("jsdom");const fs=require("fs");const path=(require("path").join(__dirname,"..","public")+"/");
+const html=fs.readFileSync(path+"index.html","utf8").replace(/<script src="(\w+\.js)"><\/script>/g,(m,f)=>"<script>"+fs.readFileSync(path+f,"utf8")+"</script>").replace(/<link[^>]+>/g,"");
+const errs=[];
+const dom=new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://example.test/",beforeParse(w){w.onerror=(m)=>errs.push(String(m));}});
+const w=dom.window,doc=w.document;const E=w.__enquiry;
+let ok=0,bad=0;const check=(n,c)=>{if(c){ok++;console.log(" ok  ",n)}else{bad++;console.log(" FAIL",n)}};
+const render=f=>{const v=doc.createElement("div");f(v);return v};
+E.openEnquiry();const S=E.S;
+S.job={id:"CCTV_SERVO",at:E.now()};E.startJob();
+const sh=doc.getElementById("sheetHost");
+check("no caption gives away the headlight",!/headlight out/i.test(sh.textContent));
+check("every frame has a picture",sh.querySelectorAll(".cctv-frame").length===19&&sh.querySelectorAll(".cctv-pic,.cctv-vid").length===19);
+const fr=w.CASE.JOBS.CCTV_SERVO.frames, iMust=fr.map((f,i)=>f[2]==="must"?i:-1).filter(i=>i>=0);
+E.finishCCTV("CCTV_SERVO",[...iMust,fr.findIndex(f=>f[2]==="key")],{[iMust[0]]:"red car, one light, heading up"});
+check("key frames still pin SERVO",S.pinned.includes("SERVO"));
+check("log keeps the player's own note",S.jobs.CCTV_SERVO.flagged.some(x=>/red car, one light/.test(x))&&S.jobs.CCTV_SERVO.flagged.some(x=>/flagged, no note/.test(x)));
+S.job={id:"CCTV_BARS",at:E.now()};E.startJob();
+check("bar frames show faces, not names",!/Nadia Kerr arrives/.test(doc.getElementById("sheetHost").textContent)&&doc.getElementById("sheetHost").querySelectorAll(".cctv-face").length>5);
+check("no page errors",!errs.length);
+console.log("ok",ok,"bad",bad,"errors",errs);process.exit(0);

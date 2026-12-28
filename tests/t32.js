@@ -16,7 +16,7 @@ check("Leigh's phone grounds: the life policy",C.GROUNDS.phone.leigh.includes("M
 check("Grant's phone grounds: his text",C.GROUNDS.phone.grant.includes("MPHONE"));
 check("nothing raised at the start",!E.herringRaised("leigh")&&!E.herringRaised("grant")&&!E.herringRaised("hunter"));
 check("life policy is in the financial records",/Leigh Morgan the only beneficiary/.test(C.DOCS.MONEY.text));
-check("buyer's text is on Martin's phone",/You'll regret this, Martin/.test(C.DOCS.MPHONE.text));
+check("buyer's text is on Martin's phone",/You'll regret this, Martin/.test(C.DOCS.MPHONE.log));
 check("spotlight is in the door-knock",/spotlight/.test(C.DOCS.DOORKNOCK.text));
 S.pinned.push("MONEY","MPHONE");S.seenDocs.push("DOORKNOCK");
 check("raised once read",E.herringRaised("leigh")&&E.herringRaised("grant")&&E.herringRaised("hunter"));

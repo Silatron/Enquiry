@@ -77,11 +77,15 @@ Fri 23:41  ENTRY  Code 07  T. Haddon
 Sat 00:08  EXIT   (sensor)
 Sat 07:31  ENTRY  Code 11  J. Mason
 Earlier days available on request (same pattern: Code 11, J. Mason, each weekday morning).`, brief: "Gate keypad log: entries by personal code. Fri 21:55 exit (sensor); 22:05 exit; 22:10 entry code 09 O. Lisle; 22:31 exit; 23:41 entry code 07 T. Haddon; Sat 00:08 exit; Sat 07:31 entry code 11 J. Mason. Jordy uses his own code 11 every weekday morning. Gate held open 17:00 to 21:45 Friday.", tl: [T("Fri 17:00", "Gate held open for the barbecue"), T("Fri 21:45", "Gate closed, exits now by sensor"), T("Fri 21:55", "Exit by sensor"), T("Fri 22:05", "Exit by sensor"), T("Fri 22:10", "Entry, code 09 O. Lisle"), T("Fri 22:31", "Exit by sensor"), T("Fri 23:41", "Entry, code 07 T. Haddon"), T("Sat 00:08", "Exit by sensor"), T("Sat 07:31", "Entry, code 11 J. Mason")] },
+  LMAT: { n: "Lab test: floor mat", src: "Forensic lab", text: "The purple-red sludge on the driver's floor mat from Tess Haddon's car is red wine lees: grape skins, seeds and spent yeast from a ferment. It is the same kind of material as the lees sampled from the ferment room floor by tank 6. The lab can't say when it got onto the mat, or tie it to one tank over another, because the estate's red ferments are all the same grape.", brief: "Lab: the sludge on your floor mat is red ferment lees, the same kind as on the ferment room floor. When it got there can't be told.", tl: [] },
+  LBULB: { n: "Lab test: headlight bulb", src: "Forensic lab", text: "The left headlight bulb from Tess Haddon's car failed from age and wear. The filament burned through where it had thinned. There's no sign of a knock or a crash. The lab can't say when it failed.", brief: "Lab: your left headlight bulb wore out; no sign of a knock. When it failed can't be told.", tl: [] },
+  LTOOL: { n: "Lab test: plunging tool", src: "Forensic lab", text: "The plunging tool from the ferment room floor. Martin Kale's fingerprints and DNA are on the handle, and nobody else's. No blood, hair or tissue anywhere on it, and no damage that fits a blow to someone's head.", brief: "Lab: only Martin's prints and DNA on the plunging tool, and no sign it was used to hit anyone.", tl: [] },
+  LBOOT: { n: "Lab test: gumboots", src: "Forensic lab", text: "The scientist compared the green Fieldmaster gumboots seized from Tess Haddon's home with the scene examiner's photo of the boot print in the lees by tank 6. Same size, same ribbed tread pattern, and the same wear on the outside edge of the left heel. The boots have been scrubbed and washed, so nothing from the winery floor is left on them. The scientist's view: the print could have been made by this boot, and the heel wear makes another boot unlikely.", brief: "Lab: the gumboots from Tess's home match the boot print in the lees, down to the worn left heel. Washed clean, so no lees left on them.", tl: [] },
   GLASS: { n: "Lab test: wine glass", src: "Toxicology lab", text: "The glass held red wine, 13.5% alcohol. No drugs, poisons or other substances were found in the wine or on the glass. Only Martin's fingerprints and saliva are on the glass. His blood alcohol of 0.04 fits one or two glasses.", brief: "Lab test: the wine glass held plain red wine with no drugs or poison, and only Martin's prints.", tl: [] },
   PRINTX: { n: "Forensic scene exam", src: "Forensic team", text: "The scene wasn't secured on Day 1. The lees by tank 6 are covered in crew and staff boot prints, so the original print can't be found or matched. Blood on the platform lip is Martin's. Prints on the door peg and the gas panel are smudged and unusable. The wine glass has Martin's prints only.", brief: "Forensic exam: the boot print was trampled before the team arrived and can't be matched; the platform blood is Martin's.", tl: [] },
   PRINTC: { n: "Forensic scene exam", src: "Forensic team", text: "The scene wasn't secured on Day 1, and the lees by tank 6 are now covered in crew and staff boot prints. From your Day 1 photo, the team matched the tread to a women's size 7 Fieldmaster gumboot with a worn left heel. A defence lawyer will say a photo match is weaker than the print itself. Blood on the platform lip is Martin's. Prints on the door peg and the gas panel are smudged and unusable. The wine glass has Martin's prints only.", brief: "Forensic exam: from your photo, the boot print matches a women's size 7 Fieldmaster gumboot with a worn left heel (the print itself was trampled); the platform blood is Martin's.", tl: [] },
   PRINT: { n: "Forensic scene exam", src: "Forensic team", text: "Boot print in the lees: a women's size 7 Fieldmaster gumboot with a worn left heel. Blood on the platform lip is Martin's. Prints on the door peg and the gas panel are smudged and unusable. The wine glass has Martin's prints only.", brief: "Forensic exam: the boot print is a women's size 7 Fieldmaster gumboot with a worn left heel; the platform blood is Martin's.", tl: [] },
-  MPHONE: { n: "Martin's phone", src: "Phone download", text: `Texts, word for word:
+  MPHONE: { n: "Martin's phone", src: "Phone download", text: "The phone and tech team downloaded Martin's phone. Look through it yourself: his messages, calls, notes and the estate's gate app.", log: `Texts, word for word:
 Fri 21:24 Martin to Grant Whitfield (Te Awa Wine Group): "After tonight it's a no, Grant. I'm not selling. Sorry."
 Fri 21:37 Grant Whitfield to Martin: "You'll regret this, Martin. I'm not done with you."
 Fri 21:49 Nadia to Martin: "I shouldn't have said that in front of everyone. Still think the sale is wrong. I'll be in at 9 to do the pump-overs."
@@ -94,7 +98,7 @@ Fri 23:06 Martin to Jordy: "Nothing logged on 6 at 9.30. I've done it. We'll tal
 Gate alerts: Owen's code 22:10, read 22:36. Tess's code 23:41, unread.
 Calls: Fri 20:04 Martin to Leigh Morgan, 5 minutes. Missed call from Tess at 23:38.
 Last unlock: 23:07.`, brief: "Martin's phone: 21:24 Martin to Grant Whitfield of Te Awa Wine Group \"After tonight it's a no, Grant. I'm not selling.\"; 21:37 Grant \"You'll regret this, Martin. I'm not done with you.\"; 21:58 Martin to Tess \"Bring the deposit book Monday 8am. Priya will be there. Don't make me do this the hard way.\"; 22:03 Tess \"Please can we talk tonight\"; 22:05 Martin \"No. Monday.\"; 22:40 Martin to Owen \"I know you took the Reserve. Bring it back tomorrow or I call the police.\"; 23:06 Martin to Jordy \"Nothing logged on 6 at 9.30. I've done it. We'll talk Monday.\", read 23:19, no reply; gate alert for Owen's code 22:10, read 22:36; missed call from Tess 23:38; gate alert for Tess's code 23:41, unread; last unlock 23:07.", tl: [T("Fri 21:24", "Martin texts the buyer, Grant Whitfield: not selling"), T("Fri 21:37", "Grant Whitfield: \"You'll regret this\""), T("Fri 21:49", "Nadia texts Martin an apology"), T("Fri 21:58", "Martin texts Tess: bring the deposit book Monday"), T("Fri 22:03", "Tess: \"Please can we talk tonight\""), T("Fri 22:05", "Martin: \"No. Monday.\""), T("Fri 22:36", "Martin reads the gate alert for Owen's code"), T("Fri 22:40", "Martin texts Owen about the Reserve"), T("Fri 23:07", "Martin's last phone unlock (alive)"), T("Fri 23:38", "Missed call from Tess"), T("Fri 23:41", "Gate alert for Tess's code, unread")] },
-  DOORKNOCK: { n: "Door-knock", src: "Valley door-knock", text: "Three of the five valley houses saw and heard nothing. The Brennans, two houses down, heard a vehicle idling on the road by the estate's back boundary at about 23:20 on Friday, and saw a spotlight sweeping the paddocks for twenty minutes or so. They never saw the vehicle. Hine Walker, opposite the estate gate, says she saw cars on Friday night. She's happy to talk. One house has a card in the front window, room to let, would suit a quiet churchgoing person, and another owner asks the team if they've seen his black lab, Harvey.", brief: "Door-knock: the Brennans heard a vehicle idling by the estate's back boundary about 23:20 Friday and saw a spotlight sweeping the paddocks for about twenty minutes; they never saw the vehicle. Hine Walker, opposite the gate, saw cars that night.", tl: [T("Fri 23:20", "Vehicle idling by the back boundary, spotlight in the paddocks (Brennans)")] },
+  DOORKNOCK: { n: "Door-knock", src: "Valley door-knock", text: "VALLEY DOOR-KNOCK - Ashby Valley Road, near the Kale Estate gate. Area enquiry team notebook entries, Saturday.\n\n1171 Ashby Valley Rd (opposite the estate gate). Hine WALKER. Says she saw cars on Friday night and wants to talk to \"whoever's in charge\". Didn't want to give it on the doorstep. Kettle on. Follow up: interview.\n\n1176 Ashby Valley Rd. No answer at 14:10 or 15:30. Card left. Card in the front window: \"Room to let. Would suit a quiet, churchgoing person.\"\n\n1192 Ashby Valley Rd. Mr and Mrs BRENNAN, two houses down from the gate, back onto the estate's boundary. In bed by 23:00. Mrs Brennan woke about 23:20 to a vehicle idling on the road by the estate's back boundary, \"a diesel, I think\". Saw a spotlight sweeping the paddocks for about twenty minutes. Never saw the vehicle or its lights on the road. Went back to sleep. Mr Brennan heard nothing.\n\n1203 Ashby Valley Rd. Mr TUI, retired. Asleep by 21:30, heard nothing. Asked if police had seen his black lab, Harvey, missing since Thursday.\n\n1218 Ashby Valley Rd. Young couple, both on night shift at the hospital Friday. Nothing seen or heard.", brief: "Door-knock: the Brennans heard a vehicle idling by the estate's back boundary about 23:20 Friday and saw a spotlight sweeping the paddocks for about twenty minutes; they never saw the vehicle. Hine Walker, opposite the gate, saw cars that night.", tl: [T("Fri 23:20", "Vehicle idling by the back boundary, spotlight in the paddocks (Brennans)")] },
   SERVO: { n: "Service station camera", src: "Valley service station", text: "Camera on the valley road, 7 minutes from the estate gate. Plates are blown out by glare.\nFri 21:47 plain white ute heading toward town\nFri 22:03 silver sedan heading toward the estate\nFri 22:12 red hatchback, left headlight out, heading toward town\nFri 22:38 silver sedan heading toward town\nFri 22:51 dark 4WD with a dog box and a roof light bar, heading toward the estate\nFri 23:12 light-coloured car, make lost in glare, heading toward the estate\nFri 23:29 light-coloured car, make lost in glare, heading toward town\nFri 23:34 red hatchback, left headlight out, heading toward the estate\nSat 00:15 red hatchback, left headlight out, heading toward town\nSat 01:57 dark 4WD with a dog box and a roof light bar, heading toward town", brief: "Service station camera: a dark 4WD with a dog box and light bar toward the estate at 22:51 and back toward town at 01:57; a plain white ute toward town at 21:47; red hatchback with the left headlight out heading toward the estate at 23:34 and back toward town at 00:15; silver sedan toward the estate 22:03 and back 22:38; a light-coloured car, make lost in glare, toward the estate 23:12 and back 23:29. Plates unreadable.", tl: [T("Fri 21:47", "Plain white ute toward town (camera)"), T("Fri 22:03", "Silver sedan toward the estate (camera)"), T("Fri 22:12", "One-headlight red hatchback toward town (camera)"), T("Fri 22:38", "Silver sedan toward town (camera)"), T("Fri 22:51", "Dark 4WD with a dog box toward the estate (camera)"), T("Fri 23:12", "Light-coloured car toward the estate, glare (camera)"), T("Fri 23:29", "Light-coloured car toward town, glare (camera)"), T("Fri 23:34", "One-headlight red hatchback toward the estate (camera)"), T("Sat 00:15", "One-headlight red hatchback toward town (camera)"), T("Sat 01:57", "Dark 4WD with a dog box toward town (camera)")] },
   BARS: { n: "Town bar cameras", src: "Ashby bar cameras", text: "The Oak Room: Nadia Kerr arrives with a man at 22:20. At 23:20 they both go out the back door to the smoking courtyard, which has no camera. She comes back in at 00:12, he follows a minute later, and she leaves at 00:30. The bar's walls are wartime RAF memorabilia, including a framed gas mask and haversack with the service number still stencilled inside.\nThe Settler's Arms: Jordy Mason with friends, 22:15 to 01:30, on camera the whole time.", brief: "Bar cameras: Nadia at The Oak Room with a man from 22:20, out of view in the smoking courtyard 23:20 to 00:12, leaves 00:30; Jordy at The Settler's Arms 22:15 to 01:30.", tl: [T("Fri 22:15", "Jordy on camera at The Settler's Arms until 01:30"), T("Fri 22:20", "Nadia on camera at The Oak Room"), T("Fri 23:20", "Nadia out of camera view in the courtyard"), T("Sat 00:12", "Nadia back on camera at The Oak Room"), T("Sat 00:30", "Nadia leaves The Oak Room")] },
   MONEY: { n: "Estate bank and booking records", src: "Bank and the estate's booking system", text: `KALE ESTATE - EVENT BOOKINGS, July to February (booking system export)
@@ -142,7 +146,34 @@ KALE ESTATE - TRADING ACCOUNT, money in, July to February (bank statement, other
 27 Feb   Cellar door EFTPOS (February)      NZ$12,890
 
 MARTIN KALE - PERSONAL ACCOUNTS: nothing unusual. 3 Oct: his NZ$450,000 life policy changed to make Leigh Morgan the only beneficiary.`, brief: "Estate bank and booking records: 22 event bookings since July with the deposit each client was quoted, and the money that came into the estate's trading account over the same months. Martin's personal accounts: on 3 October he made Leigh Morgan the only beneficiary of his NZ$450,000 life policy.", tl: [T("Oct 3", "Martin makes Leigh the only beneficiary of his NZ$450,000 life policy")] },
-  TPHONE: { n: "Tess's phone records", src: "Phone company", text: "Tess Haddon's phone, Thursday to Saturday. Handset IMEI 35 209611 482713 4 on every call and data session in that time.\nFri 23:35 to 00:12: on the valley cell tower.\nFri 23:38: outbound call to Martin, not answered.\nSat 08:31: incoming call from Nadia Kerr, 3 minutes (same handset).", brief: "Your phone records: on the valley cell tower 23:35 to 00:12, a call to Martin at 23:38, and the same handset (IMEI 35 209611 482713 4) used from Thursday through to Saturday.", tl: [T("Fri 23:35", "Tess's phone on the valley tower until 00:12"), T("Fri 23:38", "Tess's phone calls Martin")] },
+  TPHONE: { n: "Tess's phone records", src: "Phone company", text: `MOBILE SUBSCRIBER RECORDS - returned under production order
+Subscriber: Tess Haddon   Number: 021 448 2190
+Handset IMEI 35 209611 482713 4 (every record below)
+
+Day Time   Type   Dir  Other party         Duration  Cell
+Thu 17:40   DATA                            14 min    VLY-03
+Thu 20:05   VOICE  out  027 309 1146        22 min    ASH-02
+Fri 17:40   VOICE  in   021 663 0571        1 min     VLY-03
+Fri 20:34   DATA                            3 min     VLY-03
+Fri 22:03   SMS    out  021 552 8034                  VLY-03
+Fri 22:05   SMS    in   021 552 8034                  VLY-01
+Fri 22:44   DATA                            25 min    ASH-02
+Fri 23:35   DATA                            1 min     VLY-03
+Fri 23:38   VOICE  out  021 552 8034        0 (no answer) VLY-03
+Fri 23:52   DATA                            1 min     VLY-03
+Sat 00:12   DATA                            1 min     VLY-03
+Sat 00:41   DATA                            2 min     ASH-02
+Sat 02:00   DATA                            6 min     ASH-02
+Sat 06:52   DATA                            9 min     ASH-02
+Sat 07:05   DATA                            4 min     ASH-02
+Sat 08:31   VOICE  in   021 774 3920        3 min     ASH-02
+
+CELL SITE KEY
+ASH-02  Ashby, Kowhai St (east of town centre), sector 2
+VLY-01  Ashby Valley Rd, lower valley mast, sector 1 (facing up the valley)
+VLY-03  Ridge Rd mast, Ashby Valley, sector 3 (facing north-east, over the valley floor)
+
+Same handset (IMEI 35 209611 482713 4) on every record from Thursday to Saturday.\n\nNumbers the phone team has identified: 021 552 8034 Martin Kale. 021 774 3920 Nadia Kerr. 021 663 0571 Callum Haddon. 027 309 1146 her mother.`, brief: "Your phone records: on the valley cell tower 23:35 to 00:12, a call to Martin at 23:38, and the same handset (IMEI 35 209611 482713 4) used from Thursday through to Saturday.", tl: [T("Fri 23:35", "Tess's phone on the valley tower until 00:12"), T("Fri 23:38", "Tess's phone calls Martin")] },
   TBACK: { n: "Back of Tess's phone (photo)", src: "Your photo, taken while she let you look at the phone", text: "Photo of the back of Tess Haddon's phone. Printed label: Model NV-7, A2219. IMEI 35 209611 482713 4.", brief: "A photo of the label on the back of Tess's phone: IMEI 35 209611 482713 4." },
   TSMUDGE: { n: "Screen of Tess's phone (photo)", src: "Your photo, taken while she let you look at the phone", text: "Photo of Tess Haddon's phone with the screen off, taken at an angle to the light. Faint finger marks, and a greasy swipe trace across the lower part of the glass.", brief: "A photo of the dark screen of Tess's phone, showing finger marks and a swipe trace on the glass." },
   TSIM: { n: "SIM card in Tess's phone (photo)", src: "Your photo, taken while she let you look at the phone", text: "Photo of the SIM card in Tess Haddon's phone. ICCID 89 64 01 0123 4567 8901 2. The phone company can tell you which mobile number this SIM belongs to.", brief: "A photo of the SIM card in Tess's phone: ICCID 89 64 01 0123 4567 8901 2." },
@@ -169,7 +200,22 @@ Sat 00:15            Valley Road, by the service station, driving toward Ashby  
 Sat 00:34 to 06:51   Home (Ashby)                                 within 10 m
 Sat 06:52            Last point from this phone. Location history turned off.`, brief: "Your cloud account's location history: home from 22:31, out again at 23:15, past the service station at 23:34, the estate gate at 23:41, at the winery buildings from 23:44 to 00:06, back out the gate at 00:08 and home at 00:34.", tl: [T("Fri 23:15", "Tess's phone leaves home (location history)"), T("Fri 23:44", "Tess's phone at the winery buildings until 00:06 (location history)"), T("Sat 00:34", "Tess's phone back home (location history)")] },
   TDL: { n: "Tess's phone: restored backup", src: "Digital forensics unit, from her phone and its cloud backup", text: `The digital forensics unit restored Tess Haddon's phone from her cloud backup of Saturday 02:00, from before it was factory reset at 06:52. Look through it.`, brief: "Your restored phone backup (wiped Sat 06:52): Martin's 21:58 text about the deposit book and Monday, your 22:03 plea to talk that night, his 22:05 'No. Monday.', your unanswered call to him at 23:38, and a banking app with an Ashby Events Ltd account.", tl: [T("Fri 21:58", "Martin texts Tess: bring the deposit book Monday 8am"), T("Fri 22:03", "Tess texts Martin: please can we talk tonight"), T("Fri 22:05", "Martin: No. Monday.")] },
-  OPHONE: { n: "Owen's phone records", src: "Phone company", text: "Owen Lisle's phone: on the Ashby town tower from 22:50 onward.", brief: "Owen's phone on the town tower from 22:50 onward.", tl: [T("Fri 22:50", "Owen's phone on the town tower from now on")] },
+  OPHONE: { n: "Owen's phone records", src: "Phone company", text: `MOBILE SUBSCRIBER RECORDS - returned under production order
+Subscriber: Owen Lisle   Number: 022 190 6648
+Handset IMEI 35 448120 905317 2 (every record below)
+
+Day Time   Type   Dir  Other party         Duration  Cell
+Fri 19:12   DATA                            8 min     ASH-01
+Fri 22:12   DATA                            2 min     VLY-03
+Fri 22:40   SMS    in   021 552 8034                  VLY-01
+Fri 22:50   DATA                            1 h 40 min ASH-01
+Sat 00:31   DATA                            2 h 05 min ASH-01
+Sat 09:14   DATA                            12 min    ASH-01
+
+CELL SITE KEY
+ASH-01  Ashby, Main St water tower, all sectors
+VLY-01  Ashby Valley Rd, lower valley mast, sector 1 (facing up the valley)
+VLY-03  Ridge Rd mast, Ashby Valley, sector 3 (facing north-east, over the valley floor)\n\nNumbers the phone team has identified: 021 552 8034 Martin Kale.`, brief: "Owen's phone on the town tower from 22:50 onward.", tl: [T("Fri 22:50", "Owen's phone on the town tower from now on")] },
   JPHONE: { n: "Jordy's phone", src: "Phone download, with Jordy Mason's signed consent", text: `Texts with Martin, word for word:
 Thu 17:12 Martin to Jordy: "Good work today. You're on the 9.30 plunge on 6 tomorrow, it's on the roster."
 Thu 17:20 Jordy to Martin: "Sweet as"
@@ -179,13 +225,63 @@ Sat 07:44 call to emergency services, 6 minutes.
 Photos: six at The Settler's Arms from 22:18 to 01:12. Their location data puts the phone in Ashby town.
 No texts or calls with Tess, Nadia or Owen on Friday or Saturday.`, brief: "Jordy's phone: Martin texted him at 23:06 \"Nothing logged on 6 at 9.30. I've done it. We'll talk Monday.\", read 23:19, no reply; six photos at The Settler's Arms 22:18 to 01:12 placing the phone in Ashby town; emergency call 07:44.", tl: [T("Fri 23:06", "Martin texts Jordy: no plunge logged, he's done it"), T("Fri 23:19", "Jordy reads Martin's text at the pub, no reply")] },
   PCODES: { n: "Panel installer's code records", src: "Valley Gas Safety, installer", text: "Codes on the Kale Estate ferment room gas panel:\nManager codes, three live: Martin Kale, Tess Haddon, Nadia Kerr. Issued by Martin in 2023.\nStaff codes: can switch the fan on, can't switch it off or mute the alarm.\nInstaller's technician code: disabled at the yearly service in March. No codes added or reset since.\nThe panel logs that a manager code was used, not whose.", brief: "Installer's records: only three live manager codes (Martin, Tess, Nadia); the technician code was disabled in March; the panel doesn't log whose code.", tl: [] },
-  NPHONE: { n: "Nadia's phone records", src: "Phone company", text: "Nadia Kerr's phone: on the Ashby town tower all night.", brief: "Nadia's phone on the town tower all night.", tl: [] },
-  TCAR: { n: "Tess's car exam", src: "Vehicle exam", text: "Red hatchback: left headlight bulb blown. Red ferment lees and grape skins on the driver's mat (tank 6 is the only red ferment running). A dark-green handwritten deposit ledger hidden in the spare wheel well.", brief: "Exam of your red hatchback: left headlight bulb blown; red ferment lees on the driver's mat; the dark-green deposit book found in the spare wheel well.", tl: [] },
+  NPHONE: { n: "Nadia's phone records", src: "Phone company", text: `MOBILE SUBSCRIBER RECORDS - returned under production order
+Subscriber: Nadia Kerr   Number: 021 774 3920
+Handset IMEI 35 356711 220845 9 (every record below)
+
+Day Time   Type   Dir  Other party         Duration  Cell
+Fri 21:49   SMS    out  021 552 8034                  VLY-01
+Fri 21:52   SMS    in   021 552 8034                  ASH-01
+Fri 22:18   DATA                            4 min     ASH-01
+Fri 23:02   DATA                            2 min     ASH-01
+Sat 00:05   DATA                            3 min     ASH-01
+Sat 00:41   DATA                            1 min     ASH-01
+Sat 07:52   DATA                            5 min     ASH-01
+Sat 08:31   VOICE  out  021 448 2190        3 min     ASH-01
+
+CELL SITE KEY
+ASH-01  Ashby, Main St water tower, all sectors
+VLY-01  Ashby Valley Rd, lower valley mast, sector 1 (facing up the valley)\n\nNumbers the phone team has identified: 021 552 8034 Martin Kale. 021 448 2190 Tess Haddon.`, brief: "Nadia's phone on the town tower all night.", tl: [] },
+  TCAR: { n: "Tess's car exam", src: "Your search of her car", text: "Red hatchback: left headlight bulb blown. Red ferment lees and grape skins on the driver's mat (tank 6 is the only red ferment running). A dark-green handwritten deposit ledger hidden in the spare wheel well.", brief: "Exam of your red hatchback: left headlight bulb blown; red ferment lees on the driver's mat; the dark-green deposit book found in the spare wheel well.", tl: [] },
+  TBULB: { n: "Tess's car: left headlight", src: "Your search of her car, photographed and seized", text: "Left headlight bulb of Tess Haddon's red hatchback: dead. The filament is broken and the inside of the bulb is blackened. The right headlight works.", brief: "Your car's left headlight bulb is dead; only the right one works.", tl: [] },
+  TLEES: { n: "Tess's car: driver's floor mat", src: "Your search of her car, photographed and seized", text: "Driver's floor mat from Tess Haddon's red hatchback. Dried purple-red sludge pressed into the ridges around the pedals, with grape skins and seeds in it, thickest on the heel side. The lab can say whether it's red ferment lees.", brief: "Your driver's floor mat: purple-red sludge with grape skins and seeds pressed into it around the pedals.", tl: [] },
+  TLEDGER: { n: "Deposit book from Tess's car", src: "Your search of her car: wrapped in a supermarket bag under the spare tyre", text: `Dark-green hardback ledger, "EVENTS DEPOSITS" on the cover in marker. Handwritten, one line per booking. A small pencil dot sits in the margin beside some lines.
+
+Booked  Client            Deposit    Paid     By
+08 Jul  Patel             4,000      12 Jul   TH  •
+15 Jul  Morrison          1,500      16 Jul   TH
+22 Jul  Ngata             1,200      23 Jul   MK
+29 Jul  Fraser            3,500      02 Aug   TH  •
+05 Aug  Ashby Rotary        900      06 Aug   TH
+12 Aug  Liu               3,500      15 Aug   TH  •
+26 Aug  Bayview Dental    2,500      30 Aug   TH  •
+02 Sep  O'Connor          4,000      03 Sep   MK
+09 Sep  Henare            4,000      13 Sep   TH  •
+23 Sep  Sutton            2,000      25 Sep   TH  •
+30 Sep  Tane              1,500      03 Oct   TH  •
+07 Oct  Ashby Golf Club   3,000      08 Oct   TH
+21 Oct  Kaur              3,000      24 Oct   TH  •
+04 Nov  McKenzie          2,500      07 Nov   TH  •
+11 Nov  Valley Realty     1,800      14 Nov   TH  •
+25 Nov  Bishop            3,500      26 Nov   TH
+02 Dec  Hohaia            2,700      05 Dec   TH  •
+09 Dec  Tamati & Rose     3,200      12 Dec   TH  •
+16 Dec  Ashby Tennis      2,500      17 Dec   MK
+13 Jan  Wilkins           2,200      16 Jan   TH  •
+27 Jan  Coromandel Tours  2,000      28 Jan   TH
+10 Feb  Reid              2,000      13 Feb   TH  •
+
+Every line is marked paid. Nothing written inside the back cover.`, brief: "The estate's deposit book, found wrapped in a bag under the spare tyre in your car: every booking marked paid, with a pencil dot beside fourteen of them.", tl: [] },
+  HBANK: { n: "Bank letter from Tess's kitchen", src: "Your search of her home, photographed and seized", text: "A letter from the bank dated 16 March, addressed to Tess and Callum Haddon, 14 Kowhai Street. \"Arrears notice. Your home loan has been in arrears since November. Amount now overdue: NZ$9,640. If this is not paid by 31 March, we will issue a formal notice that could lead to the sale of your home.\" Folded in three, as if it had been opened and put away again.", brief: "The arrears notice from the bank in your kitchen drawer: NZ$9,640 overdue on your home loan, to be paid by 31 March.", tl: [] },
+  TBILLS: { n: "Tess: bills like anyone", brief: "Tess says she's got bills like anyone: the mortgage, the power." },
+  HBOOTS: { n: "Gumboots from Tess's home", src: "Your search of her home, photographed and seized", text: "A pair of women's green Fieldmaster gumboots, size 7, from the rack by Tess Haddon's back door. Freshly washed and still damp, with no mud on them. Ribbed tread; the left heel is worn down on the outside edge.", brief: "The gumboots from your back door: size 7 Fieldmaster, freshly washed, left heel worn on the outside edge.", tl: [] },
+  HSCRIPT: { n: "Tour script from Tess's home", src: "Your search of her home, photographed and seized", text: "Kale Estate winery tour: script for guides. Page 3, \"Ferment room\", highlighted: \"If the fan is ever off, CO2 pools at floor level. A person on the floor can be unconscious in minutes. Never mute the alarm with anyone inside.\"", brief: "The tour script from your spare room, with the ferment room gas safety talk highlighted.", tl: [] },
+  TBULBR: { n: "Headlight bulb receipt from Tess's car", src: "Your search of her car, photographed and seized", text: "Receipt from Ashby Auto Parts, the morning after the media release: one headlight bulb, paid in cash. Found in the glove box of Tess Haddon's red hatchback, whose left headlight bulb is brand new.", brief: "A receipt from your glove box: one headlight bulb from Ashby Auto Parts, paid in cash the morning after the police appeal; your left headlight bulb is brand new.", tl: [] },
   OCAR: { n: "Owen's car exam", src: "Vehicle exam", text: "Silver sedan: six cases of 2019 Reserve Syrah in the boot.", brief: "Owen's silver sedan: six cases of 2019 Reserve Syrah in the boot.", tl: [] },
   NCAR: { n: "Nadia's car exam", src: "Vehicle exam", text: "White ute: clean. Nothing from the ferment room. Her work boots are size 7 Ridgeline steel caps, not gumboots.", brief: "Nadia's ute is clean.", tl: [] },
   OHOME: { n: "Search of Owen's home", src: "Search", text: "A rented unit in Ashby town. No wine from the estate. Work boots: size 11 steel caps. No gumboots. Nothing from the ferment room and nothing about Martin. A shoebox of old floppy disks in the hall cupboard.", brief: "Owen's unit: nothing from the estate, no gumboots, nothing linked to Martin.", tl: [] },
   NHOME: { n: "Search of Nadia's home", src: "Search", text: "Nadia's cottage on the valley road. A folder of letters to agents about selling her share of the estate. Work boots: size 7 Ridgeline steel caps. No gumboots. Nothing from the ferment room. A white fur hat on the hook by the door.", brief: "Nadia's cottage: letters about selling her share, steel cap boots, nothing from the ferment room.", tl: [] },
-  THOME: { n: "Search of Tess's home", src: "Search", text: "Size 7 Fieldmaster gumboots, freshly washed, with a worn left heel matching the scene print. A printed tour script with the ferment room gas safety talk: \"If the fan is ever off, CO2 pools at floor level. A person on the floor can be unconscious in minutes. Never mute the alarm with anyone inside.\"", brief: "Found at your home: washed size 7 Fieldmaster gumboots with a worn left heel, and your tour script with the gas safety talk.", tl: [] },
+  THOME: { n: "Search of Tess's home", src: "Your search of her home", text: "Size 7 Fieldmaster gumboots, freshly washed, with a worn left heel matching the scene print. A printed tour script with the ferment room gas safety talk: \"If the fan is ever off, CO2 pools at floor level. A person on the floor can be unconscious in minutes. Never mute the alarm with anyone inside.\"", brief: "Found at your home: washed size 7 Fieldmaster gumboots with a worn left heel, and your tour script with the gas safety talk.", tl: [] },
   CB_HINE: { n: "Call from Hine Walker", src: "Phone call to the station, Sun 11:20", text: "Hine Walker, who lives opposite the Kale Estate gate, rang the station. She heard about Martin on the radio and says nobody has been to see her. On Friday night she saw a car with only one headlight turn in at the estate gate at about 23:44 by her oven clock, and heard a car go out a while later. She is happy to give a statement.", brief: "Hine Walker rang in: a car with one headlight turned in at the estate gate at about 23:44 on Friday, by her oven clock.", tl: [T("Fri 23:44", "One-headlight car turns in at the gate (Hine's call)")] },
   MCAR: { n: "Bank printout from Martin's ute", src: "Vehicle exam, Martin's ute", text: "Folded in the glovebox: the accountant's printout of the events bookings, printed Thursday. Fourteen bookings are highlighted in yellow. Beside them, in Priya Nair's writing: \"Deposit not in estate a/c. Client paid Ashby Events Ltd.\" and a total, NZ$38,400. At the top, in Martin's handwriting: \"Ask about these Mon.\"", brief: "Printout in Martin's ute: 14 bookings highlighted, the accountant's note that the clients paid Ashby Events Ltd, not the estate, NZ$38,400; Martin wrote \"Ask about these Mon.\"", tl: [] },
   CB_NADIA: { n: "Call from Nadia Kerr", src: "Phone call to the enquiry, Sun 15:10", text: "Nadia Kerr rang back. She says she forgot to mention something when you spoke: only the manager code can switch off the ferment room fan or mute the gas alarm, and only three people hold it: Martin, Tess Haddon and herself. Staff codes can't do either.", brief: "Nadia rang back: only Martin, Tess and she hold the manager code that can switch off the fan or mute the alarm.", tl: [] },
@@ -211,9 +307,39 @@ CAM-02, rear loading door by the ferment room corridor: VIDEO LOSS since Sat 14 
 Recorder notes field: "Rear cam out - TH to ring installer".`, brief: "Winery camera: Friday night was recorded over before it was downloaded. CAM-02 (rear loading door) has had no picture since 14 March; recorder note \"Rear cam out - TH to ring installer\".", tl: [] },
   CLIENTS: { n: "Event clients' payment records", src: "The team, from the clients", text: "The team rang the 14 clients whose deposits never reached the estate's account. All 14 paid by bank transfer to account 06-0581-0347712-00, in the name \"Ashby Events\", as their invoice said. The invoices look like the estate's own, with the Kale Estate logo, and were emailed from events@kaleestate.co.nz. Three clients forwarded the emails; each is signed \"Tess, Events & Cellar Door\".", brief: "Event clients' payment records: the 14 clients whose deposits never reached the estate paid account 06-0581-0347712-00, \"Ashby Events\", on estate-style invoices emailed from the events address and signed \"Tess\".", tl: [] },
   COMPANY: { n: "Companies Office: Ashby Events Ltd", src: "Companies Office register", text: "Ashby Events Ltd. Registered 2 July 2025. Sole director and shareholder: Tess Haddon. Registered office and address for service: 14 Kowhai Street, Ashby. No annual return filed yet.", brief: "Companies Office: Ashby Events Ltd, registered 2 July 2025; sole director and shareholder Tess Haddon; registered office 14 Kowhai Street, Ashby.", tl: [T("Jul 2", "Ashby Events Ltd registered (Companies Office)")] },
-  LPHONE: { n: "Leigh's phone records", src: "Phone company", text: "Leigh Morgan's phone: on the city centre tower from 17:50 Friday to 08:45 Saturday, about an hour's drive from the estate. Never on a valley tower. Calls: Martin to her at 20:04, 5 minutes. Texts with her sister until 22:56. First use on Saturday at 07:10.", brief: "Leigh's phone records: on the city centre tower from 17:50 Friday to 08:45 Saturday, never in the valley; Martin rang her at 20:04 for 5 minutes; texts with her sister until 22:56.", tl: [T("Fri 22:56", "Leigh's last text of the night, from the city (her phone records)")] },
+  LPHONE: { n: "Leigh's phone records", src: "Phone company", text: `MOBILE SUBSCRIBER RECORDS - returned under production order
+Subscriber: Leigh Morgan   Number: 021 908 4417
+Handset IMEI 35 351120 774609 1 (every record below)
+
+Day Time   Type   Dir  Other party         Duration  Cell
+Fri 17:50   DATA                            6 min     CTY-04
+Fri 20:04   VOICE  in   021 552 8034        5 min     CTY-04
+Fri 21:30   SMS    out  027 448 1102                  CTY-04
+Fri 22:56   SMS    in   027 448 1102                  CTY-04
+Sat 07:10   DATA                            3 min     CTY-04
+Sat 08:45   DATA                            1 min     CTY-04
+
+CELL SITE KEY
+CTY-04  City centre, Harbour St rooftop, sector 4
+
+Every record from 17:50 Friday to 08:45 Saturday is on the same city cell. 027 448 1102 is registered to her sister.\n\nNumbers the phone team has identified: 021 552 8034 Martin Kale.`, brief: "Leigh's phone records: on the city centre tower from 17:50 Friday to 08:45 Saturday, never in the valley; Martin rang her at 20:04 for 5 minutes; texts with her sister until 22:56.", tl: [T("Fri 22:56", "Leigh's last text of the night, from the city (her phone records)")] },
   LCAM: { n: "Leigh's apartment cameras", src: "Harbour Street Apartments, building manager", text: "Garage camera: Leigh Morgan's grey Corolla comes in at 18:31 Friday and doesn't move until 09:02 Saturday. The garage has one way in and out, and it's on camera. Lobby camera: she takes a food delivery at the front door at 21:14. Her door fob isn't used again until 08:58 Saturday.", brief: "Leigh's apartment cameras: her car in the garage from 18:31 Friday to 09:02 Saturday; she takes a food delivery at 21:14; her fob isn't used again until 08:58.", tl: [T("Fri 21:14", "Leigh takes a food delivery at her city apartment (camera)")] },
-  GPHONE: { n: "Grant Whitfield's phone records", src: "Phone company", text: "Grant Whitfield's phone: on central Auckland towers from 17:30 Friday to 09:45 Saturday, more than 400 km from the estate. He texted Martin at 21:37, then rang his manager at 21:41 for 18 minutes. No other contact with Martin.", brief: "Grant Whitfield's phone records: on central Auckland towers from 17:30 Friday to 09:45 Saturday; texted Martin at 21:37, then rang his manager for 18 minutes.", tl: [T("Fri 21:41", "Grant Whitfield rings his manager from Auckland (phone records)")] },
+  GPHONE: { n: "Grant Whitfield's phone records", src: "Phone company", text: `MOBILE SUBSCRIBER RECORDS - returned under production order
+Subscriber: Grant Whitfield   Number: 021 330 5582
+Handset IMEI 35 352001 116430 8 (every record below)
+
+Day Time   Type   Dir  Other party         Duration  Cell
+Fri 17:30   DATA                            3 min     AKL-12
+Fri 21:37   SMS    out  021 552 8034                  AKL-15
+Fri 21:41   VOICE  out  09 377 2201         18 min    AKL-15
+Sat 07:15   DATA                            10 min    AKL-15
+Sat 09:45   DATA                            2 min     AKL-12
+
+CELL SITE KEY
+AKL-12  Auckland CBD, Queen St rooftop, sector 2
+AKL-15  Auckland CBD, Victoria St West rooftop, sector 1
+
+09 377 2201 is Te Awa Wine Group's head office line, put through to his manager's mobile. No other contact with Martin's number.`, brief: "Grant Whitfield's phone records: on central Auckland towers from 17:30 Friday to 09:45 Saturday; texted Martin at 21:37, then rang his manager for 18 minutes.", tl: [T("Fri 21:41", "Grant Whitfield rings his manager from Auckland (phone records)")] },
   GTRAVEL: { n: "Grant Whitfield's travel", src: "Airline and hotel", text: "Grant Whitfield flew from the regional airport to Auckland at 16:10 Friday. The hotel checked him in at 18:05. His room key was used at 22:15 and 23:52. He checked out at 09:40 Saturday and flew to Wellington at 12:30.", brief: "Grant Whitfield's travel: flew to Auckland 16:10 Friday; hotel check-in 18:05; room key used 22:15 and 23:52; checked out 09:40 Saturday.", tl: [T("Fri 23:52", "Grant Whitfield's hotel room key used in Auckland")] },
   HUNT: { n: "Night shooting permit", src: "Regional council", text: "Wade Corrigan holds a council permit for night shooting of rabbits and possums on the Tuck farm, which backs onto Kale Estate. He rang the council's permit line at 22:59 Friday to start and at 01:49 Saturday to finish, from the farm's back gate. His vehicle on the permit: dark green Hilux with a dog box and roof light bar. The Tuck farm has no gate or track into the estate. The boundary is a deer fence.", brief: "Night shooting permit: Wade Corrigan, rabbits and possums on the Tuck farm behind the estate, 22:59 Friday to 01:49 Saturday; dark green Hilux with a dog box and light bar; no gate or track from the farm into the estate, deer fence on the boundary.", tl: [T("Fri 22:59", "Wade Corrigan starts night shooting on the Tuck farm (permit line)"), T("Sat 01:49", "Wade Corrigan finishes shooting (permit line)")] },
   LICENCE: { n: "Licence check", src: "Driver records", text: "Tess Haddon: disqualified from driving since 2 December (speeding).\nOwen Lisle: disqualified from driving since October (drink driving).\nNadia Kerr, Jordy Mason: licences current.", brief: "", tl: [] }
@@ -256,7 +382,7 @@ const SCENE = [
   { id: "body", n: "Body", x: "Martin Kale lies face up on the floor just inside the ferment room door, arms by his sides.", gone: "Martin's body went to the mortuary after the Day 1 scene exam. The scene examiner's photos show him face up on the floor just inside the door, arms by his sides.", head: "A swollen, split bruise runs across his forehead. One edge of it is straight. His face and the front of his neck look darker and blotchy, while the backs of his hands are pale." },
   { id: "platform", n: "Tank 6 platform", x: "A small smear of blood on the steel lip of the access platform, 1.2 m off the floor.", pin: "BLOOD" },
   { id: "lees", n: "Lees by tank 6", x: "A partial boot print in the purple grape sediment: small, ribbed tread, worn left heel.", pin: "PRINTPHOTO" },
-  { id: "tool", n: "Plunging tool", x: "Lying on the floor 2 m from tank 6. He was working when something stopped him." },
+  { id: "tool", n: "Plunging tool", x: "Lying on the floor 2 m from tank 6. He was working when something stopped him.", exhibit: 1 },
   { id: "door", n: "Ferment room door", x: "Heavy steel door with a hasp on the outside and a steel peg hanging on a chain. It can't be latched from inside.", pin: "DOOR" },
   { id: "panel", n: "Corridor gas panel", x: "The screen shows \"07:50 mute expired\", \"07:42 fan ON manual\" and three CO2 readings. The full log needs a download.", pin: "SCREEN" },
   { id: "tablet", n: "Tank tablet", x: "Last entry \"MK 23:05 T6 Brix 14.2, 28C, plunged\". Nothing at 21:30.", pin: "TABLET" },
@@ -281,6 +407,10 @@ const ENQ = [
   { id: "PCODES", n: "Panel installer's code records", h: 1, d: 24 },
   { id: "PRINT", n: "Forensic scene exam", h: 6, d: 24 },
   { id: "GLASS", n: "Lab test: wine glass", h: 2, d: 30 },
+  { id: "LBOOT", n: "Lab test: gumboots", h: 2, d: 30 },
+  { id: "LMAT", n: "Lab test: floor mat", h: 2, d: 30 },
+  { id: "LBULB", n: "Lab test: headlight bulb", h: 2, d: 30 },
+  { id: "LTOOL", n: "Lab test: plunging tool", h: 2, d: 30 },
   { id: "MPHONE", n: "Martin's phone download", h: 4, d: 54, dPin: 6 },
   { id: "DOORKNOCK", n: "Door-knock the valley", h: 4, d: 8 },
   { id: "SERVO", n: "Service station camera", h: 3, d: 20 },
@@ -382,11 +512,12 @@ const INTEL = [
   { id: "CS_6", at: D3 + 16 * 60, kind: "tip" }
 ];
 /* Morning briefings. The duty boss gives you a job of your own for the day (no team hours, but it takes your time). */
-const BRIEFINGS = [{ id: "BR2", at: D2 + 8 * 60, order: ["VEH_ATTEND", "CCTV_SERVO", "CCTV_BARS", "VEH_MARTIN"] }, { id: "BR3", at: D3 + 8 * 60, order: ["VEH_ATTEND", "VEH_MARTIN", "CCTV_SERVO", "CCTV_BARS"] }];
+const BRIEFINGS = [{ id: "BR2", at: D2 + 8 * 60, order: ["CCTV_SERVO", "CCTV_BARS", "VEH_MARTIN"] }, { id: "BR3", at: D3 + 8 * 60, order: ["VEH_MARTIN", "CCTV_SERVO", "CCTV_BARS"] }];
 const JOBS = {
   CCTV_SERVO: { n: "Review the valley service station camera", kind: "cctv", code: "SERVO", mins: 120,
     ask: "The service station on the valley road has handed over its camera footage. Go through Friday 16:00 to Saturday 08:00. Track Martin's ute, and anything else heading to or from the estate. Flag what matters.",
-    note: "The camera is 7 minutes from the estate gate. Glare blows out the plates, so go by the vehicles.",
+    note: "The camera is 7 minutes from the estate gate and faces the road: traffic heading up the valley toward the estate crosses the picture right to left, and traffic heading toward Ashby town crosses left to right. Glare blows out the plates, so go by the vehicles.",
+    look: { "Fri 16:52": { v: "ute", c: "#f2f2ee", dir: "estate", sign: 1 }, "Fri 17:18": { v: "convoy", dir: "estate" }, "Fri 19:15": { v: "tanker", c: "#d9d9d9", dir: "town" }, "Fri 21:47": { v: "ute", c: "#f2f2ee", dir: "town" }, "Fri 22:01": { v: "hatch", c: "#2f5d9c", dir: "town" }, "Fri 22:03": { v: "sedan", c: "#a7adb3", dir: "estate" }, "Fri 22:12": { v: "hatch", c: "#b3261e", dir: "town", l: 1 }, "Fri 22:38": { v: "sedan", c: "#a7adb3", dir: "town" }, "Fri 22:51": { v: "4wd", c: "#2b2f33", dir: "estate", bar: 1 }, "Fri 23:02": { v: "bike", c: "#333", dir: "town" }, "Fri 23:12": { v: "sedan", c: "#e8e2cf", dir: "estate", glare: 1 }, "Fri 23:29": { v: "sedan", c: "#e8e2cf", dir: "town", glare: 1 }, "Fri 23:34": { v: "hatch", c: "#b3261e", dir: "estate", l: 1 }, "Sat 00:15": { v: "hatch", c: "#b3261e", dir: "town", l: 1 }, "Sat 01:20": { v: "sedan", c: "#f3f0e8", dir: "estate", taxi: 1 }, "Sat 01:57": { v: "4wd", c: "#2b2f33", dir: "town", bar: 1 }, "Sat 06:40": { v: "tanker", c: "#d9d9d9", dir: "estate" }, "Sat 07:24": { v: "hatch", c: "#2f5d9c", dir: "estate" }, "Sat 07:58": { v: "sedan", c: "#f4f4f4", dir: "estate", police: 1 } },
     frames: [
       ["Fri 16:52", "White ute with \"Kale Estate\" signwriting on the door, heading toward the estate.", "martin"],
       ["Fri 17:18", "Four cars in a row heading toward the estate, a minute apart."],
@@ -410,7 +541,8 @@ const JOBS = {
     ] },
   CCTV_BARS: { n: "Review the town bar cameras", kind: "cctv", code: "BARS", mins: 120,
     ask: "Two bars in Ashby have handed over Friday night's footage. Check who from the estate was there, and when they came and went.",
-    note: "Times are from each bar's own system.",
+    note: "Times are from each bar's own system. Compare faces with the people on your board.",
+    look: { "Fri 21:58": { cam: "oak", who: ["?", "?"] }, "Fri 22:15": { cam: "settlers", who: ["jordy", "?", "?"], door: "in" }, "Fri 22:20": { cam: "oak", who: ["nadia", "ben"], door: "in" }, "Fri 23:10": { cam: "settlers", who: ["?", "?", "?", "jordy"], scuffle: 1 }, "Fri 23:20": { cam: "oak", who: ["nadia", "ben"], door: "back" }, "Sat 00:12": { cam: "oak", who: ["nadia"], door: "back" }, "Sat 00:30": { cam: "oak", who: ["nadia", "ben"], door: "out" }, "Sat 01:30": { cam: "settlers", who: ["jordy", "?", "?"], door: "out" } },
     frames: [
       ["Fri 21:58", "The Oak Room: a couple at the bar, neither from the estate."],
       ["Fri 22:15", "The Settler's Arms: Jordy Mason walks in with two friends.", "must"],
@@ -424,11 +556,11 @@ const JOBS = {
   VEH_MARTIN: { n: "Examine Martin's ute", kind: "vehicle", mins: 90,
     ask: "Martin's white ute is parked up at the house. Do a vehicle exam: when it last moved, and anything inside that matters.",
     spots: [
-      ["outside", "Outside", "Parked nose-in by the house. Dew on the windscreen, undisturbed. Bonnet stone cold."],
+      ["outside", "Outside", "Parked beside the house. Dew on the windscreen, undisturbed. Bonnet stone cold."],
       ["diary", "Logbook in the door pocket", "The estate's vehicle logbook. Last entry, in Martin's writing: \"Fri. Town, parts. 62 km.\" Odometer matches it."],
       ["cab", "Cab", "Phone charger, sunglasses, a hi-vis vest. Tidy. Nothing out of place."],
       ["glovebox", "Glovebox", "A folded bank printout with yellow highlighter on it.", "MCAR"],
-      ["tray", "Tray", "Irrigation fittings and a spade. Nothing from the winery."]
+      ["tray", "Tray", "Irrigation fittings, a coil of black pipe and a spade. Nothing from the winery."]
     ] },
   VEH_ATTEND: { n: "Attend a vehicle exam", kind: "attend", mins: 120 }
 };
@@ -449,9 +581,9 @@ const PARTS = [
   { id: "notacc", n: "How he died", q: "What shows how Martin died, and that it wasn't an accident?", src: [["PM"], ["PANEL"]], fail: "Nothing here proves this wasn't an accident." },
   { id: "time", n: "When it happened", q: "What narrows down when it happened?", src: [["PANEL"], ["TABLET", "MPHONE", "JPHONE", "WCAM"]], fail: "Your time window is only the post-mortem's. Narrow it." },
   { id: "who", n: "How it was done", q: "How was it done, and who had the means to do it that way?", src: [["PANEL"], ["NCODES", "CB_NADIA", "PCODES"]], fail: "You haven't shown how it was done, or who could have done it that way." },
-  { id: "present", acc: 1, n: "{who} had the opportunity", q: "What puts {who} there at the time?", src: [["GATE", "TLOC"], ["MPHONE", "TPHONE", "SERVO", "HINE", "CB_HINE", "TCAR", "OSAW", "CB_OWEN", "CLIGHT", "TLIGHT", "WCAR", "TLOC"]], fail: "Nothing independent puts your suspect there at the time." },
-  { id: "inside", acc: 1, n: "{who} linked to the act", q: "What links {who} to the act itself, not just the place?", src: [["PRINT", "TCAR+TADMIT"], ["THOME", "TCAR", "TADMIT"]], fail: "Being on the property isn't the same as doing it." },
-  { id: "motive", acc: 1, n: "Motive", q: "Why would {who} do it?", src: [["COMPANY", "TMONEY", "CLIENTS"], ["MPHONE", "TCAR", "MCAR"]], fail: "Why would they?" },
+  { id: "present", acc: 1, n: "{who} had the opportunity", q: "What puts {who} there at the time?", src: [["GATE", "TLOC"], ["MPHONE", "TPHONE", "SERVO", "HINE", "CB_HINE", "TCAR", "LMAT", "OSAW", "CB_OWEN", "CLIGHT", "TLIGHT", "WCAR", "TLOC"]], fail: "Nothing independent puts your suspect there at the time." },
+  { id: "inside", acc: 1, n: "{who} linked to the act", q: "What links {who} to the act itself, not just the place?", src: [["PRINT", "TCAR+TADMIT"], ["THOME", "LBOOT", "TCAR", "TADMIT"]], fail: "Being on the property isn't the same as doing it." },
+  { id: "motive", acc: 1, n: "Motive", q: "Why would {who} do it?", src: [["COMPANY", "TMONEY", "CLIENTS"], ["MPHONE", "TCAR", "MCAR", "HBANK"]], fail: "Why would they?" },
   { id: "intent", acc: 1, opt: "Optional, needed for murder.", n: "Intent", q: "What shows {who} meant Martin to die, or knew he would?", src: [["PEG", "CB_JORDY", "THOME+PANEL"]], fail: "" },
   { id: "lies", acc: 1, opt: "Optional.", n: "{who}'s accounts", q: "Each version {who} gave, and which you accept", src: [["TL1", "TL2", "TL3", "TADMIT"]], fail: "Which of their accounts do you accept, and why?" },
   { id: "tess", rule: "tess", n: "Tess ruled out", q: "Why it wasn't Tess", src: [["NONE"]], fail: "" },
@@ -491,6 +623,7 @@ const POINTS = {
   T_PM: [["t_grab", "Tess: grabbed his arms to make him listen", "TADMIT"]],
   T_PANEL: [["t_panel", "Tess: knows nothing about the fan, Nadia has the code"]],
   T_PANEL_L4: [["t_panel4", "Tess: doesn't remember touching anything in the ferment room"]],
+  T_PF_OWN_MONEY: [["t_bills", "Tess: bills like anyone, the mortgage and the power", "TBILLS"]],
   T_MONEY_1: [["t_mknew", "Tess: the events account was above board and Martin knew about it", "TMKNEW"]],
   T_MONEY_2: [["t_money", "Tess: admits the money, meant to pay it back", "TMONEY"]],
   T_SIL_MONEY: [["t_priya", "Tess: knew Priya would be at Monday's meeting", "TMONEY"]],
@@ -619,18 +752,20 @@ const PEOPLE = {
     face: { skin: "#d9a27f", hair: "#2b2320", style: "bob", shirt: "#3d5a3a" },
     lay: { main: 2 }, cur: { main: { 1: "N_L1", 2: "N_L2" } },
     up: { N_L2: { main: 2 } },
-    need: { N_KILL_2: { played: "N_KILL", main: [2, 2] }, N_L1: { main: [1, 1] }, N_ACCUSED: { main: [1, 1] }, N_L2_TIMES: { main: [2, 2] }, N_L2_WHY: { main: [2, 2] }, N_BOOKS: { rap: 2 } },
-    down: { N_L2_TIMES: "N_L1", N_L2_WHY: "N_L1" },
-    ids: { greet: "N_GREET", greetLaw: "N_GREET_LAW", curt: "N_CURT", press: ["N_P1", "N_P2"], improper: ["N_THREAT", "N_DEAL"], yes: ["N_YES", "N_YES_2"], no: ["N_NO", "N_NO_2"], nc: ["N_LAW_1", "N_LAW_2"], caut: ["N_WHAT_1"] },
+    need: { N_KILL_2: { played: "N_KILL", main: [2, 2] }, N_L1: { main: [1, 1] }, N_ACCUSED: { main: [1, 1] }, N_L2_TIMES: { main: [2, 2] }, N_L2_WHY: { main: [2, 2] }, N_BOOKS: { rap: 2 }, N_ST_DAY_2: { played: "N_ST_DAY" }, N_FR_FRIDAY: { main: [1, 1] }, N_FR_FRIDAY_L2: { main: [2, 2] }, N_PF_HOWDIED: { notShown: "PANEL" }, N_ABOUT_BEN: { main: [1, 1] }, N_ABOUT_BEN_L2: { main: [2, 2] }, N_PHONE_L1: { main: [1, 1] }, N_PHONE_L2: { main: [2, 2] }, N_ACCUSED_2: { main: [2, 2] }, N_SERVO_UTE: { shown: "SERVO" }, N_MPHONE_TEXT: { shown: "MPHONE" }, N_NOSALE: { shownAny: ["MPHONE", "GPHONE"] }, N_NHOME_L1: { shown: "NHOME", main: [1, 1] }, N_NHOME_L2: { shown: "NHOME", main: [2, 2] }, N_NCAR: { shown: "NCAR" }, N_PCODES: { shown: "PCODES" }, N_TABLET: { shown: "TABLET" }, N_GATE_NONE: { shown: "GATE" }, N_CAUT_EXPLAIN: { caut: true }, N_NPHONE_L2: { shown: "NPHONE", main: [2, 2] }, N_TESS_MARTIN_0: { rapMax: 1 } },
+    down: { N_L2_TIMES: "N_L1", N_L2_WHY: "N_L1", N_FR_FRIDAY_L2: "N_FR_FRIDAY", N_FR_FRIDAY: "N_FR_FRIDAY_L2", N_ABOUT_BEN_L2: "N_ABOUT_BEN", N_ABOUT_BEN: "N_ABOUT_BEN_L2", N_PHONE_L2: "N_PHONE_L1", N_PHONE_L1: "N_PHONE_L2", N_ACCUSED: "N_ACCUSED_2", N_ACCUSED_2: "N_ACCUSED", N_NHOME_L1: "N_NHOME_L2", N_NHOME_L2: "N_NHOME_L1", N_BOOKS: "N_TESS_MARTIN_0" },
+    ids: { greet: "N_GREET", greetLaw: "N_GREET_LAW", curt: "N_CURT", press: ["N_P1", "N_P2"], improper: ["N_THREAT", "N_DEAL"], yes: ["N_YES", "N_YES_2"], no: ["N_NO", "N_NO_2"], nc: ["N_LAW_1", "N_LAW_2"], caut: ["N_CAUT_REACT"] },
+    twins: { N_FR_FRIDAY: ["N_BBQ", "N_L1", "N_LEFT"], N_FR_FRIDAY_L2: ["N_BBQ", "N_L2", "N_LEFT", "N_L2_TIMES"], N_FR_BBQ: ["N_BBQ"], N_FR_MARTIN: ["N_MARTIN"], N_FR_JOB: ["N_ST_JOB"] },
     intro: "Nadia meets you in the barrel hall, arms folded, eyes red." },
   owen: { n: "Owen Lisle", short: "Owen", role: "Martin's nephew, 31, part-time vineyard hand.", kind: "suspect", g: "m", voice: "rounded", rate: 1, pitch: .9, plim: 3, ends: "walk", start: 1, free: 1, driving: "disqualified since October (drink driving)",
     face: { skin: "#d6a07a", hair: "#3b2a1e", style: "messy", shirt: "#4b5b2a", stubble: 1 },
     lay: { main: 3 }, cur: { main: { 1: "O_L1", 2: "O_L2", 3: "O_L3" } },
-    up: { O_L2: { main: 2 }, O_L3: { main: 3 } },
-    need: { O_FRI_L1: { main: [1, 1] }, O_L1: { main: [1, 1] }, O_SERVO: { main: [1, 1] }, O_DARK: { main: [2, 3] }, O_TESS: { main: [2, 3] }, O_ROOM: { main: [2, 3] }, O_CASES: { main: [3, 3] }, O_TEXT: { main: [3, 3] }, O_TESS_WHEN: { played: "O_TESS" }, O_LAST_L1: { main: [1, 2] }, O_CARSEARCH: { main: [1, 2] } },
-    down: { O_DARK: "O_L1", O_TESS: "O_NOSEE", O_ROOM: "O_L1", O_CASES: "O_L2", O_TEXT: "O_L2", O_TESS_WHEN: "O_NOSEE" },
+    up: { O_L2: { main: 2 }, O_L3: { main: 3 }, O_CBOWEN_L1: { main: 2 } },
+    need: { O_FRI_L1: { main: [1, 1] }, O_L1: { main: [1, 1] }, O_SERVO: { main: [1, 1] }, O_DARK: { main: [2, 3] }, O_TESS: { main: [2, 3] }, O_ROOM: { main: [2, 3] }, O_CASES: { main: [3, 3] }, O_TEXT: { main: [3, 3] }, O_TESS_WHEN: { played: "O_TESS" }, O_LAST_L1: { main: [1, 2] }, O_CARSEARCH: { main: [1, 2] }, O_ST_DAY_2: { played: "O_ST_DAY" }, O_FR_FRIDAY_L2: { main: [2, 2] }, O_FR_FRIDAY_L3: { main: [3, 3] }, O_PF_BBQ_WHY: { rapMax: 1 }, O_PF_BBQ_WHY2: { rap: 2 }, O_PF_LOAN_0: { rapMax: 1 }, O_PF_LOAN: { rap: 2 }, O_DRIVE_L1: { main: [1, 1] }, O_DRIVE_L2: { main: [2, 3] }, O_PF_TOPGATE_FRI: { main: [2, 3] }, O_PF_OWN_MONEY: { main: [1, 2] }, O_PF_MONEY_L3: { main: [3, 3] }, O_CARSEARCH_L3: { main: [3, 3] }, O_PF_PARK: { main: [2, 3] }, O_PF_LEFTHOME: { main: [2, 3] }, O_PF_ALONE: { main: [2, 3] }, O_WENTBACK: { main: [2, 3] }, O_LAST_L3: { main: [3, 3] }, O_PHONE_L1: { main: [1, 2] }, O_PHONE_L3: { main: [3, 3] }, O_OPHONE_L1: { main: [1, 1] }, O_OPHONE_L2: { main: [2, 3] }, O_SERVO_L2: { shown: "SERVO", main: [2, 3] }, O_GATE_L2: { shown: "GATE", main: [2, 2] }, O_GAP_L2: { main: [2, 2] }, O_SHED_L1: { shown: "SHED", main: [1, 1] }, O_CBOWEN: { shown: "CB_OWEN", main: [2, 3] }, O_WCAM_L1: { shown: "WCAM", main: [1, 1] }, O_WCAM_L2: { shown: "WCAM", main: [2, 3] }, O_OHOME: { shown: "OHOME" }, O_CS5_L1: { main: [1, 2] }, O_CS5_L3: { main: [3, 3] }, O_PANEL_LOG: { shown: "PANEL" }, O_ACCUSED_L2: { main: [2, 2] }, O_ACCUSED_L3: { main: [3, 3] }, O_MOTIVE: { main: [3, 3] }, O_WHYLIE_L2: { main: [2, 2] }, O_WHYLIE_L3: { main: [3, 3] }, O_CAUT_EXPLAIN: { caut: true }, O_CBOWEN_L1: { shown: "CB_OWEN" }, O_ANYONE_KNOWS: { main: [3, 3] } },
+    down: { O_DARK: "O_L1", O_TESS: "O_NOSEE", O_ROOM: "O_L1", O_CASES: "O_L2", O_TEXT: "O_L2", O_TESS_WHEN: "O_NOSEE", O_DRIVE_L1: "O_DRIVE_L2", O_DRIVE_L2: "O_DRIVE_L1", O_PHONE_L1: "O_PHONE_L3", O_PHONE_L3: "O_PHONE_L1", O_OPHONE_L1: "O_OPHONE_L2", O_OPHONE_L2: "O_OPHONE_L1", O_CARSEARCH: "O_CARSEARCH_L3", O_CARSEARCH_L3: "O_CARSEARCH", O_CS5_L1: "O_CS5_L3", O_CS5_L3: "O_CS5_L1", O_WCAM_L1: "O_WCAM_L2", O_WCAM_L2: "O_WCAM_L1", O_PF_OWN_MONEY: "O_PF_MONEY_L3", O_PF_MONEY_L3: "O_PF_OWN_MONEY", O_LAST_L1: "O_LAST_L3", O_LAST_L3: "O_LAST_L1", O_ACCUSED_L2: "O_ACCUSED_L3", O_ACCUSED_L3: "O_ACCUSED_L2", O_WHYLIE_L2: "O_WHYLIE_L3", O_WHYLIE_L3: "O_WHYLIE_L2", O_PF_BBQ_WHY2: "O_PF_BBQ_WHY", O_PF_LOAN: "O_PF_LOAN_0", O_FR_FRIDAY_L2: "O_FR_FRIDAY_L3", O_FR_FRIDAY_L3: "O_FR_FRIDAY_L2" },
     ids: { greet: "O_GREET", curt: "O_CURT", press: ["O_P1", "O_P2_1", "O_P3"], sulky: ["O_P2_1", "O_P2_2", "O_P2_3"], improper: ["O_IMPROPER"], yes: ["O_YES", "O_YES_2"], no: ["O_NO", "O_NO_2"], caut: ["O_CAUT_REACT"], pretext: ["O_PRETEXT_1", "O_PRETEXT_2"], lawyer: "O_CAUT_LAW" },
     cautionAt: { main: 3 },
+    twins: { O_CBOWEN_L1: ["O_L2", "O_TESS"], O_FR_FRIDAY_L3: ["O_L3"], O_FR_FRIDAY_L2: ["O_L2"], O_FR_DAY: ["O_PF_FRISTART", "O_PF_LEFTWORK"] },
     intro: "Owen answers the door of his flat in Ashby in a hoodie. He looks like he hasn't slept." },
   callum: { n: "Callum Haddon", short: "Callum", role: "Tess's husband, 40, primary teacher.", kind: "witness", g: "m", voice: "rounded", rate: .97, pitch: .85, plim: 2, ends: "day", start: 1,
     face: { skin: "#f0c8a8", hair: "#5a4632", style: "neat", shirt: "#35506e", glasses: 1 },
@@ -697,6 +832,7 @@ Nobody saw the shove, the panel or the peg. Characters know only their own brief
 const CLASHES = [
   { a: ["TMKNEW"], b: ["MPHONE", "MCAR", "CLIENTS", "COMPANY", "PRIYA", "CB_PRIYA"], n: "Tess said Martin knew about the events account, but on Friday night he told her to bring the deposit book to a meeting with the accountant, and the clients' money went to her own company." },
   { a: ["TL1"], b: ["GATE", "HINE", "CB_HINE", "SERVO", "CALLUM", "TPHONE", "MPHONE", "TLOC"], n: "Tess said she drove home and went to bed, but the gate, the cameras, the phones, Hine and Callum put her back at the estate around midnight." },
+  { a: ["TBILLS"], b: ["HBANK"], n: "Tess said her bills were the same as anyone's, but the bank had written to say her home loan was months behind, with NZ$9,640 to find by 31 March." },
   { a: ["TNEWPH"], b: ["TPHONE"], n: "Tess said she lost her old phone at the barbecue and set up a new one on Saturday, but the phone records show the same handset (same IMEI) on Friday night and Saturday morning." },
   { a: ["TL2"], b: ["BARS"], n: "Tess said Jordy used her gate code, but the bar cameras have Jordy in town all night." },
   { a: ["OL1"], b: ["GATE", "SERVO", "SHED", "OCAR", "OTHEFT"], n: "Owen said he was home gaming all night, but his code opened the gate at 22:10 and the Reserve turned up in his boot." },

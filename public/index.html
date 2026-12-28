@@ -194,6 +194,21 @@ summary{cursor:pointer;color:var(--soft);min-height:36px;padding-top:6px}
 .cambtn[aria-pressed="true"]{background:#b3261e;color:#fff;border-color:#b3261e}
 .svflash{position:absolute;inset:0;background:#fff;opacity:.85;pointer-events:none;animation:svflash .26s ease-out forwards;z-index:5}
 @keyframes svflash{to{opacity:0}}
+.cctv-frame{margin:0 0 12px}.cctv-time{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.cctv-pic{position:relative;width:100%;max-width:420px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#111;margin:2px 0 6px;filter:grayscale(.35) contrast(1.1)}.cctv-pic svg{width:100%;height:100%;display:block}
+.cctv-bar{display:flex;gap:6px;align-items:flex-end;justify-content:center;padding:18px 8px 26px;background:linear-gradient(#2b2520,#15110e)}
+.cctv-face{width:56px;height:62px;border-radius:30px 30px 6px 6px;background:#444 center/cover;filter:grayscale(1) blur(.6px) brightness(.8)}.cctv-face.anon{background:radial-gradient(circle at 50% 30%,#666 0 18%,transparent 19%),radial-gradient(ellipse at 50% 100%,#555 0 55%,transparent 56%)}
+.cctv-tag{position:absolute;right:8px;top:6px;color:#fff;font-size:20px;opacity:.8}
+.cctv-pic .cctv-ts{position:absolute;left:6px;bottom:4px;color:#fff;font:11px ui-monospace,Menlo,monospace;text-shadow:0 0 3px #000}
+.vmap{position:relative;width:100%;border-radius:12px;overflow:hidden;touch-action:pan-x pan-y pinch-zoom}.vmap svg{width:100%;display:block}
+.vm-t{font:700 18px Georgia,serif;fill:#5a4a3a}.vm-t2{font:700 11px Arial;fill:#3d5a2a}.vm-l{font:10px Arial,sans-serif;fill:#333}.vm-w{fill:#2a5a8a}
+.vm-p{fill:#7a2f45}.vm-h{fill:#555}.vm-mast path{fill:#2a5bd7}
+.vmap-pins{position:absolute;inset:0;pointer-events:none}.vmap-pin{position:absolute;transform:translate(-50%,-100%);background:#b3261e;color:#fff;font:700 11px Arial;border-radius:10px 10px 10px 0;padding:2px 6px}
+.tl-line{all:unset;cursor:pointer;white-space:pre-wrap;border-bottom:1px dotted rgba(127,127,127,.6)}.tl-line:hover,.tl-line:focus{background:rgba(255,220,120,.25)}
+.rp-dot{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#b3261e;box-shadow:0 0 0 5px rgba(179,38,30,.3);transition:left .8s,top .8s}.rp-lab{position:absolute;transform:translate(12px,-50%);background:rgba(0,0,0,.7);color:#fff;font:12px Arial;padding:2px 6px;border-radius:6px;transition:left .8s,top .8s;white-space:nowrap}
+.cs-diagram{position:relative;width:min(240px,70%);margin:6px auto 10px}.cs-diagram svg{width:100%;display:block}
+.cs-zone{position:absolute;transform:translate(-50%,-50%);font:inherit;font-size:.82rem;padding:6px 9px;border-radius:999px;border:1px solid rgba(0,0,0,.35);background:rgba(255,255,255,.92);color:#111;white-space:nowrap;cursor:pointer}
+.cs-items .cs-item{padding:8px 12px}.cs-name{all:unset;cursor:pointer;font-weight:600;display:block;width:100%}
 .svclose.finder{outline:3px solid #b3261e;outline-offset:-3px}
 .phone{width:min(330px,100%);margin:8px auto;border-radius:34px;border:10px solid #111;background:#000;box-shadow:0 8px 28px rgba(0,0,0,.35);overflow:hidden;font-family:-apple-system,system-ui,sans-serif}
 .ph-bar{display:flex;justify-content:space-between;padding:6px 16px;color:#fff;font-size:12px;background:var(--wp)}
@@ -314,7 +329,7 @@ button.ph-row{cursor:pointer}
 .ph-maplbl{position:absolute;font-size:10px;color:#555}.ph-maplbl.l1{left:44%;top:56%}.ph-maplbl.l2{left:4%;top:12%}.ph-maplbl.l3{left:60%;top:30%;color:#4a7fb0}
 .ph-snappic{font-size:110px;text-align:center;margin-top:40px}.ph-snapreply{margin:12px;padding:10px;border-radius:20px;background:rgba(255,255,255,.18);text-align:center;font-size:13px}
 .ph-snapcap{margin:20px 0 auto!important}
-</style>
+.cut-ph{overflow:hidden;border-radius:8px;background:#000}.cut-push{width:100%;display:block;transform-origin:50% 55%;animation:cutpush 7s ease-out forwards}@keyframes cutpush{from{transform:scale(1)}to{transform:scale(1.12)}}.sv-meet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92%,460px);max-height:86%;overflow:auto;background:#fffaf2;color:#222;border-radius:12px;padding:16px 18px;z-index:5;box-shadow:0 10px 40px #0008}.sv-meet h3{margin:0 0 6px}.sv-meet-who{display:flex;gap:12px;align-items:flex-start}.sv-meet-face{flex:none}.sv-meet-face img,.sv-meet-face svg,.sv-meet-face video{border-radius:12px;object-fit:cover;display:block}.sv-meet p{margin:6px 0}</style>
 </head>
 <body>
 <header>
@@ -388,6 +403,7 @@ button.ph-row{cursor:pointer}
 <script src="scene.js"></script>
 <script src="followups.js"></script>
 <script src="phones.js"></script>
+<script src="searches.js"></script>
 <script src="asks.js"></script>
 <script src="photos/manifest.js"></script>
 <script src="photos.js"></script>

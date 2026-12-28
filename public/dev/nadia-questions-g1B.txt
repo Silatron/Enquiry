@@ -1,0 +1,142 @@
+# INTERVIEW 1
+you stood up in front of twenty people and told martin he'd kill everything you built | N_BBQ
+why did you hate the idea of selling so much | N_F_SALE_WHY
+would they have kept you on if the deal went through | N_F_SALE_JOB
+you already had a two percent share, so a payout would have helped you | N_PF_SHARE
+how much was that two percent actually worth | N_F_SHARE_WORTH
+why fight a sale that would have put cash in your pocket | N_F_SHARE_SALE
+!put NHOME
+we found letters to agents about selling that share | N_NHOME_L1
+you're telling me you only wanted a valuation, yet you walked out furious | N_F_SALE_KNEW
+what did martin say right after you yelled at him | N_F_SHOUT_REACT
+around what time did you blow up at him | N_F_SHOUT_TIME
+!put MPHONE
+martin actually texted the buyer to say no before you even left | N_NOSALE
+so your whole blow-up was over a deal he'd already walked back | N_F_SALE_WHO
+you didn't just lose your temper, you went back and shut him up for good | N_ACCUSED
+no, I think you went back to the winery after nine-forty | N_NEVER_BACK
+!put PANEL
+someone with a manager code muted that alarm at eleven-fifty | N_PANEL_NAME
+and you're one of three people on that list | N_CODES
+!put BARS
+now you're admitting you were at the oak room with ben arlo | N_L2
+a job offer from a rival makes a nice alibi, doesn't it | N_F_OAK_WHAT
+why hide the bar until we pressed you | N_L2_WHY
+what time did you get there and leave | N_L2_TIMES
+you were out of sight in the courtyard from eleven-twenty to twelve-twelve | N_F_OAK_COURT
+who else can put you in that courtyard | N_F_OAK_COURTWHO
+!put NPHONE
+your phone went dark for an hour right inside that window | N_NPHONE_L2
+who did you text at ten twenty-two | N_F_NPHONE_SMS
+did you take ben's offer | N_F_OAK_DECIDE
+how long had he been pitching you | N_F_OAK_WHEN
+how did you two arrange friday night | N_F_OAK_ARRANGE
+!put NHOME
+those agent letters make a lot more sense next to ben's offer | N_NHOME_L2
+you're still saying you never went back after the bar | N_ACCUSED_2
+I think you went back after last drinks and finished it | N_DENY
+# INTERVIEW 2
+good afternoon, I'm going to ask you a few questions about friday | N_GREET
+how are you holding up today | N_ST_DAY
+what do you drive | N_PF_CAR
+!put SERVO
+this CCTV shows a white ute passing the petrol station at twenty-one forty-seven | N_SERVO_UTE
+where were you heading from the car park | N_L1
+what time did you get home | N_F_HOME_TIME
+anyone to confirm you were home | N_F_HOME_WHO
+what time did you turn in | N_F_HOME_BED
+do you wear wellies in the cellar | N_PF_BOOTS
+!put PRINT
+we have a women's size seven welly print in the lees | N_PRINT
+who usually pegs that door | N_F_PEG_WHO
+what's the story with the CCTV around the estate | N_PF_CAMS
+when did the rear camera stop working | N_F_CAMS_WHEN
+whose job was it to get that repaired | N_F_CAMS_WHO
+how do people get in without using the front gate | N_LANE
+how long does it take from town by the lane | N_F_LANE_TIME
+did you use the lane on friday night | N_F_LANE_FRI
+who has the manager code for the gas panel | N_CODES
+how do you know only three people have it | N_F_CODES_HOW
+does tess know the panel | N_TOURS
+!put BARS
+CCTV puts you at the oak room with ben arlo | N_L2
+how do you know the times at the bar | N_F_OAK_HOW
+did you drive in | N_F_OAK_GOT
+who else saw you there | N_F_OAK_WHO
+were you drinking at the bar | N_F_OAK_DRINK
+will ben confirm that | N_F_OAK_BEN
+what were you doing in the courtyard | N_F_OAK_COURT
+!put NPHONE
+your phone records show a gap during that courtyard stretch | N_NPHONE_L2
+if you want a solicitor, you do not have to say anything | N_P2
+no comment | N_LAW_1
+# INTERVIEW 3
+how's the arvo going, mate | N_ST_DAY
+did you watch the footy on the weekend | N_ST_OFF_1
+fair enough, reckon you're still shattered from vintage | N_ST_DAY_2
+walk me through the barbecue before you took off | N_FR_BBQ
+how much did you sink at the cookout | N_PF_DRINK
+who was still standing there when you left | N_F_LEFT_WHO
+reckon you know how you got the time right | N_F_LEFT_HOW
+did you shoot a text to martin after | N_F_TEXT
+where were you when you sent it | N_F_TEXT_WHERE
+!put MPHONE
+we've got his phone, and you texted at nine forty-nine | N_MPHONE_TEXT
+did you head straight home or duck into the servo | N_L1
+!put SERVO
+camera at the servo caught a white ute at twenty-one forty-seven | N_SERVO_UTE
+who's running the place now, no worries if it's a mess | N_PF_INCHARGE
+what's the go with owen, heard he's a bit of a liability | N_OWEN
+what kind of trouble has that bloke gotten into | N_F_OWEN_CALLS
+and jordy, does he actually plunge tank six | N_JORDY
+who's callum, tess's bloke | N_ABOUT_CALLUM
+what about tess, how do you two go | N_ABOUT_TESS
+how did you hear martin was gone | N_FR_SAT
+who called you first | N_F_SAT_WHO
+what did you do sitting in the ute | N_F_SAT_WHAT
+!put BARS
+cameras at the oak room had you with ben arlo | N_L2
+what did you two yabber on about | N_F_OAK_WHAT
+why keep it quiet | N_L2_WHY
+what were you doing out the back in the courtyard | N_F_OAK_COURT
+did you check your phone out there | N_F_OAK_PHONE
+did anyone see you in the courtyard | N_F_OAK_COURTWHO
+reckon you'll take ben's job | N_F_OAK_DECIDE
+!put NPHONE
+phone records show a gap right when you were out the back | N_NPHONE_L2
+no worries, anything else to add | N_ALL_1
+# INTERVIEW 4
+hey can u talk for a min | N_ST_GOON
+wat time u leave friday & did u go straight home | N_LEFT N_L1
+who was at the bbq | N_PF_WHO_BBQ
+u yelled at martin, wat did u say | N_F_SHOUT_WHAT
+did u txt him after | N_F_TEXT
+can i see ur phone | N_PHONE_L1
+y wont u hand it over | N_F_PHONE_WHY
+how d u know martin was dead | N_FR_SAT
+how did tess react on the phone | N_F_SAT_TESS
+who has the cde for the gas panel | N_CODES
+how does the fan work & can anyone mute it | N_FAN N_PANEL_M
+wat about the top gate | N_LANE
+d u use it most mornings | N_F_LANE_USE
+is there a stile by the front gate | N_PF_STILE
+!put GATE
+y arent u on the gate log at night | N_GATE_NONE
+!put TABLET
+wat do u make of the tablet stopping at 23:05 | N_TABLET
+!put BARS
+oak room cams show u w ben arlo | N_L2
+wat time did u get there & leave | N_L2_TIMES
+y did u lie about going home | N_L2_WHY
+wat were u doing in the courtyard | N_F_OAK_COURT
+who else saw u there | N_F_OAK_WHO
+did u take the job | N_F_OAK_DECIDE
+when did ben 1st ask u | N_F_OAK_WHEN
+how did u arrange it | N_F_OAK_ARRANGE
+!put NPHONE
+ur phone records have a gap 23:16-00:15 | N_NPHONE_L2
+who did u txt at 22:22 | N_F_NPHONE_SMS
+did u go back after | N_ACCUSED_2
+!put NHOME
+letters to agents abt ur share | N_NHOME_L2
+thx for ur time | N_ST_THANKS

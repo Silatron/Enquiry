@@ -1,0 +1,131 @@
+# INTERVIEW 1
+Morning Nadia, let's build out Friday minute by minute starting from your arrival. | N_GREET
+Six-forty-five on the book is early—walk me through your first hour. | N_FR_DAY
+Then you went into town for yeast nutrient and came back around eight? | N_F_START_WAY
+So the gate log having you later makes sense with that run. | NOD
+Before the barbecue kicked off at five-thirty, were you in the ferment room again? | N_PF_FERM
+Who was still around when you slipped out around nine-forty? | N_F_LEFT_WHO
+Did you glance at your dashboard clock to pin down nine-forty? | N_F_LEFT_HOW
+Was the gate already propped open when you drove past? | N_F_LEFT_GATE
+!put SERVO
+This forecourt camera catches a plain white ute heading toward town at 21:47—yours? | N_SERVO_UTE
+And you told us you sent a message right after pulling away. | N_F_TEXT
+!put MPHONE
+Martin's handset logs your outgoing text at 21:49 and his reply at 21:52—right? | N_MPHONE_TEXT
+Where were you sitting when you tapped that out? | N_F_TEXT_WHERE
+You said earlier you went straight home and turned in—what time did you actually reach the cottage? | N_F_HOME_TIME
+Did anyone else at the house see you come in? | N_F_HOME_WHO
+!put GATE
+The gate records only show your code used on Friday morning, nothing on the way out at night. | N_GATE_NONE
+!put NPHONE
+Your carrier pings stay on the valley mast until 21:58, switch to town at 22:11, drop out between 23:16 and 00:15, then return to the valley at 00:41—explain that gap. | N_L2
+!put BARS
+CCTV from The Oak Room places you inside with a man from 22:20, out in the walled courtyard from 23:20 to 00:12, departing at 00:30. | N_F_OAK_HOW
+So you drove straight back after last call? | N_F_OAK_HOME
+How did you know the exact stretch of time you spent in that courtyard? | N_F_OAK_COURT
+Did anyone on the bar floor or in the courtyard clock you two together? | N_F_OAK_COURTWHO
+Why did you keep the whole evening with Ben Arlo off the table at first? | N_L2_WHY
+When did he first pitch this head winemaker move to you? | N_F_OAK_WHEN
+What about your two percent stake—did you sound out agents before Friday? | N_PF_SHARE
+!put NHOME
+We turned up letters to agents about valuing your share during the cottage search. | N_NHOME_L2
+What would that slice have paid out if Martin had gone through with it? | N_F_SHARE_WORTH
+!put TABLET
+The tank tablet shows Martin's final entry at 23:05 and nothing at 21:30. | N_TABLET
+After your shift ended, did you head back toward the estate at any point? | N_NEVER_BACK
+# INTERVIEW 2
+Grand, Nadia, we'll keep this brisk—aye, I know you're knackered. | N_GREET
+Tell me what your actual graft is here, nine years in. | N_ST_JOB
+And when the vintage rush hits, what sort of hours are we talking? | N_PF_DAYS
+Did you watch the rugby at all before all this kicked off? | N_ST_OFF_1
+Fair enough, back to Martin—what kind of man was he to work under? | N_MARTIN
+You mentioned he was stubborn; how did that show day to day? | N_F_MARTIN_DIFF
+And the barbecue—what set off that row in front of everyone? | N_BBQ
+Aye, big words—what did you actually roar at him? | N_F_SHOUT_WHAT
+How did yer man react when you gave him both barrels? | N_F_SHOUT_REACT
+Did you get a word with him after you left the yard? | N_F_TEXT
+!put MPHONE
+His mobile shows your 21:49 text, his reply, and a 21:24 message to Te Awa calling off the sale. | N_NOSALE
+Right, and where did your own mobile take you after nine-forty? | N_L1
+!put BARS
+The lads have footage of you at The Oak Room with Ben Arlo till half twelve. | N_L2
+Did you take the ute over to the bar or get a lift? | N_F_OAK_GOT
+Did you have more than one on the night, driving back? | N_F_OAK_DRINK
+Will Ben back up that timeline if we knock on his door? | N_F_OAK_BEN
+What were you two hashing out over those glasses? | N_F_OAK_WHAT
+Did you give him an answer on the job before you left? | N_F_OAK_DECIDE
+Who holds the manager codes for the gas kit—just the three of you? | N_CODES
+Could someone have passed theirs along to a mate? | N_F_CODES_SHARE
+What about the polis—sorry, the installer's service code? | N_F_CODES_TECH
+!put PCODES
+The fitter's paperwork confirms only you, Martin and Tess hold manager access. | N_PCODES
+Who normally slips the peg into that ferment-room door? | N_F_PEG_WHO
+Does Tess really know the gas panel inside out from the tours? | N_TOURS
+How do you know she handles the safety briefing properly? | N_F_TOURS_HOW
+!put PRINT
+Scenes-of-crime lifted a women's size seven gumboot print out of the lees by tank six. | N_PRINT
+!put NCAR
+We checked the bakkie—nothing in there but dust and gear. | N_NCAR
+Do you reckon you'll be back in the cellar once the dust settles? | N_ST_THANKS
+# INTERVIEW 3
+Hello Nadia. Close your eyes for a second and picture Friday afternoon in the cellar before the crowd arrived. | N_GREET
+What did the ferment room smell like when you did that late check? | N_PF_FERM_ABOUT
+Now rewind from the moment you walked out at twenty to ten—who was in your line of sight? | N_PF_LASTSAW
+Step back one more beat to the speech—what was the mood around the grill before Martin spoke? | N_FR_BBQ
+Try to see it through Martin's eyes when you rounded on him—why did he think selling made sense? | N_F_SALE_WHY
+If you were standing by the drinks table watching yourself leave, what would you have noticed about your pace? | N_PF_ORDER
+Now picture the drive down the valley—what was on the road ahead of you? | N_PF_HOME
+!put SERVO
+Here is the forecourt frame of a white ute at 21:47—does that match what you remember driving? | N_SERVO_UTE
+Stay with that memory of getting home—what did you do next? | N_L1
+!put NPHONE
+Your mast records show a jump to town at 22:11 and a quiet stretch from 23:16 to 00:15. | N_L2
+Put yourself back in that walled courtyard—what were the sounds around you? | N_F_OAK_COURT
+Who else can place you in that courtyard from your recollection? | N_F_OAK_COURTWHO
+Did you touch your handset while you were sitting there? | N_F_OAK_PHONE
+!put NPHONE
+There is an outgoing message at 22:22 to an unknown line—who were you picturing on the other end? | N_F_NPHONE_SMS
+Now jump forward to Saturday morning—picture the moment the phone rang. | N_FR_SAT
+What were you doing while you sat waiting past the tape? | N_F_SAT_WHAT
+How did Tess sound when you replayed the news to her? | N_F_SAT_TESS
+Rewind your week with Martin—what struck you about how he treated Tess? | N_BOOKS
+What made you notice he wasn't acting like himself with the ledgers? | N_F_BOOKS_HOW
+Now picture the back camera on the loading bay—when did it go dark in your memory? | N_F_CAMS_WHEN
+Whose responsibility was it to chase the repair? | N_F_CAMS_WHO
+!put PANEL
+The gas log records a mute at 23:50 and fan shutdown at 23:51 under a manager code. | N_PANEL_NAME
+Could Martin have silenced it himself while working in there? | N_PANEL_M
+Picture the top track off Ridge Road—how long does it take on foot from there to the tanks? | N_F_LANE_TIME
+Did you take that track at any point after leaving the barbecue? | N_F_LANE_FRI
+If you had to tell the story of Friday night backwards from midnight, where would it break? | N_FR_FRIDAY_L2
+# INTERVIEW 4
+Um, hi Nadia, sorry to bother you. | N_GREET
+Are you doing okay? | N_ST_DAY
+Can I ask a few things? | N_ST_GOON
+So what happened Friday? | N_FR_FRIDAY
+Why? | N_F_SALE_WHY
+Who? | N_F_SALE_WHO
+And then? | N_F_LEFT_WHO
+The gate? | N_F_LEFT_GATE
+How come? | N_F_LEFT_HOW
+Did you go back? | N_NEVER_BACK
+Where? | N_F_HOME_TIME
+Who? | N_F_HOME_WHO
+!put NPHONE
+Um, the phone records say you were in town? | N_L2
+With who? | N_F_OAK_BEN
+Why? | N_L2_WHY
+The courtyard? | N_F_OAK_COURT
+Who? | N_F_OAK_COURTWHO
+The job? | N_F_OAK_DECIDE
+!put NHOME
+We found letters about your share? | N_NHOME_L2
+How much? | N_F_SHARE_WORTH
+!put PANEL
+The panel code? | N_PANEL_NAME
+The peg? | N_F_PEG_WHO
+Owen? | N_OWEN
+Why? | N_F_OWEN_CALLS
+Tess? | N_ABOUT_TESS
+Saturday? | N_FR_SAT
+Sorry, that's all I had. | N_ST_THANKS

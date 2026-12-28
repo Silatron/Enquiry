@@ -36,14 +36,14 @@ check("her phone opens with its apps on the home screen",/Messages/.test(sh.text
 const tap=t=>{const b=[...sh.querySelectorAll("button")].find(x=>x.textContent.includes(t));b&&b.click();return !!b;};
 check("the home screen has everyday apps too, and a wallpaper of Biscuit",["Clock","Calculator","Weather","Camera","Maps"].every(t=>sh.textContent.includes(t))&&/biscuit/.test(sh.querySelector(".ph-home").style.backgroundImage));
 tap("Calculator");check("an everyday app opens and has something in it",/Calculator/.test(sh.textContent)&&!!sh.querySelector(".ph-list .ph-row"));tap("Back");
-tap("Settings");tap("About phone");const ab=sh.textContent;tap("Back");tap("Backup");check("settings show the cloud backup and the IMEI, and no notice about a reset (Steve, 23 Dec: like a real phone)",!/reset/i.test(ab)&&/Last backup: Saturday 12 December, 02:00/.test(sh.textContent)&&/35 209611 482713 4/.test(ab));tap("Back");
+tap("Settings");tap("About phone");const ab=sh.textContent;tap("Back");tap("Backup");check("settings show the cloud backup and the IMEI, and no notice about a reset (Steve, 23 Dec: like a real phone)",!/reset/i.test(ab)&&/Last backup: Saturday 28 March, 02:00/.test(sh.textContent)&&/35 209611 482713 4/.test(ab));tap("Back");
 tap("Back");tap("Messages");check("messages are only from Saturday",/Nadia/.test(sh.textContent)&&!/Fri /.test(sh.textContent));
 tap("Nadia");check("a thread opens with each message",/It's about Martin/.test(sh.textContent));
 S.tphone=S.tphone||{};S.tphone.unlocked=1;E.openPhone("tess_restored");sh=doc.getElementById("sheetHost");tap("Messages");tap("Martin");
 const card=sh.textContent;
 check("the restored phone has Friday's texts with Martin",/Bring the deposit book Monday 8am/.test(card)&&/Please can we talk tonight/.test(card));
 tap("Back");tap("Back");tap("Phone");check("and her unanswered 23:38 call to him",/Fri 23:38/.test(sh.textContent)&&/No answer/.test(sh.textContent));
-tap("Back");tap("Notes");tap("To do");check("her notes show she knew the back camera was down",/back camera \(still down since March\)/.test(sh.textContent));
+tap("Back");tap("Notes");tap("To do");check("her notes show she knew the back camera was down",/back camera \(still down, two weeks now\)/.test(sh.textContent));
 // looking through it in the interview, without leaving
 doc.getElementById("sheetHost").replaceChildren();
 check("before she hands it over there's no phone button in the interview",(E.startIV("tess",""),doc.getElementById("ivPhone").hidden));

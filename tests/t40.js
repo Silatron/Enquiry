@@ -1,10 +1,10 @@
-// Talking faces: the five people with HeyGen video have a clip for every recorded line, and the rest keep their photo.
+// Talking faces: the six people with HeyGen video have a clip for every recorded line, and the rest keep their photo.
 const fs=require("fs"),path=require("path");
 const {list}=require("../tools/build-photo-manifest");
 const root=path.join(__dirname,"..","public");
 const L=list();let ok=0,bad=0;const check=(n,c)=>{if(c){ok++;console.log(" ok  ",n)}else{bad++;console.log(" FAIL",n)}};
-const FACE=["tess","nadia","owen","jordy","callum"];
-const NO_VIDEO=["ben","grant","wade","hine","priya","leigh"];
+const FACE=["tess","nadia","owen","jordy","callum","grant"];
+const NO_VIDEO=["ben","wade","hine","priya","leigh"];
 // Tess lines voiced on 21 Dec whose faces wait for more HeyGen credits (the game only plays them as fill-ins once filmed).
 const AWAIT_FACE={tess:[]};
 const NO_VOICE={tess:["T_IDLE_1","T_IDLE_2"]};

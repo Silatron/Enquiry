@@ -16,14 +16,12 @@ const at=(min)=>{E.S.skip+=min-E.now();E.tick(true);};
  E.startIV("owen","");
  await Q("owen","Do you text?","CLOSED_YN",[pk("O_YES")]);await Q("owen","Were you home?","CLOSED_YN",[pk("O_YES")]);
  let a=await Q("owen","Did you go out?","CLOSED_YN",[pk("O_NO")]);check("curt still fires on 3 bare closed ("+a.k+")",a.k==="O_CURT");
- // attend a running vehicle exam
+ // a vehicle exam is no longer a job to attend: the car comes to the bay and you search it
  S.orders.push({id:"TCAR",n:"Vehicle exam: Tess's hatchback",h:2,status:"running",due:1440+20*60,who:"tess"});
  at(1440+8*60+5);
- check("job is attending ("+JSON.stringify(S.job)+")",S.job&&S.job.id==="VEH_ATTEND"&&/Attend the vehicle exam of Tess's hatchback/.test(E.jobName(S.job)));
- E.startJob();[...doc.getElementById("sheetHost").querySelectorAll("button")].find(b=>b.textContent==="Go now").click();
- const o=S.orders.find(o=>o.id==="TCAR");check("exam landed early ("+o.status+")",o.status==="landed"&&o.landedAt<1440+11*60);
+ check("no attend job ("+JSON.stringify(S.job)+")",!S.job||S.job.id!=="VEH_ATTEND");
  // unfinished job carries over
- at(2*1440+8*60+5);check("Monday new job ("+(S.job&&S.job.id)+")",S.job&&S.job.id==="VEH_MARTIN");
+ at(2*1440+8*60+5);check("Monday carries Sunday's unfinished job ("+(S.job&&S.job.id)+")",S.job&&S.job.id==="CCTV_SERVO");
  at(3*1440+8*60+5);
  console.log("ok",ok,"bad",bad,"errors",errs);process.exit(0);
 })();

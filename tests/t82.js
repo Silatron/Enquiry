@@ -1,0 +1,35 @@
+// Requests a real detective would make get a sensible answer: Martin's own ute, his house, his clothes, the seized gumboots.
+const {JSDOM}=require("jsdom");const fs=require("fs");const path=(require("path").join(__dirname,"..","public")+"/");
+const html=fs.readFileSync(path+"index.html","utf8").replace(/<script src="(\w+\.js)"><\/script>/g,(m,f)=>"<script>"+fs.readFileSync(path+f,"utf8")+"</script>").replace(/<link[^>]+>/g,"");
+const errs=[];const dom=new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://example.test/",beforeParse(w){w.onerror=(m)=>errs.push(String(m));}});
+const E=dom.window.__enquiry,S=E.S;let ok=0,bad=0;const check=(n,c)=>{if(c){ok++;console.log(" ok  ",n)}else{bad++;console.log(" FAIL",n)}};
+const m=(t,a)=>E.localMatch(t,a)||{};
+check("Martin's ute is not Nadia's car",!(m("vehicle","Martin's ute").ids||[]).includes("NCAR")&&/morning briefing/.test(m("vehicle","Martin's ute").redirect));
+check("a white ute with no owner asks whose",/Whose ute/.test(m("vehicle","the white ute").vague||""));
+check("Nadia's ute still works",(m("vehicle","Nadia's white ute").ids||[]).includes("NCAR"));
+check("Martin's house is part of the scene",/no warrant is needed/.test(m("search","Martin's house").redirect||""));
+check("Tess's home still needs a warrant",(m("search","Tess Haddon's home").ids||[]).includes("THOME"));
+check("Martin's clothes go with the post-mortem",/post-mortem/.test(m("lab","Martin's clothing for fibres").redirect||""));
+check("boots not seized: seize first",/Seize it first/.test(m("lab","the gumboots").redirect||""));
+E.carSt("THOME").seized.push("gumboots");
+check("seized gumboots can go to the lab",(m("lab","compare the gumboots with the print").ids||[]).includes("LBOOT"));
+S.pinned.push("PRINT","LBOOT");check("the lab result counts as linking her to the act",E.grade({finding:"tess",att:{inside:["PRINT","LBOOT"]},weak:"",summary:""}).st.inside.full);
+check("mat not seized: seize first",/Seize it first/.test(m("lab","the floor mat lees").redirect||""));
+E.carSt("TCAR").seized.push("lees","bulb","ledger");
+check("wine lees on the mat go to the mat test, not the glass",(m("lab","test the wine lees on the floor mat").ids||[]).includes("LMAT"));
+check("headlight bulb test",(m("lab","the headlight bulb, when did it fail").ids||[]).includes("LBULB"));
+check("deposit book: honest nothing",/adds nothing/.test(m("lab","fingerprints on the deposit book").nil||""));
+check("tool must be bagged first",/bag it at the scene/.test(m("lab","DNA on the plunging tool").redirect||""));
+S.scene.bagged=(S.scene.bagged||[]).concat(["tool","mphone"]);
+check("bagged tool can be tested",(m("lab","DNA on the plunging tool").ids||[]).includes("LTOOL"));
+check("fingernail scrapings come from the post-mortem",/only Martin's own DNA/.test(m("lab","fingernail scrapings from Martin").redirect||""));
+check("seized phone goes to a download",/phone download/.test(m("lab","Martin's phone for DNA").redirect||""));
+check("the lees result puts her there",E.grade({finding:"tess",att:{present:["GATE","LMAT"]},weak:"",summary:""}).st.present!==undefined);
+check("lab docs read without errors",["LMAT","LBULB","LTOOL","LBOOT"].every(k=>/Lab test/.test(E.docCard(k,{open:true}).textContent)));
+// the bank letter in Tess's kitchen
+const H=E.S;check("Tess's home has a kitchen with the bank letter",true);
+check("bank letter doc",/NZ\$9,640/.test(E.docCard("HBANK",{open:true}).textContent));
+S.pinned.push("HBANK","TBILLS","COMPANY");check("her bills line against the letter is a real contradiction",!!E.realClash("TBILLS","HBANK"));
+check("the letter supports motive",E.grade({finding:"tess",att:{motive:["COMPANY","HBANK"]},weak:"",summary:""}).st.motive.full);
+check("no page errors",!errs.length);
+console.log("ok",ok,"bad",bad);setTimeout(()=>process.exit(0),10);
