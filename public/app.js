@@ -1549,7 +1549,8 @@ function openScene(placeId, set) {
     const card = el("div", "sv-meet"); card.setAttribute("role", "dialog"); card.setAttribute("aria-label", "At the tape");
     const ph = ((window.PHOTO_FILES || {}).people || {}).constable, face = el("div", "sv-meet-face");
     const hv = ((((window.PHOTO_FILES || {}).clips || {}).constable || {}).C_HANDOVER || {}).v;
-    face.innerHTML = hv ? '<video src="' + hv + '" playsinline preload="auto" width="112" height="140"' + (ph ? ' poster="' + ph + '"' : '') + ' aria-label="Constable Rhys Tamatea"></video>' : ph ? '<img src="' + ph + '" alt="Constable Rhys Tamatea" width="84" height="92">' : CONSTABLE_SVG;
+    if (hv) card.classList.add("sv-meet-full");
+    face.innerHTML = hv ? '<video src="' + hv + '" playsinline preload="auto"' + (ph ? ' poster="' + ph + '"' : '') + ' aria-label="Constable Rhys Tamatea"></video>' : ph ? '<img src="' + ph + '" alt="Constable Rhys Tamatea" width="84" height="92">' : CONSTABLE_SVG;
     const who = el("div", "sv-meet-who"); who.append(face, el("div", null, ""));
     who.lastChild.append(el("h3", null, "At the tape"), el("p", "muted", "Constable Rhys Tamatea, from the patrol car, meets you at the cordon tape by the cellar door."));
     card.append(who);
@@ -1557,6 +1558,10 @@ function openScene(placeId, set) {
       "I went in with the ambulance crew. He was on the floor just inside the ferment room door, face up. They checked him over and confirmed he's dead. We didn't move him.",
       "The young fella who found him is Jordy Mason, the cellar hand. He's the one who rang it in. He's sitting in the back of our car with a blanket round him, pretty shaken. I've got his details, but I haven't taken a statement.",
       "I've put tape across the front so nobody new comes in. Fire and the ambulance crew have been in and out of that room."]) card.append(el("p", "doc", "\u201c" + t + "\u201d"));
+    { const v0 = face.querySelector("video"); if (v0) { // captions follow his words, a paragraph at a time
+        const ps = [...card.querySelectorAll("p.doc")], lens = ps.map(p => p.textContent.length), tot = lens.reduce((a, b) => a + b, 0);
+        const mark = () => { const d = v0.duration || 0; if (!d) return; let at = v0.currentTime / d * tot, i = 0; while (i < lens.length - 1 && at > lens[i]) { at -= lens[i]; i++; } ps.forEach((p, j) => p.classList.toggle("now", j === i && !v0.paused)); };
+        v0.addEventListener("timeupdate", mark); v0.addEventListener("pause", mark); v0.addEventListener("ended", () => ps.forEach(p => p.classList.remove("now"))); } }
     const vid = face.querySelector("video"), r = el("div", "row");
     if (vid) {
       const hear = el("button", "btn3", "Hear him"); hear.dataset.handover = "1";
@@ -1584,8 +1589,9 @@ function closeScene(leave) {
 }
 function goPlace(id) {
   const p = placeById(id); if (!p) return;
-  SV.place = p; SV.zoom = 1; SV.y = 0; SV.x = id === "ferment" ? 0 : 200;
-  const E = SV.els; E.nm.textContent = p.n; E.sub.textContent = " · " + fmt(now(), true);
+  const moving = SV.place && SV.place.id !== id;
+  SV.place = p; SV.zoom = 1; SV.y = 0; SV.x = id === "ferment" ? 0 : 200; SV.back = null;
+  const E = SV.els; if (moving) { E.stage.classList.remove("arrive"); void E.stage.offsetWidth; E.stage.classList.add("arrive"); sfx("steps"); } E.nm.textContent = p.n; E.sub.textContent = " · " + fmt(now(), true);
   for (const b of E.pr.children) b.classList.toggle("on", b.dataset.place === id);
   svBuild(); svLayout();
   if (SV.gyro) { SV.x0 = SV.x; SV.a0 = null; }
@@ -1650,7 +1656,7 @@ function svUp(e) {
 function svTap(i, btn) {
   const p = SV.place, s = p.spots[i]; if (!s) return;
   if (s.go) return goPlace(s.go);
-  if (SV.set && SV.set.home) { SV.looked.add(p.id + ":" + i); for (const b of SV.els.track.querySelectorAll('.svspot[data-spot="' + i + '"]')) b.classList.add("looked"); if (s.dud) return toast(s.dud); if (s.item) return searchItemSheet(SV.set.home, mediaItem(SV.set.home, s.item), p); return; }
+  if (SV.set && SV.set.home) { SV.looked.add(p.id + ":" + i); for (const b of SV.els.track.querySelectorAll('.svspot[data-spot="' + i + '"]')) b.classList.add("looked"); if (s.dud) return toast(s.dud); if (s.item) return svFly(s, () => searchItemSheet(SV.set.home, mediaItem(SV.set.home, s.item), p)); return; }
   SV.looked.add(p.id + ":" + i); S.scene.looks = (S.scene.looks || 0) + 1;
   for (const b of SV.els.track.querySelectorAll('.svspot[data-spot="' + i + '"]')) b.classList.add("looked");
   if (SV.cam) return takePhoto(p, s, i);
@@ -1658,7 +1664,68 @@ function svTap(i, btn) {
   const it = C.SCENE.find(x => x.id === s.id); if (!it) return;
   const first = !S.scene.seen.includes(it.id);
   if (first) { S.scene.seen.push(it.id); save(); }
-  closeUp(p, s, it, first);
+  svFly(s, () => closeUp(p, s, it, first));
+}
+/* Tapping something flies the camera in to it before its close-up opens, and back out when you close it,
+   so the scene feels like a place you move through, not a page of buttons (Steve, 28 Dec). */
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function svTween(ms, step, done) {
+  const quiet = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (quiet || !window.requestAnimationFrame || !SV.els) { step(1); return done && done(); }
+  const tok = SV.tw = (SV.tw || 0) + 1, t0 = performance.now(); const tick = t => { if (tok !== SV.tw || !SV.els) return; const k = Math.min(1, (t - t0) / ms); step(ease(k)); if (k < 1) requestAnimationFrame(tick); else if (done) done(); }; requestAnimationFrame(tick);
+}
+function svFly(s, done) {
+  if (!SV.els || !SV.pw) return done();
+  const A = SV.set || window.SCENEART, [x, y, w, h] = s.r, sw = SV.sw, sh = SV.sh;
+  SV.back = { zoom: SV.zoom, fx: (SV.x + sw / 2) / SV.pw, fy: (SV.y + sh / 2) / SV.ph };
+  const z0 = SV.zoom, z1 = Math.max(z0, Math.min(SV_MAXZOOM, 3.2, 0.5 * A.H / h, 0.6 * sw * A.H / (w * sh)));
+  let cx = (x + w / 2) / A.W * SV.pw; while (cx - (SV.x + sw / 2) > SV.pw / 2) cx -= SV.pw; while ((SV.x + sw / 2) - cx > SV.pw / 2) cx += SV.pw;
+  const u = cx / SV.pw, v = (y + h / 2) / A.H, sx0 = cx - SV.x, sy0 = v * SV.ph - SV.y;
+  SV.flying = true; svPulse(s);
+  // the close-up opens straight away and the camera carries on moving in behind it
+  svTween(520, e => { SV.zoom = z0 + (z1 - z0) * e; svLayout(); const sx = sx0 + (sw / 2 - sx0) * e, sy = sy0 + (sh / 2 - sy0) * e; SV.x = u * SV.pw - sx; SV.y = v * SV.ph - sy; svPaint(); }, () => { SV.flying = false; });
+  done();
+}
+function svFlyBack() {
+  const b = SV.back; SV.back = null; if (!b || !SV.els) return;
+  const sw = SV.sw, sh = SV.sh, z0 = SV.zoom, fx0 = (SV.x + sw / 2) / SV.pw, fy0 = (SV.y + sh / 2) / SV.ph;
+  let fx1 = b.fx; while (fx1 - fx0 > .5) fx1 -= 1; while (fx0 - fx1 > .5) fx1 += 1;
+  svTween(420, e => { SV.zoom = z0 + (b.zoom - z0) * e; svLayout(); SV.x = (fx0 + (fx1 - fx0) * e) * SV.pw - sw / 2; SV.y = (fy0 + (b.fy - fy0) * e) * SV.ph - sh / 2; svPaint(); });
+}
+function svPulse(s) { for (const b of SV.els.track.querySelectorAll(".svspot")) if (SV.place.spots[+b.dataset.spot] === s) { b.classList.remove("pulse"); void b.offsetWidth; b.classList.add("pulse"); } }
+// soft sounds made in code: footsteps between places, paper when a document opens
+function sfx(kind) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state !== "running") return;
+    const steps = kind === "steps" ? [0, .32, .64] : [0];
+    for (const at of steps) {
+      const len = kind === "steps" ? .09 : .22, n = Math.floor(actx.sampleRate * len), buf = actx.createBuffer(1, n, actx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, kind === "steps" ? 4 : 1.5) * (kind === "paper" ? (0.6 + 0.4 * Math.sin(i / 90)) : 1);
+      const src = actx.createBufferSource(); src.buffer = buf; const f = actx.createBiquadFilter(); f.type = kind === "steps" ? "lowpass" : "bandpass"; f.frequency.value = kind === "steps" ? 380 : 3200; f.Q.value = .7;
+      const g = actx.createGain(); g.gain.value = kind === "steps" ? .5 : .08; src.connect(f); f.connect(g); g.connect(actx.destination); src.start(actx.currentTime + at);
+    }
+  } catch (e) {}
+}
+/* Things with writing on them open as a close-up you can read: the note on the monitor, the tank tablet,
+   the roster, the gas panel's screen, the diary, the plate on the photo, the slate sign, the phone's lock screen. */
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const PROPS = {
+  office: [
+    { n: "Note on the monitor", h: '<div class="prop postit"><span>Deposit book<br>Mon 8am<br>Priya</span></div>' },
+    { n: "The drawer", h: '<div class="prop drawer"><div class="drawer-lbl">EVENTS DEPOSITS</div><div class="drawer-in">empty</div></div>' },
+    { n: "Camera recorder", h: '<div class="prop rec"><div class="rec-tile"><b>CAM-01</b><span class="rec-yard"></span><i>FRONT YARD</i></div><div class="rec-tile off"><b>CAM-02</b><span></span><i>NO SIGNAL</i></div></div>' }],
+  tablet: [{ n: "Tank tablet", h: '<div class="prop tablet"><div class="tab-h">TANK 6 · Syrah</div><div class="tab-r"><b>MK</b> 23:05 &nbsp;Brix 14.2 · 28°C · plunged</div><div class="tab-f">Last entry</div></div>' }],
+  roster: [{ n: "Roster", h: '<div class="prop roster"><div class="ros-h">PLUNGE ROSTER</div><div class="ros-r"><span>Fri 21:30</span><span>plunge</span><span class="hand">Jordy</span></div></div>' }],
+  panel: [{ n: "Panel screen", h: '<div class="prop lcd"><div>FERMENT ROOM · CO2</div><div>07:30 &nbsp;floor 15.6%</div><div>07:42 &nbsp;fan ON manual</div><div>07:45 &nbsp;floor 9.0%</div><div>07:50 &nbsp;mute expired</div><div>07:50 &nbsp;floor 3.2% &nbsp;ALARM</div></div>' }],
+  diary: [{ n: "Inside the front cover", h: '<div class="prop diary"><span>New phone PIN:<br>month and year of<br>our first vintage.</span></div>' }],
+  vphoto: [{ n: "The brass plate", h: '<div class="prop plate"><span>Our first vintage</span></div>' }],
+  cellar: [{ n: "Slate sign", h: '<div class="prop slate"><b>Kale Estate</b><span>Family grown since our first vintage</span><span>March 2011</span></div>' }],
+  mphone: [{ n: "Lock screen", h: '<div class="prop lock"><div class="lk-t">07:58</div><div class="lk-n"><b>Missed call</b> 23:38</div><div class="lk-p">Enter passcode</div><div class="lk-d">○ ○ ○ ○ ○ ○</div></div>' }]
+};
+function propBig(pr) {
+  sfx("paper");
+  const o = el("div", "prop-big"); o.setAttribute("role", "dialog"); o.setAttribute("aria-label", pr.n); o.innerHTML = pr.h; o.append(el("div", "prop-cap", pr.n + " · tap to close"));
+  o.onclick = () => { o.classList.add("out"); setTimeout(() => o.remove(), 200); }; document.body.append(o);
 }
 function photoOf(id) { return (S.scene.photos || []).find(ph => ph.key === id); }
 function setCam(on) {
@@ -1704,6 +1771,7 @@ function closeUp(p, s, it, first) {
     else if (p.img) { fr.style.backgroundImage = "url(" + p.img + ")"; fr.style.backgroundSize = (A.W / vw * 100) + "% auto"; fr.style.backgroundPosition = ((cx - vw / 2) / (A.W - vw) * 100) + "% " + ((cy - vh / 2) / (A.H - vh) * 100) + "%"; }
     else { fr.innerHTML = p.art.replace(/viewBox="[^"]*"/, 'viewBox="' + (cx - vw / 2) + " " + (cy - vh / 2) + " " + vw + " " + vh + '"').replace('preserveAspectRatio="none"', 'preserveAspectRatio="xMidYMid slice"'); }
     box.append(fr, el("h2", null, it.n), el("div", "doc", it.gone && S.phase !== "intro" ? it.gone : it.x));
+    if (PROPS[it.id] && !(it.gone && S.phase !== "intro")) { const pr = el("div", "props"); for (const x of PROPS[it.id]) { const b = el("button", "propbtn"); b.type = "button"; b.innerHTML = x.h; b.append(el("span", "prop-n", x.n)); b.setAttribute("aria-label", "Read: " + x.n); b.onclick = () => propBig(x); pr.append(b); } box.append(pr); }
     const r = el("div", "row");
     if (it.note && S.phase === "intro") r.append(el("span", "tag", it.note));
     box.append(r);
@@ -2087,7 +2155,7 @@ function holdScroll(s, b) {
     if ((dy > 0 && b.scrollTop <= 0) || (dy < 0 && b.scrollTop + b.clientHeight >= b.scrollHeight - 1)) e.preventDefault();
   }, { passive: false });
 }
-function closeSheet() { $("sheetHost").replaceChildren(); if (backHeld.sheet) { backHeld.sheet = false; try { history.back(); } catch (e) {} } }
+function closeSheet() { $("sheetHost").replaceChildren(); if (SV.back) svFlyBack(); if (backHeld.sheet) { backHeld.sheet = false; try { history.back(); } catch (e) {} } }
 /* Back (a swipe from the edge, or the browser's back) closes what's open in the game instead of leaving
    the page: an open sheet such as her phone first, then a warning in an interview. In an app's built-in
    browser, back with nothing to go back to closes the whole browser. */
