@@ -10,8 +10,8 @@
       "It is harvest season in the Ashby Valley. Early on a cold Saturday morning, the owner of a family winery is found dead in his own ferment room.",
       "The first call says it looks like an accident. Whether that holds is now down to you.",
       "You are the detective on call. Nobody will tell you where to look, who to speak to or what to ask. Every lead is one you find yourself.",
-      "People will talk to you. Good questions get good answers. Careless ones get less, or nothing at all.",
-      "When you think you know what happened, put your case file to your supervisor. If it holds up, it goes to the prosecutor, and someone is charged. Get it wrong, and his death may go unpunished."
+      "When you're sure of what happened, put your case file to your supervisor. Whatever you decide, you'll have to prove it.",
+      "The truth is out there, and the valley holds its secrets. Find it before it's buried with him."
     ]
   };
   const CRAWL_SECONDS = 62;
