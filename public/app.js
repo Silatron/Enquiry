@@ -804,6 +804,20 @@ function howItWorks() {
     const r = el("div", "row"); const c = el("button", "btn", "Close"); c.onclick = closeSheet; r.append(c); box.append(r);
   });
 }
+/* DS Rowe's own voice (Katie, ElevenLabs, 30 Dec): a "Hear her" button wherever a recorded line of hers exists.
+   A tap starts it, so it plays on phones too. With no recording, nothing is added. */
+let supAudio = null;
+function supHear(host, id) {
+  const src = ((((window.PHOTO_FILES || {}).clips || {}).supervisor || {})[id] || {}).a; if (!src) return;
+  const b = el("button", "btn3", "Hear her"); b.type = "button"; b.dataset.sup = id;
+  b.onclick = () => {
+    if (supAudio && supAudio.id === id && supAudio.on) { supAudio.on = false; try { supAudio.a.pause(); } catch (e) {} b.textContent = "Hear her"; return; }
+    try { if (supAudio) supAudio.a.pause(); } catch (e) {}
+    const a = new Audio(src); supAudio = { id, a, on: true }; a.onended = () => { supAudio.on = false; b.textContent = "Hear her again"; };
+    const pp = a.play(); if (pp && pp.catch) pp.catch(() => {}); b.textContent = "Pause";
+  };
+  host.append(b);
+}
 function viewIntro(v) {
   if (!S.me && !S.scene.walks) return viewSetup(v);
   if (!S.radio && !S.scene.walks) return viewRadio(v);
@@ -812,7 +826,7 @@ function viewIntro(v) {
   { // the supervisor's call with the job: what's known, the decision that's theirs, and how the team works. Nothing about what happened.
     const c = el("div", "card sup-call"); c.append(el("h3", null, "Phone call: Detective Sergeant Megan Rowe"), el("p", "muted", "Your supervisor, and the duty boss this weekend."));
     for (const t of SUP_BRIEF()) c.append(el("p", "doc", "\u201c" + t + "\u201d"));
-    v.append(c); }
+    supHear(c, "SUP_BRIEF"); v.append(c); }
   { const hr = el("div", "row"); const hb = el("button", "btn3", "How the case works"); hb.onclick = howItWorks; hr.append(hb); v.append(hr); }
   if (!S.scene.walks) {
     v.append(el("p", null, "Look at the scene before you decide. You arrive outside, so start there and work your way in. It doesn't cost team hours."));
@@ -1422,7 +1436,7 @@ function viewBoard(v) {
     const jc = el("div", "card wb-job"); jc.append(el("h3", null, "Your job: " + jobName(S.job)));
     jc.append(el("div", "meta", "From the morning briefing, " + fmt(S.job.at).replace(/^Day \d+ /, "") + ". Takes your time, not team hours."));
     jc.append(el("p", null, S.job.order ? "The scene team is examining the car. Go with them and you'll have the findings straight away." : C.JOBS[S.job.id].ask));
-    const go = el("button", "btn", "Start"); go.onclick = startJob; jc.append(el("div", "row")); jc.lastChild.append(go); v.append(jc);
+    const go = el("button", "btn", "Start"); go.onclick = startJob; jc.append(el("div", "row")); jc.lastChild.append(go); if (!S.job.order) supHear(jc.lastChild, "SUP_JOB_" + S.job.id); v.append(jc);
   }
   { const cars = carOrders(); if (cars.length) { const cc0 = el("div", "card"); cc0.append(el("h3", null, "Searches to do"));
     for (const o of cars) { const car = searchDef(o.id), st = (S.search || {})[o.id]; const r = el("div", "row"); r.append(el("span", null, car.n + (st && st.done ? ": searched" : st && st.opened.length ? ": search started" : ": not searched yet")));

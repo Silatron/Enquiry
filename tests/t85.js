@@ -1,0 +1,20 @@
+// DS Rowe's recorded voice: a Hear her button on her call and on the morning job, only when a recording exists.
+const {JSDOM}=require("jsdom");const fs=require("fs");const path=(require("path").join(__dirname,"..","public")+"/");
+const html=fs.readFileSync(path+"index.html","utf8").replace(/<script src="(\w+\.js)"><\/script>/g,(m,f)=>"<script>"+fs.readFileSync(path+f,"utf8")+"</script>").replace(/<link[^>]+>/g,"");
+const errs=[];
+const dom=new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://example.test/",beforeParse(w){w.onerror=(m)=>errs.push(String(m));}});
+const w=dom.window,doc=w.document;const E=w.__enquiry;
+let ok=0,bad=0;const check=(n,c)=>{if(c){ok++;console.log(" ok  ",n)}else{bad++;console.log(" FAIL",n)}};
+const render=f=>{const v=doc.createElement("div");f(v);return v};
+const S=E.S;S.me={first:"Sam",last:"Reid",look:"a"};S.radio=1;
+w.PHOTO_FILES=w.PHOTO_FILES||{};w.PHOTO_FILES.clips=Object.assign({},w.PHOTO_FILES.clips);delete w.PHOTO_FILES.clips.supervisor;
+let v=render(E.viewIntro);
+check("no recording, no button",!v.querySelector("[data-sup]"));
+w.PHOTO_FILES.clips.supervisor={SUP_BRIEF:{a:"clips/supervisor/SUP_BRIEF.mp3"}};
+w.HTMLMediaElement.prototype.play=function(){return Promise.resolve()};w.HTMLMediaElement.prototype.pause=function(){};
+v=render(E.viewIntro);const b=v.querySelector(".sup-call [data-sup='SUP_BRIEF']");
+check("Hear her on the call",!!b&&b.textContent==="Hear her");
+b.click();check("tap plays it",b.textContent==="Pause");
+b.click();check("tap again pauses",b.textContent==="Hear her");
+check("no script errors",!errs.length);
+console.log(ok+" ok, "+bad+" bad");process.exit(bad?1:0);
