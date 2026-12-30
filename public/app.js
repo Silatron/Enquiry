@@ -889,6 +889,38 @@ function docCard(code, opts = {}) {
 const TRIAGE = [["follow", "Follow up"], ["check", "Needs checking"], ["noise", "Noise"]];
 /* ---------- a phone the player looks through themselves ---------- */
 const PHONE_OF = { TNOW: "tess_now", TDL: "tess_restored", MPHONE: "martin" };
+/* The phones look and behave like a real modern smartphone (Steve, 30 Dec), never an iPhone: no Apple name, logo or icons. The handset, the camera hole, the status bar,
+   the home bar, icons drawn for the game and a real-feeling gallery. The apps stay look-alikes with made-up names: no real logos. */
+const SVGI = body => '<svg viewBox="0 0 60 60" aria-hidden="true">' + body + '</svg>';
+const PH_ICONS = {
+  messages: ["linear-gradient(#5ab8ff,#2479e8)", SVGI('<path d="M30 13c-11 0-19 6.6-19 14.8 0 4.7 2.7 8.9 6.9 11.6-.4 2.6-1.9 5-4 6.6 3.6.2 7-1 9.6-3.2 2 .5 4.2.8 6.5.8 11 0 19-6.6 19-14.8S41 13 30 13z" fill="#fff"/>')],
+  calls: ["linear-gradient(#6ff07a,#16c13a)", SVGI('<path d="M22 14c1.6 0 3 3.8 3.8 6.6.4 1.4-.2 2.6-1.4 3.4l-1.6 1.1c1.6 4 5 7.6 9.1 9.3l1.1-1.6c.8-1.2 2-1.8 3.4-1.4 2.8.8 6.6 2.2 6.6 3.8 0 3.3-3.3 7.8-7.6 6.9C25 40 18 33 15.1 21.6 14.2 17.3 18.7 14 22 14z" fill="#fff"/>')],
+  photos: ["linear-gradient(#ffd27a,#ff8a5c)", SVGI('<rect x="11" y="15" width="38" height="30" rx="4" fill="#fff"/><circle cx="22" cy="24" r="4" fill="#ffb347"/><path d="M13 43l11-11 7 7 6-5 10 9z" fill="#3fb37f"/>')],
+  camera: ["linear-gradient(#d9dbe0,#9a9ea8)", SVGI('<rect x="11" y="20" width="38" height="25" rx="5" fill="#2b2d33"/><rect x="22" y="15" width="16" height="7" rx="2" fill="#2b2d33"/><circle cx="30" cy="32.5" r="8.5" fill="#55585f"/><circle cx="30" cy="32.5" r="5.5" fill="#1d1f24"/><circle cx="43" cy="25" r="1.6" fill="#f5d142"/>')],
+  notes: ["#fff", SVGI('<rect x="0" y="0" width="60" height="15" fill="#f8cc3c"/><g stroke="#d8d8dc" stroke-width="1.4"><path d="M8 27h44M8 35h44M8 43h44M8 51h44"/></g>')],
+  clock: ["#111", SVGI('<circle cx="30" cy="30" r="21" fill="#fff"/><path d="M30 30V16M30 30l9 6" stroke="#111" stroke-width="2.6" stroke-linecap="round"/><path d="M30 30l-8 12" stroke="#f97316" stroke-width="1.4"/><circle cx="30" cy="30" r="2" fill="#f97316"/>')],
+  calc: ["#1c1c1e", SVGI('<rect x="12" y="12" width="15" height="15" rx="7.5" fill="#a5a5a5"/><rect x="33" y="12" width="15" height="15" rx="7.5" fill="#ff9f0a"/><rect x="12" y="33" width="15" height="15" rx="7.5" fill="#505050"/><rect x="33" y="33" width="15" height="15" rx="7.5" fill="#ff9f0a"/>')],
+  weather: ["linear-gradient(#4aa3f0,#1f6fd1)", SVGI('<circle cx="24" cy="24" r="8" fill="#ffd54a"/><path d="M20 43h22a7 7 0 0 0 0-14 9 9 0 0 0-17 2 6 6 0 0 0-5 12z" fill="#fff"/>')],
+  maps: ["linear-gradient(#e9f2df,#cfe3c2)", SVGI('<path d="M0 40 L60 18 L60 26 L0 48z" fill="#fff"/><path d="M38 0 L46 0 L22 60 L14 60z" fill="#f6c94a"/><path d="M30 14c-5 0-9 4-9 9 0 7 9 16 9 16s9-9 9-16c0-5-4-9-9-9z" fill="#ef4444"/><circle cx="30" cy="23" r="3.4" fill="#fff"/>')],
+  mail: ["linear-gradient(#55b6ff,#1b7cf0)", SVGI('<rect x="11" y="18" width="38" height="25" rx="3" fill="#fff"/><path d="M12 20l18 13 18-13" fill="none" stroke="#1b7cf0" stroke-width="2.4"/>')],
+  store: ["linear-gradient(#24c6fb,#1a73e8)", SVGI('<path d="M20 22h20l-2 21H22z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M25 22v-3a5 5 0 0 1 10 0v3" fill="none" stroke="#fff" stroke-width="3"/>')],
+  settings: ["linear-gradient(#a3a7ae,#6c7079)", SVGI('<circle cx="30" cy="30" r="17" fill="none" stroke="#3c3f45" stroke-width="5" stroke-dasharray="5 4"/><circle cx="30" cy="30" r="12" fill="#d6d8dc"/><circle cx="30" cy="30" r="5" fill="#6c7079"/>')],
+  music: ["linear-gradient(#fb5c74,#fa233b)", SVGI('<path d="M25 40V20l17-4v20" fill="none" stroke="#fff" stroke-width="3"/><circle cx="21" cy="40" r="5" fill="#fff"/><circle cx="38" cy="36" r="5" fill="#fff"/>')],
+  puzzle: ["linear-gradient(#8b6fd1,#5b3fa8)", SVGI('<g fill="#fff"><rect x="14" y="14" width="9" height="9" rx="2"/><rect x="25.5" y="14" width="9" height="9" rx="2" opacity=".5"/><rect x="37" y="14" width="9" height="9" rx="2"/><rect x="14" y="25.5" width="9" height="9" rx="2" opacity=".5"/><rect x="25.5" y="25.5" width="9" height="9" rx="2"/><rect x="37" y="25.5" width="9" height="9" rx="2" opacity=".5"/><rect x="14" y="37" width="9" height="9" rx="2"/><rect x="25.5" y="37" width="9" height="9" rx="2" opacity=".5"/><rect x="37" y="37" width="9" height="9" rx="2"/></g>')],
+  bank: ["linear-gradient(#1f8a5b,#0f5c3b)", SVGI('<path d="M14 26l16-10 16 10z" fill="#fff"/><g fill="#fff"><rect x="17" y="28" width="4" height="12"/><rect x="28" y="28" width="4" height="12"/><rect x="39" y="28" width="4" height="12"/><rect x="14" y="42" width="32" height="4"/></g>')],
+  gate: ["linear-gradient(#f59e0b,#b45309)", SVGI('<g stroke="#fff" stroke-width="3" fill="none"><rect x="14" y="20" width="32" height="24" rx="2"/><path d="M14 28h32M22 20v24M30 20v24M38 20v24"/></g>')],
+  snapz: ["#fffc00", SVGI('<path d="M30 14l5 11 12 1.4-9 8 2.6 12L30 40.4 19.4 46.4 22 34.4l-9-8 12-1.4z" fill="#fff" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/>')],
+  loopr: ["#111", SVGI('<g fill="none" stroke-width="4"><circle cx="28.5" cy="28.5" r="8" stroke="#25f4ee"/><circle cx="31.5" cy="31.5" r="8" stroke="#fe2c55"/><circle cx="30" cy="30" r="8" stroke="#fff"/></g>')],
+  facepage: ["linear-gradient(#3b82f6,#1d4ed8)", SVGI('<circle cx="24" cy="24" r="6" fill="#fff"/><path d="M13 42c0-7 5-11 11-11s11 4 11 11z" fill="#fff"/><circle cx="39" cy="27" r="4.5" fill="#fff" opacity=".75"/><path d="M33 42c.6-5 3.6-8.4 6-8.4 4 0 8 3.4 8 8.4z" fill="#fff" opacity=".75"/>')]
+};
+const PH_DAYS = { Sat: "Saturday", Sun: "Sunday", Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday", Thu: "Thursday", Fri: "Friday" };
+function phDay(at) { const m = /^(Sat|Sun|Mon|Tue|Wed|Thu|Fri)\b/.exec(at || ""); return m ? PH_DAYS[m[1]] : (at || "Earlier"); }
+function phIcon(a) { const ic = el("span", "ph-icon"); const d = PH_ICONS[a.id]; if (d) { ic.style.background = d[0]; ic.innerHTML = d[1]; ic.classList.add("ios"); } else { ic.textContent = a.icon || "\u25a2"; ic.style.background = a.colour || "#888"; } return ic; }
+function phStatus(time) {
+  const b = el("div", "ph-bar"); b.append(el("span", "ph-btime", time || ""));
+  const r = el("span", "ph-bicons"); r.innerHTML = '<svg viewBox="0 0 18 12" width="17" height="11" aria-hidden="true"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></g></svg><span class="ph-net">4G</span><svg viewBox="0 0 27 13" width="25" height="12" aria-hidden="true"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="15" height="9" rx="2" fill="currentColor"/><rect x="24" y="4" width="2" height="5" rx="1" fill="currentColor" opacity=".5"/></svg>';
+  b.append(r); return b;
+}
 function openPhone(id) {
   const ph0 = (window.PHONES || {})[id]; if (!ph0) return;
   if (id === "tess_now") { if ((S.tphone || {}).withdrawn) { toast("Tess took her phone back. You'd need her consent again, or a warrant."); return; } tessPhoneLooked(); }
@@ -901,9 +933,13 @@ function openPhone(id) {
   S.phoneSeen = S.phoneSeen || {}; S.phoneSeen[id] = S.phoneSeen[id] || []; save();
   sheet(box => {
     const hd = el("div", "row ph-head"); const tb = el("button", "btn2", "Put the phone down"); tb.onclick = closeSheet; hd.append(el("h2", null, ph.label || ph.owner + "'s phone"), tb); box.append(hd);
+    box.classList.add("ph-box");
     const fr = el("div", "phone"); fr.style.setProperty("--wp", ph.wallpaper || "#334");
-    const bar = el("div", "ph-bar"); bar.append(el("span", null, ph.time || ""), el("span", null, "●●● 4G ▮"));
-    const scr = el("div", "ph-screen"); fr.append(bar, scr); box.append(fr);
+    const bar = phStatus(ph.time); const isl = el("div", "ph-punch");
+    const scr = el("div", "ph-screen"); const hb = el("button", "ph-homebar"); hb.type = "button"; hb.setAttribute("aria-label", "Swipe up to go home"); hb.onclick = () => { if (!scr.classList.contains("ph-lock") && !scr.classList.contains("ph-exam-view")) home(); };
+    fr.append(isl, bar, scr, hb); box.append(fr);
+    // the status bar goes dark over light screens, like a real one
+    if (window.MutationObserver) new MutationObserver(() => { bar.classList.toggle("dark", !/ph-home|ph-lock|ph-exam-view|ph-snapview|ph-in-loopr|ph-photoview/.test(scr.className)); }).observe(scr, { attributes: true, attributeFilter: ["class"] });
     const close = el("div", "row"); const cb = el("button", "btn2", "Put the phone down"); cb.onclick = closeSheet; close.append(cb); box.append(close);
     const tp = S.tphone = S.tphone || {};
     // looking at the handset itself: the back, the screen when it dims, the SIM (only while she's letting you look, in the interview)
@@ -952,13 +988,13 @@ function openPhone(id) {
       // a home screen like a real one: a clock widget, the apps, and a dock along the bottom
       const wg = el("div", "ph-widget"); wg.append(el("div", "ph-wtime", ph.time || ""), el("div", "ph-wdate", ph.live ? fmt(now(), 1).slice(0, 3) === "Sat" ? "Saturday" : fmt(now(), 1).slice(0, 3) : "Saturday"), el("div", "ph-wweather", "Ashby  \u2601 14\u00b0")); scr.append(wg);
       const DOCK = ["calls", "messages", "camera", "photos"], appBtn = a => { const b = el("button", "ph-app"); b.type = "button"; b.setAttribute("aria-label", a.n);
-        const ic = el("span", "ph-icon", a.icon); ic.style.background = a.colour; b.append(ic, el("span", "ph-name", a.n)); if (a.badge) b.append(el("span", "ph-badge", a.badge)); b.onclick = () => openApp(a); return b; };
+        const ic = phIcon(a); b.append(ic, el("span", "ph-name", a.n)); if (a.badge) b.append(el("span", "ph-badge", a.badge)); b.onclick = () => openApp(a); return b; };
       const g = el("div", "ph-grid"); for (const a of ph.apps) if (!DOCK.includes(a.id)) g.append(appBtn(a)); scr.append(g);
       scr.append(el("div", "ph-pagedots", "\u25cf \u25cb"));
       const dk = el("div", "ph-dock"); for (const a of ph.apps) if (DOCK.includes(a.id)) dk.append(appBtn(a)); scr.append(dk);
     };
     const openApp = a => {
-      seen(a.id); scr.replaceChildren(); scr.className = "ph-screen ph-app-screen ph-in-" + a.id; scr.style.backgroundImage = ""; scr.append(top(a.n, home));
+      seen(a.id); scr.replaceChildren(); scr.className = "ph-screen ph-app-screen ph-opening ph-in-" + a.id; scr.style.backgroundImage = ""; setTimeout(() => scr.classList.remove("ph-opening"), 320); scr.append(top(a.n, home));
       if (a.acct) { const gear = el("button", "ph-gear", "\u2699"); gear.type = "button"; gear.setAttribute("aria-label", a.n + " settings"); gear.onclick = () => appSettings(a); scr.firstChild.append(gear); }
       const list = el("div", "ph-list"); scr.append(list);
       if (a.id === "messages") {
@@ -975,13 +1011,13 @@ function openPhone(id) {
         for (const n of ph.notes) { const r = el("button", "ph-row"); r.type = "button"; r.append(el("strong", null, n.title || n.t.split("\n")[0]), el("span", "ph-at", n.at));
           r.onclick = () => { seen("note:" + (n.title || n.at)); scr.replaceChildren(); scr.append(top(n.title || "Note", () => openApp(a))); const d = el("div", "ph-note", n.t); scr.append(d); }; list.append(r); }
       } else if (a.id === "photos") {
+        // like the real Photos app: a square grid grouped by day; tap one to fill the screen, swipe between them, (i) for the details
         const ps = (ph.photos || []).filter(x => !ph.live || phoneShows(x.at));
         if (!ps.length) list.append(el("p", "ph-empty", "No photos"));
-        const grid = el("div", "ph-photos");
-        for (const x of ps) { const b = el("button", "ph-thumb"); b.type = "button"; b.setAttribute("aria-label", "Photo, " + x.at); b.style.backgroundImage = 'url("' + x.src + '")';
-          b.onclick = () => { seen("photo:" + x.src); scr.replaceChildren(); scr.append(top(x.at, () => openApp(a))); const im = el("img", "ph-big"); im.src = x.src; im.alt = "Photo, " + x.at; scr.append(im); if (x.cap) scr.append(el("p", "ph-sub", x.cap)); };
-          grid.append(b); }
-        list.append(grid);
+        let lastDay = null, grid = null;
+        ps.forEach((x, k) => { const d = phDay(x.at); if (d !== lastDay) { lastDay = d; list.append(el("div", "ph-photoday", d)); grid = el("div", "ph-photos"); list.append(grid); }
+          const b = el("button", "ph-thumb"); b.type = "button"; b.setAttribute("aria-label", "Photo, " + x.at); b.style.backgroundImage = 'url("' + x.src + '")'; b.onclick = () => photoView(ps, k, a); grid.append(b); });
+        if (ps.length) list.append(el("div", "ph-photocount", ps.length + " Photo" + (ps.length > 1 ? "s" : "")));
       } else if (a.id === "mail") {
         // an inbox like a real one: newest first, unread in bold, tap to read
         const tAt2 = at => { const m = /^(Sat|Sun|Mon|Tue|Wed|Thu|Fri) (\d\d):(\d\d)/.exec(at || ""); return m ? (DAYS.indexOf(m[1]) || 7) * 1440 + (+m[2]) * 60 + (+m[3]) : -1; };
@@ -1034,6 +1070,22 @@ function openPhone(id) {
         for (const pg of pages) { const r = el("button", "ph-row ph-setrow"); r.type = "button"; const [ic, col] = SICON[pg.n] || ["\u2022", "#888"]; const i2 = el("span", "ph-sicon", ic); i2.style.background = col;
           r.append(i2, el("span", null, pg.n), el("span", "ph-at", "\u203a")); r.onclick = () => settingsPage(pg, a); list.append(r); }
       }
+    };
+    const photoView = (ps, k, a) => { const x = ps[k]; seen("photo:" + x.src);
+      scr.replaceChildren(); scr.className = "ph-screen ph-photoview"; scr.style.backgroundImage = "";
+      const hd = el("div", "ph-pvtop"); const bk = el("button", "ph-back", "\u2039 All Photos"); bk.type = "button"; bk.onclick = () => openApp(a);
+      const tl = el("div", "ph-pvtitle"); tl.append(el("strong", null, phDay(x.at)), el("span", null, (/\d\d:\d\d/.exec(x.at || "") || [""])[0]));
+      hd.append(bk, tl); scr.append(hd);
+      const wrap = el("div", "ph-pvimg"); const im = el("img"); im.src = x.src; im.alt = "Photo, " + x.at; im.draggable = false; wrap.append(im); scr.append(wrap);
+      let zoomed = false; im.ondblclick = () => { zoomed = !zoomed; im.classList.toggle("zoom", zoomed); };
+      let x0 = null; wrap.onpointerdown = e => { x0 = e.clientX; }; wrap.onpointerup = e => { if (x0 == null || zoomed) return; const dx = e.clientX - x0; x0 = null; if (dx < -40 && k < ps.length - 1) photoView(ps, k + 1, a); else if (dx > 40 && k > 0) photoView(ps, k - 1, a); };
+      const info = el("div", "ph-pvinfo"); info.hidden = true; info.append(el("strong", null, phDay(x.at) + ", " + ((/\d\d:\d\d/.exec(x.at || "") || [""])[0])), el("div", null, "Taken on this phone"));
+      if (x.cap) info.append(el("div", "ph-pvcap", x.cap));
+      const tb = el("div", "ph-pvbar"); const ib = el("button", "ph-pvi", "\u24d8"); ib.type = "button"; ib.setAttribute("aria-label", "Photo details"); ib.onclick = () => { info.hidden = !info.hidden; };
+      tb.append(el("span", "ph-pvi", "\u2b06"), el("span", "ph-pvi", "\u2661"), ib, el("span", "ph-pvi", "\u2715"));
+      if (ps.length > 1) { const nav = el("div", "ph-pvnav"); const pv = el("button", "ph-pvarrow", "\u2039"); pv.type = "button"; pv.disabled = k === 0; pv.setAttribute("aria-label", "Previous photo"); pv.onclick = () => photoView(ps, k - 1, a); const nx = el("button", "ph-pvarrow", "\u203a"); nx.type = "button"; nx.disabled = k === ps.length - 1; nx.setAttribute("aria-label", "Next photo"); nx.onclick = () => photoView(ps, k + 1, a); nav.append(pv, el("span", null, (k + 1) + " of " + ps.length), nx); scr.append(nav); }
+      scr.append(info, tb);
+      if (x.cap) scr.append(el("p", "ph-sub ph-pvcapline", x.cap));
     };
     const openSnap = (f, a) => { if (f.chat) { scr.replaceChildren(); scr.className = "ph-screen ph-app-screen ph-in-snapz"; scr.append(top(f.who, () => openApp(a))); const l = el("div", "ph-thread"); const w = el("div", "ph-msg ph-them"); w.append(el("span", "ph-bubble", f.chat), el("span", "ph-time", f.at)); l.append(w); scr.append(l, el("div", "ph-snapreply ph-dark", "Send a chat")); return; }
       scr.replaceChildren(); scr.className = "ph-screen ph-snapview"; scr.style.backgroundImage = f.img ? 'url("' + f.img + '")' : "linear-gradient(160deg,#3a4a5a,#111)";
