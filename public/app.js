@@ -516,7 +516,7 @@ function canOrder(e) {
 function order(e, cited) {
   const t = now();
   if (e.h > left()) { toast("Not enough team hours left for that."); return; }
-  const o = { id: e.id, n: e.n, h: e.h, d: e.d, at: t, status: "running", due: 0, ask: e.ask || "", type: e.type || "", nil: !!e.nil, nilMsg: e.nilMsg || "", auth: e.auth, pinOk: e.pinOk, pinBad: e.pinBad };
+  const o = { id: e.id, n: e.n, h: e.h, d: e.d, at: t, status: "running", due: 0, ask: e.ask || "", type: e.type || "", nil: !!e.nil, nilMsg: e.nilMsg || "", auth: e.auth, pinOk: e.pinOk, pinBad: e.pinBad, win: e.win };
   if (e.ap) { o.status = "asking"; o.ap = e.ap; o.who = e.who; o.cited = cited || []; o.decideAt = night(t + 120); toast("Sent to the duty boss. Reply by about " + fmt(o.decideAt, 1) + "."); }
   else if (e.d === 0) { o.due = t; }
   else { o.due = night(t + e.d * 60); if (e.id === "MONEY" && S.P.priya.set.includes("delay")) o.due = night(t + 36 * 60);
@@ -1935,6 +1935,7 @@ const RTYPES = [
   { id: "download", n: "Phone download", h: 4, d: 30, ph: "Whose phone, and what are you looking for?", c: ["MPHONE", "JPHONE", "TDL"] },
   { id: "cloud", n: "Online account data", h: 2, d: 36, ap: "phone", ph: "Whose account, with which company, and what data? The duty boss applies to the court for a production order.", c: ["TLOC"] },
   { id: "social", n: "Social media account data", h: 2, d: 48, ap: "phone", ph: "Whose account, on which app, and what do you want from it? A username or email helps. The duty boss applies to the court for a production order.", c: ["TSOC", "NSOC", "OSOC", "GSOC"] },
+  { id: "dump", n: "Tower dump", h: 3, d: 36, ap: "phone", ph: "Which mast, and what time window? The duty boss applies to the court for a production order, and wants the window kept tight.", c: ["TDUMP"] },
   { id: "ip", n: "IP address check", h: 1, d: 12, ph: "Which IP address, and the date and time it was used? The team asks the internet company whose it was.", c: ["IPESTATE", "IPHOME", "IPOAK", "IPGRANT"] },
   { id: "lab", n: "Lab test on an exhibit", h: 2, d: 30, ph: "Which exhibit, and what should the lab test it for?", c: ["GLASS", "LBOOT", "LMAT", "LBULB", "LTOOL"] },
   { id: "forensic", n: "Forensic examination", h: 6, d: 24, ph: "What should the scene examiner look at?", c: ["PRINT"] },
@@ -1942,11 +1943,103 @@ const RTYPES = [
   { id: "search", n: "Search warrant", h: 4, d: 10, ap: "search", ph: "Whose address, and what are you looking for?", c: ["THOME", "OHOME", "NHOME"] },
   { id: "finance", n: "Financial records", h: 3, d: 12, ph: "Whose records, and what are you looking for?", c: ["MONEY", "CLIENTS"] },
   { id: "knock", n: "Area enquiries (door-knock)", h: 4, d: 8, ph: "Where, and what should the team ask?", c: ["DOORKNOCK"] },
-  { id: "check", n: "Records check", h: 0, d: 0, ph: "Who or what should be checked?", c: ["LICENCE", "GTRAVEL", "HUNT", "COMPANY", "STAFF"] }
+  { id: "check", n: "Records check", h: 0, d: 0, ph: "Who or what should be checked?", c: ["LICENCE", "GTRAVEL", "HUNT", "COMPANY", "STAFF", "SUBS"] }
 ];
-const RDESC = { TSOC: "Tess Haddon's social media accounts (Facepage, Snapz, Loopr): account details and login addresses", NSOC: "Nadia Kerr's social media account details and login addresses", OSOC: "Owen Lisle's social media account details and login addresses", GSOC: "Grant Whitfield's social media account details and login addresses", IPESTATE: "who the IP address 203.0.113.58 belongs to", IPHOME: "who the IP address 198.51.100.214 belonged to at a given time", IPOAK: "who the IP address 203.0.113.201 belongs to", IPGRANT: "who the IP address 198.51.100.150 belonged to at a given time", ROUTER: "the estate office router's Wi-Fi log of devices joining and leaving", TLOC: "an export of Tess Haddon's cloud account data from the provider, such as her saved location history", TDL: "seizing Tess Haddon's own phone (she let them look at it, and it had been factory reset) and having the digital forensics unit restore it from her cloud backup", STAFF: "the estate's staff list and the staff sign-in book from the office, showing who works there and who was working on Friday", WCAM: "the estate's own cameras at the winery (front yard and rear loading door), on the recorder in Martin's office", SERVO: "the camera at the valley service station, on the road between the estate and Ashby town", BARS: "cameras at the bars in Ashby town, including The Oak Room and The Settler's Arms", GATE: "the estate gate keypad entry log", PANEL: "the gas panel log for the ferment room (fan and alarm)", PCODES: "the gas panel installer's records of which codes exist on the ferment room panel and who holds them", TPHONE: "Tess Haddon's phone records", OPHONE: "Owen Lisle's phone records", NPHONE: "Nadia Kerr's phone records", MPHONE: "Martin Kale's own phone", JPHONE: "Jordy Mason's own phone, by his consent", PRINT: "a forensic examination of the ferment room scene", GLASS: "a lab test of the wine glass from the bench (poison, drugs, prints)", TCAR: "Tess Haddon's red hatchback", OCAR: "Owen Lisle's silver sedan", NCAR: "Nadia Kerr's white ute", THOME: "a search of Tess Haddon's home", OHOME: "a search of Owen Lisle's home", NHOME: "a search of Nadia Kerr's home", MONEY: "the estate's bank statements and its event bookings list", CLIENTS: "asking the event clients how and where they paid their deposits", COMPANY: "a Companies Office search of a company and its directors", DOORKNOCK: "door-knocking houses along the valley road near the estate gate", LICENCE: "driver licence checks on the people involved", LCAM: "the cameras at Leigh Morgan's apartment building in the city", LPHONE: "Leigh Morgan's phone records", GPHONE: "Grant Whitfield's phone records (the buyer from Te Awa Wine Group)", GTRAVEL: "airline and hotel records for Grant Whitfield", HUNT: "council permit records for night shooting or spotlighting near the estate" };
+const RDESC = { TDUMP: "a tower dump: every phone one mast handled in a time window", SUBS: "subscriber checks: who a phone number belongs to", TSOC: "Tess Haddon's social media accounts (Facepage, Snapz, Loopr): account details and login addresses", NSOC: "Nadia Kerr's social media account details and login addresses", OSOC: "Owen Lisle's social media account details and login addresses", GSOC: "Grant Whitfield's social media account details and login addresses", IPESTATE: "who the IP address 203.0.113.58 belongs to", IPHOME: "who the IP address 198.51.100.214 belonged to at a given time", IPOAK: "who the IP address 203.0.113.201 belongs to", IPGRANT: "who the IP address 198.51.100.150 belonged to at a given time", ROUTER: "the estate office router's Wi-Fi log of devices joining and leaving", TLOC: "an export of Tess Haddon's cloud account data from the provider, such as her saved location history", TDL: "seizing Tess Haddon's own phone (she let them look at it, and it had been factory reset) and having the digital forensics unit restore it from her cloud backup", STAFF: "the estate's staff list and the staff sign-in book from the office, showing who works there and who was working on Friday", WCAM: "the estate's own cameras at the winery (front yard and rear loading door), on the recorder in Martin's office", SERVO: "the camera at the valley service station, on the road between the estate and Ashby town", BARS: "cameras at the bars in Ashby town, including The Oak Room and The Settler's Arms", GATE: "the estate gate keypad entry log", PANEL: "the gas panel log for the ferment room (fan and alarm)", PCODES: "the gas panel installer's records of which codes exist on the ferment room panel and who holds them", TPHONE: "Tess Haddon's phone records", OPHONE: "Owen Lisle's phone records", NPHONE: "Nadia Kerr's phone records", MPHONE: "Martin Kale's own phone", JPHONE: "Jordy Mason's own phone, by his consent", PRINT: "a forensic examination of the ferment room scene", GLASS: "a lab test of the wine glass from the bench (poison, drugs, prints)", TCAR: "Tess Haddon's red hatchback", OCAR: "Owen Lisle's silver sedan", NCAR: "Nadia Kerr's white ute", THOME: "a search of Tess Haddon's home", OHOME: "a search of Owen Lisle's home", NHOME: "a search of Nadia Kerr's home", MONEY: "the estate's bank statements and its event bookings list", CLIENTS: "asking the event clients how and where they paid their deposits", COMPANY: "a Companies Office search of a company and its directors", DOORKNOCK: "door-knocking houses along the valley road near the estate gate", LICENCE: "driver licence checks on the people involved", LCAM: "the cameras at Leigh Morgan's apartment building in the city", LPHONE: "Leigh Morgan's phone records", GPHONE: "Grant Whitfield's phone records (the buyer from Te Awa Wine Group)", GTRAVEL: "airline and hotel records for Grant Whitfield", HUNT: "council permit records for night shooting or spotlighting near the estate" };
 const WHO = { tess: /\btess|haddon/i, owen: /\bowen|lisle/i, nadia: /\bnadia|\bkerr\b/i, martin: /\bmartin|victim|deceased|\bkale\b/i, jordy: /\bjordy|\bmason\b/i, callum: /\bcallum/i, hine: /\bhine\b|walker/i, priya: /\bpriya|\bnair\b|accountant/i, leigh: /\bleigh|\bmorgan\b|partner|girlfriend/i, grant: /\bgrant\b|whitfield|te awa|\bbuyer/i };
 const STAFF_ASK = /sign.?in|sign.?out|staff (list|records?|book|register|roster|details)|employees?|employment|who (was |were )?(working|on shift|rostered|employed)|who works|work(ing)? roster|staff roster|timesheets?|time ?sheets?|wage|payroll|\brota\b|shifts? (list|roster)|list of (staff|workers|employees)|workers/i;
+/* Tower dump on a mast and subscriber checks (Steve, 31 Dec). The dump lists every phone the Ridge Road mast
+   (VLY-03) handled in the window the player asked for; most numbers are nobody, two are dead ends by design.
+   A subscriber check turns a number into a name, an unregistered prepaid or a foreign network. */
+const DUMP_ROWS = [ // [minutes from Friday 00:00, number, network, event, other party]
+  [1290, "+44 7700 900461", "Roaming (UK)", "DATA", ""],
+  [1291, "027 512 6630", "Southlink", "DATA", ""],
+  [1297, "021 552 8034", "Southlink", "SMS in", "021 330 5582"],
+  [1309, "021 552 8034", "Southlink", "SMS in", "021 774 3920"],
+  [1312, "021 552 8034", "Southlink", "SMS out", "021 774 3920"],
+  [1313, "027 512 6630", "Southlink", "DATA", ""],
+  [1318, "027 211 4485", "Southlink", "VOICE in", "027 211 9070"],
+  [1323, "021 448 2190", "Southlink", "SMS out", "021 552 8034"],
+  [1325, "021 552 8034", "Southlink", "SMS out", "021 448 2190"],
+  [1332, "022 190 6648", "Southlink", "DATA", ""],
+  [1350, "021 330 1187", "Pacific Wireless", "DATA", ""],
+  [1360, "021 552 8034", "Southlink", "SMS out", "022 190 6648"],
+  [1365, "+44 7700 900461", "Roaming (UK)", "DATA", ""],
+  [1374, "027 655 0193", "Southlink", "VOICE out", "0800 274 4636"],
+  [1390, "021 330 1187", "Pacific Wireless", "VOICE out", "06 877 4120"],
+  [1400, "022 417 9056", "Pacific Wireless", "SMS out", "022 417 3381"],
+  [1401, "022 417 9056", "Pacific Wireless", "SMS in", "022 417 3381"],
+  [1415, "021 448 2190", "Southlink", "DATA", ""],
+  [1418, "021 448 2190", "Southlink", "VOICE out", "021 552 8034"],
+  [1418, "021 552 8034", "Southlink", "VOICE in (no answer)", "021 448 2190"],
+  [1426, "027 655 0193", "Southlink", "DATA", ""],
+  [1432, "021 448 2190", "Southlink", "DATA", ""],
+  [1438, "+44 7700 900461", "Roaming (UK)", "DATA", ""],
+  [1452, "021 448 2190", "Southlink", "DATA", ""],
+  [1480, "022 417 9056", "Pacific Wireless", "DATA", ""],
+  [1490, "+44 7700 900461", "Roaming (UK)", "DATA", ""],
+  [1512, "027 655 0193", "Southlink", "VOICE out", "0800 274 4636"],
+  [1531, "027 512 6630", "Southlink", "DATA", ""]
+];
+const SUBS_BOOK = {
+  "021 448 2190": "Southlink, on a monthly plan. Tess Haddon, 14 Kowhai Street, Ashby.",
+  "021 552 8034": "Southlink, on a monthly plan. Martin Kale, Kale Estate, 1184 Ashby Valley Road.",
+  "022 190 6648": "Southlink, on a monthly plan. Owen Lisle, Unit 3, 41 Totara Road, Ashby.",
+  "021 774 3920": "Southlink, on a monthly plan. Nadia Kerr, Ashby Valley Road.",
+  "021 663 0571": "Southlink, on a monthly plan. Callum Haddon, 14 Kowhai Street, Ashby.",
+  "027 512 6630": "Southlink, prepaid, registered to Jordy Mason, Ashby.",
+  "027 655 0193": "Southlink, on a monthly plan. Wade Corrigan, Corrigan Pest Control, Ashby.",
+  "027 211 4485": "Southlink, prepaid, registered to Hine Walker, Ashby Valley Road.",
+  "027 211 9070": "Southlink, on a monthly plan. Mere Walker, Hastings Road, Ashby.",
+  "021 330 1187": "Pacific Wireless, on a monthly plan. Ray Tuck, Tuck Farm, Ridge Road.",
+  "021 330 5582": "Southlink, business plan. Te Awa Wine Group Ltd (user: Grant Whitfield).",
+  "021 908 4417": "Southlink, on a monthly plan. Leigh Morgan, Harbour Street, Wellington.",
+  "027 309 1146": "Southlink, on a monthly plan. Ann Robertson, Napier.",
+  "027 448 1102": "Southlink, on a monthly plan. Kate Morgan, Wellington.",
+  "022 417 9056": "Pacific Wireless, prepaid. No name registered. Topped up with cash, most recently at an Ashby dairy on 20 March.",
+  "022 417 3381": "Pacific Wireless, prepaid. No name registered. Topped up with cash.",
+  "0800 274 4636": "Regional council after-hours line.",
+  "06 877 4120": "Landline. Tuck Farm, Ridge Road.",
+  "+44 7700 900461": "A United Kingdom SIM roaming in New Zealand. No New Zealand company holds the customer's details. They'd need a request to the UK network between governments."
+};
+const fmtM = m => (m >= 1440 ? "Sat " : "Fri ") + String(Math.floor(m % 1440 / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+function dumpText() {
+  const o = S && S.orders.find(x => x.id === "TDUMP" && x.win); const w = o ? o.win : [1350, 1470];
+  const rows = DUMP_ROWS.filter(r => r[0] >= w[0] && r[0] <= w[1]);
+  return "TOWER DUMP - VLY-03, Ridge Rd mast, Ashby Valley (rural shared site, all networks) - returned under production order\n" +
+    "Window: " + fmtM(w[0]) + " to " + fmtM(w[1]) + ". Every phone the mast handled for a call, text or data in that window.\n\n" +
+    "Day Time   Number            Network           Event                 Other party\n" +
+    (rows.length ? rows.map(r => fmtM(r[0]) + "  " + r[1].padEnd(17) + " " + r[2].padEnd(17) + " " + r[3].padEnd(21) + " " + r[4]).join("\n") : "No activity on this mast in that window.") +
+    "\n\nNumbers are not identified. Ask for subscriber checks on any you want to know about.";
+}
+function subsText() {
+  const ns = (S && S.subs) || [];
+  return "SUBSCRIBER CHECKS - from the phone companies\n\n" + (ns.length ? ns.map(n => n + "  " + (SUBS_BOOK[n] || "No New Zealand phone company has that number in use.")).join("\n") : "None asked for yet.");
+}
+function netDocs() {
+  if (C.DOCS.TDUMP && Object.getOwnPropertyDescriptor(C.DOCS.TDUMP, "text").get) return;
+  C.DOCS.TDUMP = { n: "Tower dump: Ridge Road mast (VLY-03)", src: "Phone companies, under a production order" };
+  Object.defineProperty(C.DOCS.TDUMP, "text", { get: dumpText, enumerable: true });
+  Object.defineProperty(C.DOCS.TDUMP, "brief", { get: () => "A tower dump from the Ridge Road mast: every phone it handled in the window asked for, " + dumpText().split("\n")[1].replace(/^Window: /, "").replace(/\. .*$/, "") + ".", enumerable: true });
+  C.DOCS.SUBS = { n: "Subscriber checks", src: "Phone companies" };
+  Object.defineProperty(C.DOCS.SUBS, "text", { get: subsText, enumerable: true });
+  Object.defineProperty(C.DOCS.SUBS, "brief", { get: () => subsText().replace(/^SUBSCRIBER CHECKS - from the phone companies\n\n/, "Subscriber checks: ").replace(/\n/g, "; "), enumerable: true });
+  if (!C.ENQ.some(e => e.id === "TDUMP")) C.ENQ.push({ id: "TDUMP", n: "Tower dump: Ridge Road mast", h: 3, d: 36, ap: "phone", who: "dump" }, { id: "SUBS", n: "Subscriber checks", h: 0, d: 0 });
+  C.GROUNDS.phone.dump = ["GATE", "PANEL", "PM", "TABLET", "MPHONE", "TPHONE", "OPHONE", "WCAR", "TLOC", "HINE", "CB_HINE"];
+}
+netDocs();
+// the times in a request: "23:00", "11pm", "11.30 pm", "midnight"; hours before noon are read as after midnight
+function reqTimes(txt) {
+  const out = []; const re = /\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?\b|\bmidnight\b/gi; let m;
+  while ((m = re.exec(txt))) {
+    if (/midnight/i.test(m[0])) { out.push(1440); continue; }
+    if (!m[2] && !m[3]) continue;
+    let h = +m[1], mi = +(m[2] || 0); if (h > 23 || mi > 59) continue;
+    if (m[3]) { if (/pm/i.test(m[3]) && h < 12) h += 12; if (/am/i.test(m[3]) && h === 12) h = 0; }
+    let t = h * 60 + mi; if (t < 12 * 60) t += 1440; out.push(t);
+  }
+  return out;
+}
 function localMatch(type, txt) {
   const who = Object.keys(WHO).filter(k => WHO[k].test(txt)), has = r => r.test(txt);
   const one = (map, vague, nilMsg) => { const ids = who.map(k => map[k]).filter(x => x !== undefined); const good = ids.filter(Boolean); if (good.length) return { ids: [...new Set(good)] }; if (ids.length || who.length) return { nil: nilMsg }; return { vague }; };
@@ -1989,6 +2082,16 @@ function localMatch(type, txt) {
       if (who.includes("martin")) return { redirect: "Martin's accounts are on his own phone. Seize it at the scene and ask for a phone download." };
       if (who.length) return { nil: "The team checked the big providers. Nothing came back for that person that would help." };
       return { vague: "Whose account, and on which app?" };
+    }
+    case "dump": {
+      if (has(/ash-?0?[12]|town|ashby\b(?! valley)|kowhai|main st|water tower/i) && !has(/ridge|vly-?0?3/i)) return { nil: "The town masts handle thousands of phones an hour. The team couldn't make anything of it." };
+      if (has(/vly-?0?1|lower valley/i) && !has(/ridge|vly-?0?3/i)) return { nil: "The lower valley mast faces the valley road. The dump was cars passing on the road, and nothing the team could tie to anyone." };
+      if (!has(/ridge|vly-?0?3|valley floor|mast|tower|cell site|estate|winery/i)) return { vague: "Which mast? The cell site key on a set of phone records names them." };
+      const ts = reqTimes(txt);
+      if (ts.length < 2) return { vague: "Give the window: a start time and an end time." };
+      const a = Math.min(...ts), b = Math.max(...ts);
+      if (b - a > 180) return { vague: "The duty boss won't put a whole night of everyone's phones to a judge. Keep it to three hours or less, around the time that matters." };
+      return { ids: ["TDUMP"], win: [a, b] };
     }
     case "ip": {
       const ips = txt.match(/\b\d{1,3}(?:\.\d{1,3}){3}\b/g) || [];
@@ -2066,6 +2169,8 @@ function localMatch(type, txt) {
       if (has(/town|ashby/i) && !has(/valley|road|gate|neighbou?r|opposite|across|near/i)) return { nil: "The team knocked on doors in town. Nobody saw anything useful." };
       return { ids: ["DOORKNOCK"] };
     case "check": {
+      const nums = (txt.match(/(?:\+44 ?7700 ?900 ?\d{3}|\+?\b0?(?:2\d|6|800) ?\d{3} ?\d{4}\b)/g) || []).map(n => { const d = n.replace(/\s/g, ""); const k = Object.keys(SUBS_BOOK).find(x => x.replace(/\s/g, "") === d); return k || n.trim(); });
+      if (nums.length) return { ids: ["SUBS"], nums: [...new Set(nums)] };
       const ids = [];
       if (who.includes("grant") || has(/flight|airline|airport|hotel|travel/i)) ids.push("GTRAVEL");
       if (has(/companies office|company|ashby events|director|registered|shareholder|\bltd\b/i)) ids.push("COMPANY");
@@ -2192,9 +2297,12 @@ function submitRequest(type, txt, m, cited, ph) {
         fresh.push({ id: "MPHONE_RE", n: "Re-examination of Martin's phone", h: 2, d: 4, ask: txt, type: type.id, auth: ph.auth, ap: ph.auth === "warrant" ? "warrant" : undefined });
         continue;
       } }
+    if (id === "SUBS") { S.subs = [...new Set([...(S.subs || []), ...(m.nums || [])])];
+      if (S.orders.some(o => o.id === "SUBS")) { save(); renderAll(); alert_("Subscriber check back: " + (m.nums || []).map(n => n + " " + (SUBS_BOOK[n] || "No New Zealand phone company has that number in use.")).join(" "), { doc: "SUBS" }); continue; } }
     if (S.pinned.includes(id) && !S.orders.some(o => o.id === id)) { toast("That's already on the board from your own work."); continue; }
     if (S.orders.some(o => o.id === id && o.status !== "refused")) { toast("Your team already has " + C.ENQ.find(e => e.id === id).n.toLowerCase() + " in hand."); continue; }
     const e = { ...C.ENQ.find(e => e.id === id), ask: txt, type: type.id };
+    if (id === "TDUMP" && m.win) e.win = m.win;
     if (id === "TDL" && S.P.tess.played.includes("T_PHONE_TAKE_YES")) { delete e.ap; e.auth = "consent"; toast("Tess agreed to you taking her phone, so no warrant is needed."); }
     if (id === "MPHONE" && ph && ph.auth) {
       e.auth = ph.auth; if (ph.auth !== "power") e.h += 1; if (ph.auth === "warrant") e.ap = "warrant";

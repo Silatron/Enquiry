@@ -63,7 +63,7 @@ Production order served on Facepage, after a preservation request. Times are New
 Snapz and Loopr found no account for his name, email or number.
 
 FACEPAGE   account "Grant Whitfield"
-Email g.whitfield@tewaawine.example   Verified mobile 021 905 4413   Created January 2010
+Email g.whitfield@tewaawine.example   Verified mobile 021 330 5582   Created January 2010
 Fri 13:05  app session    192.0.2.17       port not recorded
 Fri 21:52  app session    198.51.100.150   port not recorded
 Fri 23:31  app session    198.51.100.150   port not recorded
@@ -674,7 +674,7 @@ const PARTS = [
   { id: "notacc", n: "How he died", q: "What shows how Martin died, and that it wasn't an accident?", src: [["PM"], ["PANEL"]], fail: "Nothing here proves this wasn't an accident." },
   { id: "time", n: "When it happened", q: "What narrows down when it happened?", src: [["PANEL"], ["TABLET", "MPHONE", "JPHONE", "WCAM"]], fail: "Your time window is only the post-mortem's. Narrow it." },
   { id: "who", n: "How it was done", q: "How was it done, and who had the means to do it that way?", src: [["PANEL"], ["NCODES", "CB_NADIA", "PCODES"]], fail: "You haven't shown how it was done, or who could have done it that way." },
-  { id: "present", acc: 1, n: "{who} had the opportunity", q: "What puts {who} there at the time?", src: [["GATE", "TLOC"], ["MPHONE", "TPHONE", "SERVO", "HINE", "CB_HINE", "TCAR", "LMAT", "OSAW", "CB_OWEN", "CLIGHT", "TLIGHT", "WCAR", "TLOC", "ROUTER", "IPESTATE"]], fail: "Nothing independent puts your suspect there at the time." },
+  { id: "present", acc: 1, n: "{who} had the opportunity", q: "What puts {who} there at the time?", src: [["GATE", "TLOC"], ["MPHONE", "TPHONE", "SERVO", "HINE", "CB_HINE", "TCAR", "LMAT", "OSAW", "CB_OWEN", "CLIGHT", "TLIGHT", "WCAR", "TLOC", "ROUTER", "IPESTATE", "TDUMP"]], fail: "Nothing independent puts your suspect there at the time." },
   { id: "inside", acc: 1, n: "{who} linked to the act", q: "What links {who} to the act itself, not just the place?", src: [["PRINT", "TCAR+TADMIT"], ["THOME", "LBOOT", "TCAR", "TADMIT"]], fail: "Being on the property isn't the same as doing it." },
   { id: "motive", acc: 1, n: "Motive", q: "Why would {who} do it?", src: [["COMPANY", "TMONEY", "CLIENTS"], ["MPHONE", "TCAR", "MCAR", "HBANK"]], fail: "Why would they?" },
   { id: "intent", acc: 1, opt: "Optional, needed for murder.", n: "Intent", q: "What shows {who} meant Martin to die, or knew he would?", src: [["PEG", "CB_JORDY", "THOME+PANEL"]], fail: "" },
