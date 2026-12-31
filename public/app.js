@@ -1779,6 +1779,7 @@ const PROPS = {
   office: [
     { n: "Note on the monitor", h: '<div class="prop postit"><span>Deposit book<br>Mon 8am<br>Priya</span></div>' },
     { n: "The drawer", h: '<div class="prop drawer"><div class="drawer-lbl">EVENTS DEPOSITS</div><div class="drawer-in">empty</div></div>' },
+    { n: "Router on the shelf", h: '<div class="prop router"><div class="rt-box"><span class="rt-led on"></span><span class="rt-led on"></span><span class="rt-led"></span></div><div class="rt-lbl">Wi-Fi: KaleEstate-Staff<br>KaleEstate-Guest</div></div>' },
     { n: "Camera recorder", h: '<div class="prop rec"><div class="rec-tile"><b>CAM-01</b><span class="rec-yard"></span><i>FRONT YARD</i></div><div class="rec-tile off"><b>CAM-02</b><span></span><i>NO SIGNAL</i></div></div>' }],
   tablet: [{ n: "Tank tablet", h: '<div class="prop tablet"><div class="tab-h">TANK 6 · Syrah</div><div class="tab-r"><b>MK</b> 23:05 &nbsp;Brix 14.2 · 28°C · plunged</div><div class="tab-f">Last entry</div></div>' }],
   roster: [{ n: "Roster", h: '<div class="prop roster"><div class="ros-h">PLUNGE ROSTER</div><div class="ros-r"><span>Fri 21:30</span><span>plunge</span><span class="hand">Jordy</span></div></div>' }],
@@ -1929,10 +1930,12 @@ function stopGyro() { SV.gyro = false; cancelAnimationFrame(SV.raf); if (SV.onOr
 /* ---------- requests: the player decides what to ask for ---------- */
 const RTYPES = [
   { id: "cam", n: "Camera footage", h: 3, d: 20, ph: "Which cameras, where, and what times?", c: ["SERVO", "BARS", "LCAM", "WCAM"] },
-  { id: "logs", n: "System or device logs", h: 1, d: 6, ph: "Which system or device, and what period?", c: ["GATE", "PANEL", "PCODES"] },
+  { id: "logs", n: "System or device logs", h: 1, d: 6, ph: "Which system or device, and what period?", c: ["GATE", "PANEL", "PCODES", "ROUTER"] },
   { id: "phonerec", n: "Phone records", h: 3, d: 24, ap: "phone", ph: "Whose phone, and why? The duty boss applies to the court for a production order.", c: ["TPHONE", "OPHONE", "NPHONE", "LPHONE", "GPHONE"] },
   { id: "download", n: "Phone download", h: 4, d: 30, ph: "Whose phone, and what are you looking for?", c: ["MPHONE", "JPHONE", "TDL"] },
   { id: "cloud", n: "Online account data", h: 2, d: 36, ap: "phone", ph: "Whose account, with which company, and what data? The duty boss applies to the court for a production order.", c: ["TLOC"] },
+  { id: "social", n: "Social media account data", h: 2, d: 48, ap: "phone", ph: "Whose account, on which app, and what do you want from it? A username or email helps. The duty boss applies to the court for a production order.", c: ["TSOC", "NSOC", "OSOC", "GSOC"] },
+  { id: "ip", n: "IP address check", h: 1, d: 12, ph: "Which IP address, and the date and time it was used? The team asks the internet company whose it was.", c: ["IPESTATE", "IPHOME", "IPOAK", "IPGRANT"] },
   { id: "lab", n: "Lab test on an exhibit", h: 2, d: 30, ph: "Which exhibit, and what should the lab test it for?", c: ["GLASS", "LBOOT", "LMAT", "LBULB", "LTOOL"] },
   { id: "forensic", n: "Forensic examination", h: 6, d: 24, ph: "What should the scene examiner look at?", c: ["PRINT"] },
   { id: "vehicle", n: "Vehicle examination", h: 2, d: 10, ap: "car", ph: "Which vehicle, and why?", c: ["TCAR", "OCAR", "NCAR"] },
@@ -1941,7 +1944,7 @@ const RTYPES = [
   { id: "knock", n: "Area enquiries (door-knock)", h: 4, d: 8, ph: "Where, and what should the team ask?", c: ["DOORKNOCK"] },
   { id: "check", n: "Records check", h: 0, d: 0, ph: "Who or what should be checked?", c: ["LICENCE", "GTRAVEL", "HUNT", "COMPANY", "STAFF"] }
 ];
-const RDESC = { TLOC: "an export of Tess Haddon's cloud account data from the provider, such as her saved location history", TDL: "seizing Tess Haddon's own phone (she let them look at it, and it had been factory reset) and having the digital forensics unit restore it from her cloud backup", STAFF: "the estate's staff list and the staff sign-in book from the office, showing who works there and who was working on Friday", WCAM: "the estate's own cameras at the winery (front yard and rear loading door), on the recorder in Martin's office", SERVO: "the camera at the valley service station, on the road between the estate and Ashby town", BARS: "cameras at the bars in Ashby town, including The Oak Room and The Settler's Arms", GATE: "the estate gate keypad entry log", PANEL: "the gas panel log for the ferment room (fan and alarm)", PCODES: "the gas panel installer's records of which codes exist on the ferment room panel and who holds them", TPHONE: "Tess Haddon's phone records", OPHONE: "Owen Lisle's phone records", NPHONE: "Nadia Kerr's phone records", MPHONE: "Martin Kale's own phone", JPHONE: "Jordy Mason's own phone, by his consent", PRINT: "a forensic examination of the ferment room scene", GLASS: "a lab test of the wine glass from the bench (poison, drugs, prints)", TCAR: "Tess Haddon's red hatchback", OCAR: "Owen Lisle's silver sedan", NCAR: "Nadia Kerr's white ute", THOME: "a search of Tess Haddon's home", OHOME: "a search of Owen Lisle's home", NHOME: "a search of Nadia Kerr's home", MONEY: "the estate's bank statements and its event bookings list", CLIENTS: "asking the event clients how and where they paid their deposits", COMPANY: "a Companies Office search of a company and its directors", DOORKNOCK: "door-knocking houses along the valley road near the estate gate", LICENCE: "driver licence checks on the people involved", LCAM: "the cameras at Leigh Morgan's apartment building in the city", LPHONE: "Leigh Morgan's phone records", GPHONE: "Grant Whitfield's phone records (the buyer from Te Awa Wine Group)", GTRAVEL: "airline and hotel records for Grant Whitfield", HUNT: "council permit records for night shooting or spotlighting near the estate" };
+const RDESC = { TSOC: "Tess Haddon's social media accounts (Facepage, Snapz, Loopr): account details and login addresses", NSOC: "Nadia Kerr's social media account details and login addresses", OSOC: "Owen Lisle's social media account details and login addresses", GSOC: "Grant Whitfield's social media account details and login addresses", IPESTATE: "who the IP address 203.0.113.58 belongs to", IPHOME: "who the IP address 198.51.100.214 belonged to at a given time", IPOAK: "who the IP address 203.0.113.201 belongs to", IPGRANT: "who the IP address 198.51.100.150 belonged to at a given time", ROUTER: "the estate office router's Wi-Fi log of devices joining and leaving", TLOC: "an export of Tess Haddon's cloud account data from the provider, such as her saved location history", TDL: "seizing Tess Haddon's own phone (she let them look at it, and it had been factory reset) and having the digital forensics unit restore it from her cloud backup", STAFF: "the estate's staff list and the staff sign-in book from the office, showing who works there and who was working on Friday", WCAM: "the estate's own cameras at the winery (front yard and rear loading door), on the recorder in Martin's office", SERVO: "the camera at the valley service station, on the road between the estate and Ashby town", BARS: "cameras at the bars in Ashby town, including The Oak Room and The Settler's Arms", GATE: "the estate gate keypad entry log", PANEL: "the gas panel log for the ferment room (fan and alarm)", PCODES: "the gas panel installer's records of which codes exist on the ferment room panel and who holds them", TPHONE: "Tess Haddon's phone records", OPHONE: "Owen Lisle's phone records", NPHONE: "Nadia Kerr's phone records", MPHONE: "Martin Kale's own phone", JPHONE: "Jordy Mason's own phone, by his consent", PRINT: "a forensic examination of the ferment room scene", GLASS: "a lab test of the wine glass from the bench (poison, drugs, prints)", TCAR: "Tess Haddon's red hatchback", OCAR: "Owen Lisle's silver sedan", NCAR: "Nadia Kerr's white ute", THOME: "a search of Tess Haddon's home", OHOME: "a search of Owen Lisle's home", NHOME: "a search of Nadia Kerr's home", MONEY: "the estate's bank statements and its event bookings list", CLIENTS: "asking the event clients how and where they paid their deposits", COMPANY: "a Companies Office search of a company and its directors", DOORKNOCK: "door-knocking houses along the valley road near the estate gate", LICENCE: "driver licence checks on the people involved", LCAM: "the cameras at Leigh Morgan's apartment building in the city", LPHONE: "Leigh Morgan's phone records", GPHONE: "Grant Whitfield's phone records (the buyer from Te Awa Wine Group)", GTRAVEL: "airline and hotel records for Grant Whitfield", HUNT: "council permit records for night shooting or spotlighting near the estate" };
 const WHO = { tess: /\btess|haddon/i, owen: /\bowen|lisle/i, nadia: /\bnadia|\bkerr\b/i, martin: /\bmartin|victim|deceased|\bkale\b/i, jordy: /\bjordy|\bmason\b/i, callum: /\bcallum/i, hine: /\bhine\b|walker/i, priya: /\bpriya|\bnair\b|accountant/i, leigh: /\bleigh|\bmorgan\b|partner|girlfriend/i, grant: /\bgrant\b|whitfield|te awa|\bbuyer/i };
 const STAFF_ASK = /sign.?in|sign.?out|staff (list|records?|book|register|roster|details)|employees?|employment|who (was |were )?(working|on shift|rostered|employed)|who works|work(ing)? roster|staff roster|timesheets?|time ?sheets?|wage|payroll|\brota\b|shifts? (list|roster)|list of (staff|workers|employees)|workers/i;
 function localMatch(type, txt) {
@@ -1961,7 +1964,9 @@ function localMatch(type, txt) {
     case "logs": {
       const ids = [];
       const codeAsk = has(/installer|technician|service (company|records?)|code (list|holders?|records?)|who (holds|has|had)|user codes?|manager codes?|panel codes?|codes? (on|for) the (gas )?panel|which codes/i) && has(/panel|gas|\bfan\b|alarm|manager|installer|technician/i);
-      if (has(/gate|keypad|entry|entries|access/i) || (has(/code/i) && !codeAsk)) ids.push("GATE");
+      const net = has(/router|wi-?fi|wireless|modem|broadband|internet|network|connected devices|mac address/i);
+      if (net) ids.push("ROUTER");
+      if (has(/gate|keypad|entry|entries/i) || (has(/access/i) && !net) || (has(/code/i) && !codeAsk)) ids.push("GATE");
       if (codeAsk) ids.push("PCODES");
       if (has(/panel|gas|\bfan\b|alarm|co2|vent|extract/i) && (!codeAsk || has(/\blogs?\b|event|history|download/i))) ids.push("PANEL");
       if (ids.length) return { ids };
@@ -1969,6 +1974,37 @@ function localMatch(type, txt) {
       if (has(/tablet|plunge|roster/i)) return { redirect: "That's at the scene. Have a look at it when you walk the winery." };
       if (has(/phone|call|text/i)) return { redirect: "For phones, ask for phone records or a phone download." };
       return { vague: "Which system or device? Name it, so the team knows where to go." };
+    }
+    case "social": {
+      // providers return account details and login addresses only; content needs a request between governments (Steve, 31 Dec)
+      const app = has(/facepage|facebook|snapz|snapchat|loopr|tiktok|instagram|social|account|app\b|apps\b|username|@\w|t\.?haddon|tessh_88|tesshaddon/i);
+      const ids = [];
+      if (who.includes("tess") || has(/tessh_88|@?tesshaddon|t\.?haddon/i)) {
+        const seen = S.P.tess.hist.some(h => h.t === "a" && h.k === "T_PHONE_YES") || S.orders.some(o => o.id === "TDL" && o.landedAt != null) || has(/tessh_88|@?tesshaddon|t\.?haddon@?/i);
+        if (!seen && !has(/facepage|facebook|snapz|snapchat|loopr|tiktok/i)) return { redirect: "The providers need to know which accounts. Find out which apps Tess uses, or her username or email." };
+        ids.push("TSOC"); }
+      if (who.includes("nadia")) ids.push("NSOC"); if (who.includes("owen")) ids.push("OSOC"); if (who.includes("grant")) ids.push("GSOC");
+      if (ids.length && !app) return { vague: "Which app or account? Name it, so the team knows which company to ask." };
+      if (ids.length) return { ids };
+      if (who.includes("martin")) return { redirect: "Martin's accounts are on his own phone. Seize it at the scene and ask for a phone download." };
+      if (who.length) return { nil: "The team checked the big providers. Nothing came back for that person that would help." };
+      return { vague: "Whose account, and on which app?" };
+    }
+    case "ip": {
+      const ips = txt.match(/\b\d{1,3}(?:\.\d{1,3}){3}\b/g) || [];
+      if (!ips.length) return { vague: "The internet company needs the IP address itself, and when it was used." };
+      const when = has(/\b\d{1,2}[:.]\d{2}\b|friday|saturday|\bfri\b|\bsat\b|night|morning|evening|\bam\b|\bpm\b/i);
+      const ids = []; let msg = "";
+      for (const ip of [...new Set(ips)]) {
+        if (ip === "203.0.113.58") ids.push("IPESTATE");
+        else if (ip === "203.0.113.201") ids.push("IPOAK");
+        else if (ip === "198.51.100.214" || ip === "198.51.100.150") { if (!when) return { vague: "That's a home address that changes hands. Give the date and time it was used." }; ids.push(ip === "198.51.100.214" ? "IPHOME" : "IPGRANT"); }
+        else if (/^192\.0\.2\./.test(ip)) msg = msg || "Southlink Mobile: " + ip + " is one of their shared mobile addresses. Thousands of phones use it at the same moment. Without the source port and the exact second, they can't say whose phone it was.";
+        else if (ip === "198.51.100.7") msg = msg || "Pacific Wireless: 198.51.100.7 belongs to the rural shared network in the Ashby Valley. Phones from every company roam onto it out there and share the address, and nothing in its records leads back to one phone.";
+        else msg = msg || "No New Zealand internet company has " + ip + " on its books.";
+      }
+      if (ids.length) return { ids };
+      return { nil: msg };
     }
     case "cloud": {
       // her cloud account and that it saved her location only show on her restored phone (Steve, 23 Dec)

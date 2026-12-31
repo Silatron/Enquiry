@@ -6,6 +6,90 @@ const T = (s, x) => ({ t: s, x });
 /* Documents and results. code: evidence code from the v2 list. text: what the player reads.
    brief: what a character is told when the item is put to them. tl: timeline entries. */
 const DOCS = {
+  /* Online accounts, IP addresses and the estate router (Steve, 31 Dec): providers return account details and login
+     addresses, never messages. Most addresses are shared New Zealand mobile or rural roaming ones that lead nowhere;
+     the internet company that runs a fixed address can say whose it is. */
+  TSOC: { n: "Social media account data: Tess Haddon", src: "Facepage, Snapz and Loopr, under a production order", text: `SOCIAL MEDIA RETURNS - Tess Haddon
+Production order served on three providers, after a preservation request. Times are New Zealand time.
+Messages, posts and photos are not included. The providers are overseas and release content only through a formal request between governments, which takes months.
+
+FACEPAGE   account "Tess Haddon"
+Email t.haddon@nimbus.mail   Verified mobile 021 448 2190   Created May 2009
+Fri 12:18  app session              203.0.113.58     port not recorded
+Fri 20:34  app session              203.0.113.58     port not recorded
+Fri 22:44  app session              198.51.100.214   port not recorded
+Fri 23:46  app session              203.0.113.58     port not recorded
+Sat 00:21  app session              192.0.2.140      port not recorded
+Sat 07:20  login, new device (NV-7) 198.51.100.214   port not recorded
+
+SNAPZ   user tessh_88
+Email t.haddon@nimbus.mail   Verified mobile 021 448 2190   Created March 2016
+Fri 20:41  app opened               203.0.113.58
+Fri 23:35  app opened               198.51.100.7
+Sat 07:12  login, new device        198.51.100.214
+
+LOOPR   user @tesshaddon
+Email t.haddon@nimbus.mail   Created July 2020
+Fri 22:16  app opened               192.0.2.17
+Sat 07:15  login, new device        198.51.100.214
+
+The providers don't know who an IP address belongs to. The internet company that runs it may.`, brief: "Records from Facepage, Snapz and Loopr for Tess's accounts: account details and the internet addresses each app was used from, Friday to Saturday. No messages or posts." },
+  NSOC: { n: "Social media account data: Nadia Kerr", src: "Facepage, under a production order", text: `SOCIAL MEDIA RETURNS - Nadia Kerr
+Production order served on Facepage, after a preservation request. Times are New Zealand time. Messages and posts are not included.
+Snapz and Loopr found no account for her name, email or number.
+
+FACEPAGE   account "Nadia Kerr"
+Email nadia.kerr@kiwimail.example   Verified mobile 021 774 3920   Created August 2011
+Fri 08:31  app session    203.0.113.58     port not recorded
+Fri 22:26  app session    203.0.113.201    port not recorded
+Sat 00:19  app session    203.0.113.201    port not recorded
+Sat 00:52  app session    198.51.100.7     port not recorded
+Sat 08:40  app session    198.51.100.7     port not recorded`, brief: "Records from Facepage for Nadia's account: account details and the internet addresses it was used from, Friday to Saturday. No messages or posts." },
+  OSOC: { n: "Social media account data: Owen Lisle", src: "Facepage and Loopr, under a production order", text: `SOCIAL MEDIA RETURNS - Owen Lisle
+Production order served on Facepage and Loopr, after a preservation request. Times are New Zealand time. Messages, posts and listings are not included.
+Snapz found no account for his name, email or number.
+
+FACEPAGE   account "Owen Lisle"
+Email owen.lisle94@kiwimail.example   Verified mobile 022 190 6648   Created June 2012
+Fri 12:40  app session    198.51.100.7     port not recorded
+Fri 22:58  app session    192.0.2.140      port not recorded
+Sat 09:15  app session    192.0.2.17       port not recorded
+
+LOOPR   user @owen_l94
+Email owen.lisle94@kiwimail.example   Created March 2021
+Sat 00:38  app opened     192.0.2.140`, brief: "Records from Facepage and Loopr for Owen's accounts: account details and the internet addresses they were used from. No messages, posts or listings." },
+  GSOC: { n: "Social media account data: Grant Whitfield", src: "Facepage, under a production order", text: `SOCIAL MEDIA RETURNS - Grant Whitfield
+Production order served on Facepage, after a preservation request. Times are New Zealand time. Messages and posts are not included.
+Snapz and Loopr found no account for his name, email or number.
+
+FACEPAGE   account "Grant Whitfield"
+Email g.whitfield@tewaawine.example   Verified mobile 021 905 4413   Created January 2010
+Fri 13:05  app session    192.0.2.17       port not recorded
+Fri 21:52  app session    198.51.100.150   port not recorded
+Fri 23:31  app session    198.51.100.150   port not recorded
+Sat 07:48  app session    198.51.100.150   port not recorded`, brief: "Records from Facepage for Grant Whitfield's account: account details and the internet addresses it was used from. No messages or posts." },
+  IPESTATE: { n: "IP address check: 203.0.113.58", src: "Tui Fibre (internet provider)", text: "Tui Fibre: 203.0.113.58 is a fixed address on a business fibre account, and nobody else uses it. Account holder: Kale Estate Ltd, 1184 Ashby Valley Road. It has been the estate's address since 2019. The estate's office router runs its staff and guest Wi-Fi through it.", brief: "The internet company says 203.0.113.58 is Kale Estate's own fixed internet address, used by the estate's staff and guest Wi-Fi." },
+  IPHOME: { n: "IP address check: 198.51.100.214", src: "Tui Fibre (internet provider)", text: "Tui Fibre: 198.51.100.214 is a home fibre address that changes hands from time to time. From Thursday 26 March to Sunday 29 March it was assigned to the account of Callum Haddon, 14 Kowhai Street, Ashby.", brief: "The internet company says 198.51.100.214 was the Haddons' home internet at 14 Kowhai Street that weekend." },
+  IPOAK: { n: "IP address check: 203.0.113.201", src: "Tui Fibre (internet provider)", text: "Tui Fibre: 203.0.113.201 is a fixed address on a business fibre account. Account holder: The Oak Room, 22 Main Street, Ashby. It runs the bar's guest Wi-Fi.", brief: "The internet company says 203.0.113.201 is The Oak Room's guest Wi-Fi, in Ashby." },
+  IPGRANT: { n: "IP address check: 198.51.100.150", src: "Tui Fibre (internet provider)", text: "Tui Fibre: 198.51.100.150 is a home fibre address that changes hands from time to time. On Friday 27 and Saturday 28 March it was assigned to the account of Grant Whitfield, Ponsonby, Auckland.", brief: "The internet company says 198.51.100.150 was Grant Whitfield's home internet in Auckland that weekend." },
+  ROUTER: { n: "Estate router: Wi-Fi device log", src: "Kale Estate office router, downloaded by your team", text: `KALE ESTATE OFFICE ROUTER - Wi-Fi device log - Fri 07:00 to Sat 08:30
+Internet address 203.0.113.58 (Tui Fibre). Networks: KaleEstate-Staff (password) and KaleEstate-Guest (open).
+A device shows by the name it gives itself, with its hardware (MAC) address.
+
+Day Time   Event   Network            Device name     MAC address
+Fri 07:31  JOINED  KaleEstate-Staff   JORDY-PHONE     52:7A:19:C3:0E:88
+Fri 07:44  JOINED  KaleEstate-Staff   Martin-phone    3C:A1:5E:72:9B:10
+Fri 07:56  JOINED  KaleEstate-Staff   NV-7            8E:2F:61:0B:44:D7
+Fri 08:13  JOINED  KaleEstate-Staff   Nadia K         A4:03:D8:6F:21:5C
+Fri 17:08 to 18:04  14 devices join KaleEstate-Guest (barbecue guests). All had left by 21:50.
+Fri 21:39  LEFT    KaleEstate-Staff   Nadia K         A4:03:D8:6F:21:5C
+Fri 21:54  LEFT    KaleEstate-Staff   JORDY-PHONE     52:7A:19:C3:0E:88
+Fri 22:04  LEFT    KaleEstate-Staff   NV-7            8E:2F:61:0B:44:D7
+Fri 23:43  JOINED  KaleEstate-Staff   NV-7            8E:2F:61:0B:44:D7
+Sat 00:06  LEFT    KaleEstate-Staff   NV-7            8E:2F:61:0B:44:D7
+Sat 07:31  JOINED  KaleEstate-Staff   JORDY-PHONE     52:7A:19:C3:0E:88
+
+Martin-phone stayed connected from 07:44 Friday to the end of the log. A phone joins by itself when it comes in range of a network it has been on before.`, brief: "The estate router's Wi-Fi log: a phone calling itself NV-7 joined the staff Wi-Fi at 07:56 Friday, left at 22:04, joined again at 23:43 and left at 00:06.", tl: [T("Fri 23:43", "A phone named NV-7 joins the estate staff Wi-Fi"), T("Sat 00:06", "NV-7 leaves the estate staff Wi-Fi")] },
   ROSTER: { n: "Plunge roster", src: "Scene", text: "Roster on the ferment room wall: \"Fri 21:30 plunge: Jordy\".", brief: "The roster on the ferment room wall: \"Fri 21:30 plunge: Jordy\".", tl: [T("Fri 21:30", "Jordy rostered to plunge tank 6")] },
   TABLET: { n: "Tank tablet", src: "Scene", text: "Last entry on the ferment room tablet: \"MK 23:05 T6 Brix 14.2, 28C, plunged\". There is no entry at 21:30.", brief: "Tank tablet log: last entry \"MK 23:05 T6 Brix 14.2, 28C, plunged\". No entry at 21:30.", tl: [T("Fri 23:05", "Martin logs tank 6 on the tablet (alive)"), T("Fri 21:30", "No plunge logged at 21:30")] },
   SHED: { n: "Bond shed gap", src: "Scene", text: "A gap of six cases in the stacked 2019 Reserve Syrah pallets in the bond shed.", brief: "Photo of the bond shed: six cases of 2019 Reserve Syrah missing from the stack.", tl: [] },
@@ -437,7 +521,16 @@ const ENQ = [
   { id: "GTRAVEL", n: "Travel check: Grant Whitfield", h: 1, d: 12 },
   { id: "HUNT", n: "Permit check: night shooting", h: 1, d: 4 },
   { id: "LICENCE", n: "Licence check", h: 0, d: 0, why: "Free and instant." },
-  { id: "STAFF", n: "Staff list and sign-in book", h: 1, d: 1 }
+  { id: "STAFF", n: "Staff list and sign-in book", h: 1, d: 1 },
+  { id: "TSOC", n: "Social media account data: Tess", h: 2, d: 48, ap: "phone", who: "tess" },
+  { id: "NSOC", n: "Social media account data: Nadia", h: 2, d: 48, ap: "phone", who: "nadia" },
+  { id: "OSOC", n: "Social media account data: Owen", h: 2, d: 48, ap: "phone", who: "owen" },
+  { id: "GSOC", n: "Social media account data: Grant Whitfield", h: 2, d: 48, ap: "phone", who: "grant" },
+  { id: "IPESTATE", n: "IP address check: 203.0.113.58", h: 1, d: 12 },
+  { id: "IPHOME", n: "IP address check: 198.51.100.214", h: 1, d: 12 },
+  { id: "IPOAK", n: "IP address check: 203.0.113.201", h: 1, d: 12 },
+  { id: "IPGRANT", n: "IP address check: 198.51.100.150", h: 1, d: 12 },
+  { id: "ROUTER", n: "Estate router: Wi-Fi device log", h: 1, d: 4 }
 ];
 
 /* Duty boss grounds: which board codes count toward each approval. */
@@ -581,17 +674,17 @@ const PARTS = [
   { id: "notacc", n: "How he died", q: "What shows how Martin died, and that it wasn't an accident?", src: [["PM"], ["PANEL"]], fail: "Nothing here proves this wasn't an accident." },
   { id: "time", n: "When it happened", q: "What narrows down when it happened?", src: [["PANEL"], ["TABLET", "MPHONE", "JPHONE", "WCAM"]], fail: "Your time window is only the post-mortem's. Narrow it." },
   { id: "who", n: "How it was done", q: "How was it done, and who had the means to do it that way?", src: [["PANEL"], ["NCODES", "CB_NADIA", "PCODES"]], fail: "You haven't shown how it was done, or who could have done it that way." },
-  { id: "present", acc: 1, n: "{who} had the opportunity", q: "What puts {who} there at the time?", src: [["GATE", "TLOC"], ["MPHONE", "TPHONE", "SERVO", "HINE", "CB_HINE", "TCAR", "LMAT", "OSAW", "CB_OWEN", "CLIGHT", "TLIGHT", "WCAR", "TLOC"]], fail: "Nothing independent puts your suspect there at the time." },
+  { id: "present", acc: 1, n: "{who} had the opportunity", q: "What puts {who} there at the time?", src: [["GATE", "TLOC"], ["MPHONE", "TPHONE", "SERVO", "HINE", "CB_HINE", "TCAR", "LMAT", "OSAW", "CB_OWEN", "CLIGHT", "TLIGHT", "WCAR", "TLOC", "ROUTER", "IPESTATE"]], fail: "Nothing independent puts your suspect there at the time." },
   { id: "inside", acc: 1, n: "{who} linked to the act", q: "What links {who} to the act itself, not just the place?", src: [["PRINT", "TCAR+TADMIT"], ["THOME", "LBOOT", "TCAR", "TADMIT"]], fail: "Being on the property isn't the same as doing it." },
   { id: "motive", acc: 1, n: "Motive", q: "Why would {who} do it?", src: [["COMPANY", "TMONEY", "CLIENTS"], ["MPHONE", "TCAR", "MCAR", "HBANK"]], fail: "Why would they?" },
   { id: "intent", acc: 1, opt: "Optional, needed for murder.", n: "Intent", q: "What shows {who} meant Martin to die, or knew he would?", src: [["PEG", "CB_JORDY", "THOME+PANEL"]], fail: "" },
   { id: "lies", acc: 1, opt: "Optional.", n: "{who}'s accounts", q: "Each version {who} gave, and which you accept", src: [["TL1", "TL2", "TL3", "TADMIT"]], fail: "Which of their accounts do you accept, and why?" },
   { id: "tess", rule: "tess", n: "Tess ruled out", q: "Why it wasn't Tess", src: [["NONE"]], fail: "" },
   { id: "owen", rule: "owen", n: "Owen ruled out", q: "Why it wasn't Owen", src: [["GATE", "SERVO", "OPHONE"], ["TABLET", "MPHONE", "JPHONE", "WCAM"]], fail: "Owen was there, lied and had a reason. You haven't dealt with him." },
-  { id: "nadia", rule: "nadia", n: "Nadia ruled out", q: "Why it wasn't Nadia", src: [["BARS", "NBAR", "BNADIA"], ["NPHONE", "SERVO"]], fail: "Nadia lied about her night. Where was she?" },
+  { id: "nadia", rule: "nadia", n: "Nadia ruled out", q: "Why it wasn't Nadia", src: [["BARS", "NBAR", "BNADIA", "IPOAK"], ["NPHONE", "SERVO"]], fail: "Nadia lied about her night. Where was she?" },
   { id: "jordy", rule: "jordy", n: "Jordy ruled out", q: "Why it wasn't Jordy", src: [["BARS", "GATE"], ["JACCT", "PANEL+PM"]], fail: "Jordy found him and has questions to answer. You haven't dealt with him." },
   { id: "leigh", rule: "leigh", n: "Leigh ruled out", q: "Why it wasn't Leigh", src: [["LPHONE"], ["LCAM"]], fail: "Leigh gains NZ$450,000 from his death. Where was she?" },
-  { id: "grant", rule: "grant", rn: "Grant Whitfield", n: "Grant Whitfield ruled out", q: "Why it wasn't Grant Whitfield", src: [["GPHONE", "GNIGHT"], ["GTRAVEL"]], fail: "The buyer told Martin he'd regret it, hours before he died. Where was he?" },
+  { id: "grant", rule: "grant", rn: "Grant Whitfield", n: "Grant Whitfield ruled out", q: "Why it wasn't Grant Whitfield", src: [["GPHONE", "GNIGHT", "IPGRANT"], ["GTRAVEL"]], fail: "The buyer told Martin he'd regret it, hours before he died. Where was he?" },
   { id: "hunter", rule: "hunter", rn: "The 4WD with the spotlight", n: "The spotlight on the boundary ruled out", q: "Who was out on the boundary with a spotlight, and why it wasn't them", src: [["HUNT", "WNIGHT"], ["GATE"]], fail: "Someone was on the back boundary with a spotlight that night. Who, and could they have got in?" },
   { id: "callum", rule: "callum", n: "Callum ruled out", q: "Why it wasn't Callum", src: [["NONE"]], fail: "" }
 ];
