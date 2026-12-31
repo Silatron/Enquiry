@@ -484,6 +484,13 @@ const SCENE = [
 ];
 
 /* Lines of enquiry. h: team hours. d: delay in hours. ap: needs duty boss approval. who: for per-person orders. */
+/* Data sessions on phone records carry the address the phone was given (Steve, 31 Dec): on the rural shared mast
+   it's the roaming network's shared address, elsewhere one of the phone company's shared mobile addresses. Both lead nowhere. */
+for (const k of ["TPHONE", "OPHONE", "NPHONE", "LPHONE", "GPHONE"]) {
+  const d = DOCS[k]; if (!d || typeof d.text !== "string") continue; let n = 0;
+  d.text = d.text.replace(/^(Day Time .*Cell)$/m, "$1      Address (data)").replace(/^(\w{3} \d\d:\d\d\s+DATA\s.*?\s)([A-Z]{3}-\d\d)\s*$/gm, (m0, a, cell) => a + cell + "      " + (cell === "VLY-03" ? "198.51.100.7" : ["192.0.2.17", "192.0.2.140", "192.0.2.63"][n++ % 3]));
+  if (n || /198\.51\.100\.7/.test(d.text)) d.text = d.text.replace(/(\nCELL SITE KEY)/, "\nData addresses are shared ones: the phone company keeps no source ports, so an address alone doesn't lead back to one phone.\n$1");
+}
 const ENQ = [
   { id: "PM", n: "Post-mortem", h: 0, d: 18, auto: 1, why: "Booked automatically when you open the enquiry." },
   { id: "PANEL", n: "Gas panel log download", h: 2, d: 6 },

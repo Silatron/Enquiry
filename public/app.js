@@ -1400,6 +1400,7 @@ const VALLEY_MAP = `<svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg
 <g class="vm-mast"><path d="M330 330 l6 -18 l6 18z"/><text x="300" y="350" class="vm-l">Mast VLY-01</text></g>
 <g class="vm-mast"><path d="M520 120 l6 -18 l6 18z"/><text x="470" y="96" class="vm-l">Mast VLY-03, Ridge Rd</text></g>
 <path d="M526 110 L760 120 L700 330 Z" fill="#7aa0d0" opacity=".12"/><text x="610" y="236" class="vm-l vm-w" opacity=".9">VLY-03 sector 3</text>
+<path d="M336 316 L585 196 L560 300 Z" fill="#d0a07a" opacity=".13"/><text x="430" y="252" class="vm-l" opacity=".9" transform="rotate(-20 430 252)">VLY-01 sector 1</text>
 <text x="240" y="440" class="vm-l">Drive times: Ashby town to the service station 19 min.</text>
 <text x="240" y="456" class="vm-l">Service station to the estate gate 7 min. Ashby town to the gate about 26 min.</text>
 <text x="10" y="20" class="vm-l">← City (Leigh's apartment) about 1 h. Regional airport 40 min.</text>
