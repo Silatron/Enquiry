@@ -1518,7 +1518,8 @@ function viewBoard(v) {
   const dk = S.orders.find(o => o.id === "DOORKNOCK" && o.status === "landed");
   const hd = el("div", "card wb-head"); hd.append(el("h2", null, OPNAME));
   hd.append(el("div", "meta", "Death of Martin Kale, Kale Estate, Ashby Valley. Case officer: " + (S.me ? meName() : "you") + ". " + left() + " of " + total() + " team hours left."));
-  { const mb = el("button", "btn2", "Map of the valley"); mb.onclick = openMap; const db = el("button", "btn2", "Analyst's desk"); db.onclick = openDesk; const mr = el("div", "row"); mr.append(mb, db); hd.append(mr); }
+  { const mb = el("button", "btn2", "Map of the valley"); mb.onclick = openMap; const db = el("button", "btn2", "Analyst's desk"); db.onclick = openDesk; const mr = el("div", "row"); mr.append(mb, db);
+    if (S.phase === "open" && !S.outcome) { const rb = el("button", "btn2", S.recon && !S.recon.live ? "Night reconstruction (done)" : "Night reconstruction"); rb.disabled = !!(S.recon && !S.recon.live); rb.onclick = openRecon; mr.append(rb); } hd.append(mr); }
   if (S.phase === "open") mediaCard(v);
   v.append(hd); remindCard(v);
   if (S.job && !jobDone(S.job.id)) {
@@ -2112,6 +2113,9 @@ function netDocs() {
   Object.defineProperty(C.DOCS.TDUMP, "brief", { get: () => "A tower dump from the Ridge Road mast: every phone it handled in the window asked for, " + dumpText().split("\n")[1].replace(/^Window: /, "").replace(/\. .*$/, "") + ".", enumerable: true });
   { const d = C.DOCS.TSOC, base = d.text; // her Snapz and Loopr, once she's deleted them with nothing preserved
     Object.defineProperty(d, "text", { enumerable: true, get: () => !(S && S.world && S.world.tsoc_gone) ? base : base.replace(/SNAPZ   user tessh_88[\s\S]*?\n\nLOOPR   user @tesshaddon[\s\S]*?\n\n/, "SNAPZ   user tessh_88\nAccount deleted by the user on Sunday 29 March at 14:02. No preservation request was in place, so the provider holds no records.\n\nLOOPR   user @tesshaddon\nAccount deleted by the user on Sunday 29 March at 14:03. No preservation request was in place, so the provider holds no records.\n\n") }); }
+  C.DOCS.RECON = { n: "Night reconstruction at the scene", src: "You and the team, with a test car" };
+  Object.defineProperty(C.DOCS.RECON, "text", { get: () => reconText(), enumerable: true });
+  Object.defineProperty(C.DOCS.RECON, "brief", { get: () => "Your night reconstruction at the estate: what can and can't be seen from " + (((S && S.recon && S.recon.spots) || []).map(id => RECON_SPOTS.find(p => p.id === id).n.toLowerCase()).join("; ") || "nowhere yet") + ".", enumerable: true });
   C.DOCS.SUBS = { n: "Subscriber checks", src: "Phone companies" };
   Object.defineProperty(C.DOCS.SUBS, "text", { get: subsText, enumerable: true });
   Object.defineProperty(C.DOCS.SUBS, "brief", { get: () => subsText().replace(/^SUBSCRIBER CHECKS - from the phone companies\n\n/, "Subscriber checks: ").replace(/\n/g, "; "), enumerable: true });
@@ -2130,6 +2134,42 @@ function reqTimes(txt) {
     let t = h * 60 + mi; if (t < 12 * 60) t += 1440; out.push(t);
   }
   return out;
+}
+/* Night reconstruction at the scene (Steve, 2 Jan): from 21:00 on any night, the team drives a test car over the
+   routes with one headlight taped over, and you stand where the witnesses stood. You see for yourself what could and
+   couldn't be seen. It tests the witnesses; it tells you nothing they couldn't have seen. */
+const RECON_SPOTS = [
+  { id: "hine", n: "Hine Walker's kitchen window, across the road", x: "The gate and the first stretch of the valley road sit under the gate light, in plain view from her sink. The test car turns in with its left headlight taped over, and it's easy to see there's only one light. Beyond the gate, the shelter belt hides the winery buildings and the side track completely.",
+    art: '<rect width="320" height="180" fill="#0b0e13"/><rect x="0" y="120" width="320" height="60" fill="#14171c"/><circle cx="170" cy="92" r="28" fill="#f7e9a8" opacity=".12"/><rect x="164" y="96" width="12" height="26" fill="#2a2d33"/><circle cx="170" cy="92" r="5" fill="#f7e9a8"/><circle cx="120" cy="128" r="5" fill="#fff7d0"/><path d="M120 128 l60 -8 v16z" fill="#fff7d0" opacity=".25"/><circle cx="104" cy="128" r="4" fill="#333"/><rect x="200" y="60" width="120" height="60" fill="#0f1a10"/><rect x="0" y="0" width="320" height="180" fill="none" stroke="#3a2e22" stroke-width="18"/>' },
+  { id: "gate", n: "The estate gate", x: "The gate light shows the keypad and the first few metres of drive. The side track leaves the drive just inside, past a bend. A car on it with its lights off is lost in the dark within twenty metres.",
+    art: '<rect width="320" height="180" fill="#0a0c10"/><circle cx="90" cy="70" r="40" fill="#f7e9a8" opacity=".1"/><rect x="84" y="74" width="12" height="40" fill="#2a2d33"/><rect x="60" y="110" width="200" height="8" fill="#555"/><path d="M180 180 C200 140 240 130 300 120" stroke="#2a2a22" stroke-width="18" fill="none"/>' },
+  { id: "back", n: "The rear loading door, behind the winery", x: "Round the back there's no light but a faint spill from the yard. The yard camera only covers the front yard, and camera 2 on the recorder shows no signal. The test car parks by the loading door with its lights off: it can't be seen from the road, the gate or the yard camera. The ferment room door is about ten steps away.",
+    art: '<rect width="320" height="180" fill="#07090c"/><rect x="40" y="40" width="220" height="110" fill="#12151a"/><rect x="150" y="80" width="50" height="70" fill="#1b1f25"/><rect x="60" y="120" width="60" height="28" rx="6" fill="#1a1c20"/><circle cx="268" cy="36" r="6" fill="#222"/>' },
+  { id: "boundary", n: "The Tuck farm boundary, where Wade Corrigan was shooting", x: "Across the deer fence, the side track and the rear loading door are about 150 metres away, with nothing between. The test car's single headlight is plain to see coming up the side track, and you can tell it's one light, not two. Once it parks round the back with its lights off, the brake lights flash once and it's a dark shape in the yard light's spill.",
+    art: '<rect width="320" height="180" fill="#080b0f"/><path d="M0 130 H320" stroke="#3b2f22" stroke-width="3" stroke-dasharray="8 6"/><rect x="170" y="60" width="110" height="50" fill="#12151a"/><circle cx="130" cy="96" r="4" fill="#fff7d0"/><path d="M130 96 l50 -6 v12z" fill="#fff7d0" opacity=".25"/><circle cx="118" cy="96" r="3" fill="#333"/>' }
+];
+function reconText() {
+  const seen = (S && S.recon && S.recon.spots) || [];
+  return "NIGHT RECONSTRUCTION - Kale Estate and the valley road, " + (S && S.recon ? fmt(S.recon.at) : "") + "\nA test car the same size as a small hatchback, left headlight taped over, driven in by the gate and round the side track to the rear loading door.\n\n" +
+    (seen.length ? RECON_SPOTS.filter(p => seen.includes(p.id)).map(p => p.n.toUpperCase() + "\n" + p.x).join("\n\n") : "No viewpoints done yet.");
+}
+function reconOpen() {
+  const h = Math.floor(now()) % 1440 / 60, night = h >= 21 || h < 5;
+  return S.phase === "open" && !S.outcome && (night || (S.recon && S.recon.live));
+}
+function openRecon() {
+  if (!reconOpen()) { toast("The team can set up a reconstruction after dark, from 21:00."); return; }
+  if (!S.recon) { if (left() < 2) return toast("A reconstruction takes 2 team hours, and you don't have them."); spend(2, "Night reconstruction at the scene"); S.recon = { at: now(), spots: [], live: 1 }; if (!S.pinned.includes("RECON")) S.pinned.push("RECON"); save(); }
+  sheet(box => {
+    box.append(el("h2", null, "Night reconstruction"), el("p", "muted", "The test car runs the routes with its left headlight taped over. Pick where you stand. Each spot takes about half an hour."));
+    for (const p of RECON_SPOTS) {
+      const c = el("div", "card"); c.append(el("h3", null, p.n));
+      if (S.recon.spots.includes(p.id)) { const f = el("div", "recon-pic"); f.innerHTML = '<svg viewBox="0 0 320 180" aria-hidden="true">' + p.art + '</svg>'; c.append(f, el("div", "doc", p.x)); }
+      else { const b = el("button", "btn2", "Stand here"); b.onclick = () => { S.recon.spots.push(p.id); skip(30); save(); closeSheet(); openRecon(); }; c.append(b); }
+      box.append(c);
+    }
+    const r = el("div", "row"); const d = el("button", "btn", "Finish for tonight"); d.onclick = () => { S.recon.live = 0; save(); closeSheet(); renderAll(); }; r.append(d); box.append(r);
+  });
 }
 function localMatch(type, txt) {
   const who = Object.keys(WHO).filter(k => WHO[k].test(txt)), has = r => r.test(txt);
@@ -3974,7 +4014,7 @@ function start(data) {
   if (INTRO && window.Opening && !window.Opening.active) window.Opening.play();
   if (tryK) { startIV(tryK, "", { wait: true }); toast("Test link: a fresh practice game, straight into this interview. Your real game is kept separately."); }
 }
-window.__enquiry = { nextDue, openDesk, deskCross, deskDocs, mediaView, icsFor, remindCard, howItWorks, carCutScene, chargeSheet, epilogueSheet, openReplay, releaseMedia, mediaSheet, addToTimeline, openMap, openHomeSearch, searchItemSheet, openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
+window.__enquiry = { nextDue, openRecon, reconOpen, openDesk, deskCross, deskDocs, mediaView, icsFor, remindCard, howItWorks, carCutScene, chargeSheet, epilogueSheet, openReplay, releaseMedia, mediaSheet, addToTimeline, openMap, openHomeSearch, searchItemSheet, openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) try { hot.snapshot(() => S); } catch (e) {}
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);

@@ -1,0 +1,21 @@
+// Night reconstruction at the scene (Steve, 2 Jan).
+const {JSDOM}=require("jsdom");const fs=require("fs");const path=(require("path").join(__dirname,"..","public")+"/");
+const html=fs.readFileSync(path+"index.html","utf8").replace(/<script src="(\w+\.js)"><\/script>/g,(m,f)=>"<script>"+fs.readFileSync(path+f,"utf8")+"</script>").replace(/<link[^>]+>/g,"");
+const errs=[];
+const dom=new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://example.test/",beforeParse(w){w.onerror=(m)=>errs.push(String(m));}});
+const w=dom.window,doc=w.document;const E=w.__enquiry;const C=w.CASE;const S=E.S;
+let ok=0,bad=0;const check=(n,c)=>{if(c){ok++;console.log(" ok  ",n)}else{bad++;console.log(" FAIL",n)}};
+S.me={first:"Sam",last:"Reid",look:"a"};S.radio=1;E.openEnquiry();
+const at=(min)=>{E.S.skip+=min-E.now();E.tick(true);};
+at(14*60);check("not in daylight",!E.reconOpen());E.openRecon();check("nothing spent in daylight",!S.recon);
+at(22*60);check("open after dark",E.reconOpen());
+const h0=E.S.notes.reduce((a,n)=>a+(n.h||0),0);E.openRecon();
+check("costs 2 team hours",E.S.notes.reduce((a,n)=>a+(n.h||0),0)-h0===2&&S.pinned.includes("RECON"));
+const box=doc.getElementById("sheetHost");check("four places to stand",[...box.querySelectorAll("button")].filter(b=>b.textContent==="Stand here").length===4);
+[...box.querySelectorAll("button")].find(b=>b.textContent==="Stand here").click();
+check("what Hine could see, in the sheet",/only one light/.test(doc.getElementById("sheetHost").textContent));check("and on the board",/hine walker/i.test(C.DOCS.RECON.text));
+check("it moves the clock on",E.now()>=22*60+30);
+[...doc.getElementById("sheetHost").querySelectorAll("button")].find(b=>b.textContent==="Finish for tonight").click();
+check("one night only",!E.reconOpen()||E.S.recon.live===0);
+check("no script errors",!errs.length);
+console.log(ok+" ok, "+bad+" bad");process.exit(bad?1:0);
