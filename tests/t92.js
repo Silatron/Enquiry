@@ -1,0 +1,21 @@
+// Scene sounds: recorded loops play in the right places and stop when you leave (Steve, 2 Jan).
+const {JSDOM}=require("jsdom");const fs=require("fs");const path=(require("path").join(__dirname,"..","public")+"/");
+const html=fs.readFileSync(path+"index.html","utf8").replace(/<script src="(\w+\.js)"><\/script>/g,(m,f)=>"<script>"+fs.readFileSync(path+f,"utf8")+"</script>").replace(/<link[^>]+>/g,"");
+const errs=[];
+const dom=new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://example.test/",beforeParse(w){w.onerror=(m)=>errs.push(String(m));}});
+const w=dom.window,doc=w.document;const E=w.__enquiry;const S=E.S;
+let ok=0,bad=0;const check=(n,c)=>{if(c){ok++;console.log(" ok  ",n)}else{bad++;console.log(" FAIL",n)}};
+S.me={first:"Sam",last:"Reid",look:"a"};S.radio=1;S.scene.met=1;E.openEnquiry();
+E.openScene("grounds");E.goPlace("grounds");check("wind outside",E.ambiKey==="wind");
+E.goPlace("ferment");check("bubbling in the ferment room",E.ambiKey==="ferment");
+E.goPlace("corridor");check("fan in the corridor",E.ambiKey==="fan");
+E.goPlace("office");check("quiet in the office",E.ambiKey==="");
+E.goPlace("ferment");[...doc.querySelectorAll("#sv button")].find(b=>b.textContent==="Pause").click();
+check("stops when you leave the scene",E.ambiKey==="");
+const at=(min)=>{E.S.skip+=min-E.now();E.tick(true);};at(22*60);E.openRecon();
+check("wind at the night reconstruction",E.ambiKey==="wind");
+[...doc.getElementById("sheetHost").querySelectorAll("button")].find(b=>b.textContent==="Finish for tonight").click();
+check("stops when the night ends",E.ambiKey==="");
+check("sound files have a home",fs.existsSync(path+"sfx"));
+check("no script errors",!errs.length);
+console.log(ok+" ok, "+bad+" bad");process.exit(bad?1:0);

@@ -1792,7 +1792,7 @@ function openScene(placeId, set) {
 }
 function closeScene(leave) {
   stopGyro(); window.removeEventListener("resize", svLayout);
-  const h = $("sv"); if (h) h.remove();
+  const h = $("sv"); if (h) h.remove(); ambi("");
   if (SV.set) { SV.set = null; SV.place = null; save(); renderAll(); return; }
   if (leave) S.scene.walking = false;
   save(); renderAll();
@@ -1800,7 +1800,7 @@ function closeScene(leave) {
 function goPlace(id) {
   const p = placeById(id); if (!p) return;
   const moving = SV.place && SV.place.id !== id;
-  SV.place = p; SV.zoom = 1; SV.y = 0; SV.x = id === "ferment" ? 0 : 200; SV.back = null;
+  SV.place = p; SV.zoom = 1; SV.y = 0; SV.x = id === "ferment" ? 0 : 200; SV.back = null; if (!SV.set) ambi(AMBI_FOR[id] || "");
   const E = SV.els; if (moving) { E.stage.classList.remove("arrive"); void E.stage.offsetWidth; E.stage.classList.add("arrive"); sfx("steps"); } E.nm.textContent = p.n; E.sub.textContent = " · " + fmt(now(), true);
   for (const b of E.pr.children) b.classList.toggle("on", b.dataset.place === id);
   svBuild(); svLayout();
@@ -1903,6 +1903,19 @@ function svFlyBack() {
   svTween(420, e => { SV.zoom = z0 + (b.zoom - z0) * e; svLayout(); SV.x = (fx0 + (fx1 - fx0) * e) * SV.pw - sw / 2; SV.y = (fy0 + (b.fy - fy0) * e) * SV.ph - sh / 2; svPaint(); });
 }
 function svPulse(s) { for (const b of SV.els.track.querySelectorAll(".svspot")) if (SV.place.spots[+b.dataset.spot] === s) { b.classList.remove("pulse"); void b.offsetWidth; b.classList.add("pulse"); } }
+// scene sounds: quiet loops recorded for the ferment room, the fan in the corridor and the wind outside (files in sfx/)
+const AMBI_FOR = { ferment: "ferment", corridor: "fan", office: "", grounds: "wind" };
+let ambiEl = null, ambiKey = "", ambiRecon = false;
+function ambi(key, recon) {
+  key = key || ""; ambiRecon = !!(key && recon);
+  if (key === ambiKey) return; ambiKey = key;
+  try {
+    if (ambiEl) { ambiEl.pause(); ambiEl = null; }
+    if (!key || /jsdom/i.test(navigator.userAgent)) return;
+    const a = new Audio("sfx/" + key + ".mp3"); a.loop = true; a.volume = key === "fan" ? .18 : .25;
+    a.onerror = () => { if (ambiEl === a) ambiEl = null; }; ambiEl = a; const pr = a.play(); if (pr && pr.catch) pr.catch(() => {});
+  } catch (e) {}
+}
 // soft sounds made in code: footsteps between places, paper when a document opens
 function sfx(kind) {
   try {
@@ -2215,6 +2228,7 @@ function openRecon() {
   if (!reconOpen()) { toast("The team can set up a reconstruction after dark, from 21:00."); return; }
   if (!S.recon) { if (left() < 2) return toast("A reconstruction takes 2 team hours, and you don't have them."); spend(2, "Night reconstruction at the scene"); S.recon = { at: now(), spots: [], live: 1 }; if (!S.pinned.includes("RECON")) S.pinned.push("RECON"); save(); }
   sheet(box => {
+    ambi("wind", 1);
     box.append(el("h2", null, "Night reconstruction"), el("p", "muted", "The test car runs the routes with its left headlight taped over. Pick where you stand. Each spot takes about half an hour."));
     for (const p of RECON_SPOTS) {
       const c = el("div", "card"); c.append(el("h3", null, p.n));
@@ -2550,7 +2564,7 @@ function holdScroll(s, b) {
     if ((dy > 0 && b.scrollTop <= 0) || (dy < 0 && b.scrollTop + b.clientHeight >= b.scrollHeight - 1)) e.preventDefault();
   }, { passive: false });
 }
-function closeSheet() { $("sheetHost").replaceChildren(); if (SV.back) svFlyBack(); if (backHeld.sheet) { backHeld.sheet = false; try { history.back(); } catch (e) {} } }
+function closeSheet() { $("sheetHost").replaceChildren(); if (ambiRecon) ambi(""); if (SV.back) svFlyBack(); if (backHeld.sheet) { backHeld.sheet = false; try { history.back(); } catch (e) {} } }
 /* Back (a swipe from the edge, or the browser's back) closes what's open in the game instead of leaving
    the page: an open sheet such as her phone first, then a warning in an interview. In an app's built-in
    browser, back with nothing to go back to closes the whole browser. */
@@ -4069,7 +4083,7 @@ function start(data) {
   if (INTRO && window.Opening && !window.Opening.active) window.Opening.play();
   if (tryK) { startIV(tryK, "", { wait: true }); toast("Test link: a fresh practice game, straight into this interview. Your real game is kept separately."); }
 }
-window.__enquiry = { nextDue, arrestSheet, runArrest, openRecon, reconOpen, openDesk, deskCross, deskDocs, mediaView, icsFor, remindCard, howItWorks, carCutScene, chargeSheet, epilogueSheet, openReplay, releaseMedia, mediaSheet, addToTimeline, openMap, openHomeSearch, searchItemSheet, openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
+window.__enquiry = { get ambiKey() { return ambiKey; }, nextDue, arrestSheet, runArrest, openRecon, reconOpen, openDesk, deskCross, deskDocs, mediaView, icsFor, remindCard, howItWorks, carCutScene, chargeSheet, epilogueSheet, openReplay, releaseMedia, mediaSheet, addToTimeline, openMap, openHomeSearch, searchItemSheet, openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) try { hot.snapshot(() => S); } catch (e) {}
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
