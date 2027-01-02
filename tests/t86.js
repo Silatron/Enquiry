@@ -27,7 +27,7 @@ check("router log",ids(M("logs","the estate office router wifi log"))==="ROUTER"
 check("internet access isn't the gate",!ids(M("logs","router internet access log")).includes("GATE"));
 check("gate still works",ids(M("logs","gate keypad log"))==="GATE");
 check("router log shows NV-7 back at 23:43",/23:43  JOINED  KaleEstate-Staff   NV-7/.test(C.DOCS.ROUTER.text));
-check("Tess's estate IP lines up",/Fri 23:46  app session              203\.0\.113\.58/.test(C.DOCS.TSOC.text));
+check("Tess's estate IP lines up",/Fri 23:46  app opened               203\.0\.113\.58/.test(C.DOCS.TSOC.text));
 check("router and the estate IP count toward her being there",C.PARTS.find(p=>p.id==="present").src[1].includes("ROUTER")&&C.PARTS.find(p=>p.id==="present").src[1].includes("IPESTATE"));
 check("every new result is a document",["TSOC","NSOC","OSOC","GSOC","IPESTATE","IPHOME","IPOAK","IPGRANT","ROUTER"].every(k=>C.DOCS[k]&&C.ENQ.find(e=>e.id===k)));
 check("no Australian addresses",!/Australia/.test(JSON.stringify(["TSOC","NSOC","OSOC","GSOC","IPESTATE","IPHOME","IPOAK","IPGRANT"].map(k=>C.DOCS[k].text))));

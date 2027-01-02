@@ -18,7 +18,6 @@ Email t.haddon@nimbus.mail   Verified mobile 021 448 2190   Created May 2009
 Fri 12:18  app session              203.0.113.58     port not recorded
 Fri 20:34  app session              203.0.113.58     port not recorded
 Fri 22:44  app session              198.51.100.214   port not recorded
-Fri 23:46  app session              203.0.113.58     port not recorded
 Sat 00:21  app session              192.0.2.140      port not recorded
 Sat 07:20  login, new device (NV-7) 198.51.100.214   port not recorded
 
@@ -26,6 +25,7 @@ SNAPZ   user tessh_88
 Email t.haddon@nimbus.mail   Verified mobile 021 448 2190   Created March 2016
 Fri 20:41  app opened               203.0.113.58
 Fri 23:35  app opened               198.51.100.7
+Fri 23:46  app opened               203.0.113.58
 Sat 07:12  login, new device        198.51.100.214
 
 LOOPR   user @tesshaddon

@@ -141,7 +141,7 @@ function boardItems() { // everything that can be put to a person or attached to
 }
 
 /* ---------- alerts ---------- */
-function alert_(text, opts = {}) { S.alerts.unshift({ at: opts.at != null ? opts.at : now(), text, doc: opts.doc || null, read: false, id: Math.random().toString(36).slice(2) }); toast(text); }
+function alert_(text, opts = {}) { S.alerts.unshift({ at: opts.at != null ? opts.at : now(), text, doc: opts.doc || null, read: false, id: Math.random().toString(36).slice(2) }); toast(text); notifyLater(text); }
 function toast(t) { const h = $("toastHost"); h.replaceChildren(); const d = el("div", "toast", t.length > 140 ? t.slice(0, 137) + "..." : t); d.setAttribute("role", "status"); h.appendChild(d); clearTimeout(toast.tm); toast.tm = setTimeout(() => h.replaceChildren(), 4200); }
 
 /* ---------- event loop: lands results, approvals, reviews ---------- */
@@ -158,15 +158,25 @@ function tick(silent) {
   if (!S.wrapDone && t >= 21.5 * 60 && S.phase === "open") ev.push([21.5 * 60, wrap]);
   S.intel = S.intel || []; S.intelDone = S.intelDone || [];
   S.briefDone = S.briefDone || []; S.jobs = S.jobs || {}; S.poiMarks = S.poiMarks || [];
+  worldTick(t, ev);
   if (S.phase === "open") for (const b of C.BRIEFINGS) if (!S.briefDone.includes(b.id) && b.at <= t) ev.push([b.at, () => briefing(b)]);
   if (S.phase === "open") for (const it0 of C.INTEL) { const at = ((S.media || {}).intelAt || {})[it0.id] ?? it0.at, it = { ...it0, at }; if (!S.intelDone.includes(it.id) && it.at <= t) ev.push([it.at, () => intel(it)]); }
   if (S.phase === "open" && !S.lowHrs && !S.outcome && left() < 2 && !S.reviews.some(r => r.kind === "file")) { S.lowHrs = 1; ev.push([t, () => alert_("Duty boss: the team is almost out of hours. Put your file to DS Rowe with what you've got. If it comes back, you'll get more time to close the gaps.", { at: t })]); }
   if (S.bonusDays > 0 && S.bonusAt && S.bonusAt <= t) ev.push([S.bonusAt, () => { S.extra += 8; S.bonusDays--; S.bonusAt = S.bonusDays > 0 ? S.bonusAt + 1440 : 0; alert_("Duty boss: you have 8 more team hours today to work through DS Rower's list.", { at: S.bonusAt || t }); }]);
   ev.sort((a, b) => a[0] - b[0]);
   for (const [, f] of ev) { f(); changed = true; }
-  if (changed) { save(); if (!silent) renderAll(); }
+  if (changed) { save(); if (!silent) renderAll(); flushNotify(); }
   renderClock();
 }
+/* ---------- the world moves on (Steve, 2 Jan): people act if the detective is slow. Nothing warns the player. ---------- */
+const WORLD = [
+  // Tess deletes Snapz and Loopr on Sunday afternoon, unless a request for her accounts (which sends a preservation request) already went in
+  { id: "tsoc_gone", at: 1440 + 14 * 60 + 2, skip: () => S.orders.some(o => o.id === "TSOC") },
+  // Owen sells the Reserve at the rugby club on Sunday evening, unless his car or his home is already in hand
+  { id: "wine_gone", at: 1440 + 18 * 60, skip: () => S.orders.some(o => ["OCAR", "OHOME"].includes(o.id) && o.status !== "refused") }
+];
+function worldTick(t, ev) { S.world = S.world || {}; if (S.phase !== "open") return; for (const w of WORLD) if (!(w.id in S.world) && w.at <= t) ev.push([w.at, () => { S.world[w.id] = w.skip() ? 0 : w.at; }]); }
+const worldDid = id => !!(S.world && S.world[id]);
 /* ---------- information received: call-backs and Crime Stoppers ---------- */
 function heardCode(k, code) {
   return (S.P[k].played || []).some(id => (C.POINTS[id] || []).some(p => p[2] === code)) || S.logged.some(l => l.code === code) || S.marked.some(m => m.code === code) || S.pinned.includes(code);
@@ -619,6 +629,41 @@ function renderTabs() {
     b.onclick = () => { S.tab = id; save(); renderAll(); $("view").scrollTop = 0; };
     n.appendChild(b);
   }
+}
+/* Come back to the case (Steve, 2 Jan): in real time, the game tells you when the next thing is due and can
+   remind you. A phone alert while the game is open in the background, and a calendar reminder for when it's shut
+   (the game runs offline, so nothing can reach a closed page). */
+function nextDue() {
+  if (!S || S.phase !== "open" || S.outcome) return null;
+  const t = now(); let best = null; const take = x => { if (x > t && (best == null || x < best)) best = x; };
+  for (const o of S.orders) { if (o.status === "asking") take(o.decideAt); if (o.status === "running") take(o.due); }
+  for (const b of C.BRIEFINGS) if (!(S.briefDone || []).includes(b.id)) take(b.at);
+  return best;
+}
+const realAt = g => new Date(S.r0 + (g - S.g0 - S.skip) * 60000);
+function icsFor(g) {
+  const d = realAt(g), z = x => x.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const end = new Date(d.getTime() + 15 * 60000), uid = "enquiry-" + d.getTime() + "@enquiry";
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//The Enquiry//Case 1//EN", "BEGIN:VEVENT", "UID:" + uid, "DTSTAMP:" + z(new Date()), "DTSTART:" + z(d), "DTEND:" + z(end),
+    "SUMMARY:The Enquiry: something's due back on the case", "DESCRIPTION:Open The Enquiry to see what's come in.", "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:The Enquiry", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+}
+function remindCard(v) {
+  if (S.pace !== "real") return;
+  const g = nextDue(); if (g == null) return;
+  const d = realAt(g), c = el("div", "card wb-next");
+  c.append(el("div", "meta", "Next thing due: " + fmt(g) + " in the case, which is " + d.toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" }) + " your time."));
+  const r = el("div", "row");
+  const cal = el("button", "btn3", "Add a reminder to my calendar"); cal.type = "button";
+  cal.onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([icsFor(g)], { type: "text/calendar" })); a.download = "the-enquiry-reminder.ics"; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); };
+  r.append(cal);
+  if ("Notification" in window && Notification.permission === "default") { const nb = el("button", "btn3", "Alert me on this device"); nb.type = "button"; nb.onclick = () => { try { const p = Notification.requestPermission(); if (p && p.then) p.then(() => renderAll()); } catch (e) {} }; r.append(nb); }
+  c.append(r); v.append(c);
+}
+let notifyQ = [];
+function notifyLater(text) { if (!S || S.pace !== "real" || !("Notification" in window) || Notification.permission !== "granted" || !document.hidden) return; notifyQ.push(text); }
+function flushNotify() {
+  if (!notifyQ.length) return; const n = notifyQ.length, first = notifyQ[0]; notifyQ = [];
+  try { new Notification("The Enquiry", { body: n > 1 ? n + " new things on the case. " + first.slice(0, 80) : first.slice(0, 140), tag: "enquiry" }); } catch (e) {}
 }
 function renderClock() {
   if (!S) return;
@@ -1345,6 +1390,10 @@ function releaseMedia(text) {
 }
 function mediaView(id, pl) {
   const m = S.media || {};
+  if (id === "OCAR" && worldDid("wine_gone")) {
+    if (pl.id === "boot") return { ...pl, x: "The boot lifts easily. A grey moving blanket lies flat on the floor.", acts: [["Pull the blanket back", "cases"]] };
+    if (pl.id === "cases") return { ...pl, x: "Nothing under the blanket. Six neat squares in the dust on the carpet, where boxes sat, and a strip of torn packing tape.", items: [] };
+  }
   if (id === "TCAR" && m.fixed) {
     if (pl.id === "dwell" && m.scrubbed) return { ...pl, pic: "dwell-clean", x: "The rubber mat under the pedals has been scrubbed. A little dust has settled on it since, but the ridges are clean.", items: [{ id: "lees", n: "Mat under the pedals", x: "Scrubbed, but not well enough. Under the examiner's torch, a few dried purple flecks and a split grape seed are still wedged deep in the ridges at the heel end. Enough for the lab to test.", code: "TLEES" }] };
     if (pl.id === "lights") return { ...pl, x: "The scene examiner switches the lights on. Both headlights come on. The left bulb looks brand new, cleaner than the right one.", items: [{ id: "bulb", n: "Left headlight", x: "A brand new bulb in the left headlight. The old one is gone.", noise: true }] };
@@ -1432,7 +1481,7 @@ function viewBoard(v) {
   hd.append(el("div", "meta", "Death of Martin Kale, Kale Estate, Ashby Valley. Case officer: " + (S.me ? meName() : "you") + ". " + left() + " of " + total() + " team hours left."));
   { const mb = el("button", "btn2", "Map of the valley"); mb.onclick = openMap; const mr = el("div", "row"); mr.append(mb); hd.append(mr); }
   if (S.phase === "open") mediaCard(v);
-  v.append(hd);
+  v.append(hd); remindCard(v);
   if (S.job && !jobDone(S.job.id)) {
     const jc = el("div", "card wb-job"); jc.append(el("h3", null, "Your job: " + jobName(S.job)));
     jc.append(el("div", "meta", "From the morning briefing, " + fmt(S.job.at).replace(/^Day \d+ /, "") + ". Takes your time, not team hours."));
@@ -2022,6 +2071,8 @@ function netDocs() {
   C.DOCS.TDUMP = { n: "Tower dump: Ridge Road mast (VLY-03)", src: "Phone companies, under a production order" };
   Object.defineProperty(C.DOCS.TDUMP, "text", { get: dumpText, enumerable: true });
   Object.defineProperty(C.DOCS.TDUMP, "brief", { get: () => "A tower dump from the Ridge Road mast: every phone it handled in the window asked for, " + dumpText().split("\n")[1].replace(/^Window: /, "").replace(/\. .*$/, "") + ".", enumerable: true });
+  { const d = C.DOCS.TSOC, base = d.text; // her Snapz and Loopr, once she's deleted them with nothing preserved
+    Object.defineProperty(d, "text", { enumerable: true, get: () => !(S && S.world && S.world.tsoc_gone) ? base : base.replace(/SNAPZ   user tessh_88[\s\S]*?\n\nLOOPR   user @tesshaddon[\s\S]*?\n\n/, "SNAPZ   user tessh_88\nAccount deleted by the user on Sunday 29 March at 14:02. No preservation request was in place, so the provider holds no records.\n\nLOOPR   user @tesshaddon\nAccount deleted by the user on Sunday 29 March at 14:03. No preservation request was in place, so the provider holds no records.\n\n") }); }
   C.DOCS.SUBS = { n: "Subscriber checks", src: "Phone companies" };
   Object.defineProperty(C.DOCS.SUBS, "text", { get: subsText, enumerable: true });
   Object.defineProperty(C.DOCS.SUBS, "brief", { get: () => subsText().replace(/^SUBSCRIBER CHECKS - from the phone companies\n\n/, "Subscriber checks: ").replace(/\n/g, "; "), enumerable: true });
@@ -3872,7 +3923,7 @@ function start(data) {
   if (INTRO && window.Opening && !window.Opening.active) window.Opening.play();
   if (tryK) { startIV(tryK, "", { wait: true }); toast("Test link: a fresh practice game, straight into this interview. Your real game is kept separately."); }
 }
-window.__enquiry = { howItWorks, carCutScene, chargeSheet, epilogueSheet, openReplay, releaseMedia, mediaSheet, addToTimeline, openMap, openHomeSearch, searchItemSheet, openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
+window.__enquiry = { nextDue, mediaView, icsFor, remindCard, howItWorks, carCutScene, chargeSheet, epilogueSheet, openReplay, releaseMedia, mediaSheet, addToTimeline, openMap, openHomeSearch, searchItemSheet, openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) try { hot.snapshot(() => S); } catch (e) {}
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
