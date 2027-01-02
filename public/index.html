@@ -397,6 +397,16 @@ button.ph-row{cursor:pointer}
 .rt-led{width:7px;height:7px;border-radius:50%;background:#333}
 .rt-led.on{background:#39d353;box-shadow:0 0 6px #39d353}
 .rt-lbl{font:12px/1.4 monospace;background:#f4f1e8;color:#222;padding:6px 10px;border-radius:3px;text-align:center}
+
+.desk{position:fixed;inset:0;z-index:35;background:var(--bg,#f6f4ef);overflow:auto;padding:14px 14px 40px}
+.desk-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.desk-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:720px){.desk-cols{grid-template-columns:1fr}}
+.desk-col select{width:100%;margin-bottom:6px}
+.desk-doc{font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;background:#fff;border:1px solid #ddd;border-radius:8px;padding:8px;max-height:60vh;overflow:auto}
+.desk-line{display:block;width:100%;text-align:left;background:none;border:0;padding:1px 2px;font:inherit;white-space:pre-wrap;cursor:pointer;border-radius:3px;color:inherit}
+.desk-line:hover,.desk-line:focus{background:#fff3c4}
+.desk-x{margin-top:12px}
 </style>
 </head>
 <body>

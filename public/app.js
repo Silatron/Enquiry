@@ -904,6 +904,45 @@ function timedLine(line, code) {
   b.onclick = e => { e.stopPropagation(); addToTimeline(line, code); };
   return b;
 }
+/* The analyst's desk (Steve, 2 Jan): two of your documents side by side, any timed line onto your timeline,
+   and a cross-check of the numbers and addresses that turn up in more than one document. It finds overlaps;
+   it never says which ones matter. */
+function deskDocs() {
+  const have = new Set([...S.pinned, ...S.seenDocs, ...S.orders.filter(o => o.status === "landed" && !o.nil).map(o => o.id)]);
+  return [...have].filter(c => { const d = docOf(c); return d && typeof d.text === "string" && d.text.length > 40; });
+}
+const DESK_RE = /\+44 ?7700 ?900 ?\d{3}|\b0(?:2\d|6|800) ?\d{3} ?\d{4}\b|\b\d{1,3}(?:\.\d{1,3}){3}\b|\b(?:[0-9A-F]{2}:){5}[0-9A-F]{2}\b|\b35 ?\d{6} ?\d{6} ?\d\b/g;
+function deskCross(codes) {
+  const seen = {};
+  for (const c of codes) for (const m of (docOf(c).text.match(DESK_RE) || [])) { const k = m.replace(/\s/g, ""); (seen[k] = seen[k] || { show: m, in: new Set() }).in.add(c); }
+  return Object.values(seen).filter(x => x.in.size > 1).sort((a, b) => b.in.size - a.in.size || a.show.localeCompare(b.show));
+}
+function openDesk() {
+  const old = $("desk"); if (old) old.remove();
+  const host = el("div", "desk"); host.id = "desk"; host.setAttribute("role", "dialog"); host.setAttribute("aria-label", "Analyst's desk");
+  const codes = deskDocs(); S.desk = S.desk || { a: codes[0] || "", b: codes[1] || "" };
+  const head = el("div", "desk-head"); head.append(el("h2", null, "Analyst's desk"));
+  const shut = el("button", "btn2", "Close the desk"); shut.onclick = () => host.remove(); head.append(shut); host.append(head);
+  if (codes.length < 2) { host.append(el("p", "muted", "You need at least two documents on the case to work with here.")); document.body.append(host); return; }
+  host.append(el("p", "muted", "Lay two documents side by side. Tap a line with a time in it to put it on your timeline."));
+  const cols = el("div", "desk-cols");
+  const col = side => {
+    const c = el("div", "desk-col"), s = el("select"); s.setAttribute("aria-label", side === "a" ? "Left document" : "Right document");
+    for (const k of codes) { const o = el("option", null, docOf(k).n); o.value = k; s.append(o); }
+    s.value = codes.includes(S.desk[side]) ? S.desk[side] : codes[side === "a" ? 0 : 1];
+    const body = el("div", "desk-doc");
+    const paint = () => { S.desk[side] = s.value; save(); body.replaceChildren(); const d = docOf(s.value); markSeen(s.value);
+      for (const ln of d.text.split("\n")) { if (TIMED.test(ln)) { const b = el("button", "desk-line", ln); b.type = "button"; b.title = "Put this on your timeline"; b.onclick = () => addToTimeline(ln, s.value); body.append(b); } else body.append(el("div", "desk-txt", ln || "\u00a0")); } };
+    s.onchange = paint; c.append(s, body); paint(); return c;
+  };
+  cols.append(col("a"), col("b")); host.append(cols);
+  const xr = el("div", "card desk-x"); xr.append(el("h3", null, "Cross-check"), el("p", "muted", "Numbers, addresses, handset and hardware IDs that appear in more than one of your documents."));
+  const xb = el("button", "btn2", "Run the cross-check"); const xl = el("ul", "list");
+  xb.onclick = () => { xl.replaceChildren(); const hits = deskCross(codes); if (!hits.length) xl.append(el("li", "muted", "Nothing turns up in more than one document yet."));
+    for (const h of hits) xl.append(el("li", null, h.show + ": " + [...h.in].map(k => docOf(k).n).join("; "))); };
+  xr.append(xb, xl); host.append(xr);
+  document.body.append(host);
+}
 function addToTimeline(line, code) {
   const tm = (line.match(TIMED) || [""])[0].replace(".", ":"), dm = line.match(/\b(Thu|Fri|Sat|Sun|Mon)\b/), h = +tm.slice(0, 2);
   const day = dm ? dm[1] : h >= 12 ? "Fri" : "Sat";
@@ -1479,7 +1518,7 @@ function viewBoard(v) {
   const dk = S.orders.find(o => o.id === "DOORKNOCK" && o.status === "landed");
   const hd = el("div", "card wb-head"); hd.append(el("h2", null, OPNAME));
   hd.append(el("div", "meta", "Death of Martin Kale, Kale Estate, Ashby Valley. Case officer: " + (S.me ? meName() : "you") + ". " + left() + " of " + total() + " team hours left."));
-  { const mb = el("button", "btn2", "Map of the valley"); mb.onclick = openMap; const mr = el("div", "row"); mr.append(mb); hd.append(mr); }
+  { const mb = el("button", "btn2", "Map of the valley"); mb.onclick = openMap; const db = el("button", "btn2", "Analyst's desk"); db.onclick = openDesk; const mr = el("div", "row"); mr.append(mb, db); hd.append(mr); }
   if (S.phase === "open") mediaCard(v);
   v.append(hd); remindCard(v);
   if (S.job && !jobDone(S.job.id)) {
@@ -2619,6 +2658,18 @@ function viewDebrief(v) {
   const last = [...S.reviews].reverse().find(r => r.done && r.kind === "file");
   if (last && last.lines && last.lines.length) { const n = el("div", "card"); n.append(el("h3", null, "Notes on your file")); for (const l of last.lines) n.append(el("p", null, "\u201c" + l + "\u201d")); v.append(n); }
   if (last && last.defence && last.defence.length) { const n = el("div", "card"); n.append(el("h3", null, "Defence and disclosure")); n.append(el("p", "muted", "What the defence will see, and what they're likely to challenge.")); const ul = el("ul", "list"); for (const l of last.defence) ul.append(el("li", null, l)); n.append(ul); v.append(n); }
+  { // routes to the truth the player never took (Steve, 2 Jan): only shown once the case is over
+    const got = new Set([...cleanCodes(), ...S.pinned, ...S.seenDocs, ...S.orders.filter(o => o.status === "landed").map(o => o.id)]);
+    const ROUTES = [["GATE", "The gate keypad log: Tess's own code opened the gate at 23:41."], ["SERVO", "The service station camera: her one-headlight hatchback going up the valley at 23:34 and back at 00:15."],
+      ["TLOC", "Her cloud location history: at the winery buildings from 23:44 to 00:06."], ["ROUTER", "The estate router's Wi-Fi log: her phone, model NV-7, back on the staff Wi-Fi from 23:43 to 00:06."],
+      ["IPESTATE", "Her Snapz records, then the internet company: the app opened at 23:46 on the estate's own internet."], ["TDUMP", "A tower dump on the Ridge Road mast: her phone calling Martin at 23:38, from the valley."],
+      ["TPHONE", "Her phone records: on the Ridge Road mast from 23:35 to 00:12."], ["LMAT", "The lab on her floor mat: ferment lees, like the floor by tank 6."], ["LBULB", "The lab on her old headlight bulb: it had worn out, which fits the one-headlight car."],
+      ["HBANK", "The bank's letter in her kitchen drawer: NZ$9,640 overdue."], ["CLIENTS", "The event clients' payments: 14 deposits paid to an \"Ashby Events\" account."], ["COMPANY", "The Companies Office: Ashby Events Ltd is hers."],
+      ["PRINT", "The forensic scene exam: a women's size 7 gumboot print in the lees."], ["MPHONE", "Martin's phone: his texts from Friday night."], ["WCAR", "Wade Corrigan, out shooting on the boundary: a one-headlight car round the back at 23:45."]];
+    const miss = ROUTES.filter(([c]) => !got.has(c));
+    const lost = [worldDid("tsoc_gone") && "Tess deleted her Snapz and Loopr accounts at 14:02 on Sunday. A request for her accounts before then would have preserved them.", worldDid("wine_gone") && "Owen sold the Reserve at the rugby club on Sunday evening, before his car was searched."].filter(Boolean);
+    if (miss.length || lost.length) { const n = el("div", "card"); n.append(el("h3", null, "Routes you never took"), el("p", "muted", miss.length ? miss.length + " of " + ROUTES.length + " ways into the case went untouched." : "You found every main route."));
+      const ul0 = el("ul", "list"); for (const [, x] of miss) ul0.append(el("li", null, x)); for (const x of lost) ul0.append(el("li", null, x)); n.append(ul0); v.append(n); } }
   v.append(el("h3", null, "What really happened"));
   const have = cleanCodes(); for (const l of S.logged) if (l.code) have.add(l.code);
   const ul = el("ul", "list tl");
@@ -3923,7 +3974,7 @@ function start(data) {
   if (INTRO && window.Opening && !window.Opening.active) window.Opening.play();
   if (tryK) { startIV(tryK, "", { wait: true }); toast("Test link: a fresh practice game, straight into this interview. Your real game is kept separately."); }
 }
-window.__enquiry = { nextDue, mediaView, icsFor, remindCard, howItWorks, carCutScene, chargeSheet, epilogueSheet, openReplay, releaseMedia, mediaSheet, addToTimeline, openMap, openHomeSearch, searchItemSheet, openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
+window.__enquiry = { nextDue, openDesk, deskCross, deskDocs, mediaView, icsFor, remindCard, howItWorks, carCutScene, chargeSheet, epilogueSheet, openReplay, releaseMedia, mediaSheet, addToTimeline, openMap, openHomeSearch, searchItemSheet, openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) try { hot.snapshot(() => S); } catch (e) {}
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);

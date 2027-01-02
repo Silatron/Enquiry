@@ -1,0 +1,22 @@
+// The analyst's desk: side by side, timed lines to the timeline, cross-check of shared numbers and addresses.
+const {JSDOM}=require("jsdom");const fs=require("fs");const path=(require("path").join(__dirname,"..","public")+"/");
+const html=fs.readFileSync(path+"index.html","utf8").replace(/<script src="(\w+\.js)"><\/script>/g,(m,f)=>"<script>"+fs.readFileSync(path+f,"utf8")+"</script>").replace(/<link[^>]+>/g,"");
+const errs=[];
+const dom=new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://example.test/",beforeParse(w){w.onerror=(m)=>errs.push(String(m));}});
+const w=dom.window,doc=w.document;const E=w.__enquiry;const S=E.S;
+let ok=0,bad=0;const check=(n,c)=>{if(c){ok++;console.log(" ok  ",n)}else{bad++;console.log(" FAIL",n)}};
+S.me={first:"Sam",last:"Reid",look:"a"};S.radio=1;E.openEnquiry();
+E.openDesk();check("desk needs two documents",/at least two documents/.test(doc.getElementById("desk").textContent));
+S.pinned.push("TPHONE","TSOC","ROUTER","TBACK");
+E.openDesk();const d=doc.getElementById("desk");
+check("two documents side by side",d.querySelectorAll(".desk-col select").length===2);
+check("timed lines are tappable",d.querySelectorAll(".desk-line").length>3);
+const x=E.deskCross(E.deskDocs()).map(h=>h.show.replace(/\s/g,""));
+check("Tess's number in more than one",x.includes("0214482190"));
+check("the estate address in the router log and her accounts",x.includes("203.0.113.58"));
+check("handset number across records and the photo",x.includes("352096114827134"));
+[...d.querySelectorAll("button")].find(b=>b.textContent==="Run the cross-check").click();
+check("cross-check lists them",/203\.0\.113\.58/.test(d.textContent));
+d.querySelector(".desk-line").click();check("a line opens the add-to-timeline sheet over the desk",/Add to your timeline/.test(doc.getElementById("sheetHost").textContent)&&!!doc.getElementById("desk"));
+check("no script errors",!errs.length);
+console.log(ok+" ok, "+bad+" bad");process.exit(bad?1:0);

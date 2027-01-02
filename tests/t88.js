@@ -22,5 +22,8 @@ at(1440+19*60);
 check("wine sold",S.world.wine_gone>0);
 const p=E.mediaView("OCAR",{id:"cases",n:"Under the blanket",x:"",items:[{id:"syrah"}]});
 check("boot is empty after the sale",!p.items.length&&/Six neat squares/.test(p.x));
+S.outcome={kind:"workable"};const dv=render(E.viewDebrief);
+check("debrief lists routes never taken",/Routes you never took/.test(dv.textContent)&&/router's Wi-Fi log/.test(dv.textContent));
+check("debrief says what was lost by waiting",/deleted her Snapz and Loopr/.test(dv.textContent)&&/sold the Reserve/.test(dv.textContent));
 check("no script errors",!errs.length);
 console.log(ok+" ok, "+bad+" bad");process.exit(bad?1:0);
