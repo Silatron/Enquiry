@@ -1359,6 +1359,60 @@ function openReplay() {
     show();
   });
 }
+/* Arresting Tess (Steve, 2 Jan): the climax before the charge. You arrest her at home, caution her, she asks for her
+   lawyer, and in the last interview the order you put your evidence to her matters. Show her the evidence before she
+   has committed to an account and she fits her story round it; lock her account in first and she has nowhere to go. */
+const ARREST_LINES = {
+  T_ARR_DOOR: ["scared", "(in her dressing gown, looking past you at the patrol car) Callum's still asleep. Can I at least tell him?"],
+  T_ARR_ACCT: ["tight", "I've told you. I went home about ten, and I stayed home."],
+  T_ARR_ADAPT: ["guarded", "(a long look at it) All right, I went back. I'd left my charger in the office. Martin was fine when I left."],
+  T_ARR_NC: ["cold", "(glances at her lawyer) No comment."],
+  T_ARR_NC2: ["quiet", "(very quietly) No comment."],
+  T_ARR_MONEY: ["breaking", "(her voice cracks) I was going to pay it all back. Every cent. He wouldn't even let me explain."],
+  T_ARR_END: ["tired", "(to her lawyer) Can I go home now?"]
+};
+const ARR_PLACE = ["GATE", "TLOC", "ROUTER", "IPESTATE", "TDUMP", "TPHONE", "SERVO", "HINE", "CB_HINE", "WCAR", "RECON"], ARR_PHYS = ["PRINT", "LBOOT", "LMAT", "TCAR"], ARR_MONEY = ["COMPANY", "CLIENTS", "MONEY", "HBANK", "MCAR"];
+function arrestLine(id) { const L = ARREST_LINES[id], a = (((((window.PHOTO_FILES || {}).clips || {}).ending) || {})[id] || {}).a; const p = el("div", "arr-line"); p.append(el("p", "doc", "\u201c" + L[1] + "\u201d")); if (a) { const b = el("button", "btn3", "Hear her"); b.onclick = () => playNarration(a); p.append(b); } return p; }
+function arrestSheet() {
+  const cc = cleanCodes(), items = boardItems().filter(i => !i.taint && cc.has(i.code) && [...ARR_PLACE, ...ARR_PHYS, ...ARR_MONEY].includes(i.code));
+  const seq = [];
+  sheet(box => {
+    box.append(el("h2", null, "Arresting Tess Haddon"));
+    box.append(el("p", "muted", "06:10, Kowhai Street. A patrol car waits at the kerb. Tess opens the door."), arrestLine("T_ARR_DOOR"));
+    box.append(el("p", "muted", "You arrest her for Martin's death, tell her why, and caution her: she doesn't have to say anything, anything she says is recorded and may be used in evidence, and she can talk to a lawyer first, for free."), el("p", "doc", "\u201cThen I want a lawyer before I say anything else.\u201d"));
+    box.append(el("h3", null, "The last interview"), el("p", "muted", "Her lawyer sits beside her. Build your interview: pick what you'll do, in the order you'll do it. Up to six steps."));
+    const ACC = { code: "ACCT", n: "Ask her to go over her account of Friday night, start to finish" };
+    const opts = [ACC, ...items];
+    const list = el("ol", "list arr-seq"), pick = el("div", "arr-pick");
+    const paint = () => { list.replaceChildren(); for (const s of seq) list.append(el("li", null, s.n)); pick.replaceChildren();
+      for (const o of opts) { if (seq.includes(o)) continue; const b = el("button", "btn3", o.n); b.disabled = seq.length >= 6; b.onclick = () => { seq.push(o); paint(); }; pick.append(b); }
+      go.disabled = !seq.length; };
+    const r = el("div", "row"); const go = el("button", "btn", "Run the interview"); const undo = el("button", "btn2", "Take the last one off"); undo.onclick = () => { seq.pop(); paint(); };
+    r.append(go, undo); box.append(list, pick, r); paint();
+    go.onclick = () => runArrest(seq, box);
+  });
+}
+function runArrest(seq, box) {
+  const out = el("div", "card"); out.append(el("h3", null, "Interview under caution"));
+  let locked = false, adapted = false, place = 0, phys = 0, broke = false;
+  seq.forEach((s, i) => {
+    out.append(el("p", "muted", (i + 1) + ". " + (s.code === "ACCT" ? "You ask her to take you through Friday night, start to finish." : "You put it to her: " + s.n + ".")));
+    if (s.code === "ACCT") { out.append(arrestLine("T_ARR_ACCT")); if (!adapted) locked = true; return; }
+    if (!locked && !adapted && ARR_PLACE.includes(s.code)) { adapted = true; out.append(arrestLine("T_ARR_ADAPT")); place++; return; }
+    if (ARR_PLACE.includes(s.code)) { place++; out.append(arrestLine("T_ARR_NC")); return; }
+    if (ARR_PHYS.includes(s.code)) { phys++; out.append(arrestLine("T_ARR_NC2")); return; }
+    if (ARR_MONEY.includes(s.code) && locked && place && phys && !broke) { broke = true; out.append(arrestLine("T_ARR_MONEY")); return; }
+    out.append(arrestLine("T_ARR_NC"));
+  });
+  out.append(arrestLine("T_ARR_END"));
+  S.arrest = { done: 1, locked, adapted, broke, at: now() };
+  if (locked) { S.craft += 3; S.craftLog.push(["Tess", "Locked in her account before showing the evidence", 3]); }
+  if (adapted) { S.craft -= 2; S.craftLog.push(["Tess", "Showed her the evidence before her account, and she fitted her story to it", -2]); }
+  if (broke) { S.craft += 3; S.craftLog.push(["Tess", "Built the case so she had nowhere to go on the money", 3]); }
+  save();
+  box.replaceChildren(); box.append(el("h2", null, "Arresting Tess Haddon"), out);
+  const r = el("div", "row"); const b = el("button", "btn", "Charge her"); b.onclick = () => { closeSheet(); chargeSheet(); }; r.append(b); box.append(r);
+}
 function chargeSheet() {
   const o = S.outcome, murder = o.kind === "strong";
   sheet(box => {
@@ -2643,7 +2697,7 @@ function viewFile(v) {
 function viewDebrief(v) {
   const o = S.outcome;
   v.append(el("h2", null, S.me ? "Result for " + meName() : "Result"));
-  { const er = el("div", "row"); if (o.kind !== "nocharge") { const cb = el("button", S.chargeSeen ? "btn2" : "btn", S.chargeSeen ? "The charge" : "Charge Tess Haddon"); cb.onclick = chargeSheet; er.append(cb); }
+  { const er = el("div", "row"); if (o.kind !== "nocharge") { if (!S.arrest) { const ab = el("button", "btn", "Arrest Tess Haddon"); ab.onclick = arrestSheet; er.append(ab); } const cb = el("button", S.chargeSeen || !S.arrest ? "btn2" : "btn", S.chargeSeen ? "The charge" : "Charge Tess Haddon"); cb.onclick = chargeSheet; er.append(cb); }
     const eb = el("button", "btn2", "Months later"); eb.onclick = epilogueSheet; const rb = el("button", "btn2", "Watch what really happened"); rb.onclick = openReplay; er.append(eb, rb); v.append(er); }
   const c = el("div", "card");
   c.append(el("div", "grade", o.kind === "strong" ? "Murder: strong file" : o.kind === "workable" ? "Manslaughter: workable file" : "No charge"));
@@ -2694,6 +2748,7 @@ function viewDebrief(v) {
     for (const l of mediaDebrief()) f.append(el("li", null, l)); }
   if (S.orders.some(o => o.id === "JPHONE" && o.status !== "refused")) f.append(el("li", null, "You built enough rapport for Jordy to consent to a download of his phone while he was still a witness. It backed up his pub alibi and showed Martin's last text to him."));
   else if (S.P.jordy.hist.some(h => h.t === "a" && h.k === "J_PHONE_NO")) f.append(el("li", null, "Jordy declined when you asked for his phone. Witnesses tend to agree once you've built some rapport first."));
+  if (S.arrest) f.append(el("li", null, S.arrest.adapted ? "In the last interview you showed Tess where she'd been before she'd committed to an account, so she fitted her story round it: she went back for a charger." : S.arrest.locked ? "In the last interview you locked in her account before showing her anything, so the evidence had nowhere to go." + (S.arrest.broke ? " With her account pinned, being there and the boot print, the money was what broke her." : "") : "In the last interview you never asked for her account, so it was evidence against silence."));
   c.append(f); v.append(c);
   const last = [...S.reviews].reverse().find(r => r.done && r.kind === "file");
   if (last && last.lines && last.lines.length) { const n = el("div", "card"); n.append(el("h3", null, "Notes on your file")); for (const l of last.lines) n.append(el("p", null, "\u201c" + l + "\u201d")); v.append(n); }
@@ -4014,7 +4069,7 @@ function start(data) {
   if (INTRO && window.Opening && !window.Opening.active) window.Opening.play();
   if (tryK) { startIV(tryK, "", { wait: true }); toast("Test link: a fresh practice game, straight into this interview. Your real game is kept separately."); }
 }
-window.__enquiry = { nextDue, openRecon, reconOpen, openDesk, deskCross, deskDocs, mediaView, icsFor, remindCard, howItWorks, carCutScene, chargeSheet, epilogueSheet, openReplay, releaseMedia, mediaSheet, addToTimeline, openMap, openHomeSearch, searchItemSheet, openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
+window.__enquiry = { nextDue, arrestSheet, runArrest, openRecon, reconOpen, openDesk, deskCross, deskDocs, mediaView, icsFor, remindCard, howItWorks, carCutScene, chargeSheet, epilogueSheet, openReplay, releaseMedia, mediaSheet, addToTimeline, openMap, openHomeSearch, searchItemSheet, openCarSearch, seizeCarItem, finishCarSearch, carSt, get S() { return S; }, defenceNotes, get cur() { return cur; }, newRequest, endIV, showTranscript, openPhone, needMet, hineClock, statusOf, poiEv, boardItems, putPair, photoHead, localMatch, decide, docCard, pickerPrompt, viewScene, viewTime, viewDebrief, deliverReview, land, renderIV, cleanCodes, startSilence, talking, submitRequest, defenceNotes, realClash, clashSheet, startJob, finishCCTV, jobName, viewPeople, viewBoard, viewFile, fileParts, openEnquiry, closeAccident, openScene, svTap, goPlace, get SV() { return SV; }, tick, now, grade, order, startIV, pickStock, family, viewIntro, CASE: C, herringRaised, viewFile, ask: q => ask(q), hush: () => { stopChain(); stopVoice(); }, get voiceState() { return [!!clipEl, chainOn, isTalking, (clipEl && (clipEl.currentSrc || clipEl.src)) || ""]; }, get queuedQ() { return queuedQ; }, get micAfter() { return micAfter; }, skip, set sample(s) { sample = s; } };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) try { hot.snapshot(() => S); } catch (e) {}
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);

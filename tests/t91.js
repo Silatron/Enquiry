@@ -1,0 +1,22 @@
+// Arresting Tess: the order of the last interview matters (Steve, 2 Jan).
+const {JSDOM}=require("jsdom");const fs=require("fs");const path=(require("path").join(__dirname,"..","public")+"/");
+const html=fs.readFileSync(path+"index.html","utf8").replace(/<script src="(\w+\.js)"><\/script>/g,(m,f)=>"<script>"+fs.readFileSync(path+f,"utf8")+"</script>").replace(/<link[^>]+>/g,"");
+const errs=[];
+const dom=new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://example.test/",beforeParse(w){w.onerror=(m)=>errs.push(String(m));}});
+const w=dom.window,doc=w.document;const E=w.__enquiry;const S=E.S;
+let ok=0,bad=0;const check=(n,c)=>{if(c){ok++;console.log(" ok  ",n)}else{bad++;console.log(" FAIL",n)}};
+const render=f=>{const v=doc.createElement("div");f(v);return v};
+S.me={first:"Sam",last:"Reid",look:"a"};S.radio=1;E.openEnquiry();S.pinned.push("GATE","LBOOT","COMPANY");S.outcome={kind:"strong"};
+check("debrief offers the arrest first",[...render(E.viewDebrief).querySelectorAll("button")].some(b=>b.textContent==="Arrest Tess Haddon"));
+E.arrestSheet();let box=doc.getElementById("sheetHost");
+check("arrest at her door, caution, lawyer",/Kowhai Street/.test(box.textContent)&&/want a lawyer/.test(box.textContent));
+const btn=t=>[...box.querySelectorAll("button")].find(b=>b.textContent.startsWith(t));
+btn("Gate").click();btn("Ask her to go over").click();btn("Run the interview").click();
+check("evidence first: she fits her story round it",S.arrest.adapted&&!S.arrest.locked&&/charger/.test(box.textContent));
+delete S.arrest;E.arrestSheet();box=doc.getElementById("sheetHost");
+btn("Ask her to go over").click();btn("Gate").click();btn("Lab test: gumboots").click();btn("Companies").click();btn("Run the interview").click();
+check("account first, then place, then the print: the money breaks her",S.arrest.locked&&S.arrest.broke&&/pay it all back/.test(box.textContent));
+check("then the charge",!!btn("Charge her"));
+check("debrief says how it went",/locked in her account/.test(render(E.viewDebrief).textContent));
+check("no script errors",!errs.length);
+console.log(ok+" ok, "+bad+" bad");process.exit(bad?1:0);
